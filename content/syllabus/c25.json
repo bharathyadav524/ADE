@@ -1,0 +1,355 @@
+{
+  "id": "c25",
+  "number": 25,
+  "title": "Azure Databricks",
+  "track": "t3",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Build and run Spark, Delta and ML workloads on Databricks.",
+  "technologies": [
+    "Azure",
+    "Databricks"
+  ],
+  "prerequisites": [
+    "c22",
+    "c23"
+  ],
+  "modules": [
+    {
+      "id": "c25-m01",
+      "title": "Databricks Fundamentals",
+      "topics": [
+        {
+          "id": "c25-t001",
+          "title": "What is Databricks?",
+          "slug": "what-is-databricks"
+        },
+        {
+          "id": "c25-t002",
+          "title": "What is Azure Databricks?",
+          "slug": "what-is-azure-databricks"
+        },
+        {
+          "id": "c25-t003",
+          "title": "Control plane vs data plane",
+          "slug": "control-plane-vs-data-plane"
+        },
+        {
+          "id": "c25-t004",
+          "title": "Workspace overview",
+          "slug": "workspace-overview"
+        },
+        {
+          "id": "c25-t005",
+          "title": "Databricks vs Synapse vs Fabric",
+          "slug": "databricks-vs-synapse-vs-fabric"
+        }
+      ]
+    },
+    {
+      "id": "c25-m02",
+      "title": "Clusters & Compute",
+      "topics": [
+        {
+          "id": "c25-t006",
+          "title": "What is a cluster?",
+          "slug": "what-is-a-cluster"
+        },
+        {
+          "id": "c25-t007",
+          "title": "All-purpose vs job clusters",
+          "slug": "all-purpose-vs-job-clusters"
+        },
+        {
+          "id": "c25-t008",
+          "title": "Cluster modes",
+          "slug": "cluster-modes"
+        },
+        {
+          "id": "c25-t009",
+          "title": "Autoscaling",
+          "slug": "autoscaling"
+        },
+        {
+          "id": "c25-t010",
+          "title": "What is Photon?",
+          "slug": "what-is-photon"
+        },
+        {
+          "id": "c25-t011",
+          "title": "Serverless compute",
+          "slug": "serverless-compute"
+        },
+        {
+          "id": "c25-t012",
+          "title": "Cluster policies",
+          "slug": "cluster-policies"
+        },
+        {
+          "id": "c25-t013",
+          "title": "Cost management",
+          "slug": "cost-management"
+        }
+      ]
+    },
+    {
+      "id": "c25-m03",
+      "title": "Notebooks & Development",
+      "topics": [
+        {
+          "id": "c25-t014",
+          "title": "Databricks notebooks",
+          "slug": "databricks-notebooks"
+        },
+        {
+          "id": "c25-t015",
+          "title": "Magic commands",
+          "slug": "magic-commands"
+        },
+        {
+          "id": "c25-t016",
+          "title": "dbutils",
+          "slug": "dbutils"
+        },
+        {
+          "id": "c25-t017",
+          "title": "Widgets and parameters",
+          "slug": "widgets-and-parameters"
+        },
+        {
+          "id": "c25-t018",
+          "title": "Repos/Git folders",
+          "slug": "repos-git-folders"
+        },
+        {
+          "id": "c25-t019",
+          "title": "Databricks Asset Bundles",
+          "slug": "databricks-asset-bundles"
+        }
+      ]
+    },
+    {
+      "id": "c25-m04",
+      "title": "Storage & Data Access",
+      "topics": [
+        {
+          "id": "c25-t020",
+          "title": "DBFS",
+          "slug": "dbfs"
+        },
+        {
+          "id": "c25-t021",
+          "title": "Mounting vs Unity Catalog volumes",
+          "slug": "mounting-vs-unity-catalog-volumes"
+        },
+        {
+          "id": "c25-t022",
+          "title": "Accessing ADLS Gen2",
+          "slug": "accessing-adls-gen2"
+        },
+        {
+          "id": "c25-t023",
+          "title": "Service principals and secrets",
+          "slug": "service-principals-and-secrets"
+        },
+        {
+          "id": "c25-t024",
+          "title": "Secret scopes",
+          "slug": "secret-scopes"
+        }
+      ]
+    },
+    {
+      "id": "c25-m05",
+      "title": "Unity Catalog",
+      "topics": [
+        {
+          "id": "c25-t025",
+          "title": "What is Unity Catalog?",
+          "slug": "what-is-unity-catalog"
+        },
+        {
+          "id": "c25-t026",
+          "title": "Metastore",
+          "slug": "metastore"
+        },
+        {
+          "id": "c25-t027",
+          "title": "Catalogs, schemas, tables, volumes",
+          "slug": "catalogs-schemas-tables-volumes"
+        },
+        {
+          "id": "c25-t028",
+          "title": "External locations and credentials",
+          "slug": "external-locations-and-credentials"
+        },
+        {
+          "id": "c25-t029",
+          "title": "Permissions",
+          "slug": "permissions"
+        },
+        {
+          "id": "c25-t030",
+          "title": "Lineage",
+          "slug": "lineage"
+        }
+      ]
+    },
+    {
+      "id": "c25-m06",
+      "title": "Data Engineering on Databricks",
+      "topics": [
+        {
+          "id": "c25-t031",
+          "title": "Auto Loader",
+          "slug": "auto-loader"
+        },
+        {
+          "id": "c25-t032",
+          "title": "COPY INTO",
+          "slug": "copy-into"
+        },
+        {
+          "id": "c25-t033",
+          "title": "Delta Live Tables / Lakeflow pipelines",
+          "slug": "delta-live-tables-lakeflow-pipelines"
+        },
+        {
+          "id": "c25-t034",
+          "title": "Expectations (data quality)",
+          "slug": "expectations-data-quality"
+        },
+        {
+          "id": "c25-t035",
+          "title": "Medallion pipelines on Databricks",
+          "slug": "medallion-pipelines-on-databricks"
+        }
+      ]
+    },
+    {
+      "id": "c25-m07",
+      "title": "Workflows & Jobs",
+      "topics": [
+        {
+          "id": "c25-t036",
+          "title": "Databricks Jobs",
+          "slug": "databricks-jobs"
+        },
+        {
+          "id": "c25-t037",
+          "title": "Tasks and dependencies",
+          "slug": "tasks-and-dependencies"
+        },
+        {
+          "id": "c25-t038",
+          "title": "Job parameters",
+          "slug": "job-parameters"
+        },
+        {
+          "id": "c25-t039",
+          "title": "Retries and alerts",
+          "slug": "retries-and-alerts"
+        },
+        {
+          "id": "c25-t040",
+          "title": "Triggering Databricks from ADF",
+          "slug": "triggering-databricks-from-adf"
+        }
+      ]
+    },
+    {
+      "id": "c25-m08",
+      "title": "Databricks SQL",
+      "topics": [
+        {
+          "id": "c25-t041",
+          "title": "SQL warehouses",
+          "slug": "sql-warehouses"
+        },
+        {
+          "id": "c25-t042",
+          "title": "Queries and dashboards",
+          "slug": "queries-and-dashboards"
+        },
+        {
+          "id": "c25-t043",
+          "title": "Alerts",
+          "slug": "alerts"
+        }
+      ]
+    },
+    {
+      "id": "c25-m09",
+      "title": "ML & AI on Databricks",
+      "topics": [
+        {
+          "id": "c25-t044",
+          "title": "MLflow on Databricks",
+          "slug": "mlflow-on-databricks"
+        },
+        {
+          "id": "c25-t045",
+          "title": "Model serving",
+          "slug": "model-serving"
+        },
+        {
+          "id": "c25-t046",
+          "title": "Vector search",
+          "slug": "vector-search"
+        },
+        {
+          "id": "c25-t047",
+          "title": "Mosaic AI overview",
+          "slug": "mosaic-ai-overview"
+        }
+      ]
+    },
+    {
+      "id": "c25-m10",
+      "title": "Performance & Operations",
+      "topics": [
+        {
+          "id": "c25-t048",
+          "title": "Spark UI on Databricks",
+          "slug": "spark-ui-on-databricks"
+        },
+        {
+          "id": "c25-t049",
+          "title": "Optimizing Delta tables",
+          "slug": "optimizing-delta-tables"
+        },
+        {
+          "id": "c25-t050",
+          "title": "Monitoring and logs",
+          "slug": "monitoring-and-logs"
+        },
+        {
+          "id": "c25-t051",
+          "title": "Troubleshooting common errors",
+          "slug": "troubleshooting-common-errors"
+        }
+      ]
+    },
+    {
+      "id": "c25-m11",
+      "title": "Databricks Projects",
+      "topics": [
+        {
+          "id": "c25-t052",
+          "title": "End-to-end Medallion pipeline",
+          "slug": "end-to-end-medallion-pipeline"
+        },
+        {
+          "id": "c25-t053",
+          "title": "Auto Loader streaming ingestion",
+          "slug": "auto-loader-streaming-ingestion"
+        },
+        {
+          "id": "c25-t054",
+          "title": "DLT pipeline with expectations",
+          "slug": "dlt-pipeline-with-expectations"
+        }
+      ]
+    }
+  ]
+}

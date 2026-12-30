@@ -1,0 +1,194 @@
+{
+  "id": "c38",
+  "number": 38,
+  "title": "Data Engineering Projects",
+  "track": "t6",
+  "level": "All levels",
+  "syllabusStatus": "proposed",
+  "description": "Build portfolio-ready data engineering projects end to end.",
+  "technologies": [
+    "Projects",
+    "Data Engineering"
+  ],
+  "prerequisites": [
+    "c24",
+    "c25"
+  ],
+  "modules": [
+    {
+      "id": "c38-m01",
+      "title": "Beginner Projects",
+      "topics": [
+        {
+          "id": "c38-t001",
+          "title": "Python ETL pipeline",
+          "slug": "python-etl-pipeline"
+        },
+        {
+          "id": "c38-t002",
+          "title": "SQL data transformation project",
+          "slug": "sql-data-transformation-project"
+        },
+        {
+          "id": "c38-t003",
+          "title": "CSV to database loader",
+          "slug": "csv-to-database-loader"
+        }
+      ]
+    },
+    {
+      "id": "c38-m02",
+      "title": "Intermediate Projects",
+      "topics": [
+        {
+          "id": "c38-t004",
+          "title": "ADF ingestion pipeline",
+          "slug": "adf-ingestion-pipeline"
+        },
+        {
+          "id": "c38-t005",
+          "title": "PySpark transformation pipeline",
+          "slug": "pyspark-transformation-pipeline"
+        },
+        {
+          "id": "c38-t006",
+          "title": "Incremental load with watermark",
+          "slug": "incremental-load-with-watermark"
+        },
+        {
+          "id": "c38-t007",
+          "title": "Data warehouse star schema project",
+          "slug": "data-warehouse-star-schema-project"
+        }
+      ]
+    },
+    {
+      "id": "c38-m03",
+      "title": "Advanced Projects",
+      "topics": [
+        {
+          "id": "c38-t008",
+          "title": "Databricks Medallion architecture",
+          "slug": "databricks-medallion-architecture"
+        },
+        {
+          "id": "c38-t009",
+          "title": "Delta Lake incremental processing with MERGE and SCD2",
+          "slug": "delta-lake-incremental-processing-with-merge-and-scd2"
+        },
+        {
+          "id": "c38-t010",
+          "title": "Metadata-driven ADF framework",
+          "slug": "metadata-driven-adf-framework"
+        },
+        {
+          "id": "c38-t011",
+          "title": "Streaming data pipeline",
+          "slug": "streaming-data-pipeline"
+        },
+        {
+          "id": "c38-t012",
+          "title": "Data quality framework",
+          "slug": "data-quality-framework"
+        }
+      ]
+    },
+    {
+      "id": "c38-m04",
+      "title": "End-to-End Projects",
+      "topics": [
+        {
+          "id": "c38-t013",
+          "title": "End-to-end Azure Data Engineering project (ADF + ADLS + Databricks + Delta + Power BI)",
+          "slug": "end-to-end-azure-data-engineering-project-adf-adls-databricks-delta-po"
+        },
+        {
+          "id": "c38-t014",
+          "title": "Real-time analytics platform",
+          "slug": "real-time-analytics-platform"
+        },
+        {
+          "id": "c38-t015",
+          "title": "Data platform with CI/CD",
+          "slug": "data-platform-with-ci-cd"
+        }
+      ]
+    },
+    {
+      "id": "c38-m05",
+      "title": "Project Standard (applied to every project)",
+      "topics": [
+        {
+          "id": "c38-t016",
+          "title": "Business problem",
+          "slug": "business-problem"
+        },
+        {
+          "id": "c38-t017",
+          "title": "Requirements",
+          "slug": "requirements"
+        },
+        {
+          "id": "c38-t018",
+          "title": "Prerequisites",
+          "slug": "prerequisites"
+        },
+        {
+          "id": "c38-t019",
+          "title": "Architecture",
+          "slug": "architecture"
+        },
+        {
+          "id": "c38-t020",
+          "title": "Technology selection",
+          "slug": "technology-selection"
+        },
+        {
+          "id": "c38-t021",
+          "title": "Implementation steps",
+          "slug": "implementation-steps"
+        },
+        {
+          "id": "c38-t022",
+          "title": "Code",
+          "slug": "code"
+        },
+        {
+          "id": "c38-t023",
+          "title": "Testing",
+          "slug": "testing"
+        },
+        {
+          "id": "c38-t024",
+          "title": "Expected results",
+          "slug": "expected-results"
+        },
+        {
+          "id": "c38-t025",
+          "title": "Troubleshooting",
+          "slug": "troubleshooting"
+        },
+        {
+          "id": "c38-t026",
+          "title": "Security",
+          "slug": "security"
+        },
+        {
+          "id": "c38-t027",
+          "title": "Performance",
+          "slug": "performance"
+        },
+        {
+          "id": "c38-t028",
+          "title": "Deployment",
+          "slug": "deployment"
+        },
+        {
+          "id": "c38-t029",
+          "title": "Interview discussion",
+          "slug": "interview-discussion"
+        }
+      ]
+    }
+  ]
+}

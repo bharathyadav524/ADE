@@ -1,0 +1,315 @@
+{
+  "id": "c28",
+  "number": 28,
+  "title": "Azure Cloud Fundamentals",
+  "track": "t4",
+  "level": "Beginner",
+  "syllabusStatus": "proposed",
+  "description": "Understand Azure services, structure, identity and networking used by AI and data workloads.",
+  "technologies": [
+    "Azure"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c28-m01",
+      "title": "Azure Basics",
+      "topics": [
+        {
+          "id": "c28-t001",
+          "title": "What is Microsoft Azure?",
+          "slug": "what-is-microsoft-azure"
+        },
+        {
+          "id": "c28-t002",
+          "title": "Azure global infrastructure",
+          "slug": "azure-global-infrastructure"
+        },
+        {
+          "id": "c28-t003",
+          "title": "Regions and availability zones",
+          "slug": "regions-and-availability-zones"
+        },
+        {
+          "id": "c28-t004",
+          "title": "Region pairs",
+          "slug": "region-pairs"
+        },
+        {
+          "id": "c28-t005",
+          "title": "Azure portal, CLI and PowerShell",
+          "slug": "azure-portal-cli-and-powershell"
+        }
+      ]
+    },
+    {
+      "id": "c28-m02",
+      "title": "Azure Structure",
+      "topics": [
+        {
+          "id": "c28-t006",
+          "title": "What is a tenant?",
+          "slug": "what-is-a-tenant"
+        },
+        {
+          "id": "c28-t007",
+          "title": "What is a management group?",
+          "slug": "what-is-a-management-group"
+        },
+        {
+          "id": "c28-t008",
+          "title": "What is a subscription?",
+          "slug": "what-is-a-subscription"
+        },
+        {
+          "id": "c28-t009",
+          "title": "What is a resource group?",
+          "slug": "what-is-a-resource-group"
+        },
+        {
+          "id": "c28-t010",
+          "title": "What is a resource?",
+          "slug": "what-is-a-resource"
+        },
+        {
+          "id": "c28-t011",
+          "title": "Azure Resource Manager",
+          "slug": "azure-resource-manager"
+        },
+        {
+          "id": "c28-t012",
+          "title": "Tags and naming conventions",
+          "slug": "tags-and-naming-conventions"
+        }
+      ]
+    },
+    {
+      "id": "c28-m03",
+      "title": "Identity & Access",
+      "topics": [
+        {
+          "id": "c28-t013",
+          "title": "What is Microsoft Entra ID?",
+          "slug": "what-is-microsoft-entra-id"
+        },
+        {
+          "id": "c28-t014",
+          "title": "Users and groups",
+          "slug": "users-and-groups"
+        },
+        {
+          "id": "c28-t015",
+          "title": "What is RBAC?",
+          "slug": "what-is-rbac"
+        },
+        {
+          "id": "c28-t016",
+          "title": "Built-in roles",
+          "slug": "built-in-roles"
+        },
+        {
+          "id": "c28-t017",
+          "title": "What is a service principal?",
+          "slug": "what-is-a-service-principal"
+        },
+        {
+          "id": "c28-t018",
+          "title": "What is a managed identity?",
+          "slug": "what-is-a-managed-identity"
+        },
+        {
+          "id": "c28-t019",
+          "title": "Conditional Access",
+          "slug": "conditional-access"
+        },
+        {
+          "id": "c28-t020",
+          "title": "Privileged Identity Management",
+          "slug": "privileged-identity-management"
+        }
+      ]
+    },
+    {
+      "id": "c28-m04",
+      "title": "Compute",
+      "topics": [
+        {
+          "id": "c28-t021",
+          "title": "Virtual machines",
+          "slug": "virtual-machines"
+        },
+        {
+          "id": "c28-t022",
+          "title": "VM scale sets",
+          "slug": "vm-scale-sets"
+        },
+        {
+          "id": "c28-t023",
+          "title": "Azure App Service",
+          "slug": "azure-app-service"
+        },
+        {
+          "id": "c28-t024",
+          "title": "Azure Functions",
+          "slug": "azure-functions"
+        },
+        {
+          "id": "c28-t025",
+          "title": "Azure Container Apps",
+          "slug": "azure-container-apps"
+        },
+        {
+          "id": "c28-t026",
+          "title": "AKS overview",
+          "slug": "aks-overview"
+        }
+      ]
+    },
+    {
+      "id": "c28-m05",
+      "title": "Networking",
+      "topics": [
+        {
+          "id": "c28-t027",
+          "title": "Virtual networks",
+          "slug": "virtual-networks"
+        },
+        {
+          "id": "c28-t028",
+          "title": "Subnets",
+          "slug": "subnets"
+        },
+        {
+          "id": "c28-t029",
+          "title": "Network security groups",
+          "slug": "network-security-groups"
+        },
+        {
+          "id": "c28-t030",
+          "title": "VNet peering",
+          "slug": "vnet-peering"
+        },
+        {
+          "id": "c28-t031",
+          "title": "Private endpoints",
+          "slug": "private-endpoints"
+        },
+        {
+          "id": "c28-t032",
+          "title": "Service endpoints",
+          "slug": "service-endpoints"
+        },
+        {
+          "id": "c28-t033",
+          "title": "Azure DNS",
+          "slug": "azure-dns"
+        },
+        {
+          "id": "c28-t034",
+          "title": "Load Balancer and Application Gateway",
+          "slug": "load-balancer-and-application-gateway"
+        },
+        {
+          "id": "c28-t035",
+          "title": "VPN Gateway and ExpressRoute",
+          "slug": "vpn-gateway-and-expressroute"
+        }
+      ]
+    },
+    {
+      "id": "c28-m06",
+      "title": "Security & Governance",
+      "topics": [
+        {
+          "id": "c28-t036",
+          "title": "Azure Key Vault",
+          "slug": "azure-key-vault"
+        },
+        {
+          "id": "c28-t037",
+          "title": "Azure Policy",
+          "slug": "azure-policy"
+        },
+        {
+          "id": "c28-t038",
+          "title": "Microsoft Defender for Cloud",
+          "slug": "microsoft-defender-for-cloud"
+        },
+        {
+          "id": "c28-t039",
+          "title": "Resource locks",
+          "slug": "resource-locks"
+        },
+        {
+          "id": "c28-t040",
+          "title": "Azure Blueprints / landing zones",
+          "slug": "azure-blueprints-landing-zones"
+        }
+      ]
+    },
+    {
+      "id": "c28-m07",
+      "title": "Monitoring & Cost",
+      "topics": [
+        {
+          "id": "c28-t041",
+          "title": "Azure Monitor",
+          "slug": "azure-monitor"
+        },
+        {
+          "id": "c28-t042",
+          "title": "Log Analytics",
+          "slug": "log-analytics"
+        },
+        {
+          "id": "c28-t043",
+          "title": "Application Insights",
+          "slug": "application-insights"
+        },
+        {
+          "id": "c28-t044",
+          "title": "Alerts",
+          "slug": "alerts"
+        },
+        {
+          "id": "c28-t045",
+          "title": "Cost Management",
+          "slug": "cost-management"
+        },
+        {
+          "id": "c28-t046",
+          "title": "Pricing and budgets",
+          "slug": "pricing-and-budgets"
+        }
+      ]
+    },
+    {
+      "id": "c28-m08",
+      "title": "Infrastructure as Code",
+      "topics": [
+        {
+          "id": "c28-t047",
+          "title": "What is IaC?",
+          "slug": "what-is-iac"
+        },
+        {
+          "id": "c28-t048",
+          "title": "ARM templates",
+          "slug": "arm-templates"
+        },
+        {
+          "id": "c28-t049",
+          "title": "Bicep",
+          "slug": "bicep"
+        },
+        {
+          "id": "c28-t050",
+          "title": "Terraform on Azure",
+          "slug": "terraform-on-azure"
+        }
+      ]
+    }
+  ]
+}

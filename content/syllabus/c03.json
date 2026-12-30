@@ -1,0 +1,745 @@
+{
+  "id": "c03",
+  "number": 3,
+  "title": "SQL & Database Fundamentals",
+  "track": "t1",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Query, design and understand relational databases confidently.",
+  "technologies": [
+    "SQL",
+    "Databases"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c03-m01",
+      "title": "Database & SQL Basics",
+      "topics": [
+        {
+          "id": "c03-t001",
+          "title": "What is SQL?",
+          "slug": "what-is-sql"
+        },
+        {
+          "id": "c03-t002",
+          "title": "What are SQL command categories (DDL, DML, DCL, TCL, DQL)?",
+          "slug": "what-are-sql-command-categories-ddl-dml-dcl-tcl-dql"
+        },
+        {
+          "id": "c03-t003",
+          "title": "What is an RDBMS?",
+          "slug": "what-is-an-rdbms"
+        },
+        {
+          "id": "c03-t004",
+          "title": "What are popular databases (SQL Server, MySQL, PostgreSQL)?",
+          "slug": "what-are-popular-databases-sql-server-mysql-postgresql"
+        },
+        {
+          "id": "c03-t005",
+          "title": "How does a SQL query execute?",
+          "slug": "how-does-a-sql-query-execute"
+        }
+      ]
+    },
+    {
+      "id": "c03-m02",
+      "title": "Data Types & Tables",
+      "topics": [
+        {
+          "id": "c03-t006",
+          "title": "What are SQL data types?",
+          "slug": "what-are-sql-data-types"
+        },
+        {
+          "id": "c03-t007",
+          "title": "What is CREATE TABLE?",
+          "slug": "what-is-create-table"
+        },
+        {
+          "id": "c03-t008",
+          "title": "What is ALTER TABLE?",
+          "slug": "what-is-alter-table"
+        },
+        {
+          "id": "c03-t009",
+          "title": "What is DROP vs TRUNCATE vs DELETE?",
+          "slug": "what-is-drop-vs-truncate-vs-delete"
+        },
+        {
+          "id": "c03-t010",
+          "title": "What is NULL?",
+          "slug": "what-is-null"
+        },
+        {
+          "id": "c03-t011",
+          "title": "What are constraints?",
+          "slug": "what-are-constraints"
+        },
+        {
+          "id": "c03-t012",
+          "title": "What is NOT NULL?",
+          "slug": "what-is-not-null"
+        },
+        {
+          "id": "c03-t013",
+          "title": "What is UNIQUE?",
+          "slug": "what-is-unique"
+        },
+        {
+          "id": "c03-t014",
+          "title": "What is CHECK?",
+          "slug": "what-is-check"
+        },
+        {
+          "id": "c03-t015",
+          "title": "What is DEFAULT?",
+          "slug": "what-is-default"
+        }
+      ]
+    },
+    {
+      "id": "c03-m03",
+      "title": "Keys & Relationships",
+      "topics": [
+        {
+          "id": "c03-t016",
+          "title": "What is a primary key?",
+          "slug": "what-is-a-primary-key"
+        },
+        {
+          "id": "c03-t017",
+          "title": "What is a foreign key?",
+          "slug": "what-is-a-foreign-key"
+        },
+        {
+          "id": "c03-t018",
+          "title": "What is a composite key?",
+          "slug": "what-is-a-composite-key"
+        },
+        {
+          "id": "c03-t019",
+          "title": "What is a candidate key?",
+          "slug": "what-is-a-candidate-key"
+        },
+        {
+          "id": "c03-t020",
+          "title": "What is a surrogate key?",
+          "slug": "what-is-a-surrogate-key"
+        },
+        {
+          "id": "c03-t021",
+          "title": "What is a natural key?",
+          "slug": "what-is-a-natural-key"
+        },
+        {
+          "id": "c03-t022",
+          "title": "What are one-to-one, one-to-many and many-to-many relationships?",
+          "slug": "what-are-one-to-one-one-to-many-and-many-to-many-relationships"
+        },
+        {
+          "id": "c03-t023",
+          "title": "What is referential integrity?",
+          "slug": "what-is-referential-integrity"
+        }
+      ]
+    },
+    {
+      "id": "c03-m04",
+      "title": "Retrieving Data",
+      "topics": [
+        {
+          "id": "c03-t024",
+          "title": "What is SELECT?",
+          "slug": "what-is-select"
+        },
+        {
+          "id": "c03-t025",
+          "title": "What is WHERE?",
+          "slug": "what-is-where"
+        },
+        {
+          "id": "c03-t026",
+          "title": "What are comparison and logical operators?",
+          "slug": "what-are-comparison-and-logical-operators"
+        },
+        {
+          "id": "c03-t027",
+          "title": "What is BETWEEN, IN, LIKE?",
+          "slug": "what-is-between-in-like"
+        },
+        {
+          "id": "c03-t028",
+          "title": "What is ORDER BY?",
+          "slug": "what-is-order-by"
+        },
+        {
+          "id": "c03-t029",
+          "title": "What is DISTINCT?",
+          "slug": "what-is-distinct"
+        },
+        {
+          "id": "c03-t030",
+          "title": "What is TOP / LIMIT?",
+          "slug": "what-is-top-limit"
+        },
+        {
+          "id": "c03-t031",
+          "title": "What are aliases?",
+          "slug": "what-are-aliases"
+        },
+        {
+          "id": "c03-t032",
+          "title": "How does NULL behave in filters?",
+          "slug": "how-does-null-behave-in-filters"
+        }
+      ]
+    },
+    {
+      "id": "c03-m05",
+      "title": "Data Modification",
+      "topics": [
+        {
+          "id": "c03-t033",
+          "title": "What is INSERT?",
+          "slug": "what-is-insert"
+        },
+        {
+          "id": "c03-t034",
+          "title": "What is UPDATE?",
+          "slug": "what-is-update"
+        },
+        {
+          "id": "c03-t035",
+          "title": "What is DELETE?",
+          "slug": "what-is-delete"
+        },
+        {
+          "id": "c03-t036",
+          "title": "What is MERGE / UPSERT?",
+          "slug": "what-is-merge-upsert"
+        },
+        {
+          "id": "c03-t037",
+          "title": "What is OUTPUT / RETURNING?",
+          "slug": "what-is-output-returning"
+        }
+      ]
+    },
+    {
+      "id": "c03-m06",
+      "title": "Functions",
+      "topics": [
+        {
+          "id": "c03-t038",
+          "title": "What are scalar functions?",
+          "slug": "what-are-scalar-functions"
+        },
+        {
+          "id": "c03-t039",
+          "title": "What are string functions?",
+          "slug": "what-are-string-functions"
+        },
+        {
+          "id": "c03-t040",
+          "title": "What are date functions?",
+          "slug": "what-are-date-functions"
+        },
+        {
+          "id": "c03-t041",
+          "title": "What are numeric functions?",
+          "slug": "what-are-numeric-functions"
+        },
+        {
+          "id": "c03-t042",
+          "title": "What are conversion functions (CAST, CONVERT)?",
+          "slug": "what-are-conversion-functions-cast-convert"
+        },
+        {
+          "id": "c03-t043",
+          "title": "What is CASE WHEN?",
+          "slug": "what-is-case-when"
+        },
+        {
+          "id": "c03-t044",
+          "title": "What is COALESCE and ISNULL?",
+          "slug": "what-is-coalesce-and-isnull"
+        }
+      ]
+    },
+    {
+      "id": "c03-m07",
+      "title": "Aggregation",
+      "topics": [
+        {
+          "id": "c03-t045",
+          "title": "What are aggregate functions?",
+          "slug": "what-are-aggregate-functions"
+        },
+        {
+          "id": "c03-t046",
+          "title": "What is GROUP BY?",
+          "slug": "what-is-group-by"
+        },
+        {
+          "id": "c03-t047",
+          "title": "What is HAVING?",
+          "slug": "what-is-having"
+        },
+        {
+          "id": "c03-t048",
+          "title": "WHERE vs HAVING?",
+          "slug": "where-vs-having"
+        },
+        {
+          "id": "c03-t049",
+          "title": "What is COUNT(*) vs COUNT(column)?",
+          "slug": "what-is-count-vs-count-column"
+        },
+        {
+          "id": "c03-t050",
+          "title": "What are GROUPING SETS, ROLLUP, CUBE?",
+          "slug": "what-are-grouping-sets-rollup-cube"
+        }
+      ]
+    },
+    {
+      "id": "c03-m08",
+      "title": "Joins",
+      "topics": [
+        {
+          "id": "c03-t051",
+          "title": "What is a join?",
+          "slug": "what-is-a-join"
+        },
+        {
+          "id": "c03-t052",
+          "title": "What is INNER JOIN?",
+          "slug": "what-is-inner-join"
+        },
+        {
+          "id": "c03-t053",
+          "title": "What is LEFT JOIN?",
+          "slug": "what-is-left-join"
+        },
+        {
+          "id": "c03-t054",
+          "title": "What is RIGHT JOIN?",
+          "slug": "what-is-right-join"
+        },
+        {
+          "id": "c03-t055",
+          "title": "What is FULL OUTER JOIN?",
+          "slug": "what-is-full-outer-join"
+        },
+        {
+          "id": "c03-t056",
+          "title": "What is CROSS JOIN?",
+          "slug": "what-is-cross-join"
+        },
+        {
+          "id": "c03-t057",
+          "title": "What is SELF JOIN?",
+          "slug": "what-is-self-join"
+        },
+        {
+          "id": "c03-t058",
+          "title": "What is an anti-join and semi-join?",
+          "slug": "what-is-an-anti-join-and-semi-join"
+        },
+        {
+          "id": "c03-t059",
+          "title": "How do joins create duplicates?",
+          "slug": "how-do-joins-create-duplicates"
+        },
+        {
+          "id": "c03-t060",
+          "title": "Join vs subquery?",
+          "slug": "join-vs-subquery"
+        }
+      ]
+    },
+    {
+      "id": "c03-m09",
+      "title": "Subqueries & CTEs",
+      "topics": [
+        {
+          "id": "c03-t061",
+          "title": "What is a subquery?",
+          "slug": "what-is-a-subquery"
+        },
+        {
+          "id": "c03-t062",
+          "title": "What is a correlated subquery?",
+          "slug": "what-is-a-correlated-subquery"
+        },
+        {
+          "id": "c03-t063",
+          "title": "What is EXISTS?",
+          "slug": "what-is-exists"
+        },
+        {
+          "id": "c03-t064",
+          "title": "What is a CTE?",
+          "slug": "what-is-a-cte"
+        },
+        {
+          "id": "c03-t065",
+          "title": "What is a recursive CTE?",
+          "slug": "what-is-a-recursive-cte"
+        },
+        {
+          "id": "c03-t066",
+          "title": "What are derived tables?",
+          "slug": "what-are-derived-tables"
+        }
+      ]
+    },
+    {
+      "id": "c03-m10",
+      "title": "Set Operations",
+      "topics": [
+        {
+          "id": "c03-t067",
+          "title": "What is UNION?",
+          "slug": "what-is-union"
+        },
+        {
+          "id": "c03-t068",
+          "title": "UNION vs UNION ALL?",
+          "slug": "union-vs-union-all"
+        },
+        {
+          "id": "c03-t069",
+          "title": "What is INTERSECT?",
+          "slug": "what-is-intersect"
+        },
+        {
+          "id": "c03-t070",
+          "title": "What is EXCEPT?",
+          "slug": "what-is-except"
+        }
+      ]
+    },
+    {
+      "id": "c03-m11",
+      "title": "Window Functions",
+      "topics": [
+        {
+          "id": "c03-t071",
+          "title": "What is a window function?",
+          "slug": "what-is-a-window-function"
+        },
+        {
+          "id": "c03-t072",
+          "title": "What is OVER()?",
+          "slug": "what-is-over"
+        },
+        {
+          "id": "c03-t073",
+          "title": "What is PARTITION BY?",
+          "slug": "what-is-partition-by"
+        },
+        {
+          "id": "c03-t074",
+          "title": "What is ROW_NUMBER?",
+          "slug": "what-is-row-number"
+        },
+        {
+          "id": "c03-t075",
+          "title": "What is RANK vs DENSE_RANK?",
+          "slug": "what-is-rank-vs-dense-rank"
+        },
+        {
+          "id": "c03-t076",
+          "title": "What is LAG and LEAD?",
+          "slug": "what-is-lag-and-lead"
+        },
+        {
+          "id": "c03-t077",
+          "title": "What are running totals?",
+          "slug": "what-are-running-totals"
+        },
+        {
+          "id": "c03-t078",
+          "title": "What is a window frame (ROWS vs RANGE)?",
+          "slug": "what-is-a-window-frame-rows-vs-range"
+        },
+        {
+          "id": "c03-t079",
+          "title": "What is NTILE?",
+          "slug": "what-is-ntile"
+        }
+      ]
+    },
+    {
+      "id": "c03-m12",
+      "title": "Database Design & Normalization",
+      "topics": [
+        {
+          "id": "c03-t080",
+          "title": "What is database design?",
+          "slug": "what-is-database-design"
+        },
+        {
+          "id": "c03-t081",
+          "title": "What is an ER diagram?",
+          "slug": "what-is-an-er-diagram"
+        },
+        {
+          "id": "c03-t082",
+          "title": "What is normalization?",
+          "slug": "what-is-normalization"
+        },
+        {
+          "id": "c03-t083",
+          "title": "What is 1NF?",
+          "slug": "what-is-1nf"
+        },
+        {
+          "id": "c03-t084",
+          "title": "What is 2NF?",
+          "slug": "what-is-2nf"
+        },
+        {
+          "id": "c03-t085",
+          "title": "What is 3NF?",
+          "slug": "what-is-3nf"
+        },
+        {
+          "id": "c03-t086",
+          "title": "What is BCNF?",
+          "slug": "what-is-bcnf"
+        },
+        {
+          "id": "c03-t087",
+          "title": "What is denormalization?",
+          "slug": "what-is-denormalization"
+        },
+        {
+          "id": "c03-t088",
+          "title": "When to denormalize?",
+          "slug": "when-to-denormalize"
+        }
+      ]
+    },
+    {
+      "id": "c03-m13",
+      "title": "Views, Procedures & Functions",
+      "topics": [
+        {
+          "id": "c03-t089",
+          "title": "What is a view?",
+          "slug": "what-is-a-view"
+        },
+        {
+          "id": "c03-t090",
+          "title": "What is a materialized view?",
+          "slug": "what-is-a-materialized-view"
+        },
+        {
+          "id": "c03-t091",
+          "title": "What is a stored procedure?",
+          "slug": "what-is-a-stored-procedure"
+        },
+        {
+          "id": "c03-t092",
+          "title": "What is a user-defined function?",
+          "slug": "what-is-a-user-defined-function"
+        },
+        {
+          "id": "c03-t093",
+          "title": "What is a trigger?",
+          "slug": "what-is-a-trigger"
+        },
+        {
+          "id": "c03-t094",
+          "title": "Procedure vs function?",
+          "slug": "procedure-vs-function"
+        }
+      ]
+    },
+    {
+      "id": "c03-m14",
+      "title": "Indexes & Performance",
+      "topics": [
+        {
+          "id": "c03-t095",
+          "title": "What is an index?",
+          "slug": "what-is-an-index"
+        },
+        {
+          "id": "c03-t096",
+          "title": "How does a B-tree index work?",
+          "slug": "how-does-a-b-tree-index-work"
+        },
+        {
+          "id": "c03-t097",
+          "title": "What is a clustered index?",
+          "slug": "what-is-a-clustered-index"
+        },
+        {
+          "id": "c03-t098",
+          "title": "What is a non-clustered index?",
+          "slug": "what-is-a-non-clustered-index"
+        },
+        {
+          "id": "c03-t099",
+          "title": "What is a covering index?",
+          "slug": "what-is-a-covering-index"
+        },
+        {
+          "id": "c03-t100",
+          "title": "What is an execution plan?",
+          "slug": "what-is-an-execution-plan"
+        },
+        {
+          "id": "c03-t101",
+          "title": "What is a table scan vs index seek?",
+          "slug": "what-is-a-table-scan-vs-index-seek"
+        },
+        {
+          "id": "c03-t102",
+          "title": "What is query optimization?",
+          "slug": "what-is-query-optimization"
+        },
+        {
+          "id": "c03-t103",
+          "title": "What is SARGability?",
+          "slug": "what-is-sargability"
+        },
+        {
+          "id": "c03-t104",
+          "title": "What are statistics?",
+          "slug": "what-are-statistics"
+        }
+      ]
+    },
+    {
+      "id": "c03-m15",
+      "title": "Transactions & Concurrency",
+      "topics": [
+        {
+          "id": "c03-t105",
+          "title": "What is a transaction?",
+          "slug": "what-is-a-transaction"
+        },
+        {
+          "id": "c03-t106",
+          "title": "What are ACID properties?",
+          "slug": "what-are-acid-properties"
+        },
+        {
+          "id": "c03-t107",
+          "title": "What is COMMIT and ROLLBACK?",
+          "slug": "what-is-commit-and-rollback"
+        },
+        {
+          "id": "c03-t108",
+          "title": "What are isolation levels?",
+          "slug": "what-are-isolation-levels"
+        },
+        {
+          "id": "c03-t109",
+          "title": "What is a dirty read?",
+          "slug": "what-is-a-dirty-read"
+        },
+        {
+          "id": "c03-t110",
+          "title": "What is a deadlock?",
+          "slug": "what-is-a-deadlock"
+        },
+        {
+          "id": "c03-t111",
+          "title": "What is locking?",
+          "slug": "what-is-locking"
+        },
+        {
+          "id": "c03-t112",
+          "title": "What is MVCC?",
+          "slug": "what-is-mvcc"
+        }
+      ]
+    },
+    {
+      "id": "c03-m16",
+      "title": "Security & Administration",
+      "topics": [
+        {
+          "id": "c03-t113",
+          "title": "What are users and roles?",
+          "slug": "what-are-users-and-roles"
+        },
+        {
+          "id": "c03-t114",
+          "title": "What is GRANT and REVOKE?",
+          "slug": "what-is-grant-and-revoke"
+        },
+        {
+          "id": "c03-t115",
+          "title": "What is SQL injection?",
+          "slug": "what-is-sql-injection"
+        },
+        {
+          "id": "c03-t116",
+          "title": "What is backup and restore?",
+          "slug": "what-is-backup-and-restore"
+        },
+        {
+          "id": "c03-t117",
+          "title": "What is database monitoring?",
+          "slug": "what-is-database-monitoring"
+        }
+      ]
+    },
+    {
+      "id": "c03-m17",
+      "title": "SQL Practice & Interview Scenarios",
+      "topics": [
+        {
+          "id": "c03-t118",
+          "title": "Find second highest salary",
+          "slug": "find-second-highest-salary"
+        },
+        {
+          "id": "c03-t119",
+          "title": "Find duplicates",
+          "slug": "find-duplicates"
+        },
+        {
+          "id": "c03-t120",
+          "title": "Delete duplicates",
+          "slug": "delete-duplicates"
+        },
+        {
+          "id": "c03-t121",
+          "title": "Top N per group",
+          "slug": "top-n-per-group"
+        },
+        {
+          "id": "c03-t122",
+          "title": "Running totals",
+          "slug": "running-totals"
+        },
+        {
+          "id": "c03-t123",
+          "title": "Gaps and islands",
+          "slug": "gaps-and-islands"
+        },
+        {
+          "id": "c03-t124",
+          "title": "Year-over-year comparison",
+          "slug": "year-over-year-comparison"
+        },
+        {
+          "id": "c03-t125",
+          "title": "Customers with no orders",
+          "slug": "customers-with-no-orders"
+        }
+      ]
+    }
+  ]
+}

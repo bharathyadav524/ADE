@@ -1,0 +1,649 @@
+{
+  "id": "c06",
+  "number": 6,
+  "title": "Machine Learning",
+  "track": "t2",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Build, train, evaluate and improve ML models, understanding every algorithm internally.",
+  "technologies": [
+    "Machine Learning",
+    "Python"
+  ],
+  "prerequisites": [
+    "c02",
+    "c04",
+    "c05"
+  ],
+  "modules": [
+    {
+      "id": "c06-m01",
+      "title": "ML Fundamentals",
+      "topics": [
+        {
+          "id": "c06-t001",
+          "title": "What is Machine Learning?",
+          "slug": "what-is-machine-learning"
+        },
+        {
+          "id": "c06-t002",
+          "title": "How does a machine learn?",
+          "slug": "how-does-a-machine-learn"
+        },
+        {
+          "id": "c06-t003",
+          "title": "What is a dataset in ML?",
+          "slug": "what-is-a-dataset-in-ml"
+        },
+        {
+          "id": "c06-t004",
+          "title": "What are features?",
+          "slug": "what-are-features"
+        },
+        {
+          "id": "c06-t005",
+          "title": "What is a label/target?",
+          "slug": "what-is-a-label-target"
+        },
+        {
+          "id": "c06-t006",
+          "title": "What is a model?",
+          "slug": "what-is-a-model"
+        },
+        {
+          "id": "c06-t007",
+          "title": "What is training vs testing?",
+          "slug": "what-is-training-vs-testing"
+        },
+        {
+          "id": "c06-t008",
+          "title": "What are the types of ML?",
+          "slug": "what-are-the-types-of-ml"
+        },
+        {
+          "id": "c06-t009",
+          "title": "ML workflow end to end",
+          "slug": "ml-workflow-end-to-end"
+        }
+      ]
+    },
+    {
+      "id": "c06-m02",
+      "title": "Types of Learning",
+      "topics": [
+        {
+          "id": "c06-t010",
+          "title": "What is supervised learning?",
+          "slug": "what-is-supervised-learning"
+        },
+        {
+          "id": "c06-t011",
+          "title": "What is unsupervised learning?",
+          "slug": "what-is-unsupervised-learning"
+        },
+        {
+          "id": "c06-t012",
+          "title": "What is semi-supervised learning?",
+          "slug": "what-is-semi-supervised-learning"
+        },
+        {
+          "id": "c06-t013",
+          "title": "What is self-supervised learning?",
+          "slug": "what-is-self-supervised-learning"
+        },
+        {
+          "id": "c06-t014",
+          "title": "What is reinforcement learning?",
+          "slug": "what-is-reinforcement-learning"
+        },
+        {
+          "id": "c06-t015",
+          "title": "Comparison of learning types",
+          "slug": "comparison-of-learning-types"
+        }
+      ]
+    },
+    {
+      "id": "c06-m03",
+      "title": "Data Preparation",
+      "topics": [
+        {
+          "id": "c06-t016",
+          "title": "What is data collection?",
+          "slug": "what-is-data-collection"
+        },
+        {
+          "id": "c06-t017",
+          "title": "What is data cleaning?",
+          "slug": "what-is-data-cleaning"
+        },
+        {
+          "id": "c06-t018",
+          "title": "How to handle missing values?",
+          "slug": "how-to-handle-missing-values"
+        },
+        {
+          "id": "c06-t019",
+          "title": "How to handle outliers?",
+          "slug": "how-to-handle-outliers"
+        },
+        {
+          "id": "c06-t020",
+          "title": "What is feature encoding?",
+          "slug": "what-is-feature-encoding"
+        },
+        {
+          "id": "c06-t021",
+          "title": "What is one-hot encoding?",
+          "slug": "what-is-one-hot-encoding"
+        },
+        {
+          "id": "c06-t022",
+          "title": "What is label encoding?",
+          "slug": "what-is-label-encoding"
+        },
+        {
+          "id": "c06-t023",
+          "title": "What is feature scaling?",
+          "slug": "what-is-feature-scaling"
+        },
+        {
+          "id": "c06-t024",
+          "title": "Normalization vs standardization?",
+          "slug": "normalization-vs-standardization"
+        },
+        {
+          "id": "c06-t025",
+          "title": "What is train-test split?",
+          "slug": "what-is-train-test-split"
+        },
+        {
+          "id": "c06-t026",
+          "title": "What is data leakage?",
+          "slug": "what-is-data-leakage"
+        },
+        {
+          "id": "c06-t027",
+          "title": "What is class imbalance?",
+          "slug": "what-is-class-imbalance"
+        },
+        {
+          "id": "c06-t028",
+          "title": "What is SMOTE?",
+          "slug": "what-is-smote"
+        }
+      ]
+    },
+    {
+      "id": "c06-m04",
+      "title": "Feature Engineering",
+      "topics": [
+        {
+          "id": "c06-t029",
+          "title": "What is feature engineering?",
+          "slug": "what-is-feature-engineering"
+        },
+        {
+          "id": "c06-t030",
+          "title": "What is feature selection?",
+          "slug": "what-is-feature-selection"
+        },
+        {
+          "id": "c06-t031",
+          "title": "What is feature extraction?",
+          "slug": "what-is-feature-extraction"
+        },
+        {
+          "id": "c06-t032",
+          "title": "What is dimensionality reduction?",
+          "slug": "what-is-dimensionality-reduction"
+        },
+        {
+          "id": "c06-t033",
+          "title": "What is PCA?",
+          "slug": "what-is-pca"
+        },
+        {
+          "id": "c06-t034",
+          "title": "What is feature importance?",
+          "slug": "what-is-feature-importance"
+        }
+      ]
+    },
+    {
+      "id": "c06-m05",
+      "title": "Regression Algorithms",
+      "topics": [
+        {
+          "id": "c06-t035",
+          "title": "What is linear regression?",
+          "slug": "what-is-linear-regression"
+        },
+        {
+          "id": "c06-t036",
+          "title": "How does linear regression learn?",
+          "slug": "how-does-linear-regression-learn"
+        },
+        {
+          "id": "c06-t037",
+          "title": "What is the cost function (MSE)?",
+          "slug": "what-is-the-cost-function-mse"
+        },
+        {
+          "id": "c06-t038",
+          "title": "What is multiple linear regression?",
+          "slug": "what-is-multiple-linear-regression"
+        },
+        {
+          "id": "c06-t039",
+          "title": "What is polynomial regression?",
+          "slug": "what-is-polynomial-regression"
+        },
+        {
+          "id": "c06-t040",
+          "title": "What is Ridge regression?",
+          "slug": "what-is-ridge-regression"
+        },
+        {
+          "id": "c06-t041",
+          "title": "What is Lasso regression?",
+          "slug": "what-is-lasso-regression"
+        },
+        {
+          "id": "c06-t042",
+          "title": "What is Elastic Net?",
+          "slug": "what-is-elastic-net"
+        }
+      ]
+    },
+    {
+      "id": "c06-m06",
+      "title": "Classification Algorithms",
+      "topics": [
+        {
+          "id": "c06-t043",
+          "title": "What is logistic regression?",
+          "slug": "what-is-logistic-regression"
+        },
+        {
+          "id": "c06-t044",
+          "title": "What is the sigmoid function?",
+          "slug": "what-is-the-sigmoid-function"
+        },
+        {
+          "id": "c06-t045",
+          "title": "What is K-Nearest Neighbors?",
+          "slug": "what-is-k-nearest-neighbors"
+        },
+        {
+          "id": "c06-t046",
+          "title": "What is Naive Bayes?",
+          "slug": "what-is-naive-bayes"
+        },
+        {
+          "id": "c06-t047",
+          "title": "What is Support Vector Machine?",
+          "slug": "what-is-support-vector-machine"
+        },
+        {
+          "id": "c06-t048",
+          "title": "What is the kernel trick?",
+          "slug": "what-is-the-kernel-trick"
+        },
+        {
+          "id": "c06-t049",
+          "title": "What is a decision tree?",
+          "slug": "what-is-a-decision-tree"
+        },
+        {
+          "id": "c06-t050",
+          "title": "How does a decision tree split (Gini, entropy)?",
+          "slug": "how-does-a-decision-tree-split-gini-entropy"
+        }
+      ]
+    },
+    {
+      "id": "c06-m07",
+      "title": "Ensemble Methods",
+      "topics": [
+        {
+          "id": "c06-t051",
+          "title": "What is ensemble learning?",
+          "slug": "what-is-ensemble-learning"
+        },
+        {
+          "id": "c06-t052",
+          "title": "What is bagging?",
+          "slug": "what-is-bagging"
+        },
+        {
+          "id": "c06-t053",
+          "title": "What is Random Forest?",
+          "slug": "what-is-random-forest"
+        },
+        {
+          "id": "c06-t054",
+          "title": "What is boosting?",
+          "slug": "what-is-boosting"
+        },
+        {
+          "id": "c06-t055",
+          "title": "What is AdaBoost?",
+          "slug": "what-is-adaboost"
+        },
+        {
+          "id": "c06-t056",
+          "title": "What is Gradient Boosting?",
+          "slug": "what-is-gradient-boosting"
+        },
+        {
+          "id": "c06-t057",
+          "title": "What is XGBoost?",
+          "slug": "what-is-xgboost"
+        },
+        {
+          "id": "c06-t058",
+          "title": "What is LightGBM?",
+          "slug": "what-is-lightgbm"
+        },
+        {
+          "id": "c06-t059",
+          "title": "What is CatBoost?",
+          "slug": "what-is-catboost"
+        },
+        {
+          "id": "c06-t060",
+          "title": "What is stacking?",
+          "slug": "what-is-stacking"
+        }
+      ]
+    },
+    {
+      "id": "c06-m08",
+      "title": "Unsupervised Learning",
+      "topics": [
+        {
+          "id": "c06-t061",
+          "title": "What is clustering?",
+          "slug": "what-is-clustering"
+        },
+        {
+          "id": "c06-t062",
+          "title": "What is K-Means?",
+          "slug": "what-is-k-means"
+        },
+        {
+          "id": "c06-t063",
+          "title": "How to choose K (elbow, silhouette)?",
+          "slug": "how-to-choose-k-elbow-silhouette"
+        },
+        {
+          "id": "c06-t064",
+          "title": "What is hierarchical clustering?",
+          "slug": "what-is-hierarchical-clustering"
+        },
+        {
+          "id": "c06-t065",
+          "title": "What is DBSCAN?",
+          "slug": "what-is-dbscan"
+        },
+        {
+          "id": "c06-t066",
+          "title": "What is anomaly detection?",
+          "slug": "what-is-anomaly-detection"
+        },
+        {
+          "id": "c06-t067",
+          "title": "What is Isolation Forest?",
+          "slug": "what-is-isolation-forest"
+        },
+        {
+          "id": "c06-t068",
+          "title": "What is association rule learning?",
+          "slug": "what-is-association-rule-learning"
+        }
+      ]
+    },
+    {
+      "id": "c06-m09",
+      "title": "Model Evaluation",
+      "topics": [
+        {
+          "id": "c06-t069",
+          "title": "What is accuracy?",
+          "slug": "what-is-accuracy"
+        },
+        {
+          "id": "c06-t070",
+          "title": "What is a confusion matrix?",
+          "slug": "what-is-a-confusion-matrix"
+        },
+        {
+          "id": "c06-t071",
+          "title": "What is precision?",
+          "slug": "what-is-precision"
+        },
+        {
+          "id": "c06-t072",
+          "title": "What is recall?",
+          "slug": "what-is-recall"
+        },
+        {
+          "id": "c06-t073",
+          "title": "What is F1 score?",
+          "slug": "what-is-f1-score"
+        },
+        {
+          "id": "c06-t074",
+          "title": "What is ROC-AUC?",
+          "slug": "what-is-roc-auc"
+        },
+        {
+          "id": "c06-t075",
+          "title": "What is PR-AUC?",
+          "slug": "what-is-pr-auc"
+        },
+        {
+          "id": "c06-t076",
+          "title": "What are MAE, MSE, RMSE?",
+          "slug": "what-are-mae-mse-rmse"
+        },
+        {
+          "id": "c06-t077",
+          "title": "What is R-squared?",
+          "slug": "what-is-r-squared"
+        },
+        {
+          "id": "c06-t078",
+          "title": "Which metric to choose?",
+          "slug": "which-metric-to-choose"
+        }
+      ]
+    },
+    {
+      "id": "c06-m10",
+      "title": "Model Optimization",
+      "topics": [
+        {
+          "id": "c06-t079",
+          "title": "What is overfitting?",
+          "slug": "what-is-overfitting"
+        },
+        {
+          "id": "c06-t080",
+          "title": "What is underfitting?",
+          "slug": "what-is-underfitting"
+        },
+        {
+          "id": "c06-t081",
+          "title": "What is bias-variance trade-off?",
+          "slug": "what-is-bias-variance-trade-off"
+        },
+        {
+          "id": "c06-t082",
+          "title": "What is cross-validation?",
+          "slug": "what-is-cross-validation"
+        },
+        {
+          "id": "c06-t083",
+          "title": "What is K-fold?",
+          "slug": "what-is-k-fold"
+        },
+        {
+          "id": "c06-t084",
+          "title": "What are hyperparameters?",
+          "slug": "what-are-hyperparameters"
+        },
+        {
+          "id": "c06-t085",
+          "title": "What is grid search?",
+          "slug": "what-is-grid-search"
+        },
+        {
+          "id": "c06-t086",
+          "title": "What is random search?",
+          "slug": "what-is-random-search"
+        },
+        {
+          "id": "c06-t087",
+          "title": "What is Bayesian optimization?",
+          "slug": "what-is-bayesian-optimization"
+        },
+        {
+          "id": "c06-t088",
+          "title": "What is regularization?",
+          "slug": "what-is-regularization"
+        }
+      ]
+    },
+    {
+      "id": "c06-m11",
+      "title": "Explainability",
+      "topics": [
+        {
+          "id": "c06-t089",
+          "title": "What is model interpretability?",
+          "slug": "what-is-model-interpretability"
+        },
+        {
+          "id": "c06-t090",
+          "title": "What is SHAP?",
+          "slug": "what-is-shap"
+        },
+        {
+          "id": "c06-t091",
+          "title": "What is LIME?",
+          "slug": "what-is-lime"
+        },
+        {
+          "id": "c06-t092",
+          "title": "What is partial dependence?",
+          "slug": "what-is-partial-dependence"
+        }
+      ]
+    },
+    {
+      "id": "c06-m12",
+      "title": "ML in Production",
+      "topics": [
+        {
+          "id": "c06-t093",
+          "title": "What is model serialization?",
+          "slug": "what-is-model-serialization"
+        },
+        {
+          "id": "c06-t094",
+          "title": "How is a model deployed?",
+          "slug": "how-is-a-model-deployed"
+        },
+        {
+          "id": "c06-t095",
+          "title": "What is batch vs real-time inference?",
+          "slug": "what-is-batch-vs-real-time-inference"
+        },
+        {
+          "id": "c06-t096",
+          "title": "What is model drift?",
+          "slug": "what-is-model-drift"
+        },
+        {
+          "id": "c06-t097",
+          "title": "What is data drift?",
+          "slug": "what-is-data-drift"
+        },
+        {
+          "id": "c06-t098",
+          "title": "What is model monitoring?",
+          "slug": "what-is-model-monitoring"
+        },
+        {
+          "id": "c06-t099",
+          "title": "What is retraining?",
+          "slug": "what-is-retraining"
+        }
+      ]
+    },
+    {
+      "id": "c06-m13",
+      "title": "Reinforcement Learning Basics",
+      "topics": [
+        {
+          "id": "c06-t100",
+          "title": "What is an agent and environment?",
+          "slug": "what-is-an-agent-and-environment"
+        },
+        {
+          "id": "c06-t101",
+          "title": "What is reward?",
+          "slug": "what-is-reward"
+        },
+        {
+          "id": "c06-t102",
+          "title": "What is a policy?",
+          "slug": "what-is-a-policy"
+        },
+        {
+          "id": "c06-t103",
+          "title": "What is Q-learning?",
+          "slug": "what-is-q-learning"
+        },
+        {
+          "id": "c06-t104",
+          "title": "What is exploration vs exploitation?",
+          "slug": "what-is-exploration-vs-exploitation"
+        }
+      ]
+    },
+    {
+      "id": "c06-m14",
+      "title": "ML Projects",
+      "topics": [
+        {
+          "id": "c06-t105",
+          "title": "House price prediction",
+          "slug": "house-price-prediction"
+        },
+        {
+          "id": "c06-t106",
+          "title": "Customer churn prediction",
+          "slug": "customer-churn-prediction"
+        },
+        {
+          "id": "c06-t107",
+          "title": "Ticket priority classification",
+          "slug": "ticket-priority-classification"
+        },
+        {
+          "id": "c06-t108",
+          "title": "Fraud detection",
+          "slug": "fraud-detection"
+        },
+        {
+          "id": "c06-t109",
+          "title": "Customer segmentation",
+          "slug": "customer-segmentation"
+        }
+      ]
+    }
+  ]
+}

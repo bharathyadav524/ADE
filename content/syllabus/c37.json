@@ -1,0 +1,204 @@
+{
+  "id": "c37",
+  "number": 37,
+  "title": "AI Engineering Projects",
+  "track": "t6",
+  "level": "All levels",
+  "syllabusStatus": "proposed",
+  "description": "Build portfolio-ready AI projects end to end, from problem to deployment.",
+  "technologies": [
+    "Projects",
+    "AI"
+  ],
+  "prerequisites": [
+    "c12",
+    "c13"
+  ],
+  "modules": [
+    {
+      "id": "c37-m01",
+      "title": "Beginner Projects",
+      "topics": [
+        {
+          "id": "c37-t001",
+          "title": "Basic ML prediction app",
+          "slug": "basic-ml-prediction-app"
+        },
+        {
+          "id": "c37-t002",
+          "title": "Classification system",
+          "slug": "classification-system"
+        },
+        {
+          "id": "c37-t003",
+          "title": "Sentiment analysis app",
+          "slug": "sentiment-analysis-app"
+        },
+        {
+          "id": "c37-t004",
+          "title": "Simple LLM chatbot",
+          "slug": "simple-llm-chatbot"
+        }
+      ]
+    },
+    {
+      "id": "c37-m02",
+      "title": "Intermediate Projects",
+      "topics": [
+        {
+          "id": "c37-t005",
+          "title": "NLP ticket classifier",
+          "slug": "nlp-ticket-classifier"
+        },
+        {
+          "id": "c37-t006",
+          "title": "PDF RAG application",
+          "slug": "pdf-rag-application"
+        },
+        {
+          "id": "c37-t007",
+          "title": "Multi-document RAG system",
+          "slug": "multi-document-rag-system"
+        },
+        {
+          "id": "c37-t008",
+          "title": "Structured data extraction with LLMs",
+          "slug": "structured-data-extraction-with-llms"
+        },
+        {
+          "id": "c37-t009",
+          "title": "LLM-powered SQL assistant",
+          "slug": "llm-powered-sql-assistant"
+        }
+      ]
+    },
+    {
+      "id": "c37-m03",
+      "title": "Advanced Projects",
+      "topics": [
+        {
+          "id": "c37-t010",
+          "title": "Azure AI Search RAG application",
+          "slug": "azure-ai-search-rag-application"
+        },
+        {
+          "id": "c37-t011",
+          "title": "Secure enterprise RAG application",
+          "slug": "secure-enterprise-rag-application"
+        },
+        {
+          "id": "c37-t012",
+          "title": "AI agent with tools",
+          "slug": "ai-agent-with-tools"
+        },
+        {
+          "id": "c37-t013",
+          "title": "Multi-agent workflow",
+          "slug": "multi-agent-workflow"
+        },
+        {
+          "id": "c37-t014",
+          "title": "Fine-tuned domain model",
+          "slug": "fine-tuned-domain-model"
+        }
+      ]
+    },
+    {
+      "id": "c37-m04",
+      "title": "Production Projects",
+      "topics": [
+        {
+          "id": "c37-t015",
+          "title": "Production AI application with evaluation",
+          "slug": "production-ai-application-with-evaluation"
+        },
+        {
+          "id": "c37-t016",
+          "title": "LLM app with monitoring and cost tracking",
+          "slug": "llm-app-with-monitoring-and-cost-tracking"
+        },
+        {
+          "id": "c37-t017",
+          "title": "Containerized AI API on Azure",
+          "slug": "containerized-ai-api-on-azure"
+        }
+      ]
+    },
+    {
+      "id": "c37-m05",
+      "title": "Project Standard (applied to every project)",
+      "topics": [
+        {
+          "id": "c37-t018",
+          "title": "Business problem",
+          "slug": "business-problem"
+        },
+        {
+          "id": "c37-t019",
+          "title": "Requirements",
+          "slug": "requirements"
+        },
+        {
+          "id": "c37-t020",
+          "title": "Prerequisites",
+          "slug": "prerequisites"
+        },
+        {
+          "id": "c37-t021",
+          "title": "Architecture",
+          "slug": "architecture"
+        },
+        {
+          "id": "c37-t022",
+          "title": "Technology selection",
+          "slug": "technology-selection"
+        },
+        {
+          "id": "c37-t023",
+          "title": "Implementation steps",
+          "slug": "implementation-steps"
+        },
+        {
+          "id": "c37-t024",
+          "title": "Code",
+          "slug": "code"
+        },
+        {
+          "id": "c37-t025",
+          "title": "Testing",
+          "slug": "testing"
+        },
+        {
+          "id": "c37-t026",
+          "title": "Expected results",
+          "slug": "expected-results"
+        },
+        {
+          "id": "c37-t027",
+          "title": "Troubleshooting",
+          "slug": "troubleshooting"
+        },
+        {
+          "id": "c37-t028",
+          "title": "Security",
+          "slug": "security"
+        },
+        {
+          "id": "c37-t029",
+          "title": "Performance",
+          "slug": "performance"
+        },
+        {
+          "id": "c37-t030",
+          "title": "Deployment",
+          "slug": "deployment"
+        },
+        {
+          "id": "c37-t031",
+          "title": "Interview discussion",
+          "slug": "interview-discussion"
+        }
+      ]
+    }
+  ]
+}

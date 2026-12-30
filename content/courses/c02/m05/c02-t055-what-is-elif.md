@@ -1,0 +1,121 @@
+---
+id: c02-t055
+title: "What is elif?"
+status: review
+sample: false
+difficulty: Beginner
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, what-is-elif, conditional-statements]
+objectives:
+  - Explain "What is elif?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t054]
+related: [c02-t056]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**What is elif?**
+
+## Technical Definition
+
+**elif** is a Python-related concept used when assigning a ticket priority from a numeric severity. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+## Simple Explanation
+
+This matters in Python applications when assigning a ticket priority from a numeric severity. It affects correctness, readability, performance or reliability depending on the operation. Think of the everyday scenario of assigning a ticket priority from a numeric severity. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+This matters in Python applications when assigning a ticket priority from a numeric severity. It affects correctness, readability, performance or reliability depending on the operation.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, assigning a ticket priority from a numeric severity.
+2. **Follow the mechanism:** Conditions use truthiness and control which block executes. A useful mental model is: condition → true or false → selected branch. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Conditions use truthiness and control which block executes.
+
+
+
+## Visual Explanation
+
+This diagram shows how **What is elif?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart TD
+  S["score = 72"] --> Q1{"score >= 90?"}
+  Q1 -->|"yes"| A["grade = 'A'"]
+  Q1 -->|"no"| Q2{"score >= 70?  (elif)"}
+  Q2 -->|"yes"| B["grade = 'B'"]
+  Q2 -->|"no"| C["grade = 'C'  (else)"]
+```
+
+## Real-World Example
+
+A developer is assigning a ticket priority from a numeric severity. The program must follow Python's actual rules for this operation. This matters in Python applications when assigning a ticket priority from a numeric severity. It affects correctness, readability, performance or reliability depending on the operation. Conditions use truthiness and control which block executes. A useful mental model is: condition → true or false → selected branch. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+## Comparisons
+
+**Important boundary:** Conditions use truthiness and control which block executes. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Practical Implementation
+
+**Related module example (illustration, not a complete implementation of this individual topic):**
+
+```python
+severity = 8
+priority = "High" if severity >= 7 else "Normal"
+print(priority)
+```
+
+## Expected Output
+
+```text
+High
+```
+
+This is a verified module-level example. A topic-specific implementation and explanation are still needed before this lesson is published.
+
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Conditions use truthiness and control which block executes. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What is elif?
+> level: Basic | type: Definition | exp: Fresher
+
+**elif** is a Python-related concept used when assigning a ticket priority from a numeric severity. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+### Q: Explain the internal mechanism behind what is elif.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+Conditions use truthiness and control which block executes. A useful mental model is: condition → true or false → selected branch. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When assigning a ticket priority from a numeric severity, the choice matters because conditions use truthiness and control which block executes. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- **elif** is a Python-related concept used when assigning a ticket priority from a numeric severity. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+- Conditions use truthiness and control which block executes.

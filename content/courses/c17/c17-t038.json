@@ -1,0 +1,40 @@
+{
+  "id": "c17-t038",
+  "title": "What is Data Fabric?",
+  "slug": "what-is-data-fabric",
+  "definition": "Data Fabric is an architectural approach connecting data across environments using metadata, integration, automation, and governance capabilities.",
+  "explanation": "Data Fabric is an architectural approach connecting data across environments using metadata, integration, automation, and governance capabilities. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Sources.",
+    "Step 2: Metadata and policies.",
+    "Step 3: Unified access."
+  ],
+  "realWorldExample": "A catalog discovers related customer data across cloud and on-premises systems.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Sources > Metadata and policies > Unified access",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Sources &gt; Metadata and policies &gt; Unified access\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Sources</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Metadata and policies</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Unified access</text></svg>"
+  },
+  "commonMistakes": [
+    "Assuming data fabric means copying everything into one lake."
+  ],
+  "troubleshooting": [
+    "Verify metadata coverage, permissions, and integration paths."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is Data Fabric in a data engineering interview.",
+      "answer": "Data Fabric is an architectural approach connecting data across environments using metadata, integration, automation, and governance capabilities."
+    },
+    {
+      "question": "Give a practical example of What is Data Fabric.",
+      "answer": "A catalog discovers related customer data across cloud and on-premises systems."
+    },
+    {
+      "question": "What is one common mistake related to What is Data Fabric?",
+      "answer": "Assuming data fabric means copying everything into one lake. Verify metadata coverage, permissions, and integration paths."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

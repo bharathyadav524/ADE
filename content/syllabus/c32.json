@@ -1,0 +1,267 @@
+{
+  "id": "c32",
+  "number": 32,
+  "title": "APIs, FastAPI & Backend Engineering",
+  "track": "t4",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Build APIs that serve data and AI models reliably.",
+  "technologies": [
+    "APIs",
+    "FastAPI",
+    "Python"
+  ],
+  "prerequisites": [
+    "c02"
+  ],
+  "modules": [
+    {
+      "id": "c32-m01",
+      "title": "API Fundamentals",
+      "topics": [
+        {
+          "id": "c32-t001",
+          "title": "API recap",
+          "slug": "api-recap"
+        },
+        {
+          "id": "c32-t002",
+          "title": "REST principles",
+          "slug": "rest-principles"
+        },
+        {
+          "id": "c32-t003",
+          "title": "HTTP methods and status codes",
+          "slug": "http-methods-and-status-codes"
+        },
+        {
+          "id": "c32-t004",
+          "title": "API design best practices",
+          "slug": "api-design-best-practices"
+        },
+        {
+          "id": "c32-t005",
+          "title": "REST vs GraphQL vs gRPC",
+          "slug": "rest-vs-graphql-vs-grpc"
+        }
+      ]
+    },
+    {
+      "id": "c32-m02",
+      "title": "FastAPI Basics",
+      "topics": [
+        {
+          "id": "c32-t006",
+          "title": "What is FastAPI?",
+          "slug": "what-is-fastapi"
+        },
+        {
+          "id": "c32-t007",
+          "title": "Path operations",
+          "slug": "path-operations"
+        },
+        {
+          "id": "c32-t008",
+          "title": "Path and query parameters",
+          "slug": "path-and-query-parameters"
+        },
+        {
+          "id": "c32-t009",
+          "title": "Request body with Pydantic",
+          "slug": "request-body-with-pydantic"
+        },
+        {
+          "id": "c32-t010",
+          "title": "Response models",
+          "slug": "response-models"
+        },
+        {
+          "id": "c32-t011",
+          "title": "Automatic docs (Swagger/OpenAPI)",
+          "slug": "automatic-docs-swagger-openapi"
+        }
+      ]
+    },
+    {
+      "id": "c32-m03",
+      "title": "FastAPI Advanced",
+      "topics": [
+        {
+          "id": "c32-t012",
+          "title": "Dependency injection",
+          "slug": "dependency-injection"
+        },
+        {
+          "id": "c32-t013",
+          "title": "Middleware",
+          "slug": "middleware"
+        },
+        {
+          "id": "c32-t014",
+          "title": "Background tasks",
+          "slug": "background-tasks"
+        },
+        {
+          "id": "c32-t015",
+          "title": "Async endpoints",
+          "slug": "async-endpoints"
+        },
+        {
+          "id": "c32-t016",
+          "title": "File uploads",
+          "slug": "file-uploads"
+        },
+        {
+          "id": "c32-t017",
+          "title": "Streaming responses",
+          "slug": "streaming-responses"
+        },
+        {
+          "id": "c32-t018",
+          "title": "WebSockets",
+          "slug": "websockets"
+        }
+      ]
+    },
+    {
+      "id": "c32-m04",
+      "title": "Data Access",
+      "topics": [
+        {
+          "id": "c32-t019",
+          "title": "Connecting to databases",
+          "slug": "connecting-to-databases"
+        },
+        {
+          "id": "c32-t020",
+          "title": "SQLAlchemy with FastAPI",
+          "slug": "sqlalchemy-with-fastapi"
+        },
+        {
+          "id": "c32-t021",
+          "title": "Connection pooling",
+          "slug": "connection-pooling"
+        },
+        {
+          "id": "c32-t022",
+          "title": "Caching with Redis",
+          "slug": "caching-with-redis"
+        }
+      ]
+    },
+    {
+      "id": "c32-m05",
+      "title": "Security",
+      "topics": [
+        {
+          "id": "c32-t023",
+          "title": "Authentication",
+          "slug": "authentication"
+        },
+        {
+          "id": "c32-t024",
+          "title": "OAuth2 and JWT",
+          "slug": "oauth2-and-jwt"
+        },
+        {
+          "id": "c32-t025",
+          "title": "API keys",
+          "slug": "api-keys"
+        },
+        {
+          "id": "c32-t026",
+          "title": "CORS",
+          "slug": "cors"
+        },
+        {
+          "id": "c32-t027",
+          "title": "Rate limiting",
+          "slug": "rate-limiting"
+        },
+        {
+          "id": "c32-t028",
+          "title": "Input validation",
+          "slug": "input-validation"
+        }
+      ]
+    },
+    {
+      "id": "c32-m06",
+      "title": "Serving AI",
+      "topics": [
+        {
+          "id": "c32-t029",
+          "title": "Serving an ML model via API",
+          "slug": "serving-an-ml-model-via-api"
+        },
+        {
+          "id": "c32-t030",
+          "title": "Serving an LLM / RAG API",
+          "slug": "serving-an-llm-rag-api"
+        },
+        {
+          "id": "c32-t031",
+          "title": "Streaming LLM responses",
+          "slug": "streaming-llm-responses"
+        },
+        {
+          "id": "c32-t032",
+          "title": "Handling timeouts",
+          "slug": "handling-timeouts"
+        }
+      ]
+    },
+    {
+      "id": "c32-m07",
+      "title": "Testing & Operations",
+      "topics": [
+        {
+          "id": "c32-t033",
+          "title": "Testing APIs with pytest",
+          "slug": "testing-apis-with-pytest"
+        },
+        {
+          "id": "c32-t034",
+          "title": "Logging",
+          "slug": "logging"
+        },
+        {
+          "id": "c32-t035",
+          "title": "Error handling",
+          "slug": "error-handling"
+        },
+        {
+          "id": "c32-t036",
+          "title": "API versioning",
+          "slug": "api-versioning"
+        },
+        {
+          "id": "c32-t037",
+          "title": "Deploying FastAPI",
+          "slug": "deploying-fastapi"
+        }
+      ]
+    },
+    {
+      "id": "c32-m08",
+      "title": "Projects",
+      "topics": [
+        {
+          "id": "c32-t038",
+          "title": "Data API for a warehouse",
+          "slug": "data-api-for-a-warehouse"
+        },
+        {
+          "id": "c32-t039",
+          "title": "RAG chat API",
+          "slug": "rag-chat-api"
+        },
+        {
+          "id": "c32-t040",
+          "title": "Model inference API",
+          "slug": "model-inference-api"
+        }
+      ]
+    }
+  ]
+}

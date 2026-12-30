@@ -1,0 +1,226 @@
+{
+  "id": "c30",
+  "number": 30,
+  "title": "Azure AI Services",
+  "track": "t4",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Use Azure's ready-made and generative AI services in real applications.",
+  "technologies": [
+    "Azure",
+    "Azure OpenAI"
+  ],
+  "prerequisites": [
+    "c28",
+    "c10"
+  ],
+  "modules": [
+    {
+      "id": "c30-m01",
+      "title": "Azure AI Overview",
+      "topics": [
+        {
+          "id": "c30-t001",
+          "title": "What are Azure AI services?",
+          "slug": "what-are-azure-ai-services"
+        },
+        {
+          "id": "c30-t002",
+          "title": "Azure AI Foundry",
+          "slug": "azure-ai-foundry"
+        },
+        {
+          "id": "c30-t003",
+          "title": "Azure AI resources and keys",
+          "slug": "azure-ai-resources-and-keys"
+        },
+        {
+          "id": "c30-t004",
+          "title": "Pricing and quotas",
+          "slug": "pricing-and-quotas"
+        }
+      ]
+    },
+    {
+      "id": "c30-m02",
+      "title": "Azure OpenAI",
+      "topics": [
+        {
+          "id": "c30-t005",
+          "title": "What is Azure OpenAI?",
+          "slug": "what-is-azure-openai"
+        },
+        {
+          "id": "c30-t006",
+          "title": "Model deployments",
+          "slug": "model-deployments"
+        },
+        {
+          "id": "c30-t007",
+          "title": "Chat completions API",
+          "slug": "chat-completions-api"
+        },
+        {
+          "id": "c30-t008",
+          "title": "Embeddings API",
+          "slug": "embeddings-api"
+        },
+        {
+          "id": "c30-t009",
+          "title": "Content filtering",
+          "slug": "content-filtering"
+        },
+        {
+          "id": "c30-t010",
+          "title": "Rate limits and tokens",
+          "slug": "rate-limits-and-tokens"
+        },
+        {
+          "id": "c30-t011",
+          "title": "Provisioned vs standard throughput",
+          "slug": "provisioned-vs-standard-throughput"
+        }
+      ]
+    },
+    {
+      "id": "c30-m03",
+      "title": "Language Services",
+      "topics": [
+        {
+          "id": "c30-t012",
+          "title": "Azure AI Language",
+          "slug": "azure-ai-language"
+        },
+        {
+          "id": "c30-t013",
+          "title": "Sentiment analysis",
+          "slug": "sentiment-analysis"
+        },
+        {
+          "id": "c30-t014",
+          "title": "Key phrase extraction",
+          "slug": "key-phrase-extraction"
+        },
+        {
+          "id": "c30-t015",
+          "title": "Named entity recognition",
+          "slug": "named-entity-recognition"
+        },
+        {
+          "id": "c30-t016",
+          "title": "PII detection",
+          "slug": "pii-detection"
+        },
+        {
+          "id": "c30-t017",
+          "title": "Conversational language understanding",
+          "slug": "conversational-language-understanding"
+        },
+        {
+          "id": "c30-t018",
+          "title": "Translator",
+          "slug": "translator"
+        }
+      ]
+    },
+    {
+      "id": "c30-m04",
+      "title": "Vision & Document Services",
+      "topics": [
+        {
+          "id": "c30-t019",
+          "title": "Azure AI Vision",
+          "slug": "azure-ai-vision"
+        },
+        {
+          "id": "c30-t020",
+          "title": "OCR",
+          "slug": "ocr"
+        },
+        {
+          "id": "c30-t021",
+          "title": "Azure AI Document Intelligence",
+          "slug": "azure-ai-document-intelligence"
+        },
+        {
+          "id": "c30-t022",
+          "title": "Prebuilt vs custom models",
+          "slug": "prebuilt-vs-custom-models"
+        },
+        {
+          "id": "c30-t023",
+          "title": "Layout model for RAG",
+          "slug": "layout-model-for-rag"
+        }
+      ]
+    },
+    {
+      "id": "c30-m05",
+      "title": "Speech Services",
+      "topics": [
+        {
+          "id": "c30-t024",
+          "title": "Speech to text",
+          "slug": "speech-to-text"
+        },
+        {
+          "id": "c30-t025",
+          "title": "Text to speech",
+          "slug": "text-to-speech"
+        },
+        {
+          "id": "c30-t026",
+          "title": "Speech translation",
+          "slug": "speech-translation"
+        }
+      ]
+    },
+    {
+      "id": "c30-m06",
+      "title": "Content Safety",
+      "topics": [
+        {
+          "id": "c30-t027",
+          "title": "Azure AI Content Safety",
+          "slug": "azure-ai-content-safety"
+        },
+        {
+          "id": "c30-t028",
+          "title": "Prompt Shields",
+          "slug": "prompt-shields"
+        },
+        {
+          "id": "c30-t029",
+          "title": "Groundedness detection",
+          "slug": "groundedness-detection"
+        }
+      ]
+    },
+    {
+      "id": "c30-m07",
+      "title": "Building with Azure AI",
+      "topics": [
+        {
+          "id": "c30-t030",
+          "title": "Using SDKs",
+          "slug": "using-sdks"
+        },
+        {
+          "id": "c30-t031",
+          "title": "Authentication with managed identity",
+          "slug": "authentication-with-managed-identity"
+        },
+        {
+          "id": "c30-t032",
+          "title": "Responsible AI in Azure",
+          "slug": "responsible-ai-in-azure"
+        },
+        {
+          "id": "c30-t033",
+          "title": "Monitoring AI services",
+          "slug": "monitoring-ai-services"
+        }
+      ]
+    }
+  ]
+}

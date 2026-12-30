@@ -1,0 +1,245 @@
+{
+  "id": "c11",
+  "number": 11,
+  "title": "Prompt Engineering",
+  "track": "t2",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Write prompts that produce reliable, accurate, structured outputs.",
+  "technologies": [
+    "Prompt Engineering",
+    "LLM"
+  ],
+  "prerequisites": [
+    "c09"
+  ],
+  "modules": [
+    {
+      "id": "c11-m01",
+      "title": "Prompt Fundamentals",
+      "topics": [
+        {
+          "id": "c11-t001",
+          "title": "What is a prompt?",
+          "slug": "what-is-a-prompt"
+        },
+        {
+          "id": "c11-t002",
+          "title": "What is prompt engineering?",
+          "slug": "what-is-prompt-engineering"
+        },
+        {
+          "id": "c11-t003",
+          "title": "Anatomy of a good prompt",
+          "slug": "anatomy-of-a-good-prompt"
+        },
+        {
+          "id": "c11-t004",
+          "title": "What is a system prompt?",
+          "slug": "what-is-a-system-prompt"
+        },
+        {
+          "id": "c11-t005",
+          "title": "What is context in a prompt?",
+          "slug": "what-is-context-in-a-prompt"
+        },
+        {
+          "id": "c11-t006",
+          "title": "What is an instruction vs example?",
+          "slug": "what-is-an-instruction-vs-example"
+        }
+      ]
+    },
+    {
+      "id": "c11-m02",
+      "title": "Core Techniques",
+      "topics": [
+        {
+          "id": "c11-t007",
+          "title": "What is zero-shot prompting?",
+          "slug": "what-is-zero-shot-prompting"
+        },
+        {
+          "id": "c11-t008",
+          "title": "What is one-shot prompting?",
+          "slug": "what-is-one-shot-prompting"
+        },
+        {
+          "id": "c11-t009",
+          "title": "What is few-shot prompting?",
+          "slug": "what-is-few-shot-prompting"
+        },
+        {
+          "id": "c11-t010",
+          "title": "What is role prompting?",
+          "slug": "what-is-role-prompting"
+        },
+        {
+          "id": "c11-t011",
+          "title": "What are delimiters?",
+          "slug": "what-are-delimiters"
+        },
+        {
+          "id": "c11-t012",
+          "title": "What is output formatting?",
+          "slug": "what-is-output-formatting"
+        },
+        {
+          "id": "c11-t013",
+          "title": "What are constraints in prompts?",
+          "slug": "what-are-constraints-in-prompts"
+        }
+      ]
+    },
+    {
+      "id": "c11-m03",
+      "title": "Reasoning Techniques",
+      "topics": [
+        {
+          "id": "c11-t014",
+          "title": "What is chain-of-thought prompting?",
+          "slug": "what-is-chain-of-thought-prompting"
+        },
+        {
+          "id": "c11-t015",
+          "title": "What is self-consistency?",
+          "slug": "what-is-self-consistency"
+        },
+        {
+          "id": "c11-t016",
+          "title": "What is tree-of-thought?",
+          "slug": "what-is-tree-of-thought"
+        },
+        {
+          "id": "c11-t017",
+          "title": "What is ReAct prompting?",
+          "slug": "what-is-react-prompting"
+        },
+        {
+          "id": "c11-t018",
+          "title": "What is step-back prompting?",
+          "slug": "what-is-step-back-prompting"
+        },
+        {
+          "id": "c11-t019",
+          "title": "What is decomposition prompting?",
+          "slug": "what-is-decomposition-prompting"
+        }
+      ]
+    },
+    {
+      "id": "c11-m04",
+      "title": "Structured Outputs",
+      "topics": [
+        {
+          "id": "c11-t020",
+          "title": "How to get JSON output?",
+          "slug": "how-to-get-json-output"
+        },
+        {
+          "id": "c11-t021",
+          "title": "What are schemas in prompts?",
+          "slug": "what-are-schemas-in-prompts"
+        },
+        {
+          "id": "c11-t022",
+          "title": "How to validate LLM outputs?",
+          "slug": "how-to-validate-llm-outputs"
+        },
+        {
+          "id": "c11-t023",
+          "title": "How to handle malformed outputs?",
+          "slug": "how-to-handle-malformed-outputs"
+        }
+      ]
+    },
+    {
+      "id": "c11-m05",
+      "title": "Prompt Optimization",
+      "topics": [
+        {
+          "id": "c11-t024",
+          "title": "How to iterate on prompts?",
+          "slug": "how-to-iterate-on-prompts"
+        },
+        {
+          "id": "c11-t025",
+          "title": "What is prompt testing?",
+          "slug": "what-is-prompt-testing"
+        },
+        {
+          "id": "c11-t026",
+          "title": "What is prompt versioning?",
+          "slug": "what-is-prompt-versioning"
+        },
+        {
+          "id": "c11-t027",
+          "title": "How to reduce token usage?",
+          "slug": "how-to-reduce-token-usage"
+        },
+        {
+          "id": "c11-t028",
+          "title": "How to reduce hallucination via prompts?",
+          "slug": "how-to-reduce-hallucination-via-prompts"
+        }
+      ]
+    },
+    {
+      "id": "c11-m06",
+      "title": "Prompt Security",
+      "topics": [
+        {
+          "id": "c11-t029",
+          "title": "What is prompt injection?",
+          "slug": "what-is-prompt-injection"
+        },
+        {
+          "id": "c11-t030",
+          "title": "What is indirect prompt injection?",
+          "slug": "what-is-indirect-prompt-injection"
+        },
+        {
+          "id": "c11-t031",
+          "title": "What is prompt leakage?",
+          "slug": "what-is-prompt-leakage"
+        },
+        {
+          "id": "c11-t032",
+          "title": "How to defend against prompt attacks?",
+          "slug": "how-to-defend-against-prompt-attacks"
+        }
+      ]
+    },
+    {
+      "id": "c11-m07",
+      "title": "Prompt Patterns for Engineers",
+      "topics": [
+        {
+          "id": "c11-t033",
+          "title": "Prompts for code generation",
+          "slug": "prompts-for-code-generation"
+        },
+        {
+          "id": "c11-t034",
+          "title": "Prompts for SQL generation",
+          "slug": "prompts-for-sql-generation"
+        },
+        {
+          "id": "c11-t035",
+          "title": "Prompts for data extraction",
+          "slug": "prompts-for-data-extraction"
+        },
+        {
+          "id": "c11-t036",
+          "title": "Prompts for classification",
+          "slug": "prompts-for-classification"
+        },
+        {
+          "id": "c11-t037",
+          "title": "Prompts for summarization",
+          "slug": "prompts-for-summarization"
+        }
+      ]
+    }
+  ]
+}

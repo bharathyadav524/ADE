@@ -1,0 +1,40 @@
+{
+  "id": "c17-t029",
+  "title": "What is ELT?",
+  "slug": "what-is-elt",
+  "definition": "ELT extracts and loads data first, then transforms it within the destination platform.",
+  "explanation": "ELT extracts and loads data first, then transforms it within the destination platform. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Extract.",
+    "Step 2: Load.",
+    "Step 3: Transform."
+  ],
+  "realWorldExample": "Raw orders load to a warehouse where SQL models produce sales metrics.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Extract > Load > Transform",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Extract &gt; Load &gt; Transform\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Extract</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Load</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Transform</text></svg>"
+  },
+  "commonMistakes": [
+    "Exposing unvalidated raw data to business users."
+  ],
+  "troubleshooting": [
+    "Separate raw and curated access and run quality tests."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is ELT in a data engineering interview.",
+      "answer": "ELT extracts and loads data first, then transforms it within the destination platform."
+    },
+    {
+      "question": "Give a practical example of What is ELT.",
+      "answer": "Raw orders load to a warehouse where SQL models produce sales metrics."
+    },
+    {
+      "question": "What is one common mistake related to What is ELT?",
+      "answer": "Exposing unvalidated raw data to business users. Separate raw and curated access and run quality tests."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

@@ -1,0 +1,250 @@
+{
+  "id": "c10",
+  "number": 10,
+  "title": "Generative AI",
+  "track": "t2",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Understand and build applications with generative models for text, image, audio and code.",
+  "technologies": [
+    "Generative AI",
+    "LLM"
+  ],
+  "prerequisites": [
+    "c09"
+  ],
+  "modules": [
+    {
+      "id": "c10-m01",
+      "title": "GenAI Fundamentals",
+      "topics": [
+        {
+          "id": "c10-t001",
+          "title": "What is Generative AI?",
+          "slug": "what-is-generative-ai"
+        },
+        {
+          "id": "c10-t002",
+          "title": "Generative vs discriminative models",
+          "slug": "generative-vs-discriminative-models"
+        },
+        {
+          "id": "c10-t003",
+          "title": "How GenAI evolved",
+          "slug": "how-genai-evolved"
+        },
+        {
+          "id": "c10-t004",
+          "title": "What are foundation models?",
+          "slug": "what-are-foundation-models"
+        },
+        {
+          "id": "c10-t005",
+          "title": "What is multimodal AI?",
+          "slug": "what-is-multimodal-ai"
+        }
+      ]
+    },
+    {
+      "id": "c10-m02",
+      "title": "Text Generation",
+      "topics": [
+        {
+          "id": "c10-t006",
+          "title": "How text generation works",
+          "slug": "how-text-generation-works"
+        },
+        {
+          "id": "c10-t007",
+          "title": "What are chat models?",
+          "slug": "what-are-chat-models"
+        },
+        {
+          "id": "c10-t008",
+          "title": "What are system, user and assistant roles?",
+          "slug": "what-are-system-user-and-assistant-roles"
+        },
+        {
+          "id": "c10-t009",
+          "title": "What is structured output (JSON mode)?",
+          "slug": "what-is-structured-output-json-mode"
+        },
+        {
+          "id": "c10-t010",
+          "title": "What is function/tool calling?",
+          "slug": "what-is-function-tool-calling"
+        }
+      ]
+    },
+    {
+      "id": "c10-m03",
+      "title": "Image & Multimodal Generation",
+      "topics": [
+        {
+          "id": "c10-t011",
+          "title": "What is a diffusion model?",
+          "slug": "what-is-a-diffusion-model"
+        },
+        {
+          "id": "c10-t012",
+          "title": "How does diffusion work (noise to image)?",
+          "slug": "how-does-diffusion-work-noise-to-image"
+        },
+        {
+          "id": "c10-t013",
+          "title": "What is text-to-image?",
+          "slug": "what-is-text-to-image"
+        },
+        {
+          "id": "c10-t014",
+          "title": "What is CLIP?",
+          "slug": "what-is-clip"
+        },
+        {
+          "id": "c10-t015",
+          "title": "What are vision-language models?",
+          "slug": "what-are-vision-language-models"
+        },
+        {
+          "id": "c10-t016",
+          "title": "What are speech-to-text and text-to-speech models?",
+          "slug": "what-are-speech-to-text-and-text-to-speech-models"
+        }
+      ]
+    },
+    {
+      "id": "c10-m04",
+      "title": "GenAI Application Development",
+      "topics": [
+        {
+          "id": "c10-t017",
+          "title": "What is an LLM API?",
+          "slug": "what-is-an-llm-api"
+        },
+        {
+          "id": "c10-t018",
+          "title": "How to call OpenAI / Azure OpenAI APIs?",
+          "slug": "how-to-call-openai-azure-openai-apis"
+        },
+        {
+          "id": "c10-t019",
+          "title": "What are tokens and pricing?",
+          "slug": "what-are-tokens-and-pricing"
+        },
+        {
+          "id": "c10-t020",
+          "title": "What is streaming output?",
+          "slug": "what-is-streaming-output"
+        },
+        {
+          "id": "c10-t021",
+          "title": "What is conversation memory?",
+          "slug": "what-is-conversation-memory"
+        },
+        {
+          "id": "c10-t022",
+          "title": "What is LangChain?",
+          "slug": "what-is-langchain"
+        },
+        {
+          "id": "c10-t023",
+          "title": "What is LlamaIndex?",
+          "slug": "what-is-llamaindex"
+        },
+        {
+          "id": "c10-t024",
+          "title": "What is Semantic Kernel?",
+          "slug": "what-is-semantic-kernel"
+        }
+      ]
+    },
+    {
+      "id": "c10-m05",
+      "title": "GenAI Architecture Patterns",
+      "topics": [
+        {
+          "id": "c10-t025",
+          "title": "Prompt-only applications",
+          "slug": "prompt-only-applications"
+        },
+        {
+          "id": "c10-t026",
+          "title": "RAG applications",
+          "slug": "rag-applications"
+        },
+        {
+          "id": "c10-t027",
+          "title": "Agent applications",
+          "slug": "agent-applications"
+        },
+        {
+          "id": "c10-t028",
+          "title": "Fine-tuned model applications",
+          "slug": "fine-tuned-model-applications"
+        },
+        {
+          "id": "c10-t029",
+          "title": "Choosing the right pattern",
+          "slug": "choosing-the-right-pattern"
+        }
+      ]
+    },
+    {
+      "id": "c10-m06",
+      "title": "Responsible GenAI",
+      "topics": [
+        {
+          "id": "c10-t030",
+          "title": "What is content safety?",
+          "slug": "what-is-content-safety"
+        },
+        {
+          "id": "c10-t031",
+          "title": "What are guardrails?",
+          "slug": "what-are-guardrails"
+        },
+        {
+          "id": "c10-t032",
+          "title": "What is prompt injection?",
+          "slug": "what-is-prompt-injection"
+        },
+        {
+          "id": "c10-t033",
+          "title": "What is jailbreaking?",
+          "slug": "what-is-jailbreaking"
+        },
+        {
+          "id": "c10-t034",
+          "title": "Copyright and data privacy in GenAI",
+          "slug": "copyright-and-data-privacy-in-genai"
+        }
+      ]
+    },
+    {
+      "id": "c10-m07",
+      "title": "GenAI Projects",
+      "topics": [
+        {
+          "id": "c10-t035",
+          "title": "Build a chatbot",
+          "slug": "build-a-chatbot"
+        },
+        {
+          "id": "c10-t036",
+          "title": "Build a document summarizer",
+          "slug": "build-a-document-summarizer"
+        },
+        {
+          "id": "c10-t037",
+          "title": "Build a structured data extractor",
+          "slug": "build-a-structured-data-extractor"
+        },
+        {
+          "id": "c10-t038",
+          "title": "Build an image caption app",
+          "slug": "build-an-image-caption-app"
+        }
+      ]
+    }
+  ]
+}

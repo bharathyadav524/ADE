@@ -1,0 +1,40 @@
+{
+  "id": "c17-t040",
+  "title": "What is a DAG?",
+  "slug": "what-is-a-dag",
+  "definition": "A DAG is a directed acyclic graph of tasks whose edges express dependencies and contain no directed cycles.",
+  "explanation": "A DAG is a directed acyclic graph of tasks whose edges express dependencies and contain no directed cycles. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Extract A + Extract B.",
+    "Step 2: Join.",
+    "Step 3: Publish."
+  ],
+  "realWorldExample": "A workflow runs two extracts in parallel before a join.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Extract A + Extract B > Join > Publish",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Extract A + Extract B &gt; Join &gt; Publish\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Extract A + Extract B</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Join</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Publish</text></svg>"
+  },
+  "commonMistakes": [
+    "Creating circular dependencies between tasks."
+  ],
+  "troubleshooting": [
+    "Check graph topology and upstream failures."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is a DAG in a data engineering interview.",
+      "answer": "A DAG is a directed acyclic graph of tasks whose edges express dependencies and contain no directed cycles."
+    },
+    {
+      "question": "Give a practical example of What is a DAG.",
+      "answer": "A workflow runs two extracts in parallel before a join."
+    },
+    {
+      "question": "What is one common mistake related to What is a DAG?",
+      "answer": "Creating circular dependencies between tasks. Check graph topology and upstream failures."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

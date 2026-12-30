@@ -1,0 +1,337 @@
+{
+  "id": "c18",
+  "number": 18,
+  "title": "Advanced SQL for Data Engineering",
+  "track": "t3",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Write production-grade SQL for pipelines, warehouses and large datasets.",
+  "technologies": [
+    "SQL",
+    "Data Engineering"
+  ],
+  "prerequisites": [
+    "c03"
+  ],
+  "modules": [
+    {
+      "id": "c18-m01",
+      "title": "Advanced Querying",
+      "topics": [
+        {
+          "id": "c18-t001",
+          "title": "Advanced joins and join strategies",
+          "slug": "advanced-joins-and-join-strategies"
+        },
+        {
+          "id": "c18-t002",
+          "title": "Complex CTE patterns",
+          "slug": "complex-cte-patterns"
+        },
+        {
+          "id": "c18-t003",
+          "title": "Recursive queries for hierarchies",
+          "slug": "recursive-queries-for-hierarchies"
+        },
+        {
+          "id": "c18-t004",
+          "title": "PIVOT and UNPIVOT",
+          "slug": "pivot-and-unpivot"
+        },
+        {
+          "id": "c18-t005",
+          "title": "Dynamic SQL",
+          "slug": "dynamic-sql"
+        },
+        {
+          "id": "c18-t006",
+          "title": "QUALIFY clause",
+          "slug": "qualify-clause"
+        }
+      ]
+    },
+    {
+      "id": "c18-m02",
+      "title": "Advanced Window Functions",
+      "topics": [
+        {
+          "id": "c18-t007",
+          "title": "Ranking patterns",
+          "slug": "ranking-patterns"
+        },
+        {
+          "id": "c18-t008",
+          "title": "Running and moving aggregates",
+          "slug": "running-and-moving-aggregates"
+        },
+        {
+          "id": "c18-t009",
+          "title": "Sessionization",
+          "slug": "sessionization"
+        },
+        {
+          "id": "c18-t010",
+          "title": "Gaps and islands",
+          "slug": "gaps-and-islands"
+        },
+        {
+          "id": "c18-t011",
+          "title": "First and last value patterns",
+          "slug": "first-and-last-value-patterns"
+        },
+        {
+          "id": "c18-t012",
+          "title": "Window frames in depth",
+          "slug": "window-frames-in-depth"
+        }
+      ]
+    },
+    {
+      "id": "c18-m03",
+      "title": "Data Transformation in SQL",
+      "topics": [
+        {
+          "id": "c18-t013",
+          "title": "Deduplication patterns",
+          "slug": "deduplication-patterns"
+        },
+        {
+          "id": "c18-t014",
+          "title": "Data cleansing in SQL",
+          "slug": "data-cleansing-in-sql"
+        },
+        {
+          "id": "c18-t015",
+          "title": "Handling NULLs at scale",
+          "slug": "handling-nulls-at-scale"
+        },
+        {
+          "id": "c18-t016",
+          "title": "String parsing and regex",
+          "slug": "string-parsing-and-regex"
+        },
+        {
+          "id": "c18-t017",
+          "title": "JSON handling in SQL",
+          "slug": "json-handling-in-sql"
+        },
+        {
+          "id": "c18-t018",
+          "title": "Date and time transformations",
+          "slug": "date-and-time-transformations"
+        }
+      ]
+    },
+    {
+      "id": "c18-m04",
+      "title": "Incremental Loading",
+      "topics": [
+        {
+          "id": "c18-t019",
+          "title": "What is full load vs incremental load?",
+          "slug": "what-is-full-load-vs-incremental-load"
+        },
+        {
+          "id": "c18-t020",
+          "title": "What is a watermark?",
+          "slug": "what-is-a-watermark"
+        },
+        {
+          "id": "c18-t021",
+          "title": "What is MERGE for upserts?",
+          "slug": "what-is-merge-for-upserts"
+        },
+        {
+          "id": "c18-t022",
+          "title": "What is Change Data Capture (CDC)?",
+          "slug": "what-is-change-data-capture-cdc"
+        },
+        {
+          "id": "c18-t023",
+          "title": "What is Change Tracking?",
+          "slug": "what-is-change-tracking"
+        },
+        {
+          "id": "c18-t024",
+          "title": "Handling late-arriving data",
+          "slug": "handling-late-arriving-data"
+        }
+      ]
+    },
+    {
+      "id": "c18-m05",
+      "title": "Slowly Changing Dimensions",
+      "topics": [
+        {
+          "id": "c18-t025",
+          "title": "What is an SCD?",
+          "slug": "what-is-an-scd"
+        },
+        {
+          "id": "c18-t026",
+          "title": "What is SCD Type 0?",
+          "slug": "what-is-scd-type-0"
+        },
+        {
+          "id": "c18-t027",
+          "title": "What is SCD Type 1?",
+          "slug": "what-is-scd-type-1"
+        },
+        {
+          "id": "c18-t028",
+          "title": "What is SCD Type 2?",
+          "slug": "what-is-scd-type-2"
+        },
+        {
+          "id": "c18-t029",
+          "title": "What is SCD Type 3?",
+          "slug": "what-is-scd-type-3"
+        },
+        {
+          "id": "c18-t030",
+          "title": "What is SCD Type 4 and 6?",
+          "slug": "what-is-scd-type-4-and-6"
+        },
+        {
+          "id": "c18-t031",
+          "title": "Implementing SCD2 in SQL",
+          "slug": "implementing-scd2-in-sql"
+        }
+      ]
+    },
+    {
+      "id": "c18-m06",
+      "title": "Query Performance",
+      "topics": [
+        {
+          "id": "c18-t032",
+          "title": "How does the query optimizer work?",
+          "slug": "how-does-the-query-optimizer-work"
+        },
+        {
+          "id": "c18-t033",
+          "title": "Reading execution plans",
+          "slug": "reading-execution-plans"
+        },
+        {
+          "id": "c18-t034",
+          "title": "Index strategies for analytics",
+          "slug": "index-strategies-for-analytics"
+        },
+        {
+          "id": "c18-t035",
+          "title": "Partitioning tables",
+          "slug": "partitioning-tables"
+        },
+        {
+          "id": "c18-t036",
+          "title": "Columnstore indexes",
+          "slug": "columnstore-indexes"
+        },
+        {
+          "id": "c18-t037",
+          "title": "Statistics and cardinality",
+          "slug": "statistics-and-cardinality"
+        },
+        {
+          "id": "c18-t038",
+          "title": "Avoiding common anti-patterns",
+          "slug": "avoiding-common-anti-patterns"
+        }
+      ]
+    },
+    {
+      "id": "c18-m07",
+      "title": "Data Quality with SQL",
+      "topics": [
+        {
+          "id": "c18-t039",
+          "title": "Row count reconciliation",
+          "slug": "row-count-reconciliation"
+        },
+        {
+          "id": "c18-t040",
+          "title": "Null and range checks",
+          "slug": "null-and-range-checks"
+        },
+        {
+          "id": "c18-t041",
+          "title": "Referential checks",
+          "slug": "referential-checks"
+        },
+        {
+          "id": "c18-t042",
+          "title": "Duplicate checks",
+          "slug": "duplicate-checks"
+        },
+        {
+          "id": "c18-t043",
+          "title": "Data profiling queries",
+          "slug": "data-profiling-queries"
+        }
+      ]
+    },
+    {
+      "id": "c18-m08",
+      "title": "SQL in the Cloud",
+      "topics": [
+        {
+          "id": "c18-t044",
+          "title": "Azure SQL Database",
+          "slug": "azure-sql-database"
+        },
+        {
+          "id": "c18-t045",
+          "title": "Azure Synapse SQL",
+          "slug": "azure-synapse-sql"
+        },
+        {
+          "id": "c18-t046",
+          "title": "Databricks SQL",
+          "slug": "databricks-sql"
+        },
+        {
+          "id": "c18-t047",
+          "title": "Snowflake SQL basics",
+          "slug": "snowflake-sql-basics"
+        },
+        {
+          "id": "c18-t048",
+          "title": "Spark SQL",
+          "slug": "spark-sql"
+        }
+      ]
+    },
+    {
+      "id": "c18-m09",
+      "title": "SQL Interview Scenarios",
+      "topics": [
+        {
+          "id": "c18-t049",
+          "title": "Top N per group at scale",
+          "slug": "top-n-per-group-at-scale"
+        },
+        {
+          "id": "c18-t050",
+          "title": "Customer retention queries",
+          "slug": "customer-retention-queries"
+        },
+        {
+          "id": "c18-t051",
+          "title": "Funnel analysis",
+          "slug": "funnel-analysis"
+        },
+        {
+          "id": "c18-t052",
+          "title": "Cohort analysis",
+          "slug": "cohort-analysis"
+        },
+        {
+          "id": "c18-t053",
+          "title": "Median and percentile queries",
+          "slug": "median-and-percentile-queries"
+        }
+      ]
+    }
+  ]
+}

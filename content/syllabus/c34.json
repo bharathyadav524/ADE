@@ -1,0 +1,242 @@
+{
+  "id": "c34",
+  "number": 34,
+  "title": "DevOps & CI/CD for AI/Data",
+  "track": "t4",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Automate testing and deployment of data and AI solutions.",
+  "technologies": [
+    "DevOps",
+    "CI/CD",
+    "GitHub Actions"
+  ],
+  "prerequisites": [
+    "c33"
+  ],
+  "modules": [
+    {
+      "id": "c34-m01",
+      "title": "DevOps Fundamentals",
+      "topics": [
+        {
+          "id": "c34-t001",
+          "title": "What is DevOps?",
+          "slug": "what-is-devops"
+        },
+        {
+          "id": "c34-t002",
+          "title": "DevOps lifecycle",
+          "slug": "devops-lifecycle"
+        },
+        {
+          "id": "c34-t003",
+          "title": "What is CI?",
+          "slug": "what-is-ci"
+        },
+        {
+          "id": "c34-t004",
+          "title": "What is CD?",
+          "slug": "what-is-cd"
+        },
+        {
+          "id": "c34-t005",
+          "title": "DevOps for data and AI",
+          "slug": "devops-for-data-and-ai"
+        }
+      ]
+    },
+    {
+      "id": "c34-m02",
+      "title": "Git Advanced",
+      "topics": [
+        {
+          "id": "c34-t006",
+          "title": "Branching strategies",
+          "slug": "branching-strategies"
+        },
+        {
+          "id": "c34-t007",
+          "title": "Pull requests and code review",
+          "slug": "pull-requests-and-code-review"
+        },
+        {
+          "id": "c34-t008",
+          "title": "Merge conflicts",
+          "slug": "merge-conflicts"
+        },
+        {
+          "id": "c34-t009",
+          "title": "Rebase vs merge",
+          "slug": "rebase-vs-merge"
+        },
+        {
+          "id": "c34-t010",
+          "title": "Tags and releases",
+          "slug": "tags-and-releases"
+        }
+      ]
+    },
+    {
+      "id": "c34-m03",
+      "title": "GitHub Actions",
+      "topics": [
+        {
+          "id": "c34-t011",
+          "title": "Workflows, jobs and steps",
+          "slug": "workflows-jobs-and-steps"
+        },
+        {
+          "id": "c34-t012",
+          "title": "Triggers",
+          "slug": "triggers"
+        },
+        {
+          "id": "c34-t013",
+          "title": "Secrets",
+          "slug": "secrets"
+        },
+        {
+          "id": "c34-t014",
+          "title": "Runners",
+          "slug": "runners"
+        },
+        {
+          "id": "c34-t015",
+          "title": "Deploying to Azure",
+          "slug": "deploying-to-azure"
+        },
+        {
+          "id": "c34-t016",
+          "title": "Deploying GitHub Pages",
+          "slug": "deploying-github-pages"
+        }
+      ]
+    },
+    {
+      "id": "c34-m04",
+      "title": "Azure DevOps",
+      "topics": [
+        {
+          "id": "c34-t017",
+          "title": "Azure Repos",
+          "slug": "azure-repos"
+        },
+        {
+          "id": "c34-t018",
+          "title": "Azure Pipelines (YAML)",
+          "slug": "azure-pipelines-yaml"
+        },
+        {
+          "id": "c34-t019",
+          "title": "Stages and environments",
+          "slug": "stages-and-environments"
+        },
+        {
+          "id": "c34-t020",
+          "title": "Service connections",
+          "slug": "service-connections"
+        },
+        {
+          "id": "c34-t021",
+          "title": "Approvals and gates",
+          "slug": "approvals-and-gates"
+        }
+      ]
+    },
+    {
+      "id": "c34-m05",
+      "title": "CI/CD for Data",
+      "topics": [
+        {
+          "id": "c34-t022",
+          "title": "CI/CD for ADF",
+          "slug": "ci-cd-for-adf"
+        },
+        {
+          "id": "c34-t023",
+          "title": "CI/CD for Databricks",
+          "slug": "ci-cd-for-databricks"
+        },
+        {
+          "id": "c34-t024",
+          "title": "CI/CD for SQL databases",
+          "slug": "ci-cd-for-sql-databases"
+        },
+        {
+          "id": "c34-t025",
+          "title": "Testing data pipelines",
+          "slug": "testing-data-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c34-m06",
+      "title": "CI/CD for AI",
+      "topics": [
+        {
+          "id": "c34-t026",
+          "title": "CI/CD for ML models",
+          "slug": "ci-cd-for-ml-models"
+        },
+        {
+          "id": "c34-t027",
+          "title": "Prompt and evaluation in CI",
+          "slug": "prompt-and-evaluation-in-ci"
+        },
+        {
+          "id": "c34-t028",
+          "title": "Deploying LLM apps",
+          "slug": "deploying-llm-apps"
+        }
+      ]
+    },
+    {
+      "id": "c34-m07",
+      "title": "IaC in Pipelines",
+      "topics": [
+        {
+          "id": "c34-t029",
+          "title": "Bicep in pipelines",
+          "slug": "bicep-in-pipelines"
+        },
+        {
+          "id": "c34-t030",
+          "title": "Terraform in pipelines",
+          "slug": "terraform-in-pipelines"
+        },
+        {
+          "id": "c34-t031",
+          "title": "Environment promotion",
+          "slug": "environment-promotion"
+        }
+      ]
+    },
+    {
+      "id": "c34-m08",
+      "title": "DevSecOps",
+      "topics": [
+        {
+          "id": "c34-t032",
+          "title": "Secret scanning",
+          "slug": "secret-scanning"
+        },
+        {
+          "id": "c34-t033",
+          "title": "Dependency scanning",
+          "slug": "dependency-scanning"
+        },
+        {
+          "id": "c34-t034",
+          "title": "Container scanning",
+          "slug": "container-scanning"
+        },
+        {
+          "id": "c34-t035",
+          "title": "Policy as code",
+          "slug": "policy-as-code"
+        }
+      ]
+    }
+  ]
+}

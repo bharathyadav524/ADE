@@ -1,0 +1,84 @@
+[
+  {
+    "id": "t1",
+    "title": "Programming & Mathematical Foundations",
+    "description": "Computer science, Python, SQL and the maths every AI and data engineer needs.",
+    "courses": [
+      "c01",
+      "c02",
+      "c03",
+      "c04"
+    ]
+  },
+  {
+    "id": "t2",
+    "title": "Artificial Intelligence Engineering",
+    "description": "From AI basics to LLMs, RAG, agents, fine-tuning and LLMOps.",
+    "courses": [
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16"
+    ]
+  },
+  {
+    "id": "t3",
+    "title": "Data Engineering",
+    "description": "Pipelines, Spark, Delta Lake, ADF, Databricks, streaming and governance.",
+    "courses": [
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21",
+      "c22",
+      "c23",
+      "c24",
+      "c25",
+      "c26",
+      "c27"
+    ]
+  },
+  {
+    "id": "t4",
+    "title": "Cloud & Infrastructure",
+    "description": "Azure, storage, AI services, search, APIs, containers and CI/CD.",
+    "courses": [
+      "c28",
+      "c29",
+      "c30",
+      "c31",
+      "c32",
+      "c33",
+      "c34"
+    ]
+  },
+  {
+    "id": "t5",
+    "title": "Production Engineering",
+    "description": "System design, security, monitoring and observability.",
+    "courses": [
+      "c35",
+      "c36"
+    ]
+  },
+  {
+    "id": "t6",
+    "title": "Projects & Career Preparation",
+    "description": "Real projects and interview preparation from fresher to 4+ years.",
+    "courses": [
+      "c37",
+      "c38",
+      "c39",
+      "c40"
+    ]
+  }
+]

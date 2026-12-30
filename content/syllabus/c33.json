@@ -1,0 +1,275 @@
+{
+  "id": "c33",
+  "number": 33,
+  "title": "Docker, Kubernetes & Deployment",
+  "track": "t4",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Package and run applications consistently at scale.",
+  "technologies": [
+    "Docker",
+    "Kubernetes"
+  ],
+  "prerequisites": [
+    "c32"
+  ],
+  "modules": [
+    {
+      "id": "c33-m01",
+      "title": "Containers",
+      "topics": [
+        {
+          "id": "c33-t001",
+          "title": "What is a container?",
+          "slug": "what-is-a-container"
+        },
+        {
+          "id": "c33-t002",
+          "title": "Containers vs VMs",
+          "slug": "containers-vs-vms"
+        },
+        {
+          "id": "c33-t003",
+          "title": "What is Docker?",
+          "slug": "what-is-docker"
+        },
+        {
+          "id": "c33-t004",
+          "title": "Docker architecture",
+          "slug": "docker-architecture"
+        }
+      ]
+    },
+    {
+      "id": "c33-m02",
+      "title": "Docker",
+      "topics": [
+        {
+          "id": "c33-t005",
+          "title": "Images and containers",
+          "slug": "images-and-containers"
+        },
+        {
+          "id": "c33-t006",
+          "title": "Dockerfile instructions",
+          "slug": "dockerfile-instructions"
+        },
+        {
+          "id": "c33-t007",
+          "title": "Building images",
+          "slug": "building-images"
+        },
+        {
+          "id": "c33-t008",
+          "title": "Layers and caching",
+          "slug": "layers-and-caching"
+        },
+        {
+          "id": "c33-t009",
+          "title": "Multi-stage builds",
+          "slug": "multi-stage-builds"
+        },
+        {
+          "id": "c33-t010",
+          "title": "Volumes",
+          "slug": "volumes"
+        },
+        {
+          "id": "c33-t011",
+          "title": "Networking",
+          "slug": "networking"
+        },
+        {
+          "id": "c33-t012",
+          "title": "Docker Compose",
+          "slug": "docker-compose"
+        },
+        {
+          "id": "c33-t013",
+          "title": "Container registries (ACR, Docker Hub)",
+          "slug": "container-registries-acr-docker-hub"
+        },
+        {
+          "id": "c33-t014",
+          "title": "Image security",
+          "slug": "image-security"
+        }
+      ]
+    },
+    {
+      "id": "c33-m03",
+      "title": "Kubernetes Fundamentals",
+      "topics": [
+        {
+          "id": "c33-t015",
+          "title": "What is Kubernetes?",
+          "slug": "what-is-kubernetes"
+        },
+        {
+          "id": "c33-t016",
+          "title": "Why Kubernetes?",
+          "slug": "why-kubernetes"
+        },
+        {
+          "id": "c33-t017",
+          "title": "Kubernetes architecture",
+          "slug": "kubernetes-architecture"
+        },
+        {
+          "id": "c33-t018",
+          "title": "Control plane components",
+          "slug": "control-plane-components"
+        },
+        {
+          "id": "c33-t019",
+          "title": "Nodes and kubelet",
+          "slug": "nodes-and-kubelet"
+        }
+      ]
+    },
+    {
+      "id": "c33-m04",
+      "title": "Kubernetes Objects",
+      "topics": [
+        {
+          "id": "c33-t020",
+          "title": "Pods",
+          "slug": "pods"
+        },
+        {
+          "id": "c33-t021",
+          "title": "ReplicaSets",
+          "slug": "replicasets"
+        },
+        {
+          "id": "c33-t022",
+          "title": "Deployments",
+          "slug": "deployments"
+        },
+        {
+          "id": "c33-t023",
+          "title": "Services",
+          "slug": "services"
+        },
+        {
+          "id": "c33-t024",
+          "title": "Ingress",
+          "slug": "ingress"
+        },
+        {
+          "id": "c33-t025",
+          "title": "ConfigMaps",
+          "slug": "configmaps"
+        },
+        {
+          "id": "c33-t026",
+          "title": "Secrets",
+          "slug": "secrets"
+        },
+        {
+          "id": "c33-t027",
+          "title": "Namespaces",
+          "slug": "namespaces"
+        },
+        {
+          "id": "c33-t028",
+          "title": "Persistent volumes",
+          "slug": "persistent-volumes"
+        },
+        {
+          "id": "c33-t029",
+          "title": "StatefulSets",
+          "slug": "statefulsets"
+        },
+        {
+          "id": "c33-t030",
+          "title": "Jobs and CronJobs",
+          "slug": "jobs-and-cronjobs"
+        }
+      ]
+    },
+    {
+      "id": "c33-m05",
+      "title": "Kubernetes Operations",
+      "topics": [
+        {
+          "id": "c33-t031",
+          "title": "kubectl",
+          "slug": "kubectl"
+        },
+        {
+          "id": "c33-t032",
+          "title": "Scaling and HPA",
+          "slug": "scaling-and-hpa"
+        },
+        {
+          "id": "c33-t033",
+          "title": "Rolling updates and rollbacks",
+          "slug": "rolling-updates-and-rollbacks"
+        },
+        {
+          "id": "c33-t034",
+          "title": "Health probes",
+          "slug": "health-probes"
+        },
+        {
+          "id": "c33-t035",
+          "title": "Resource requests and limits",
+          "slug": "resource-requests-and-limits"
+        },
+        {
+          "id": "c33-t036",
+          "title": "Helm",
+          "slug": "helm"
+        }
+      ]
+    },
+    {
+      "id": "c33-m06",
+      "title": "Azure Deployment",
+      "topics": [
+        {
+          "id": "c33-t037",
+          "title": "Azure Kubernetes Service",
+          "slug": "azure-kubernetes-service"
+        },
+        {
+          "id": "c33-t038",
+          "title": "Azure Container Apps",
+          "slug": "azure-container-apps"
+        },
+        {
+          "id": "c33-t039",
+          "title": "Azure App Service for containers",
+          "slug": "azure-app-service-for-containers"
+        },
+        {
+          "id": "c33-t040",
+          "title": "GPU workloads for AI",
+          "slug": "gpu-workloads-for-ai"
+        }
+      ]
+    },
+    {
+      "id": "c33-m07",
+      "title": "Deployment Projects",
+      "topics": [
+        {
+          "id": "c33-t041",
+          "title": "Containerize a FastAPI app",
+          "slug": "containerize-a-fastapi-app"
+        },
+        {
+          "id": "c33-t042",
+          "title": "Deploy an AI API to AKS",
+          "slug": "deploy-an-ai-api-to-aks"
+        },
+        {
+          "id": "c33-t043",
+          "title": "Deploy to Azure Container Apps",
+          "slug": "deploy-to-azure-container-apps"
+        }
+      ]
+    }
+  ]
+}

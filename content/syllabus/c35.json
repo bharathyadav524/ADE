@@ -1,0 +1,239 @@
+{
+  "id": "c35",
+  "number": 35,
+  "title": "AI & Data System Design",
+  "track": "t5",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Design scalable, reliable AI and data systems and explain trade-offs in interviews.",
+  "technologies": [
+    "System Design"
+  ],
+  "prerequisites": [
+    "c21",
+    "c12"
+  ],
+  "modules": [
+    {
+      "id": "c35-m01",
+      "title": "System Design Fundamentals",
+      "topics": [
+        {
+          "id": "c35-t001",
+          "title": "What is system design?",
+          "slug": "what-is-system-design"
+        },
+        {
+          "id": "c35-t002",
+          "title": "Functional vs non-functional requirements",
+          "slug": "functional-vs-non-functional-requirements"
+        },
+        {
+          "id": "c35-t003",
+          "title": "Scalability",
+          "slug": "scalability"
+        },
+        {
+          "id": "c35-t004",
+          "title": "Availability",
+          "slug": "availability"
+        },
+        {
+          "id": "c35-t005",
+          "title": "Reliability",
+          "slug": "reliability"
+        },
+        {
+          "id": "c35-t006",
+          "title": "Latency and throughput",
+          "slug": "latency-and-throughput"
+        },
+        {
+          "id": "c35-t007",
+          "title": "CAP theorem",
+          "slug": "cap-theorem"
+        },
+        {
+          "id": "c35-t008",
+          "title": "Consistency models",
+          "slug": "consistency-models"
+        }
+      ]
+    },
+    {
+      "id": "c35-m02",
+      "title": "Building Blocks",
+      "topics": [
+        {
+          "id": "c35-t009",
+          "title": "Load balancers",
+          "slug": "load-balancers"
+        },
+        {
+          "id": "c35-t010",
+          "title": "Caching",
+          "slug": "caching"
+        },
+        {
+          "id": "c35-t011",
+          "title": "Message queues",
+          "slug": "message-queues"
+        },
+        {
+          "id": "c35-t012",
+          "title": "Databases and sharding",
+          "slug": "databases-and-sharding"
+        },
+        {
+          "id": "c35-t013",
+          "title": "Replication",
+          "slug": "replication"
+        },
+        {
+          "id": "c35-t014",
+          "title": "CDN",
+          "slug": "cdn"
+        },
+        {
+          "id": "c35-t015",
+          "title": "Object storage",
+          "slug": "object-storage"
+        },
+        {
+          "id": "c35-t016",
+          "title": "API gateways",
+          "slug": "api-gateways"
+        }
+      ]
+    },
+    {
+      "id": "c35-m03",
+      "title": "Data System Design",
+      "topics": [
+        {
+          "id": "c35-t017",
+          "title": "Design a batch data platform",
+          "slug": "design-a-batch-data-platform"
+        },
+        {
+          "id": "c35-t018",
+          "title": "Design a streaming platform",
+          "slug": "design-a-streaming-platform"
+        },
+        {
+          "id": "c35-t019",
+          "title": "Design a lakehouse",
+          "slug": "design-a-lakehouse"
+        },
+        {
+          "id": "c35-t020",
+          "title": "Design a data warehouse",
+          "slug": "design-a-data-warehouse"
+        },
+        {
+          "id": "c35-t021",
+          "title": "Design for data quality",
+          "slug": "design-for-data-quality"
+        },
+        {
+          "id": "c35-t022",
+          "title": "Design for cost",
+          "slug": "design-for-cost"
+        }
+      ]
+    },
+    {
+      "id": "c35-m04",
+      "title": "AI System Design",
+      "topics": [
+        {
+          "id": "c35-t023",
+          "title": "Design an LLM chatbot",
+          "slug": "design-an-llm-chatbot"
+        },
+        {
+          "id": "c35-t024",
+          "title": "Design an enterprise RAG system",
+          "slug": "design-an-enterprise-rag-system"
+        },
+        {
+          "id": "c35-t025",
+          "title": "Design an agent platform",
+          "slug": "design-an-agent-platform"
+        },
+        {
+          "id": "c35-t026",
+          "title": "Design a recommendation system",
+          "slug": "design-a-recommendation-system"
+        },
+        {
+          "id": "c35-t027",
+          "title": "Design a model serving platform",
+          "slug": "design-a-model-serving-platform"
+        },
+        {
+          "id": "c35-t028",
+          "title": "Design an ML feature store",
+          "slug": "design-an-ml-feature-store"
+        }
+      ]
+    },
+    {
+      "id": "c35-m05",
+      "title": "Trade-offs & Decisions",
+      "topics": [
+        {
+          "id": "c35-t029",
+          "title": "Batch vs streaming",
+          "slug": "batch-vs-streaming"
+        },
+        {
+          "id": "c35-t030",
+          "title": "SQL vs NoSQL",
+          "slug": "sql-vs-nosql"
+        },
+        {
+          "id": "c35-t031",
+          "title": "Build vs buy",
+          "slug": "build-vs-buy"
+        },
+        {
+          "id": "c35-t032",
+          "title": "RAG vs fine-tuning",
+          "slug": "rag-vs-fine-tuning"
+        },
+        {
+          "id": "c35-t033",
+          "title": "Cost vs latency vs accuracy",
+          "slug": "cost-vs-latency-vs-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "c35-m06",
+      "title": "Design Case Studies",
+      "topics": [
+        {
+          "id": "c35-t034",
+          "title": "IT support AI assistant",
+          "slug": "it-support-ai-assistant"
+        },
+        {
+          "id": "c35-t035",
+          "title": "E-commerce analytics platform",
+          "slug": "e-commerce-analytics-platform"
+        },
+        {
+          "id": "c35-t036",
+          "title": "Real-time fraud detection",
+          "slug": "real-time-fraud-detection"
+        },
+        {
+          "id": "c35-t037",
+          "title": "Document intelligence platform",
+          "slug": "document-intelligence-platform"
+        }
+      ]
+    }
+  ]
+}

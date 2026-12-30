@@ -1,0 +1,934 @@
+{
+  "id": "c12",
+  "number": 12,
+  "title": "Retrieval-Augmented Generation (RAG)",
+  "track": "t2",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "drafted",
+  "description": "Build accurate, secure, production-grade RAG systems, understanding every internal component.",
+  "technologies": [
+    "RAG",
+    "LLM",
+    "Vector Databases",
+    "Embeddings"
+  ],
+  "prerequisites": [
+    "c09",
+    "c11"
+  ],
+  "modules": [
+    {
+      "id": "c12-m01",
+      "title": "RAG Fundamentals",
+      "topics": [
+        {
+          "id": "c12-t001",
+          "title": "What is RAG?",
+          "slug": "what-is-rag"
+        },
+        {
+          "id": "c12-t002",
+          "title": "Why do we need RAG?",
+          "slug": "why-do-we-need-rag"
+        },
+        {
+          "id": "c12-t003",
+          "title": "What problems does RAG solve?",
+          "slug": "what-problems-does-rag-solve"
+        },
+        {
+          "id": "c12-t004",
+          "title": "How does RAG work?",
+          "slug": "how-does-rag-work"
+        },
+        {
+          "id": "c12-t005",
+          "title": "What are the main components of RAG?",
+          "slug": "what-are-the-main-components-of-rag"
+        },
+        {
+          "id": "c12-t006",
+          "title": "What is the difference between RAG and a traditional LLM?",
+          "slug": "what-is-the-difference-between-rag-and-a-traditional-llm"
+        },
+        {
+          "id": "c12-t007",
+          "title": "What are the advantages and limitations of RAG?",
+          "slug": "what-are-the-advantages-and-limitations-of-rag"
+        },
+        {
+          "id": "c12-t008",
+          "title": "What is the difference between RAG and fine-tuning?",
+          "slug": "what-is-the-difference-between-rag-and-fine-tuning"
+        },
+        {
+          "id": "c12-t009",
+          "title": "What is the difference between RAG and long-context prompting?",
+          "slug": "what-is-the-difference-between-rag-and-long-context-prompting"
+        },
+        {
+          "id": "c12-t010",
+          "title": "What are the different types of RAG?",
+          "slug": "what-are-the-different-types-of-rag"
+        }
+      ]
+    },
+    {
+      "id": "c12-m02",
+      "title": "RAG Architecture",
+      "topics": [
+        {
+          "id": "c12-t011",
+          "title": "What is RAG architecture?",
+          "slug": "what-is-rag-architecture"
+        },
+        {
+          "id": "c12-t012",
+          "title": "What is the indexing pipeline?",
+          "slug": "what-is-the-indexing-pipeline"
+        },
+        {
+          "id": "c12-t013",
+          "title": "What is the query pipeline?",
+          "slug": "what-is-the-query-pipeline"
+        },
+        {
+          "id": "c12-t014",
+          "title": "How do indexing and query pipelines connect?",
+          "slug": "how-do-indexing-and-query-pipelines-connect"
+        },
+        {
+          "id": "c12-t015",
+          "title": "What is offline processing in RAG?",
+          "slug": "what-is-offline-processing-in-rag"
+        },
+        {
+          "id": "c12-t016",
+          "title": "What is online processing in RAG?",
+          "slug": "what-is-online-processing-in-rag"
+        },
+        {
+          "id": "c12-t017",
+          "title": "What is a production RAG architecture?",
+          "slug": "what-is-a-production-rag-architecture"
+        },
+        {
+          "id": "c12-t018",
+          "title": "What is the difference between simple and advanced RAG architectures?",
+          "slug": "what-is-the-difference-between-simple-and-advanced-rag-architectures"
+        }
+      ]
+    },
+    {
+      "id": "c12-m03",
+      "title": "Data Ingestion & Document Processing",
+      "topics": [
+        {
+          "id": "c12-t019",
+          "title": "What is data ingestion?",
+          "slug": "what-is-data-ingestion"
+        },
+        {
+          "id": "c12-t020",
+          "title": "What are document loaders?",
+          "slug": "what-are-document-loaders"
+        },
+        {
+          "id": "c12-t021",
+          "title": "How are PDF documents processed?",
+          "slug": "how-are-pdf-documents-processed"
+        },
+        {
+          "id": "c12-t022",
+          "title": "How are Word documents processed?",
+          "slug": "how-are-word-documents-processed"
+        },
+        {
+          "id": "c12-t023",
+          "title": "How are websites processed?",
+          "slug": "how-are-websites-processed"
+        },
+        {
+          "id": "c12-t024",
+          "title": "How are database records ingested?",
+          "slug": "how-are-database-records-ingested"
+        },
+        {
+          "id": "c12-t025",
+          "title": "How are SharePoint documents ingested?",
+          "slug": "how-are-sharepoint-documents-ingested"
+        },
+        {
+          "id": "c12-t026",
+          "title": "What is document parsing?",
+          "slug": "what-is-document-parsing"
+        },
+        {
+          "id": "c12-t027",
+          "title": "What is OCR?",
+          "slug": "what-is-ocr"
+        },
+        {
+          "id": "c12-t028",
+          "title": "How are tables extracted from documents?",
+          "slug": "how-are-tables-extracted-from-documents"
+        },
+        {
+          "id": "c12-t029",
+          "title": "What is document metadata?",
+          "slug": "what-is-document-metadata"
+        },
+        {
+          "id": "c12-t030",
+          "title": "How are duplicate documents handled?",
+          "slug": "how-are-duplicate-documents-handled"
+        },
+        {
+          "id": "c12-t031",
+          "title": "How are document updates detected?",
+          "slug": "how-are-document-updates-detected"
+        },
+        {
+          "id": "c12-t032",
+          "title": "What is incremental indexing?",
+          "slug": "what-is-incremental-indexing"
+        }
+      ]
+    },
+    {
+      "id": "c12-m04",
+      "title": "Chunking",
+      "topics": [
+        {
+          "id": "c12-t033",
+          "title": "What is chunking?",
+          "slug": "what-is-chunking"
+        },
+        {
+          "id": "c12-t034",
+          "title": "Why is chunking important?",
+          "slug": "why-is-chunking-important"
+        },
+        {
+          "id": "c12-t035",
+          "title": "What is chunk size?",
+          "slug": "what-is-chunk-size"
+        },
+        {
+          "id": "c12-t036",
+          "title": "What is chunk overlap?",
+          "slug": "what-is-chunk-overlap"
+        },
+        {
+          "id": "c12-t037",
+          "title": "What is fixed-size chunking?",
+          "slug": "what-is-fixed-size-chunking"
+        },
+        {
+          "id": "c12-t038",
+          "title": "What is recursive chunking?",
+          "slug": "what-is-recursive-chunking"
+        },
+        {
+          "id": "c12-t039",
+          "title": "What is semantic chunking?",
+          "slug": "what-is-semantic-chunking"
+        },
+        {
+          "id": "c12-t040",
+          "title": "What is sentence-based chunking?",
+          "slug": "what-is-sentence-based-chunking"
+        },
+        {
+          "id": "c12-t041",
+          "title": "What is document-structure-based chunking?",
+          "slug": "what-is-document-structure-based-chunking"
+        },
+        {
+          "id": "c12-t042",
+          "title": "What is parent-child chunking?",
+          "slug": "what-is-parent-child-chunking"
+        },
+        {
+          "id": "c12-t043",
+          "title": "What is contextual chunking?",
+          "slug": "what-is-contextual-chunking"
+        },
+        {
+          "id": "c12-t044",
+          "title": "How do you select chunk size?",
+          "slug": "how-do-you-select-chunk-size"
+        },
+        {
+          "id": "c12-t045",
+          "title": "How do you select chunk overlap?",
+          "slug": "how-do-you-select-chunk-overlap"
+        },
+        {
+          "id": "c12-t046",
+          "title": "How does chunking affect retrieval accuracy?",
+          "slug": "how-does-chunking-affect-retrieval-accuracy"
+        },
+        {
+          "id": "c12-t047",
+          "title": "What are common chunking mistakes?",
+          "slug": "what-are-common-chunking-mistakes"
+        }
+      ]
+    },
+    {
+      "id": "c12-m05",
+      "title": "Embeddings",
+      "topics": [
+        {
+          "id": "c12-t048",
+          "title": "What are embeddings?",
+          "slug": "what-are-embeddings"
+        },
+        {
+          "id": "c12-t049",
+          "title": "Why do we need embeddings?",
+          "slug": "why-do-we-need-embeddings"
+        },
+        {
+          "id": "c12-t050",
+          "title": "How does an embedding model work?",
+          "slug": "how-does-an-embedding-model-work"
+        },
+        {
+          "id": "c12-t051",
+          "title": "What is a vector?",
+          "slug": "what-is-a-vector"
+        },
+        {
+          "id": "c12-t052",
+          "title": "What is vector dimensionality?",
+          "slug": "what-is-vector-dimensionality"
+        },
+        {
+          "id": "c12-t053",
+          "title": "What are text embeddings?",
+          "slug": "what-are-text-embeddings"
+        },
+        {
+          "id": "c12-t054",
+          "title": "What are document embeddings?",
+          "slug": "what-are-document-embeddings"
+        },
+        {
+          "id": "c12-t055",
+          "title": "What are query embeddings?",
+          "slug": "what-are-query-embeddings"
+        },
+        {
+          "id": "c12-t056",
+          "title": "What is semantic similarity?",
+          "slug": "what-is-semantic-similarity"
+        },
+        {
+          "id": "c12-t057",
+          "title": "What is cosine similarity?",
+          "slug": "what-is-cosine-similarity"
+        },
+        {
+          "id": "c12-t058",
+          "title": "What is dot-product similarity?",
+          "slug": "what-is-dot-product-similarity"
+        },
+        {
+          "id": "c12-t059",
+          "title": "What is Euclidean distance?",
+          "slug": "what-is-euclidean-distance"
+        },
+        {
+          "id": "c12-t060",
+          "title": "How do you choose an embedding model?",
+          "slug": "how-do-you-choose-an-embedding-model"
+        },
+        {
+          "id": "c12-t061",
+          "title": "What happens when an embedding model changes?",
+          "slug": "what-happens-when-an-embedding-model-changes"
+        },
+        {
+          "id": "c12-t062",
+          "title": "What is embedding drift?",
+          "slug": "what-is-embedding-drift"
+        },
+        {
+          "id": "c12-t063",
+          "title": "What is embedding normalization?",
+          "slug": "what-is-embedding-normalization"
+        }
+      ]
+    },
+    {
+      "id": "c12-m06",
+      "title": "Vector Databases",
+      "topics": [
+        {
+          "id": "c12-t064",
+          "title": "What is a vector database?",
+          "slug": "what-is-a-vector-database"
+        },
+        {
+          "id": "c12-t065",
+          "title": "Why do we need a vector database?",
+          "slug": "why-do-we-need-a-vector-database"
+        },
+        {
+          "id": "c12-t066",
+          "title": "How are embeddings stored?",
+          "slug": "how-are-embeddings-stored"
+        },
+        {
+          "id": "c12-t067",
+          "title": "What is a vector index?",
+          "slug": "what-is-a-vector-index"
+        },
+        {
+          "id": "c12-t068",
+          "title": "What is nearest-neighbor search?",
+          "slug": "what-is-nearest-neighbor-search"
+        },
+        {
+          "id": "c12-t069",
+          "title": "What is approximate nearest-neighbor search?",
+          "slug": "what-is-approximate-nearest-neighbor-search"
+        },
+        {
+          "id": "c12-t070",
+          "title": "What is HNSW?",
+          "slug": "what-is-hnsw"
+        },
+        {
+          "id": "c12-t071",
+          "title": "What is IVF indexing?",
+          "slug": "what-is-ivf-indexing"
+        },
+        {
+          "id": "c12-t072",
+          "title": "What is vector metadata filtering?",
+          "slug": "what-is-vector-metadata-filtering"
+        },
+        {
+          "id": "c12-t073",
+          "title": "What is a vector namespace?",
+          "slug": "what-is-a-vector-namespace"
+        },
+        {
+          "id": "c12-t074",
+          "title": "What is vector database partitioning?",
+          "slug": "what-is-vector-database-partitioning"
+        },
+        {
+          "id": "c12-t075",
+          "title": "What is Chroma?",
+          "slug": "what-is-chroma"
+        },
+        {
+          "id": "c12-t076",
+          "title": "What is FAISS?",
+          "slug": "what-is-faiss"
+        },
+        {
+          "id": "c12-t077",
+          "title": "What is Pinecone?",
+          "slug": "what-is-pinecone"
+        },
+        {
+          "id": "c12-t078",
+          "title": "What is Weaviate?",
+          "slug": "what-is-weaviate"
+        },
+        {
+          "id": "c12-t079",
+          "title": "What is Milvus?",
+          "slug": "what-is-milvus"
+        },
+        {
+          "id": "c12-t080",
+          "title": "What is Azure AI Search?",
+          "slug": "what-is-azure-ai-search"
+        },
+        {
+          "id": "c12-t081",
+          "title": "How do you choose a vector database?",
+          "slug": "how-do-you-choose-a-vector-database"
+        }
+      ]
+    },
+    {
+      "id": "c12-m07",
+      "title": "Retrieval",
+      "topics": [
+        {
+          "id": "c12-t082",
+          "title": "What is retrieval?",
+          "slug": "what-is-retrieval"
+        },
+        {
+          "id": "c12-t083",
+          "title": "What is semantic search?",
+          "slug": "what-is-semantic-search"
+        },
+        {
+          "id": "c12-t084",
+          "title": "What is keyword search?",
+          "slug": "what-is-keyword-search"
+        },
+        {
+          "id": "c12-t085",
+          "title": "What is BM25?",
+          "slug": "what-is-bm25"
+        },
+        {
+          "id": "c12-t086",
+          "title": "What is vector similarity search?",
+          "slug": "what-is-vector-similarity-search"
+        },
+        {
+          "id": "c12-t087",
+          "title": "What is hybrid search?",
+          "slug": "what-is-hybrid-search"
+        },
+        {
+          "id": "c12-t088",
+          "title": "What is Top-K retrieval?",
+          "slug": "what-is-top-k-retrieval"
+        },
+        {
+          "id": "c12-t089",
+          "title": "What is metadata filtering?",
+          "slug": "what-is-metadata-filtering"
+        },
+        {
+          "id": "c12-t090",
+          "title": "What is query rewriting?",
+          "slug": "what-is-query-rewriting"
+        },
+        {
+          "id": "c12-t091",
+          "title": "What is query expansion?",
+          "slug": "what-is-query-expansion"
+        },
+        {
+          "id": "c12-t092",
+          "title": "What is multi-query retrieval?",
+          "slug": "what-is-multi-query-retrieval"
+        },
+        {
+          "id": "c12-t093",
+          "title": "What is parent-document retrieval?",
+          "slug": "what-is-parent-document-retrieval"
+        },
+        {
+          "id": "c12-t094",
+          "title": "What is contextual retrieval?",
+          "slug": "what-is-contextual-retrieval"
+        },
+        {
+          "id": "c12-t095",
+          "title": "What is reciprocal rank fusion?",
+          "slug": "what-is-reciprocal-rank-fusion"
+        },
+        {
+          "id": "c12-t096",
+          "title": "How do you improve retrieval accuracy?",
+          "slug": "how-do-you-improve-retrieval-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "c12-m08",
+      "title": "Reranking & Context",
+      "topics": [
+        {
+          "id": "c12-t097",
+          "title": "What is reranking?",
+          "slug": "what-is-reranking"
+        },
+        {
+          "id": "c12-t098",
+          "title": "Why is reranking required?",
+          "slug": "why-is-reranking-required"
+        },
+        {
+          "id": "c12-t099",
+          "title": "What is a cross-encoder reranker?",
+          "slug": "what-is-a-cross-encoder-reranker"
+        },
+        {
+          "id": "c12-t100",
+          "title": "What is the difference between retrieval and reranking?",
+          "slug": "what-is-the-difference-between-retrieval-and-reranking"
+        },
+        {
+          "id": "c12-t101",
+          "title": "What is context assembly?",
+          "slug": "what-is-context-assembly"
+        },
+        {
+          "id": "c12-t102",
+          "title": "What is context-window management?",
+          "slug": "what-is-context-window-management"
+        },
+        {
+          "id": "c12-t103",
+          "title": "What is context compression?",
+          "slug": "what-is-context-compression"
+        },
+        {
+          "id": "c12-t104",
+          "title": "What is lost-in-the-middle?",
+          "slug": "what-is-lost-in-the-middle"
+        },
+        {
+          "id": "c12-t105",
+          "title": "How do you select the best retrieved chunks?",
+          "slug": "how-do-you-select-the-best-retrieved-chunks"
+        },
+        {
+          "id": "c12-t106",
+          "title": "How do you prevent duplicate context?",
+          "slug": "how-do-you-prevent-duplicate-context"
+        },
+        {
+          "id": "c12-t107",
+          "title": "How do you build a grounded prompt?",
+          "slug": "how-do-you-build-a-grounded-prompt"
+        }
+      ]
+    },
+    {
+      "id": "c12-m09",
+      "title": "Answer Generation",
+      "topics": [
+        {
+          "id": "c12-t108",
+          "title": "How does an LLM use retrieved context?",
+          "slug": "how-does-an-llm-use-retrieved-context"
+        },
+        {
+          "id": "c12-t109",
+          "title": "What is grounded generation?",
+          "slug": "what-is-grounded-generation"
+        },
+        {
+          "id": "c12-t110",
+          "title": "How are citations generated?",
+          "slug": "how-are-citations-generated"
+        },
+        {
+          "id": "c12-t111",
+          "title": "How does RAG reduce hallucinations?",
+          "slug": "how-does-rag-reduce-hallucinations"
+        },
+        {
+          "id": "c12-t112",
+          "title": "Why can RAG still hallucinate?",
+          "slug": "why-can-rag-still-hallucinate"
+        },
+        {
+          "id": "c12-t113",
+          "title": "What is answer abstention?",
+          "slug": "what-is-answer-abstention"
+        },
+        {
+          "id": "c12-t114",
+          "title": "How should RAG handle missing information?",
+          "slug": "how-should-rag-handle-missing-information"
+        },
+        {
+          "id": "c12-t115",
+          "title": "How should RAG handle conflicting documents?",
+          "slug": "how-should-rag-handle-conflicting-documents"
+        },
+        {
+          "id": "c12-t116",
+          "title": "How do you prevent unsupported answers?",
+          "slug": "how-do-you-prevent-unsupported-answers"
+        }
+      ]
+    },
+    {
+      "id": "c12-m10",
+      "title": "Advanced RAG",
+      "topics": [
+        {
+          "id": "c12-t117",
+          "title": "What is Advanced RAG?",
+          "slug": "what-is-advanced-rag"
+        },
+        {
+          "id": "c12-t118",
+          "title": "What is Self-RAG?",
+          "slug": "what-is-self-rag"
+        },
+        {
+          "id": "c12-t119",
+          "title": "What is Corrective RAG?",
+          "slug": "what-is-corrective-rag"
+        },
+        {
+          "id": "c12-t120",
+          "title": "What is Adaptive RAG?",
+          "slug": "what-is-adaptive-rag"
+        },
+        {
+          "id": "c12-t121",
+          "title": "What is Agentic RAG?",
+          "slug": "what-is-agentic-rag"
+        },
+        {
+          "id": "c12-t122",
+          "title": "What is GraphRAG?",
+          "slug": "what-is-graphrag"
+        },
+        {
+          "id": "c12-t123",
+          "title": "What is Multi-Hop RAG?",
+          "slug": "what-is-multi-hop-rag"
+        },
+        {
+          "id": "c12-t124",
+          "title": "What is Multimodal RAG?",
+          "slug": "what-is-multimodal-rag"
+        },
+        {
+          "id": "c12-t125",
+          "title": "What is Conversational RAG?",
+          "slug": "what-is-conversational-rag"
+        },
+        {
+          "id": "c12-t126",
+          "title": "What is SQL RAG?",
+          "slug": "what-is-sql-rag"
+        },
+        {
+          "id": "c12-t127",
+          "title": "What is Knowledge Graph Retrieval?",
+          "slug": "what-is-knowledge-graph-retrieval"
+        },
+        {
+          "id": "c12-t128",
+          "title": "What is hierarchical retrieval?",
+          "slug": "what-is-hierarchical-retrieval"
+        },
+        {
+          "id": "c12-t129",
+          "title": "What is federated retrieval?",
+          "slug": "what-is-federated-retrieval"
+        },
+        {
+          "id": "c12-t130",
+          "title": "How do agents decide when to retrieve?",
+          "slug": "how-do-agents-decide-when-to-retrieve"
+        }
+      ]
+    },
+    {
+      "id": "c12-m11",
+      "title": "Evaluation & Optimization",
+      "topics": [
+        {
+          "id": "c12-t131",
+          "title": "What is RAG evaluation?",
+          "slug": "what-is-rag-evaluation"
+        },
+        {
+          "id": "c12-t132",
+          "title": "What is Recall@K?",
+          "slug": "what-is-recall-k"
+        },
+        {
+          "id": "c12-t133",
+          "title": "What is Precision@K?",
+          "slug": "what-is-precision-k"
+        },
+        {
+          "id": "c12-t134",
+          "title": "What is Mean Reciprocal Rank?",
+          "slug": "what-is-mean-reciprocal-rank"
+        },
+        {
+          "id": "c12-t135",
+          "title": "What is NDCG?",
+          "slug": "what-is-ndcg"
+        },
+        {
+          "id": "c12-t136",
+          "title": "What is answer relevance?",
+          "slug": "what-is-answer-relevance"
+        },
+        {
+          "id": "c12-t137",
+          "title": "What is faithfulness?",
+          "slug": "what-is-faithfulness"
+        },
+        {
+          "id": "c12-t138",
+          "title": "What is groundedness?",
+          "slug": "what-is-groundedness"
+        },
+        {
+          "id": "c12-t139",
+          "title": "What is context precision?",
+          "slug": "what-is-context-precision"
+        },
+        {
+          "id": "c12-t140",
+          "title": "What is context recall?",
+          "slug": "what-is-context-recall"
+        },
+        {
+          "id": "c12-t141",
+          "title": "What is RAGAS?",
+          "slug": "what-is-ragas"
+        },
+        {
+          "id": "c12-t142",
+          "title": "How do you build a RAG evaluation dataset?",
+          "slug": "how-do-you-build-a-rag-evaluation-dataset"
+        },
+        {
+          "id": "c12-t143",
+          "title": "How do you identify retrieval failures?",
+          "slug": "how-do-you-identify-retrieval-failures"
+        },
+        {
+          "id": "c12-t144",
+          "title": "How do you identify generation failures?",
+          "slug": "how-do-you-identify-generation-failures"
+        },
+        {
+          "id": "c12-t145",
+          "title": "How do you optimize RAG latency?",
+          "slug": "how-do-you-optimize-rag-latency"
+        },
+        {
+          "id": "c12-t146",
+          "title": "How do you optimize RAG cost?",
+          "slug": "how-do-you-optimize-rag-cost"
+        }
+      ]
+    },
+    {
+      "id": "c12-m12",
+      "title": "Security & Production",
+      "topics": [
+        {
+          "id": "c12-t147",
+          "title": "What is security trimming?",
+          "slug": "what-is-security-trimming"
+        },
+        {
+          "id": "c12-t148",
+          "title": "What is document-level access control?",
+          "slug": "what-is-document-level-access-control"
+        },
+        {
+          "id": "c12-t149",
+          "title": "What is user-level permission filtering?",
+          "slug": "what-is-user-level-permission-filtering"
+        },
+        {
+          "id": "c12-t150",
+          "title": "What is prompt injection in RAG?",
+          "slug": "what-is-prompt-injection-in-rag"
+        },
+        {
+          "id": "c12-t151",
+          "title": "What is data leakage?",
+          "slug": "what-is-data-leakage"
+        },
+        {
+          "id": "c12-t152",
+          "title": "How do you protect sensitive documents?",
+          "slug": "how-do-you-protect-sensitive-documents"
+        },
+        {
+          "id": "c12-t153",
+          "title": "What is tenant isolation?",
+          "slug": "what-is-tenant-isolation"
+        },
+        {
+          "id": "c12-t154",
+          "title": "How do you monitor a RAG system?",
+          "slug": "how-do-you-monitor-a-rag-system"
+        },
+        {
+          "id": "c12-t155",
+          "title": "How do you handle document deletion?",
+          "slug": "how-do-you-handle-document-deletion"
+        },
+        {
+          "id": "c12-t156",
+          "title": "How do you manage indexing failures?",
+          "slug": "how-do-you-manage-indexing-failures"
+        },
+        {
+          "id": "c12-t157",
+          "title": "How do you scale a RAG system?",
+          "slug": "how-do-you-scale-a-rag-system"
+        },
+        {
+          "id": "c12-t158",
+          "title": "How do you deploy RAG in production?",
+          "slug": "how-do-you-deploy-rag-in-production"
+        }
+      ]
+    },
+    {
+      "id": "c12-m13",
+      "title": "Real Projects",
+      "topics": [
+        {
+          "id": "c12-t159",
+          "title": "Build a basic PDF RAG application",
+          "slug": "build-a-basic-pdf-rag-application"
+        },
+        {
+          "id": "c12-t160",
+          "title": "Build a multi-document RAG application",
+          "slug": "build-a-multi-document-rag-application"
+        },
+        {
+          "id": "c12-t161",
+          "title": "Build a conversational RAG chatbot",
+          "slug": "build-a-conversational-rag-chatbot"
+        },
+        {
+          "id": "c12-t162",
+          "title": "Build an Azure AI Search RAG application",
+          "slug": "build-an-azure-ai-search-rag-application"
+        },
+        {
+          "id": "c12-t163",
+          "title": "Build a hybrid-search RAG application",
+          "slug": "build-a-hybrid-search-rag-application"
+        },
+        {
+          "id": "c12-t164",
+          "title": "Build a RAG application with reranking",
+          "slug": "build-a-rag-application-with-reranking"
+        },
+        {
+          "id": "c12-t165",
+          "title": "Build a secure enterprise RAG application",
+          "slug": "build-a-secure-enterprise-rag-application"
+        },
+        {
+          "id": "c12-t166",
+          "title": "Build an Agentic RAG application",
+          "slug": "build-an-agentic-rag-application"
+        },
+        {
+          "id": "c12-t167",
+          "title": "Build a production RAG application with evaluation and monitoring",
+          "slug": "build-a-production-rag-application-with-evaluation-and-monitoring"
+        }
+      ]
+    }
+  ]
+}

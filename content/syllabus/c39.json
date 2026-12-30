@@ -1,0 +1,215 @@
+{
+  "id": "c39",
+  "number": 39,
+  "title": "AI Engineering Interview Preparation",
+  "track": "t6",
+  "level": "All levels",
+  "syllabusStatus": "proposed",
+  "description": "Prepare for AI Engineer interviews from fresher to 4+ years.",
+  "technologies": [
+    "Interviews",
+    "AI"
+  ],
+  "prerequisites": [
+    "c13",
+    "c15"
+  ],
+  "modules": [
+    {
+      "id": "c39-m01",
+      "title": "Fresher Level",
+      "topics": [
+        {
+          "id": "c39-t001",
+          "title": "AI, ML and DL basics",
+          "slug": "ai-ml-and-dl-basics"
+        },
+        {
+          "id": "c39-t002",
+          "title": "Python questions",
+          "slug": "python-questions"
+        },
+        {
+          "id": "c39-t003",
+          "title": "Maths basics",
+          "slug": "maths-basics"
+        },
+        {
+          "id": "c39-t004",
+          "title": "ML algorithm questions",
+          "slug": "ml-algorithm-questions"
+        }
+      ]
+    },
+    {
+      "id": "c39-m02",
+      "title": "1–2 Years Level",
+      "topics": [
+        {
+          "id": "c39-t005",
+          "title": "ML model building questions",
+          "slug": "ml-model-building-questions"
+        },
+        {
+          "id": "c39-t006",
+          "title": "NLP questions",
+          "slug": "nlp-questions"
+        },
+        {
+          "id": "c39-t007",
+          "title": "LLM and prompt engineering questions",
+          "slug": "llm-and-prompt-engineering-questions"
+        },
+        {
+          "id": "c39-t008",
+          "title": "RAG basics questions",
+          "slug": "rag-basics-questions"
+        }
+      ]
+    },
+    {
+      "id": "c39-m03",
+      "title": "3–4 Years Level",
+      "topics": [
+        {
+          "id": "c39-t009",
+          "title": "Transformer internals questions",
+          "slug": "transformer-internals-questions"
+        },
+        {
+          "id": "c39-t010",
+          "title": "RAG architecture questions",
+          "slug": "rag-architecture-questions"
+        },
+        {
+          "id": "c39-t011",
+          "title": "Agents questions",
+          "slug": "agents-questions"
+        },
+        {
+          "id": "c39-t012",
+          "title": "Fine-tuning questions",
+          "slug": "fine-tuning-questions"
+        },
+        {
+          "id": "c39-t013",
+          "title": "Evaluation questions",
+          "slug": "evaluation-questions"
+        }
+      ]
+    },
+    {
+      "id": "c39-m04",
+      "title": "4+ Years Level",
+      "topics": [
+        {
+          "id": "c39-t014",
+          "title": "AI system design",
+          "slug": "ai-system-design"
+        },
+        {
+          "id": "c39-t015",
+          "title": "LLMOps and production",
+          "slug": "llmops-and-production"
+        },
+        {
+          "id": "c39-t016",
+          "title": "Cost and performance optimization",
+          "slug": "cost-and-performance-optimization"
+        },
+        {
+          "id": "c39-t017",
+          "title": "AI security",
+          "slug": "ai-security"
+        },
+        {
+          "id": "c39-t018",
+          "title": "Leadership and architecture decisions",
+          "slug": "leadership-and-architecture-decisions"
+        }
+      ]
+    },
+    {
+      "id": "c39-m05",
+      "title": "Question Types",
+      "topics": [
+        {
+          "id": "c39-t019",
+          "title": "Definition",
+          "slug": "definition"
+        },
+        {
+          "id": "c39-t020",
+          "title": "Conceptual",
+          "slug": "conceptual"
+        },
+        {
+          "id": "c39-t021",
+          "title": "Comparison",
+          "slug": "comparison"
+        },
+        {
+          "id": "c39-t022",
+          "title": "Internal working",
+          "slug": "internal-working"
+        },
+        {
+          "id": "c39-t023",
+          "title": "Coding",
+          "slug": "coding"
+        },
+        {
+          "id": "c39-t024",
+          "title": "Architecture",
+          "slug": "architecture"
+        },
+        {
+          "id": "c39-t025",
+          "title": "Troubleshooting",
+          "slug": "troubleshooting"
+        },
+        {
+          "id": "c39-t026",
+          "title": "Scenario-based",
+          "slug": "scenario-based"
+        },
+        {
+          "id": "c39-t027",
+          "title": "Production engineering",
+          "slug": "production-engineering"
+        }
+      ]
+    },
+    {
+      "id": "c39-m06",
+      "title": "Interview Practice",
+      "topics": [
+        {
+          "id": "c39-t028",
+          "title": "Coding rounds",
+          "slug": "coding-rounds"
+        },
+        {
+          "id": "c39-t029",
+          "title": "System design rounds",
+          "slug": "system-design-rounds"
+        },
+        {
+          "id": "c39-t030",
+          "title": "Project explanation",
+          "slug": "project-explanation"
+        },
+        {
+          "id": "c39-t031",
+          "title": "Behavioral questions",
+          "slug": "behavioral-questions"
+        },
+        {
+          "id": "c39-t032",
+          "title": "Mock interviews",
+          "slug": "mock-interviews"
+        }
+      ]
+    }
+  ]
+}

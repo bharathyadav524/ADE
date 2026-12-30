@@ -1,0 +1,122 @@
+---
+id: c02-t141
+title: "What is else and finally?"
+status: review
+sample: false
+difficulty: Intermediate
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, what-is-else-and-finally, exception-handling]
+objectives:
+  - Explain "What is else and finally?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t140]
+related: [c02-t142]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**What is else and finally?**
+
+## Technical Definition
+
+**else and finally** is a Python-related concept used when handling a missing input file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+## Simple Explanation
+
+This matters in Python applications when handling a missing input file. It affects correctness, readability, performance or reliability depending on the operation. Think of the everyday scenario of handling a missing input file. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+This matters in Python applications when handling a missing input file. It affects correctness, readability, performance or reliability depending on the operation.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, handling a missing input file.
+2. **Follow the mechanism:** Exceptions signal failures and unwind stack frames until handled. A useful mental model is: operation → exception → handler or propagation. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Exceptions signal failures and unwind stack frames until handled.
+
+
+
+## Visual Explanation
+
+Concept map for **What is else and finally?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+
+```mermaid
+flowchart TB
+  CTX["Python Programming: Beginner to Advanced<br/>module: Exception Handling"] --> T(["What is else and finally?"])
+  T --> D["What it is<br/>else and finally is a<br/>Python-related concept used when<br/>handling a missing input file."]
+  T --> W["Why it matters<br/>This matters in Python<br/>applications when handling a<br/>missing input file."]
+  D --> E["Real example<br/>A developer is handling a missing<br/>input file."]
+  D --> M["Watch out<br/>A frequent mistake is assuming<br/>that the surface syntax fully<br/>explains runtime behavior."]
+```
+
+## Real-World Example
+
+A developer is handling a missing input file. The program must follow Python's actual rules for this operation. This matters in Python applications when handling a missing input file. It affects correctness, readability, performance or reliability depending on the operation. Exceptions signal failures and unwind stack frames until handled. A useful mental model is: operation → exception → handler or propagation. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+## Comparisons
+
+**Important boundary:** Exceptions signal failures and unwind stack frames until handled. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Practical Implementation
+
+**Related module example (illustration, not a complete implementation of this individual topic):**
+
+```python
+try:
+    value = int("invalid")
+except ValueError:
+    print("Invalid number")
+```
+
+## Expected Output
+
+```text
+Invalid number
+```
+
+This is a verified module-level example. A topic-specific implementation and explanation are still needed before this lesson is published.
+
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Exceptions signal failures and unwind stack frames until handled. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What is else and finally?
+> level: Basic | type: Definition | exp: Fresher
+
+**else and finally** is a Python-related concept used when handling a missing input file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+### Q: Explain the internal mechanism behind what is else and finally.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+Exceptions signal failures and unwind stack frames until handled. A useful mental model is: operation → exception → handler or propagation. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When handling a missing input file, the choice matters because exceptions signal failures and unwind stack frames until handled. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- **else and finally** is a Python-related concept used when handling a missing input file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+- Exceptions signal failures and unwind stack frames until handled.

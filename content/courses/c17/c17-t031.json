@@ -1,0 +1,40 @@
+{
+  "id": "c17-t031",
+  "title": "What is idempotency?",
+  "slug": "what-is-idempotency",
+  "definition": "Idempotency means repeating an operation with the same logical input does not change the intended final result after the first successful application.",
+  "explanation": "Idempotency means repeating an operation with the same logical input does not change the intended final result after the first successful application. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Input + Stable key.",
+    "Step 2: Upsert.",
+    "Step 3: Same final state."
+  ],
+  "realWorldExample": "A daily MERGE keyed by order_id can be rerun without duplicating orders.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Input + Stable key > Upsert > Same final state",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Input + Stable key &gt; Upsert &gt; Same final state\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Input + Stable key</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Upsert</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Same final state</text></svg>"
+  },
+  "commonMistakes": [
+    "Using append-only writes for retryable loads."
+  ],
+  "troubleshooting": [
+    "Rerun on test data and compare keys and counts."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is idempotency in a data engineering interview.",
+      "answer": "Idempotency means repeating an operation with the same logical input does not change the intended final result after the first successful application."
+    },
+    {
+      "question": "Give a practical example of What is idempotency.",
+      "answer": "A daily MERGE keyed by order_id can be rerun without duplicating orders."
+    },
+    {
+      "question": "What is one common mistake related to What is idempotency?",
+      "answer": "Using append-only writes for retryable loads. Rerun on test data and compare keys and counts."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

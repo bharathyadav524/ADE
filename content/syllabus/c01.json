@@ -1,0 +1,931 @@
+{
+  "id": "c01",
+  "number": 1,
+  "title": "Computer Science & Programming Foundations",
+  "track": "t1",
+  "level": "Absolute Beginner → Intermediate",
+  "syllabusStatus": "drafted",
+  "description": "Understand how computers, operating systems, programs, networks, web, databases and cloud work before Python, AI and Data Engineering.",
+  "technologies": [
+    "Computer Science",
+    "OS",
+    "Networking",
+    "Web",
+    "Databases",
+    "Git",
+    "Cloud"
+  ],
+  "prerequisites": [],
+  "modules": [
+    {
+      "id": "c01-m01",
+      "title": "Computer Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t001",
+          "title": "What is a Computer?",
+          "slug": "what-is-a-computer"
+        },
+        {
+          "id": "c01-t002",
+          "title": "What is Hardware?",
+          "slug": "what-is-hardware"
+        },
+        {
+          "id": "c01-t003",
+          "title": "What is Software?",
+          "slug": "what-is-software"
+        },
+        {
+          "id": "c01-t004",
+          "title": "What are the Types of Software?",
+          "slug": "what-are-the-types-of-software"
+        },
+        {
+          "id": "c01-t005",
+          "title": "What is an Operating System?",
+          "slug": "what-is-an-operating-system"
+        },
+        {
+          "id": "c01-t006",
+          "title": "How Does a Computer Work Internally?",
+          "slug": "how-does-a-computer-work-internally"
+        },
+        {
+          "id": "c01-t007",
+          "title": "What is a CPU?",
+          "slug": "what-is-a-cpu"
+        },
+        {
+          "id": "c01-t008",
+          "title": "What is RAM?",
+          "slug": "what-is-ram"
+        },
+        {
+          "id": "c01-t009",
+          "title": "What is ROM?",
+          "slug": "what-is-rom"
+        },
+        {
+          "id": "c01-t010",
+          "title": "What is Cache Memory?",
+          "slug": "what-is-cache-memory"
+        },
+        {
+          "id": "c01-t011",
+          "title": "What is Storage?",
+          "slug": "what-is-storage"
+        },
+        {
+          "id": "c01-t012",
+          "title": "What is the Difference Between HDD and SSD?",
+          "slug": "what-is-the-difference-between-hdd-and-ssd"
+        },
+        {
+          "id": "c01-t013",
+          "title": "What is Input and Output?",
+          "slug": "what-is-input-and-output"
+        },
+        {
+          "id": "c01-t014",
+          "title": "What is Binary?",
+          "slug": "what-is-binary"
+        },
+        {
+          "id": "c01-t015",
+          "title": "How Does a Computer Store Data?",
+          "slug": "how-does-a-computer-store-data"
+        }
+      ]
+    },
+    {
+      "id": "c01-m02",
+      "title": "Operating System Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t016",
+          "title": "What is an Operating System?",
+          "slug": "what-is-an-operating-system"
+        },
+        {
+          "id": "c01-t017",
+          "title": "What are the Types of Operating Systems?",
+          "slug": "what-are-the-types-of-operating-systems"
+        },
+        {
+          "id": "c01-t018",
+          "title": "What is a Kernel?",
+          "slug": "what-is-a-kernel"
+        },
+        {
+          "id": "c01-t019",
+          "title": "What is a Process?",
+          "slug": "what-is-a-process"
+        },
+        {
+          "id": "c01-t020",
+          "title": "What is a Thread?",
+          "slug": "what-is-a-thread"
+        },
+        {
+          "id": "c01-t021",
+          "title": "What is Multitasking?",
+          "slug": "what-is-multitasking"
+        },
+        {
+          "id": "c01-t022",
+          "title": "What is Multiprocessing?",
+          "slug": "what-is-multiprocessing"
+        },
+        {
+          "id": "c01-t023",
+          "title": "What is Memory Management?",
+          "slug": "what-is-memory-management"
+        },
+        {
+          "id": "c01-t024",
+          "title": "What is Virtual Memory?",
+          "slug": "what-is-virtual-memory"
+        },
+        {
+          "id": "c01-t025",
+          "title": "What is a File System?",
+          "slug": "what-is-a-file-system"
+        },
+        {
+          "id": "c01-t026",
+          "title": "What are File Permissions?",
+          "slug": "what-are-file-permissions"
+        },
+        {
+          "id": "c01-t027",
+          "title": "What is a Command-Line Interface?",
+          "slug": "what-is-a-command-line-interface"
+        },
+        {
+          "id": "c01-t028",
+          "title": "What is a Graphical User Interface?",
+          "slug": "what-is-a-graphical-user-interface"
+        },
+        {
+          "id": "c01-t029",
+          "title": "What is an Environment Variable?",
+          "slug": "what-is-an-environment-variable"
+        },
+        {
+          "id": "c01-t030",
+          "title": "How Does an Operating System Execute a Program?",
+          "slug": "how-does-an-operating-system-execute-a-program"
+        }
+      ]
+    },
+    {
+      "id": "c01-m03",
+      "title": "Programming Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t031",
+          "title": "What is Programming?",
+          "slug": "what-is-programming"
+        },
+        {
+          "id": "c01-t032",
+          "title": "What is a Programming Language?",
+          "slug": "what-is-a-programming-language"
+        },
+        {
+          "id": "c01-t033",
+          "title": "What are High-Level and Low-Level Languages?",
+          "slug": "what-are-high-level-and-low-level-languages"
+        },
+        {
+          "id": "c01-t034",
+          "title": "What is Source Code?",
+          "slug": "what-is-source-code"
+        },
+        {
+          "id": "c01-t035",
+          "title": "What is Machine Code?",
+          "slug": "what-is-machine-code"
+        },
+        {
+          "id": "c01-t036",
+          "title": "What is a Compiler?",
+          "slug": "what-is-a-compiler"
+        },
+        {
+          "id": "c01-t037",
+          "title": "What is an Interpreter?",
+          "slug": "what-is-an-interpreter"
+        },
+        {
+          "id": "c01-t038",
+          "title": "What is the Difference Between Compiler and Interpreter?",
+          "slug": "what-is-the-difference-between-compiler-and-interpreter"
+        },
+        {
+          "id": "c01-t039",
+          "title": "What is a Variable?",
+          "slug": "what-is-a-variable"
+        },
+        {
+          "id": "c01-t040",
+          "title": "What is a Data Type?",
+          "slug": "what-is-a-data-type"
+        },
+        {
+          "id": "c01-t041",
+          "title": "What is an Operator?",
+          "slug": "what-is-an-operator"
+        },
+        {
+          "id": "c01-t042",
+          "title": "What is an Expression?",
+          "slug": "what-is-an-expression"
+        },
+        {
+          "id": "c01-t043",
+          "title": "What is a Statement?",
+          "slug": "what-is-a-statement"
+        },
+        {
+          "id": "c01-t044",
+          "title": "What is Conditional Logic?",
+          "slug": "what-is-conditional-logic"
+        },
+        {
+          "id": "c01-t045",
+          "title": "What is a Loop?",
+          "slug": "what-is-a-loop"
+        },
+        {
+          "id": "c01-t046",
+          "title": "What is a Function?",
+          "slug": "what-is-a-function"
+        },
+        {
+          "id": "c01-t047",
+          "title": "What is a Parameter?",
+          "slug": "what-is-a-parameter"
+        },
+        {
+          "id": "c01-t048",
+          "title": "What is an Argument?",
+          "slug": "what-is-an-argument"
+        },
+        {
+          "id": "c01-t049",
+          "title": "What is a Module?",
+          "slug": "what-is-a-module"
+        },
+        {
+          "id": "c01-t050",
+          "title": "What is a Library?",
+          "slug": "what-is-a-library"
+        }
+      ]
+    },
+    {
+      "id": "c01-m04",
+      "title": "Data Representation",
+      "topics": [
+        {
+          "id": "c01-t051",
+          "title": "What is Data?",
+          "slug": "what-is-data"
+        },
+        {
+          "id": "c01-t052",
+          "title": "What is Information?",
+          "slug": "what-is-information"
+        },
+        {
+          "id": "c01-t053",
+          "title": "What is Structured Data?",
+          "slug": "what-is-structured-data"
+        },
+        {
+          "id": "c01-t054",
+          "title": "What is Semi-Structured Data?",
+          "slug": "what-is-semi-structured-data"
+        },
+        {
+          "id": "c01-t055",
+          "title": "What is Unstructured Data?",
+          "slug": "what-is-unstructured-data"
+        },
+        {
+          "id": "c01-t056",
+          "title": "What is a Bit?",
+          "slug": "what-is-a-bit"
+        },
+        {
+          "id": "c01-t057",
+          "title": "What is a Byte?",
+          "slug": "what-is-a-byte"
+        },
+        {
+          "id": "c01-t058",
+          "title": "What is Character Encoding?",
+          "slug": "what-is-character-encoding"
+        },
+        {
+          "id": "c01-t059",
+          "title": "What is ASCII?",
+          "slug": "what-is-ascii"
+        },
+        {
+          "id": "c01-t060",
+          "title": "What is Unicode?",
+          "slug": "what-is-unicode"
+        },
+        {
+          "id": "c01-t061",
+          "title": "What is UTF-8?",
+          "slug": "what-is-utf-8"
+        },
+        {
+          "id": "c01-t062",
+          "title": "What is a File Format?",
+          "slug": "what-is-a-file-format"
+        },
+        {
+          "id": "c01-t063",
+          "title": "What is CSV?",
+          "slug": "what-is-csv"
+        },
+        {
+          "id": "c01-t064",
+          "title": "What is JSON?",
+          "slug": "what-is-json"
+        },
+        {
+          "id": "c01-t065",
+          "title": "What is XML?",
+          "slug": "what-is-xml"
+        }
+      ]
+    },
+    {
+      "id": "c01-m05",
+      "title": "Networking Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t066",
+          "title": "What is a Computer Network?",
+          "slug": "what-is-a-computer-network"
+        },
+        {
+          "id": "c01-t067",
+          "title": "What is LAN?",
+          "slug": "what-is-lan"
+        },
+        {
+          "id": "c01-t068",
+          "title": "What is WAN?",
+          "slug": "what-is-wan"
+        },
+        {
+          "id": "c01-t069",
+          "title": "What is the Internet?",
+          "slug": "what-is-the-internet"
+        },
+        {
+          "id": "c01-t070",
+          "title": "What is an IP Address?",
+          "slug": "what-is-an-ip-address"
+        },
+        {
+          "id": "c01-t071",
+          "title": "What is IPv4?",
+          "slug": "what-is-ipv4"
+        },
+        {
+          "id": "c01-t072",
+          "title": "What is IPv6?",
+          "slug": "what-is-ipv6"
+        },
+        {
+          "id": "c01-t073",
+          "title": "What is a Subnet?",
+          "slug": "what-is-a-subnet"
+        },
+        {
+          "id": "c01-t074",
+          "title": "What is DNS?",
+          "slug": "what-is-dns"
+        },
+        {
+          "id": "c01-t075",
+          "title": "What is DHCP?",
+          "slug": "what-is-dhcp"
+        },
+        {
+          "id": "c01-t076",
+          "title": "What is a Port?",
+          "slug": "what-is-a-port"
+        },
+        {
+          "id": "c01-t077",
+          "title": "What is TCP?",
+          "slug": "what-is-tcp"
+        },
+        {
+          "id": "c01-t078",
+          "title": "What is UDP?",
+          "slug": "what-is-udp"
+        },
+        {
+          "id": "c01-t079",
+          "title": "What is HTTP?",
+          "slug": "what-is-http"
+        },
+        {
+          "id": "c01-t080",
+          "title": "What is HTTPS?",
+          "slug": "what-is-https"
+        },
+        {
+          "id": "c01-t081",
+          "title": "What is SSL/TLS?",
+          "slug": "what-is-ssl-tls"
+        },
+        {
+          "id": "c01-t082",
+          "title": "What is a Firewall?",
+          "slug": "what-is-a-firewall"
+        },
+        {
+          "id": "c01-t083",
+          "title": "What is a Proxy Server?",
+          "slug": "what-is-a-proxy-server"
+        },
+        {
+          "id": "c01-t084",
+          "title": "What is a VPN?",
+          "slug": "what-is-a-vpn"
+        },
+        {
+          "id": "c01-t085",
+          "title": "How Does a Browser Communicate With a Server?",
+          "slug": "how-does-a-browser-communicate-with-a-server"
+        }
+      ]
+    },
+    {
+      "id": "c01-m06",
+      "title": "Web & API Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t086",
+          "title": "What is a Website?",
+          "slug": "what-is-a-website"
+        },
+        {
+          "id": "c01-t087",
+          "title": "What is a Web Application?",
+          "slug": "what-is-a-web-application"
+        },
+        {
+          "id": "c01-t088",
+          "title": "What is a Web Server?",
+          "slug": "what-is-a-web-server"
+        },
+        {
+          "id": "c01-t089",
+          "title": "What is an Application Server?",
+          "slug": "what-is-an-application-server"
+        },
+        {
+          "id": "c01-t090",
+          "title": "What is Frontend?",
+          "slug": "what-is-frontend"
+        },
+        {
+          "id": "c01-t091",
+          "title": "What is Backend?",
+          "slug": "what-is-backend"
+        },
+        {
+          "id": "c01-t092",
+          "title": "What is Client-Server Architecture?",
+          "slug": "what-is-client-server-architecture"
+        },
+        {
+          "id": "c01-t093",
+          "title": "What is an API?",
+          "slug": "what-is-an-api"
+        },
+        {
+          "id": "c01-t094",
+          "title": "What is a REST API?",
+          "slug": "what-is-a-rest-api"
+        },
+        {
+          "id": "c01-t095",
+          "title": "What is an API Endpoint?",
+          "slug": "what-is-an-api-endpoint"
+        },
+        {
+          "id": "c01-t096",
+          "title": "What is an HTTP Request?",
+          "slug": "what-is-an-http-request"
+        },
+        {
+          "id": "c01-t097",
+          "title": "What is an HTTP Response?",
+          "slug": "what-is-an-http-response"
+        },
+        {
+          "id": "c01-t098",
+          "title": "What are GET, POST, PUT, PATCH, and DELETE?",
+          "slug": "what-are-get-post-put-patch-and-delete"
+        },
+        {
+          "id": "c01-t099",
+          "title": "What are HTTP Status Codes?",
+          "slug": "what-are-http-status-codes"
+        },
+        {
+          "id": "c01-t100",
+          "title": "What are Request Headers?",
+          "slug": "what-are-request-headers"
+        },
+        {
+          "id": "c01-t101",
+          "title": "What is a Request Body?",
+          "slug": "what-is-a-request-body"
+        },
+        {
+          "id": "c01-t102",
+          "title": "What is Authentication?",
+          "slug": "what-is-authentication"
+        },
+        {
+          "id": "c01-t103",
+          "title": "What is Authorization?",
+          "slug": "what-is-authorization"
+        },
+        {
+          "id": "c01-t104",
+          "title": "What is an API Token?",
+          "slug": "what-is-an-api-token"
+        },
+        {
+          "id": "c01-t105",
+          "title": "How Does a REST API Work End to End?",
+          "slug": "how-does-a-rest-api-work-end-to-end"
+        }
+      ]
+    },
+    {
+      "id": "c01-m07",
+      "title": "Database Foundations",
+      "topics": [
+        {
+          "id": "c01-t106",
+          "title": "What is a Database?",
+          "slug": "what-is-a-database"
+        },
+        {
+          "id": "c01-t107",
+          "title": "What is a Database Management System?",
+          "slug": "what-is-a-database-management-system"
+        },
+        {
+          "id": "c01-t108",
+          "title": "What is a Relational Database?",
+          "slug": "what-is-a-relational-database"
+        },
+        {
+          "id": "c01-t109",
+          "title": "What is a Non-Relational Database?",
+          "slug": "what-is-a-non-relational-database"
+        },
+        {
+          "id": "c01-t110",
+          "title": "What is a Table?",
+          "slug": "what-is-a-table"
+        },
+        {
+          "id": "c01-t111",
+          "title": "What is a Row?",
+          "slug": "what-is-a-row"
+        },
+        {
+          "id": "c01-t112",
+          "title": "What is a Column?",
+          "slug": "what-is-a-column"
+        },
+        {
+          "id": "c01-t113",
+          "title": "What is a Primary Key?",
+          "slug": "what-is-a-primary-key"
+        },
+        {
+          "id": "c01-t114",
+          "title": "What is a Foreign Key?",
+          "slug": "what-is-a-foreign-key"
+        },
+        {
+          "id": "c01-t115",
+          "title": "What is a Database Schema?",
+          "slug": "what-is-a-database-schema"
+        },
+        {
+          "id": "c01-t116",
+          "title": "What is a Query?",
+          "slug": "what-is-a-query"
+        },
+        {
+          "id": "c01-t117",
+          "title": "What is SQL?",
+          "slug": "what-is-sql"
+        },
+        {
+          "id": "c01-t118",
+          "title": "What is an Index?",
+          "slug": "what-is-an-index"
+        },
+        {
+          "id": "c01-t119",
+          "title": "What is a Database Transaction?",
+          "slug": "what-is-a-database-transaction"
+        },
+        {
+          "id": "c01-t120",
+          "title": "How Does an Application Connect to a Database?",
+          "slug": "how-does-an-application-connect-to-a-database"
+        }
+      ]
+    },
+    {
+      "id": "c01-m08",
+      "title": "Software Development Fundamentals",
+      "topics": [
+        {
+          "id": "c01-t121",
+          "title": "What is Software Development?",
+          "slug": "what-is-software-development"
+        },
+        {
+          "id": "c01-t122",
+          "title": "What is SDLC?",
+          "slug": "what-is-sdlc"
+        },
+        {
+          "id": "c01-t123",
+          "title": "What is Agile?",
+          "slug": "what-is-agile"
+        },
+        {
+          "id": "c01-t124",
+          "title": "What is Version Control?",
+          "slug": "what-is-version-control"
+        },
+        {
+          "id": "c01-t125",
+          "title": "What is Git?",
+          "slug": "what-is-git"
+        },
+        {
+          "id": "c01-t126",
+          "title": "What is GitHub?",
+          "slug": "what-is-github"
+        },
+        {
+          "id": "c01-t127",
+          "title": "What is a Repository?",
+          "slug": "what-is-a-repository"
+        },
+        {
+          "id": "c01-t128",
+          "title": "What is a Commit?",
+          "slug": "what-is-a-commit"
+        },
+        {
+          "id": "c01-t129",
+          "title": "What is a Branch?",
+          "slug": "what-is-a-branch"
+        },
+        {
+          "id": "c01-t130",
+          "title": "What is a Merge?",
+          "slug": "what-is-a-merge"
+        },
+        {
+          "id": "c01-t131",
+          "title": "What is Debugging?",
+          "slug": "what-is-debugging"
+        },
+        {
+          "id": "c01-t132",
+          "title": "What is Logging?",
+          "slug": "what-is-logging"
+        },
+        {
+          "id": "c01-t133",
+          "title": "What is Unit Testing?",
+          "slug": "what-is-unit-testing"
+        },
+        {
+          "id": "c01-t134",
+          "title": "What is Integration Testing?",
+          "slug": "what-is-integration-testing"
+        },
+        {
+          "id": "c01-t135",
+          "title": "What is Deployment?",
+          "slug": "what-is-deployment"
+        }
+      ]
+    },
+    {
+      "id": "c01-m09",
+      "title": "Cloud & Infrastructure Foundations",
+      "topics": [
+        {
+          "id": "c01-t136",
+          "title": "What is Cloud Computing?",
+          "slug": "what-is-cloud-computing"
+        },
+        {
+          "id": "c01-t137",
+          "title": "Why Do We Need Cloud Computing?",
+          "slug": "why-do-we-need-cloud-computing"
+        },
+        {
+          "id": "c01-t138",
+          "title": "What is a Data Center?",
+          "slug": "what-is-a-data-center"
+        },
+        {
+          "id": "c01-t139",
+          "title": "What is Virtualization?",
+          "slug": "what-is-virtualization"
+        },
+        {
+          "id": "c01-t140",
+          "title": "What is a Virtual Machine?",
+          "slug": "what-is-a-virtual-machine"
+        },
+        {
+          "id": "c01-t141",
+          "title": "What is a Container?",
+          "slug": "what-is-a-container"
+        },
+        {
+          "id": "c01-t142",
+          "title": "What is IaaS?",
+          "slug": "what-is-iaas"
+        },
+        {
+          "id": "c01-t143",
+          "title": "What is PaaS?",
+          "slug": "what-is-paas"
+        },
+        {
+          "id": "c01-t144",
+          "title": "What is SaaS?",
+          "slug": "what-is-saas"
+        },
+        {
+          "id": "c01-t145",
+          "title": "What is Public Cloud?",
+          "slug": "what-is-public-cloud"
+        },
+        {
+          "id": "c01-t146",
+          "title": "What is Private Cloud?",
+          "slug": "what-is-private-cloud"
+        },
+        {
+          "id": "c01-t147",
+          "title": "What is Hybrid Cloud?",
+          "slug": "what-is-hybrid-cloud"
+        },
+        {
+          "id": "c01-t148",
+          "title": "What is Scalability?",
+          "slug": "what-is-scalability"
+        },
+        {
+          "id": "c01-t149",
+          "title": "What is High Availability?",
+          "slug": "what-is-high-availability"
+        },
+        {
+          "id": "c01-t150",
+          "title": "What is Load Balancing?",
+          "slug": "what-is-load-balancing"
+        }
+      ]
+    },
+    {
+      "id": "c01-m10",
+      "title": "Foundations for AI & Data Engineering",
+      "topics": [
+        {
+          "id": "c01-t151",
+          "title": "What is a Dataset?",
+          "slug": "what-is-a-dataset"
+        },
+        {
+          "id": "c01-t152",
+          "title": "What is a Data Pipeline?",
+          "slug": "what-is-a-data-pipeline"
+        },
+        {
+          "id": "c01-t153",
+          "title": "What is Data Ingestion?",
+          "slug": "what-is-data-ingestion"
+        },
+        {
+          "id": "c01-t154",
+          "title": "What is Data Transformation?",
+          "slug": "what-is-data-transformation"
+        },
+        {
+          "id": "c01-t155",
+          "title": "What is Data Cleaning?",
+          "slug": "what-is-data-cleaning"
+        },
+        {
+          "id": "c01-t156",
+          "title": "What is Data Validation?",
+          "slug": "what-is-data-validation"
+        },
+        {
+          "id": "c01-t157",
+          "title": "What is ETL?",
+          "slug": "what-is-etl"
+        },
+        {
+          "id": "c01-t158",
+          "title": "What is ELT?",
+          "slug": "what-is-elt"
+        },
+        {
+          "id": "c01-t159",
+          "title": "What is Batch Processing?",
+          "slug": "what-is-batch-processing"
+        },
+        {
+          "id": "c01-t160",
+          "title": "What is Stream Processing?",
+          "slug": "what-is-stream-processing"
+        },
+        {
+          "id": "c01-t161",
+          "title": "What is a Data Warehouse?",
+          "slug": "what-is-a-data-warehouse"
+        },
+        {
+          "id": "c01-t162",
+          "title": "What is a Data Lake?",
+          "slug": "what-is-a-data-lake"
+        },
+        {
+          "id": "c01-t163",
+          "title": "What is a Data Lakehouse?",
+          "slug": "what-is-a-data-lakehouse"
+        },
+        {
+          "id": "c01-t164",
+          "title": "What is Big Data?",
+          "slug": "what-is-big-data"
+        },
+        {
+          "id": "c01-t165",
+          "title": "What is Distributed Computing?",
+          "slug": "what-is-distributed-computing"
+        },
+        {
+          "id": "c01-t166",
+          "title": "What is Artificial Intelligence?",
+          "slug": "what-is-artificial-intelligence"
+        },
+        {
+          "id": "c01-t167",
+          "title": "What is Machine Learning?",
+          "slug": "what-is-machine-learning"
+        },
+        {
+          "id": "c01-t168",
+          "title": "What is Deep Learning?",
+          "slug": "what-is-deep-learning"
+        },
+        {
+          "id": "c01-t169",
+          "title": "What is Generative AI?",
+          "slug": "what-is-generative-ai"
+        },
+        {
+          "id": "c01-t170",
+          "title": "What is a Large Language Model?",
+          "slug": "what-is-a-large-language-model"
+        }
+      ]
+    }
+  ]
+}

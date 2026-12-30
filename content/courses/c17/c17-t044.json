@@ -1,0 +1,41 @@
+{
+  "id": "c17-t044",
+  "title": "Cloud data platforms (Azure, AWS, GCP)",
+  "slug": "cloud-data-platforms-azure-aws-gcp",
+  "definition": "Cloud data platforms provide managed storage, compute, integration, security, and analytics services across providers such as Azure, AWS, and Google Cloud.",
+  "explanation": "Cloud data platforms provide managed storage, compute, integration, security, and analytics services across providers such as Azure, AWS, and Google Cloud. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Cloud storage.",
+    "Step 2: Compute.",
+    "Step 3: Catalog.",
+    "Step 4: BI."
+  ],
+  "realWorldExample": "A team uses Azure Data Lake Storage and Databricks to build analytics tables.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Cloud storage > Compute > Catalog > BI",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 110\" role=\"img\" aria-label=\"Cloud storage &gt; Compute &gt; Catalog &gt; BI\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Cloud storage</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Compute</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Catalog</text><path d=\"M520 55 H537\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M531 50 L537 55 L531 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"541\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"618\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">BI</text></svg>"
+  },
+  "commonMistakes": [
+    "Assuming service names imply identical behavior across clouds."
+  ],
+  "troubleshooting": [
+    "Verify region, IAM, networking, and cost controls."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain Cloud data platforms (Azure, AWS, GCP) in a data engineering interview.",
+      "answer": "Cloud data platforms provide managed storage, compute, integration, security, and analytics services across providers such as Azure, AWS, and Google Cloud."
+    },
+    {
+      "question": "Give a practical example of Cloud data platforms (Azure, AWS, GCP).",
+      "answer": "A team uses Azure Data Lake Storage and Databricks to build analytics tables."
+    },
+    {
+      "question": "What is one common mistake related to Cloud data platforms (Azure, AWS, GCP)?",
+      "answer": "Assuming service names imply identical behavior across clouds. Verify region, IAM, networking, and cost controls."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

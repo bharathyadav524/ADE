@@ -1,0 +1,235 @@
+{
+  "id": "c36",
+  "number": 36,
+  "title": "Security, Monitoring & Observability",
+  "track": "t5",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Secure and observe data and AI systems in production.",
+  "technologies": [
+    "Security",
+    "Observability"
+  ],
+  "prerequisites": [
+    "c34"
+  ],
+  "modules": [
+    {
+      "id": "c36-m01",
+      "title": "Security Fundamentals",
+      "topics": [
+        {
+          "id": "c36-t001",
+          "title": "CIA triad",
+          "slug": "cia-triad"
+        },
+        {
+          "id": "c36-t002",
+          "title": "Authentication and authorization",
+          "slug": "authentication-and-authorization"
+        },
+        {
+          "id": "c36-t003",
+          "title": "Least privilege",
+          "slug": "least-privilege"
+        },
+        {
+          "id": "c36-t004",
+          "title": "Zero Trust",
+          "slug": "zero-trust"
+        },
+        {
+          "id": "c36-t005",
+          "title": "Secrets management",
+          "slug": "secrets-management"
+        }
+      ]
+    },
+    {
+      "id": "c36-m02",
+      "title": "Cloud & Data Security",
+      "topics": [
+        {
+          "id": "c36-t006",
+          "title": "Identity security in Azure",
+          "slug": "identity-security-in-azure"
+        },
+        {
+          "id": "c36-t007",
+          "title": "Network isolation",
+          "slug": "network-isolation"
+        },
+        {
+          "id": "c36-t008",
+          "title": "Encryption",
+          "slug": "encryption"
+        },
+        {
+          "id": "c36-t009",
+          "title": "Data access auditing",
+          "slug": "data-access-auditing"
+        },
+        {
+          "id": "c36-t010",
+          "title": "Securing pipelines",
+          "slug": "securing-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c36-m03",
+      "title": "AI Security",
+      "topics": [
+        {
+          "id": "c36-t011",
+          "title": "OWASP Top 10 for LLMs",
+          "slug": "owasp-top-10-for-llms"
+        },
+        {
+          "id": "c36-t012",
+          "title": "Prompt injection",
+          "slug": "prompt-injection"
+        },
+        {
+          "id": "c36-t013",
+          "title": "Data poisoning",
+          "slug": "data-poisoning"
+        },
+        {
+          "id": "c36-t014",
+          "title": "Model theft",
+          "slug": "model-theft"
+        },
+        {
+          "id": "c36-t015",
+          "title": "Sensitive data exposure",
+          "slug": "sensitive-data-exposure"
+        },
+        {
+          "id": "c36-t016",
+          "title": "AI red teaming",
+          "slug": "ai-red-teaming"
+        }
+      ]
+    },
+    {
+      "id": "c36-m04",
+      "title": "Observability Fundamentals",
+      "topics": [
+        {
+          "id": "c36-t017",
+          "title": "What is observability?",
+          "slug": "what-is-observability"
+        },
+        {
+          "id": "c36-t018",
+          "title": "Logs, metrics and traces",
+          "slug": "logs-metrics-and-traces"
+        },
+        {
+          "id": "c36-t019",
+          "title": "Monitoring vs observability",
+          "slug": "monitoring-vs-observability"
+        },
+        {
+          "id": "c36-t020",
+          "title": "SLIs, SLOs and SLAs",
+          "slug": "slis-slos-and-slas"
+        }
+      ]
+    },
+    {
+      "id": "c36-m05",
+      "title": "Monitoring Tools",
+      "topics": [
+        {
+          "id": "c36-t021",
+          "title": "Azure Monitor",
+          "slug": "azure-monitor"
+        },
+        {
+          "id": "c36-t022",
+          "title": "Log Analytics and KQL",
+          "slug": "log-analytics-and-kql"
+        },
+        {
+          "id": "c36-t023",
+          "title": "Application Insights",
+          "slug": "application-insights"
+        },
+        {
+          "id": "c36-t024",
+          "title": "OpenTelemetry",
+          "slug": "opentelemetry"
+        },
+        {
+          "id": "c36-t025",
+          "title": "Grafana and Prometheus",
+          "slug": "grafana-and-prometheus"
+        }
+      ]
+    },
+    {
+      "id": "c36-m06",
+      "title": "Monitoring Data & AI",
+      "topics": [
+        {
+          "id": "c36-t026",
+          "title": "Pipeline monitoring",
+          "slug": "pipeline-monitoring"
+        },
+        {
+          "id": "c36-t027",
+          "title": "Data freshness alerts",
+          "slug": "data-freshness-alerts"
+        },
+        {
+          "id": "c36-t028",
+          "title": "LLM tracing",
+          "slug": "llm-tracing"
+        },
+        {
+          "id": "c36-t029",
+          "title": "Token and cost monitoring",
+          "slug": "token-and-cost-monitoring"
+        },
+        {
+          "id": "c36-t030",
+          "title": "Model quality monitoring",
+          "slug": "model-quality-monitoring"
+        }
+      ]
+    },
+    {
+      "id": "c36-m07",
+      "title": "Incident Management",
+      "topics": [
+        {
+          "id": "c36-t031",
+          "title": "Alerting strategy",
+          "slug": "alerting-strategy"
+        },
+        {
+          "id": "c36-t032",
+          "title": "Incident response",
+          "slug": "incident-response"
+        },
+        {
+          "id": "c36-t033",
+          "title": "Root cause analysis",
+          "slug": "root-cause-analysis"
+        },
+        {
+          "id": "c36-t034",
+          "title": "Postmortems",
+          "slug": "postmortems"
+        },
+        {
+          "id": "c36-t035",
+          "title": "Runbooks",
+          "slug": "runbooks"
+        }
+      ]
+    }
+  ]
+}

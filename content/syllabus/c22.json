@@ -1,0 +1,462 @@
+{
+  "id": "c22",
+  "number": 22,
+  "title": "Apache Spark & PySpark",
+  "track": "t3",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Process big data with Spark and understand exactly how it executes.",
+  "technologies": [
+    "Spark",
+    "PySpark"
+  ],
+  "prerequisites": [
+    "c19",
+    "c21"
+  ],
+  "modules": [
+    {
+      "id": "c22-m01",
+      "title": "Spark Fundamentals",
+      "topics": [
+        {
+          "id": "c22-t001",
+          "title": "What is Apache Spark?",
+          "slug": "what-is-apache-spark"
+        },
+        {
+          "id": "c22-t002",
+          "title": "Why Spark over Hadoop MapReduce?",
+          "slug": "why-spark-over-hadoop-mapreduce"
+        },
+        {
+          "id": "c22-t003",
+          "title": "What is distributed processing?",
+          "slug": "what-is-distributed-processing"
+        },
+        {
+          "id": "c22-t004",
+          "title": "Spark ecosystem (Core, SQL, Streaming, MLlib)",
+          "slug": "spark-ecosystem-core-sql-streaming-mllib"
+        }
+      ]
+    },
+    {
+      "id": "c22-m02",
+      "title": "Spark Architecture",
+      "topics": [
+        {
+          "id": "c22-t005",
+          "title": "What is the driver?",
+          "slug": "what-is-the-driver"
+        },
+        {
+          "id": "c22-t006",
+          "title": "What is an executor?",
+          "slug": "what-is-an-executor"
+        },
+        {
+          "id": "c22-t007",
+          "title": "What is a cluster manager?",
+          "slug": "what-is-a-cluster-manager"
+        },
+        {
+          "id": "c22-t008",
+          "title": "What is SparkSession?",
+          "slug": "what-is-sparksession"
+        },
+        {
+          "id": "c22-t009",
+          "title": "What is SparkContext?",
+          "slug": "what-is-sparkcontext"
+        },
+        {
+          "id": "c22-t010",
+          "title": "How a Spark application runs end to end",
+          "slug": "how-a-spark-application-runs-end-to-end"
+        }
+      ]
+    },
+    {
+      "id": "c22-m03",
+      "title": "Execution Model",
+      "topics": [
+        {
+          "id": "c22-t011",
+          "title": "What is a job?",
+          "slug": "what-is-a-job"
+        },
+        {
+          "id": "c22-t012",
+          "title": "What is a stage?",
+          "slug": "what-is-a-stage"
+        },
+        {
+          "id": "c22-t013",
+          "title": "What is a task?",
+          "slug": "what-is-a-task"
+        },
+        {
+          "id": "c22-t014",
+          "title": "What is a DAG in Spark?",
+          "slug": "what-is-a-dag-in-spark"
+        },
+        {
+          "id": "c22-t015",
+          "title": "What is lazy evaluation?",
+          "slug": "what-is-lazy-evaluation"
+        },
+        {
+          "id": "c22-t016",
+          "title": "What are transformations vs actions?",
+          "slug": "what-are-transformations-vs-actions"
+        },
+        {
+          "id": "c22-t017",
+          "title": "What are narrow vs wide transformations?",
+          "slug": "what-are-narrow-vs-wide-transformations"
+        },
+        {
+          "id": "c22-t018",
+          "title": "What is a shuffle?",
+          "slug": "what-is-a-shuffle"
+        }
+      ]
+    },
+    {
+      "id": "c22-m04",
+      "title": "RDDs",
+      "topics": [
+        {
+          "id": "c22-t019",
+          "title": "What is an RDD?",
+          "slug": "what-is-an-rdd"
+        },
+        {
+          "id": "c22-t020",
+          "title": "RDD operations",
+          "slug": "rdd-operations"
+        },
+        {
+          "id": "c22-t021",
+          "title": "RDD vs DataFrame",
+          "slug": "rdd-vs-dataframe"
+        },
+        {
+          "id": "c22-t022",
+          "title": "When to use RDDs",
+          "slug": "when-to-use-rdds"
+        }
+      ]
+    },
+    {
+      "id": "c22-m05",
+      "title": "DataFrames",
+      "topics": [
+        {
+          "id": "c22-t023",
+          "title": "What is a DataFrame in PySpark?",
+          "slug": "what-is-a-dataframe-in-pyspark"
+        },
+        {
+          "id": "c22-t024",
+          "title": "Creating DataFrames",
+          "slug": "creating-dataframes"
+        },
+        {
+          "id": "c22-t025",
+          "title": "What is a schema?",
+          "slug": "what-is-a-schema"
+        },
+        {
+          "id": "c22-t026",
+          "title": "StructType and StructField",
+          "slug": "structtype-and-structfield"
+        },
+        {
+          "id": "c22-t027",
+          "title": "Reading CSV, JSON, Parquet",
+          "slug": "reading-csv-json-parquet"
+        },
+        {
+          "id": "c22-t028",
+          "title": "Writing data and save modes",
+          "slug": "writing-data-and-save-modes"
+        },
+        {
+          "id": "c22-t029",
+          "title": "select, withColumn, filter",
+          "slug": "select-withcolumn-filter"
+        },
+        {
+          "id": "c22-t030",
+          "title": "Renaming and dropping columns",
+          "slug": "renaming-and-dropping-columns"
+        }
+      ]
+    },
+    {
+      "id": "c22-m06",
+      "title": "Transformations",
+      "topics": [
+        {
+          "id": "c22-t031",
+          "title": "Built-in functions",
+          "slug": "built-in-functions"
+        },
+        {
+          "id": "c22-t032",
+          "title": "when and otherwise",
+          "slug": "when-and-otherwise"
+        },
+        {
+          "id": "c22-t033",
+          "title": "Handling nulls",
+          "slug": "handling-nulls"
+        },
+        {
+          "id": "c22-t034",
+          "title": "String and date functions",
+          "slug": "string-and-date-functions"
+        },
+        {
+          "id": "c22-t035",
+          "title": "groupBy and agg",
+          "slug": "groupby-and-agg"
+        },
+        {
+          "id": "c22-t036",
+          "title": "Joins in PySpark",
+          "slug": "joins-in-pyspark"
+        },
+        {
+          "id": "c22-t037",
+          "title": "Union and unionByName",
+          "slug": "union-and-unionbyname"
+        },
+        {
+          "id": "c22-t038",
+          "title": "Explode and nested data",
+          "slug": "explode-and-nested-data"
+        },
+        {
+          "id": "c22-t039",
+          "title": "Pivot",
+          "slug": "pivot"
+        }
+      ]
+    },
+    {
+      "id": "c22-m07",
+      "title": "Window Functions in PySpark",
+      "topics": [
+        {
+          "id": "c22-t040",
+          "title": "Window specification",
+          "slug": "window-specification"
+        },
+        {
+          "id": "c22-t041",
+          "title": "row_number, rank, dense_rank",
+          "slug": "row-number-rank-dense-rank"
+        },
+        {
+          "id": "c22-t042",
+          "title": "lag and lead",
+          "slug": "lag-and-lead"
+        },
+        {
+          "id": "c22-t043",
+          "title": "Running totals",
+          "slug": "running-totals"
+        }
+      ]
+    },
+    {
+      "id": "c22-m08",
+      "title": "Spark SQL",
+      "topics": [
+        {
+          "id": "c22-t044",
+          "title": "What is Spark SQL?",
+          "slug": "what-is-spark-sql"
+        },
+        {
+          "id": "c22-t045",
+          "title": "Temp views",
+          "slug": "temp-views"
+        },
+        {
+          "id": "c22-t046",
+          "title": "Catalog and tables",
+          "slug": "catalog-and-tables"
+        },
+        {
+          "id": "c22-t047",
+          "title": "Managed vs external tables",
+          "slug": "managed-vs-external-tables"
+        }
+      ]
+    },
+    {
+      "id": "c22-m09",
+      "title": "Partitioning",
+      "topics": [
+        {
+          "id": "c22-t048",
+          "title": "What is a partition?",
+          "slug": "what-is-a-partition"
+        },
+        {
+          "id": "c22-t049",
+          "title": "repartition vs coalesce",
+          "slug": "repartition-vs-coalesce"
+        },
+        {
+          "id": "c22-t050",
+          "title": "Partition pruning",
+          "slug": "partition-pruning"
+        },
+        {
+          "id": "c22-t051",
+          "title": "partitionBy on write",
+          "slug": "partitionby-on-write"
+        },
+        {
+          "id": "c22-t052",
+          "title": "Bucketing",
+          "slug": "bucketing"
+        }
+      ]
+    },
+    {
+      "id": "c22-m10",
+      "title": "Performance Tuning",
+      "topics": [
+        {
+          "id": "c22-t053",
+          "title": "What is the Catalyst optimizer?",
+          "slug": "what-is-the-catalyst-optimizer"
+        },
+        {
+          "id": "c22-t054",
+          "title": "What is Tungsten?",
+          "slug": "what-is-tungsten"
+        },
+        {
+          "id": "c22-t055",
+          "title": "What is Adaptive Query Execution?",
+          "slug": "what-is-adaptive-query-execution"
+        },
+        {
+          "id": "c22-t056",
+          "title": "Broadcast joins",
+          "slug": "broadcast-joins"
+        },
+        {
+          "id": "c22-t057",
+          "title": "Data skew and salting",
+          "slug": "data-skew-and-salting"
+        },
+        {
+          "id": "c22-t058",
+          "title": "Caching and persistence",
+          "slug": "caching-and-persistence"
+        },
+        {
+          "id": "c22-t059",
+          "title": "Spark UI reading",
+          "slug": "spark-ui-reading"
+        },
+        {
+          "id": "c22-t060",
+          "title": "Memory management",
+          "slug": "memory-management"
+        },
+        {
+          "id": "c22-t061",
+          "title": "Small files problem",
+          "slug": "small-files-problem"
+        }
+      ]
+    },
+    {
+      "id": "c22-m11",
+      "title": "UDFs",
+      "topics": [
+        {
+          "id": "c22-t062",
+          "title": "What is a UDF?",
+          "slug": "what-is-a-udf"
+        },
+        {
+          "id": "c22-t063",
+          "title": "Why UDFs are slow",
+          "slug": "why-udfs-are-slow"
+        },
+        {
+          "id": "c22-t064",
+          "title": "Pandas UDFs",
+          "slug": "pandas-udfs"
+        }
+      ]
+    },
+    {
+      "id": "c22-m12",
+      "title": "Structured Streaming",
+      "topics": [
+        {
+          "id": "c22-t065",
+          "title": "What is Structured Streaming?",
+          "slug": "what-is-structured-streaming"
+        },
+        {
+          "id": "c22-t066",
+          "title": "Sources and sinks",
+          "slug": "sources-and-sinks"
+        },
+        {
+          "id": "c22-t067",
+          "title": "Triggers",
+          "slug": "triggers"
+        },
+        {
+          "id": "c22-t068",
+          "title": "Watermarking",
+          "slug": "watermarking"
+        },
+        {
+          "id": "c22-t069",
+          "title": "Checkpoints",
+          "slug": "checkpoints"
+        },
+        {
+          "id": "c22-t070",
+          "title": "Output modes",
+          "slug": "output-modes"
+        }
+      ]
+    },
+    {
+      "id": "c22-m13",
+      "title": "PySpark Projects",
+      "topics": [
+        {
+          "id": "c22-t071",
+          "title": "Sales data transformation pipeline",
+          "slug": "sales-data-transformation-pipeline"
+        },
+        {
+          "id": "c22-t072",
+          "title": "Log processing pipeline",
+          "slug": "log-processing-pipeline"
+        },
+        {
+          "id": "c22-t073",
+          "title": "Incremental processing with PySpark",
+          "slug": "incremental-processing-with-pyspark"
+        }
+      ]
+    }
+  ]
+}

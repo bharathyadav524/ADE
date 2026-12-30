@@ -1,0 +1,287 @@
+{
+  "id": "c20",
+  "number": 20,
+  "title": "Data Warehousing & Data Modeling",
+  "track": "t3",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Design analytical data models that are fast, correct and easy to use.",
+  "technologies": [
+    "Data Modeling",
+    "Data Warehouse"
+  ],
+  "prerequisites": [
+    "c18"
+  ],
+  "modules": [
+    {
+      "id": "c20-m01",
+      "title": "Data Warehouse Fundamentals",
+      "topics": [
+        {
+          "id": "c20-t001",
+          "title": "What is a data warehouse?",
+          "slug": "what-is-a-data-warehouse"
+        },
+        {
+          "id": "c20-t002",
+          "title": "OLTP vs OLAP",
+          "slug": "oltp-vs-olap"
+        },
+        {
+          "id": "c20-t003",
+          "title": "Why do we need a data warehouse?",
+          "slug": "why-do-we-need-a-data-warehouse"
+        },
+        {
+          "id": "c20-t004",
+          "title": "Data warehouse architecture",
+          "slug": "data-warehouse-architecture"
+        },
+        {
+          "id": "c20-t005",
+          "title": "What is a data mart?",
+          "slug": "what-is-a-data-mart"
+        },
+        {
+          "id": "c20-t006",
+          "title": "Inmon vs Kimball approach",
+          "slug": "inmon-vs-kimball-approach"
+        }
+      ]
+    },
+    {
+      "id": "c20-m02",
+      "title": "Dimensional Modeling",
+      "topics": [
+        {
+          "id": "c20-t007",
+          "title": "What is dimensional modeling?",
+          "slug": "what-is-dimensional-modeling"
+        },
+        {
+          "id": "c20-t008",
+          "title": "What is a fact table?",
+          "slug": "what-is-a-fact-table"
+        },
+        {
+          "id": "c20-t009",
+          "title": "What is a dimension table?",
+          "slug": "what-is-a-dimension-table"
+        },
+        {
+          "id": "c20-t010",
+          "title": "What is grain?",
+          "slug": "what-is-grain"
+        },
+        {
+          "id": "c20-t011",
+          "title": "What is a star schema?",
+          "slug": "what-is-a-star-schema"
+        },
+        {
+          "id": "c20-t012",
+          "title": "What is a snowflake schema?",
+          "slug": "what-is-a-snowflake-schema"
+        },
+        {
+          "id": "c20-t013",
+          "title": "What is a galaxy schema?",
+          "slug": "what-is-a-galaxy-schema"
+        }
+      ]
+    },
+    {
+      "id": "c20-m03",
+      "title": "Facts",
+      "topics": [
+        {
+          "id": "c20-t014",
+          "title": "What are transactional facts?",
+          "slug": "what-are-transactional-facts"
+        },
+        {
+          "id": "c20-t015",
+          "title": "What are periodic snapshot facts?",
+          "slug": "what-are-periodic-snapshot-facts"
+        },
+        {
+          "id": "c20-t016",
+          "title": "What are accumulating snapshot facts?",
+          "slug": "what-are-accumulating-snapshot-facts"
+        },
+        {
+          "id": "c20-t017",
+          "title": "Additive, semi-additive and non-additive measures",
+          "slug": "additive-semi-additive-and-non-additive-measures"
+        },
+        {
+          "id": "c20-t018",
+          "title": "What is a factless fact table?",
+          "slug": "what-is-a-factless-fact-table"
+        }
+      ]
+    },
+    {
+      "id": "c20-m04",
+      "title": "Dimensions",
+      "topics": [
+        {
+          "id": "c20-t019",
+          "title": "What is a conformed dimension?",
+          "slug": "what-is-a-conformed-dimension"
+        },
+        {
+          "id": "c20-t020",
+          "title": "What is a role-playing dimension?",
+          "slug": "what-is-a-role-playing-dimension"
+        },
+        {
+          "id": "c20-t021",
+          "title": "What is a junk dimension?",
+          "slug": "what-is-a-junk-dimension"
+        },
+        {
+          "id": "c20-t022",
+          "title": "What is a degenerate dimension?",
+          "slug": "what-is-a-degenerate-dimension"
+        },
+        {
+          "id": "c20-t023",
+          "title": "What is a date dimension?",
+          "slug": "what-is-a-date-dimension"
+        },
+        {
+          "id": "c20-t024",
+          "title": "What is a surrogate key in dimensions?",
+          "slug": "what-is-a-surrogate-key-in-dimensions"
+        }
+      ]
+    },
+    {
+      "id": "c20-m05",
+      "title": "Slowly Changing Dimensions",
+      "topics": [
+        {
+          "id": "c20-t025",
+          "title": "SCD types recap",
+          "slug": "scd-types-recap"
+        },
+        {
+          "id": "c20-t026",
+          "title": "Designing SCD2 dimensions",
+          "slug": "designing-scd2-dimensions"
+        },
+        {
+          "id": "c20-t027",
+          "title": "Effective dates and current flags",
+          "slug": "effective-dates-and-current-flags"
+        }
+      ]
+    },
+    {
+      "id": "c20-m06",
+      "title": "Modern Modeling Approaches",
+      "topics": [
+        {
+          "id": "c20-t028",
+          "title": "What is Data Vault?",
+          "slug": "what-is-data-vault"
+        },
+        {
+          "id": "c20-t029",
+          "title": "What are hubs, links and satellites?",
+          "slug": "what-are-hubs-links-and-satellites"
+        },
+        {
+          "id": "c20-t030",
+          "title": "What is One Big Table?",
+          "slug": "what-is-one-big-table"
+        },
+        {
+          "id": "c20-t031",
+          "title": "Modeling in a lakehouse",
+          "slug": "modeling-in-a-lakehouse"
+        }
+      ]
+    },
+    {
+      "id": "c20-m07",
+      "title": "Cloud Data Warehouses",
+      "topics": [
+        {
+          "id": "c20-t032",
+          "title": "What is Azure Synapse Analytics?",
+          "slug": "what-is-azure-synapse-analytics"
+        },
+        {
+          "id": "c20-t033",
+          "title": "What is Microsoft Fabric warehouse?",
+          "slug": "what-is-microsoft-fabric-warehouse"
+        },
+        {
+          "id": "c20-t034",
+          "title": "What is Snowflake?",
+          "slug": "what-is-snowflake"
+        },
+        {
+          "id": "c20-t035",
+          "title": "What is Databricks SQL warehouse?",
+          "slug": "what-is-databricks-sql-warehouse"
+        },
+        {
+          "id": "c20-t036",
+          "title": "MPP architecture",
+          "slug": "mpp-architecture"
+        }
+      ]
+    },
+    {
+      "id": "c20-m08",
+      "title": "Semantic Layer & BI",
+      "topics": [
+        {
+          "id": "c20-t037",
+          "title": "What is a semantic model?",
+          "slug": "what-is-a-semantic-model"
+        },
+        {
+          "id": "c20-t038",
+          "title": "What is Power BI data modeling?",
+          "slug": "what-is-power-bi-data-modeling"
+        },
+        {
+          "id": "c20-t039",
+          "title": "What are measures and KPIs?",
+          "slug": "what-are-measures-and-kpis"
+        },
+        {
+          "id": "c20-t040",
+          "title": "What is a metrics layer?",
+          "slug": "what-is-a-metrics-layer"
+        }
+      ]
+    },
+    {
+      "id": "c20-m09",
+      "title": "Modeling Projects",
+      "topics": [
+        {
+          "id": "c20-t041",
+          "title": "Design a retail sales star schema",
+          "slug": "design-a-retail-sales-star-schema"
+        },
+        {
+          "id": "c20-t042",
+          "title": "Design an SCD2 customer dimension",
+          "slug": "design-an-scd2-customer-dimension"
+        },
+        {
+          "id": "c20-t043",
+          "title": "Model IT ticket analytics",
+          "slug": "model-it-ticket-analytics"
+        }
+      ]
+    }
+  ]
+}

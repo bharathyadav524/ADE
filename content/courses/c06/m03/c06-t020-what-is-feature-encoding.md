@@ -1,0 +1,104 @@
+---
+id: c06-t020
+title: "What is feature encoding?"
+status: review
+sample: false
+difficulty: Beginner
+version: 0.9.0
+updated: 2026-12-09
+tags: [machine-learning, what-is-feature-encoding]
+objectives:
+  - Give an accurate short interview definition.
+  - Explain the main mechanism and relevant use case.
+prerequisites: [c06-t019]
+related: [c06-t021]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial topic-specific course draft pending detailed editorial review.
+---
+
+## Interview Question
+
+**What is feature encoding?**
+
+## Technical Definition
+
+Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+
+## Simple Explanation
+
+Consider this real engineering problem: Clean a customer dataset, fit preprocessing only on training rows, then transform unseen records. The concept in this lesson helps describe one specific part of that work. **Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.**
+
+## Why It Matters
+
+Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage. Choosing a suitable method matters because model quality depends on data, evaluation and whether the technique fits the problem.
+
+## How It Works Internally
+
+1. **Define the input and objective.** Identify what is known, what must be predicted or discovered, and how success is measured.
+2. **Apply the concept.** Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+3. **Evaluate the result.** Compare against a suitable baseline or independent evidence, and check failure cases.
+4. **Avoid leakage and misuse.** Keep training and evaluation data separated and check the assumptions of the chosen technique.
+
+## Visual Explanation
+
+This diagram shows how **What is feature encoding?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart LR
+  RAW["raw columns<br/>date, city, income"] --> FE["feature engineering"]
+  FE --> F1["day_of_week, month"]
+  FE --> F2["one-hot city<br/>city_Hyd, city_Pune"]
+  FE --> F3["scaled income<br/>(x - mean) / std"]
+  F1 & F2 & F3 --> M["model-ready matrix"]
+```
+
+## Real-World Example
+
+Clean a customer dataset, fit preprocessing only on training rows, then transform unseen records.
+
+The relevant concept is: Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+
+## Common Mistakes
+
+- Applying a technique without checking its assumptions or the problem type.
+- Using training data to estimate final real-world performance.
+- Treating one good demonstration as proof of generalization.
+
+## Troubleshooting
+
+If a model behaves unexpectedly, check the input schema, data distribution, labels or objective, preprocessing, split strategy and evaluation metric. Reproduce the failure on a small controlled dataset before changing parameters.
+
+## Interview Questions
+
+### Q: What is feature encoding?
+> level: Basic | type: Definition | exp: Fresher
+
+Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+
+### Q: When would this be useful?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
+
+Clean a customer dataset, fit preprocessing only on training rows, then transform unseen records. The choice must be validated against data and evaluation requirements.
+
+## Check Your Understanding
+
+<details>
+<summary>What is the main idea behind what is feature encoding?</summary>
+
+**Answer:** Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+
+</details>
+
+## Practice
+
+1. Explain the definition in two sentences.
+2. Identify how this concept applies to the real-world example.
+3. Describe a failure case and a metric or check that would detect it.
+
+## Summary
+
+- Feature encoding converts categorical or textual inputs into numerical representations suitable for a model, while avoiding artificial ordering and leakage.
+- Clean a customer dataset, fit preprocessing only on training rows, then transform unseen records.

@@ -1,0 +1,279 @@
+{
+  "id": "c05",
+  "number": 5,
+  "title": "Artificial Intelligence Fundamentals",
+  "track": "t2",
+  "level": "Beginner",
+  "syllabusStatus": "proposed",
+  "description": "Understand what AI is, its types, history, how AI systems are built and used responsibly.",
+  "technologies": [
+    "AI"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c05-m01",
+      "title": "Introduction to AI",
+      "topics": [
+        {
+          "id": "c05-t001",
+          "title": "What is Artificial Intelligence?",
+          "slug": "what-is-artificial-intelligence"
+        },
+        {
+          "id": "c05-t002",
+          "title": "Why do we need AI?",
+          "slug": "why-do-we-need-ai"
+        },
+        {
+          "id": "c05-t003",
+          "title": "History of AI",
+          "slug": "history-of-ai"
+        },
+        {
+          "id": "c05-t004",
+          "title": "What is intelligence in machines?",
+          "slug": "what-is-intelligence-in-machines"
+        },
+        {
+          "id": "c05-t005",
+          "title": "AI vs ML vs DL vs GenAI",
+          "slug": "ai-vs-ml-vs-dl-vs-genai"
+        },
+        {
+          "id": "c05-t006",
+          "title": "Where is AI used today?",
+          "slug": "where-is-ai-used-today"
+        }
+      ]
+    },
+    {
+      "id": "c05-m02",
+      "title": "Types of AI",
+      "topics": [
+        {
+          "id": "c05-t007",
+          "title": "What is Narrow AI?",
+          "slug": "what-is-narrow-ai"
+        },
+        {
+          "id": "c05-t008",
+          "title": "What is General AI?",
+          "slug": "what-is-general-ai"
+        },
+        {
+          "id": "c05-t009",
+          "title": "What is Super AI?",
+          "slug": "what-is-super-ai"
+        },
+        {
+          "id": "c05-t010",
+          "title": "What is rule-based AI?",
+          "slug": "what-is-rule-based-ai"
+        },
+        {
+          "id": "c05-t011",
+          "title": "What is learning-based AI?",
+          "slug": "what-is-learning-based-ai"
+        },
+        {
+          "id": "c05-t012",
+          "title": "What is symbolic vs statistical AI?",
+          "slug": "what-is-symbolic-vs-statistical-ai"
+        }
+      ]
+    },
+    {
+      "id": "c05-m03",
+      "title": "How AI Systems Work",
+      "topics": [
+        {
+          "id": "c05-t013",
+          "title": "What is data in AI?",
+          "slug": "what-is-data-in-ai"
+        },
+        {
+          "id": "c05-t014",
+          "title": "What is a model?",
+          "slug": "what-is-a-model"
+        },
+        {
+          "id": "c05-t015",
+          "title": "What is training?",
+          "slug": "what-is-training"
+        },
+        {
+          "id": "c05-t016",
+          "title": "What is inference?",
+          "slug": "what-is-inference"
+        },
+        {
+          "id": "c05-t017",
+          "title": "What are features and labels?",
+          "slug": "what-are-features-and-labels"
+        },
+        {
+          "id": "c05-t018",
+          "title": "What is an AI pipeline end to end?",
+          "slug": "what-is-an-ai-pipeline-end-to-end"
+        }
+      ]
+    },
+    {
+      "id": "c05-m04",
+      "title": "AI Problem Types",
+      "topics": [
+        {
+          "id": "c05-t019",
+          "title": "What is classification?",
+          "slug": "what-is-classification"
+        },
+        {
+          "id": "c05-t020",
+          "title": "What is regression?",
+          "slug": "what-is-regression"
+        },
+        {
+          "id": "c05-t021",
+          "title": "What is clustering?",
+          "slug": "what-is-clustering"
+        },
+        {
+          "id": "c05-t022",
+          "title": "What is recommendation?",
+          "slug": "what-is-recommendation"
+        },
+        {
+          "id": "c05-t023",
+          "title": "What is prediction vs generation?",
+          "slug": "what-is-prediction-vs-generation"
+        },
+        {
+          "id": "c05-t024",
+          "title": "What is computer vision?",
+          "slug": "what-is-computer-vision"
+        },
+        {
+          "id": "c05-t025",
+          "title": "What is NLP?",
+          "slug": "what-is-nlp"
+        },
+        {
+          "id": "c05-t026",
+          "title": "What is speech AI?",
+          "slug": "what-is-speech-ai"
+        }
+      ]
+    },
+    {
+      "id": "c05-m05",
+      "title": "AI Search & Reasoning",
+      "topics": [
+        {
+          "id": "c05-t027",
+          "title": "What is a search problem?",
+          "slug": "what-is-a-search-problem"
+        },
+        {
+          "id": "c05-t028",
+          "title": "What is BFS and DFS?",
+          "slug": "what-is-bfs-and-dfs"
+        },
+        {
+          "id": "c05-t029",
+          "title": "What is heuristic search?",
+          "slug": "what-is-heuristic-search"
+        },
+        {
+          "id": "c05-t030",
+          "title": "What is A* search?",
+          "slug": "what-is-a-search"
+        },
+        {
+          "id": "c05-t031",
+          "title": "What are expert systems?",
+          "slug": "what-are-expert-systems"
+        },
+        {
+          "id": "c05-t032",
+          "title": "What is knowledge representation?",
+          "slug": "what-is-knowledge-representation"
+        }
+      ]
+    },
+    {
+      "id": "c05-m06",
+      "title": "Responsible AI",
+      "topics": [
+        {
+          "id": "c05-t033",
+          "title": "What is Responsible AI?",
+          "slug": "what-is-responsible-ai"
+        },
+        {
+          "id": "c05-t034",
+          "title": "What is bias in AI?",
+          "slug": "what-is-bias-in-ai"
+        },
+        {
+          "id": "c05-t035",
+          "title": "What is fairness?",
+          "slug": "what-is-fairness"
+        },
+        {
+          "id": "c05-t036",
+          "title": "What is explainability?",
+          "slug": "what-is-explainability"
+        },
+        {
+          "id": "c05-t037",
+          "title": "What is AI privacy?",
+          "slug": "what-is-ai-privacy"
+        },
+        {
+          "id": "c05-t038",
+          "title": "What is AI safety?",
+          "slug": "what-is-ai-safety"
+        },
+        {
+          "id": "c05-t039",
+          "title": "What are AI regulations?",
+          "slug": "what-are-ai-regulations"
+        }
+      ]
+    },
+    {
+      "id": "c05-m07",
+      "title": "AI in Industry",
+      "topics": [
+        {
+          "id": "c05-t040",
+          "title": "AI in healthcare",
+          "slug": "ai-in-healthcare"
+        },
+        {
+          "id": "c05-t041",
+          "title": "AI in finance",
+          "slug": "ai-in-finance"
+        },
+        {
+          "id": "c05-t042",
+          "title": "AI in IT operations",
+          "slug": "ai-in-it-operations"
+        },
+        {
+          "id": "c05-t043",
+          "title": "AI in e-commerce",
+          "slug": "ai-in-e-commerce"
+        },
+        {
+          "id": "c05-t044",
+          "title": "AI roles and career paths",
+          "slug": "ai-roles-and-career-paths"
+        }
+      ]
+    }
+  ]
+}

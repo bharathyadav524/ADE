@@ -1,0 +1,323 @@
+{
+  "id": "c16",
+  "number": 16,
+  "title": "MLOps & LLMOps",
+  "track": "t2",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Deploy, monitor and manage ML and LLM systems in production.",
+  "technologies": [
+    "MLOps",
+    "LLMOps"
+  ],
+  "prerequisites": [
+    "c06",
+    "c09"
+  ],
+  "modules": [
+    {
+      "id": "c16-m01",
+      "title": "MLOps Fundamentals",
+      "topics": [
+        {
+          "id": "c16-t001",
+          "title": "What is MLOps?",
+          "slug": "what-is-mlops"
+        },
+        {
+          "id": "c16-t002",
+          "title": "Why is MLOps needed?",
+          "slug": "why-is-mlops-needed"
+        },
+        {
+          "id": "c16-t003",
+          "title": "ML lifecycle",
+          "slug": "ml-lifecycle"
+        },
+        {
+          "id": "c16-t004",
+          "title": "DevOps vs MLOps",
+          "slug": "devops-vs-mlops"
+        },
+        {
+          "id": "c16-t005",
+          "title": "MLOps maturity levels",
+          "slug": "mlops-maturity-levels"
+        }
+      ]
+    },
+    {
+      "id": "c16-m02",
+      "title": "Experiment Tracking",
+      "topics": [
+        {
+          "id": "c16-t006",
+          "title": "What is experiment tracking?",
+          "slug": "what-is-experiment-tracking"
+        },
+        {
+          "id": "c16-t007",
+          "title": "What is MLflow?",
+          "slug": "what-is-mlflow"
+        },
+        {
+          "id": "c16-t008",
+          "title": "What are runs, parameters and metrics?",
+          "slug": "what-are-runs-parameters-and-metrics"
+        },
+        {
+          "id": "c16-t009",
+          "title": "What is artifact storage?",
+          "slug": "what-is-artifact-storage"
+        }
+      ]
+    },
+    {
+      "id": "c16-m03",
+      "title": "Data & Model Versioning",
+      "topics": [
+        {
+          "id": "c16-t010",
+          "title": "What is data versioning?",
+          "slug": "what-is-data-versioning"
+        },
+        {
+          "id": "c16-t011",
+          "title": "What is DVC?",
+          "slug": "what-is-dvc"
+        },
+        {
+          "id": "c16-t012",
+          "title": "What is a model registry?",
+          "slug": "what-is-a-model-registry"
+        },
+        {
+          "id": "c16-t013",
+          "title": "What is model versioning?",
+          "slug": "what-is-model-versioning"
+        },
+        {
+          "id": "c16-t014",
+          "title": "What is model lineage?",
+          "slug": "what-is-model-lineage"
+        }
+      ]
+    },
+    {
+      "id": "c16-m04",
+      "title": "ML Pipelines",
+      "topics": [
+        {
+          "id": "c16-t015",
+          "title": "What is an ML pipeline?",
+          "slug": "what-is-an-ml-pipeline"
+        },
+        {
+          "id": "c16-t016",
+          "title": "What is a training pipeline?",
+          "slug": "what-is-a-training-pipeline"
+        },
+        {
+          "id": "c16-t017",
+          "title": "What is an inference pipeline?",
+          "slug": "what-is-an-inference-pipeline"
+        },
+        {
+          "id": "c16-t018",
+          "title": "What is a feature store?",
+          "slug": "what-is-a-feature-store"
+        },
+        {
+          "id": "c16-t019",
+          "title": "What is Azure ML pipelines?",
+          "slug": "what-is-azure-ml-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c16-m05",
+      "title": "Model Deployment",
+      "topics": [
+        {
+          "id": "c16-t020",
+          "title": "What is model serving?",
+          "slug": "what-is-model-serving"
+        },
+        {
+          "id": "c16-t021",
+          "title": "What is a REST endpoint for a model?",
+          "slug": "what-is-a-rest-endpoint-for-a-model"
+        },
+        {
+          "id": "c16-t022",
+          "title": "What is batch scoring?",
+          "slug": "what-is-batch-scoring"
+        },
+        {
+          "id": "c16-t023",
+          "title": "What is real-time scoring?",
+          "slug": "what-is-real-time-scoring"
+        },
+        {
+          "id": "c16-t024",
+          "title": "What is blue-green deployment?",
+          "slug": "what-is-blue-green-deployment"
+        },
+        {
+          "id": "c16-t025",
+          "title": "What is canary deployment?",
+          "slug": "what-is-canary-deployment"
+        },
+        {
+          "id": "c16-t026",
+          "title": "What is A/B testing of models?",
+          "slug": "what-is-a-b-testing-of-models"
+        },
+        {
+          "id": "c16-t027",
+          "title": "What is shadow deployment?",
+          "slug": "what-is-shadow-deployment"
+        }
+      ]
+    },
+    {
+      "id": "c16-m06",
+      "title": "Monitoring",
+      "topics": [
+        {
+          "id": "c16-t028",
+          "title": "What is model monitoring?",
+          "slug": "what-is-model-monitoring"
+        },
+        {
+          "id": "c16-t029",
+          "title": "What is data drift?",
+          "slug": "what-is-data-drift"
+        },
+        {
+          "id": "c16-t030",
+          "title": "What is concept drift?",
+          "slug": "what-is-concept-drift"
+        },
+        {
+          "id": "c16-t031",
+          "title": "What is performance degradation?",
+          "slug": "what-is-performance-degradation"
+        },
+        {
+          "id": "c16-t032",
+          "title": "What is alerting?",
+          "slug": "what-is-alerting"
+        },
+        {
+          "id": "c16-t033",
+          "title": "What is automated retraining?",
+          "slug": "what-is-automated-retraining"
+        }
+      ]
+    },
+    {
+      "id": "c16-m07",
+      "title": "LLMOps",
+      "topics": [
+        {
+          "id": "c16-t034",
+          "title": "What is LLMOps?",
+          "slug": "what-is-llmops"
+        },
+        {
+          "id": "c16-t035",
+          "title": "MLOps vs LLMOps",
+          "slug": "mlops-vs-llmops"
+        },
+        {
+          "id": "c16-t036",
+          "title": "What is prompt management?",
+          "slug": "what-is-prompt-management"
+        },
+        {
+          "id": "c16-t037",
+          "title": "What is prompt versioning?",
+          "slug": "what-is-prompt-versioning"
+        },
+        {
+          "id": "c16-t038",
+          "title": "What is LLM tracing?",
+          "slug": "what-is-llm-tracing"
+        },
+        {
+          "id": "c16-t039",
+          "title": "What is LLM observability?",
+          "slug": "what-is-llm-observability"
+        },
+        {
+          "id": "c16-t040",
+          "title": "What is guardrail monitoring?",
+          "slug": "what-is-guardrail-monitoring"
+        },
+        {
+          "id": "c16-t041",
+          "title": "What is cost tracking?",
+          "slug": "what-is-cost-tracking"
+        }
+      ]
+    },
+    {
+      "id": "c16-m08",
+      "title": "CI/CD for ML",
+      "topics": [
+        {
+          "id": "c16-t042",
+          "title": "What is CI for ML?",
+          "slug": "what-is-ci-for-ml"
+        },
+        {
+          "id": "c16-t043",
+          "title": "What is CD for ML?",
+          "slug": "what-is-cd-for-ml"
+        },
+        {
+          "id": "c16-t044",
+          "title": "What is model testing?",
+          "slug": "what-is-model-testing"
+        },
+        {
+          "id": "c16-t045",
+          "title": "What is GitHub Actions for ML?",
+          "slug": "what-is-github-actions-for-ml"
+        },
+        {
+          "id": "c16-t046",
+          "title": "What is Azure DevOps for ML?",
+          "slug": "what-is-azure-devops-for-ml"
+        }
+      ]
+    },
+    {
+      "id": "c16-m09",
+      "title": "Platforms",
+      "topics": [
+        {
+          "id": "c16-t047",
+          "title": "What is Azure Machine Learning?",
+          "slug": "what-is-azure-machine-learning"
+        },
+        {
+          "id": "c16-t048",
+          "title": "What is Azure AI Foundry?",
+          "slug": "what-is-azure-ai-foundry"
+        },
+        {
+          "id": "c16-t049",
+          "title": "What is Databricks MLflow?",
+          "slug": "what-is-databricks-mlflow"
+        },
+        {
+          "id": "c16-t050",
+          "title": "What is Kubeflow?",
+          "slug": "what-is-kubeflow"
+        }
+      ]
+    }
+  ]
+}

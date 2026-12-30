@@ -1,0 +1,580 @@
+{
+  "id": "c24",
+  "number": 24,
+  "title": "Azure Data Factory",
+  "track": "t3",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Build, parameterize, secure and monitor enterprise pipelines in ADF.",
+  "technologies": [
+    "Azure",
+    "ADF"
+  ],
+  "prerequisites": [
+    "c21",
+    "c28"
+  ],
+  "modules": [
+    {
+      "id": "c24-m01",
+      "title": "ADF Foundations",
+      "topics": [
+        {
+          "id": "c24-t001",
+          "title": "What is Azure Data Factory?",
+          "slug": "what-is-azure-data-factory"
+        },
+        {
+          "id": "c24-t002",
+          "title": "Why use ADF?",
+          "slug": "why-use-adf"
+        },
+        {
+          "id": "c24-t003",
+          "title": "ADF architecture",
+          "slug": "adf-architecture"
+        },
+        {
+          "id": "c24-t004",
+          "title": "ADF Studio tour",
+          "slug": "adf-studio-tour"
+        },
+        {
+          "id": "c24-t005",
+          "title": "ADF vs Synapse pipelines vs Fabric pipelines",
+          "slug": "adf-vs-synapse-pipelines-vs-fabric-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c24-m02",
+      "title": "Core Components",
+      "topics": [
+        {
+          "id": "c24-t006",
+          "title": "What is a pipeline?",
+          "slug": "what-is-a-pipeline"
+        },
+        {
+          "id": "c24-t007",
+          "title": "What is an activity?",
+          "slug": "what-is-an-activity"
+        },
+        {
+          "id": "c24-t008",
+          "title": "What is a dataset?",
+          "slug": "what-is-a-dataset"
+        },
+        {
+          "id": "c24-t009",
+          "title": "What is a linked service?",
+          "slug": "what-is-a-linked-service"
+        },
+        {
+          "id": "c24-t010",
+          "title": "What is an integration runtime?",
+          "slug": "what-is-an-integration-runtime"
+        },
+        {
+          "id": "c24-t011",
+          "title": "What is a trigger?",
+          "slug": "what-is-a-trigger"
+        },
+        {
+          "id": "c24-t012",
+          "title": "How components connect",
+          "slug": "how-components-connect"
+        }
+      ]
+    },
+    {
+      "id": "c24-m03",
+      "title": "Integration Runtime",
+      "topics": [
+        {
+          "id": "c24-t013",
+          "title": "What is Azure IR?",
+          "slug": "what-is-azure-ir"
+        },
+        {
+          "id": "c24-t014",
+          "title": "What is Self-hosted IR?",
+          "slug": "what-is-self-hosted-ir"
+        },
+        {
+          "id": "c24-t015",
+          "title": "What is Azure-SSIS IR?",
+          "slug": "what-is-azure-ssis-ir"
+        },
+        {
+          "id": "c24-t016",
+          "title": "When to use each IR",
+          "slug": "when-to-use-each-ir"
+        },
+        {
+          "id": "c24-t017",
+          "title": "Self-hosted IR installation and HA",
+          "slug": "self-hosted-ir-installation-and-ha"
+        }
+      ]
+    },
+    {
+      "id": "c24-m04",
+      "title": "Copy Activity",
+      "topics": [
+        {
+          "id": "c24-t018",
+          "title": "What is Copy activity?",
+          "slug": "what-is-copy-activity"
+        },
+        {
+          "id": "c24-t019",
+          "title": "Source and sink configuration",
+          "slug": "source-and-sink-configuration"
+        },
+        {
+          "id": "c24-t020",
+          "title": "Copy from Blob to ADLS",
+          "slug": "copy-from-blob-to-adls"
+        },
+        {
+          "id": "c24-t021",
+          "title": "Copy from SQL to data lake",
+          "slug": "copy-from-sql-to-data-lake"
+        },
+        {
+          "id": "c24-t022",
+          "title": "File format settings",
+          "slug": "file-format-settings"
+        },
+        {
+          "id": "c24-t023",
+          "title": "Mapping and schema",
+          "slug": "mapping-and-schema"
+        },
+        {
+          "id": "c24-t024",
+          "title": "Fault tolerance",
+          "slug": "fault-tolerance"
+        },
+        {
+          "id": "c24-t025",
+          "title": "Copy performance (DIUs, parallel copy)",
+          "slug": "copy-performance-dius-parallel-copy"
+        }
+      ]
+    },
+    {
+      "id": "c24-m05",
+      "title": "Parameters & Variables",
+      "topics": [
+        {
+          "id": "c24-t026",
+          "title": "What are pipeline parameters?",
+          "slug": "what-are-pipeline-parameters"
+        },
+        {
+          "id": "c24-t027",
+          "title": "What are dataset parameters?",
+          "slug": "what-are-dataset-parameters"
+        },
+        {
+          "id": "c24-t028",
+          "title": "What are linked service parameters?",
+          "slug": "what-are-linked-service-parameters"
+        },
+        {
+          "id": "c24-t029",
+          "title": "What are global parameters?",
+          "slug": "what-are-global-parameters"
+        },
+        {
+          "id": "c24-t030",
+          "title": "What are variables?",
+          "slug": "what-are-variables"
+        },
+        {
+          "id": "c24-t031",
+          "title": "Set Variable and Append Variable",
+          "slug": "set-variable-and-append-variable"
+        }
+      ]
+    },
+    {
+      "id": "c24-m06",
+      "title": "Dynamic Content & Expressions",
+      "topics": [
+        {
+          "id": "c24-t032",
+          "title": "What is dynamic content?",
+          "slug": "what-is-dynamic-content"
+        },
+        {
+          "id": "c24-t033",
+          "title": "Expression language basics",
+          "slug": "expression-language-basics"
+        },
+        {
+          "id": "c24-t034",
+          "title": "String functions",
+          "slug": "string-functions"
+        },
+        {
+          "id": "c24-t035",
+          "title": "Date functions",
+          "slug": "date-functions"
+        },
+        {
+          "id": "c24-t036",
+          "title": "System variables",
+          "slug": "system-variables"
+        },
+        {
+          "id": "c24-t037",
+          "title": "Activity outputs",
+          "slug": "activity-outputs"
+        }
+      ]
+    },
+    {
+      "id": "c24-m07",
+      "title": "Control Flow",
+      "topics": [
+        {
+          "id": "c24-t038",
+          "title": "What is Lookup activity?",
+          "slug": "what-is-lookup-activity"
+        },
+        {
+          "id": "c24-t039",
+          "title": "What is Get Metadata?",
+          "slug": "what-is-get-metadata"
+        },
+        {
+          "id": "c24-t040",
+          "title": "What is ForEach?",
+          "slug": "what-is-foreach"
+        },
+        {
+          "id": "c24-t041",
+          "title": "What is If Condition?",
+          "slug": "what-is-if-condition"
+        },
+        {
+          "id": "c24-t042",
+          "title": "What is Switch?",
+          "slug": "what-is-switch"
+        },
+        {
+          "id": "c24-t043",
+          "title": "What is Until?",
+          "slug": "what-is-until"
+        },
+        {
+          "id": "c24-t044",
+          "title": "What is Wait?",
+          "slug": "what-is-wait"
+        },
+        {
+          "id": "c24-t045",
+          "title": "What is Execute Pipeline?",
+          "slug": "what-is-execute-pipeline"
+        },
+        {
+          "id": "c24-t046",
+          "title": "What is Filter?",
+          "slug": "what-is-filter"
+        },
+        {
+          "id": "c24-t047",
+          "title": "Activity dependencies (success, failure, completion, skipped)",
+          "slug": "activity-dependencies-success-failure-completion-skipped"
+        }
+      ]
+    },
+    {
+      "id": "c24-m08",
+      "title": "Metadata-Driven Pipelines",
+      "topics": [
+        {
+          "id": "c24-t048",
+          "title": "What is a metadata-driven pipeline?",
+          "slug": "what-is-a-metadata-driven-pipeline"
+        },
+        {
+          "id": "c24-t049",
+          "title": "Control tables",
+          "slug": "control-tables"
+        },
+        {
+          "id": "c24-t050",
+          "title": "Looping over tables dynamically",
+          "slug": "looping-over-tables-dynamically"
+        },
+        {
+          "id": "c24-t051",
+          "title": "Building a reusable ingestion framework",
+          "slug": "building-a-reusable-ingestion-framework"
+        }
+      ]
+    },
+    {
+      "id": "c24-m09",
+      "title": "Triggers",
+      "topics": [
+        {
+          "id": "c24-t052",
+          "title": "Schedule trigger",
+          "slug": "schedule-trigger"
+        },
+        {
+          "id": "c24-t053",
+          "title": "Tumbling window trigger",
+          "slug": "tumbling-window-trigger"
+        },
+        {
+          "id": "c24-t054",
+          "title": "Storage event trigger",
+          "slug": "storage-event-trigger"
+        },
+        {
+          "id": "c24-t055",
+          "title": "Custom event trigger",
+          "slug": "custom-event-trigger"
+        },
+        {
+          "id": "c24-t056",
+          "title": "Trigger parameters",
+          "slug": "trigger-parameters"
+        }
+      ]
+    },
+    {
+      "id": "c24-m10",
+      "title": "Incremental Load",
+      "topics": [
+        {
+          "id": "c24-t057",
+          "title": "Watermark pattern",
+          "slug": "watermark-pattern"
+        },
+        {
+          "id": "c24-t058",
+          "title": "Last modified date pattern",
+          "slug": "last-modified-date-pattern"
+        },
+        {
+          "id": "c24-t059",
+          "title": "CDC in ADF",
+          "slug": "cdc-in-adf"
+        },
+        {
+          "id": "c24-t060",
+          "title": "Upsert into SQL",
+          "slug": "upsert-into-sql"
+        }
+      ]
+    },
+    {
+      "id": "c24-m11",
+      "title": "Mapping Data Flows",
+      "topics": [
+        {
+          "id": "c24-t061",
+          "title": "What is a Data Flow?",
+          "slug": "what-is-a-data-flow"
+        },
+        {
+          "id": "c24-t062",
+          "title": "Data Flow debug",
+          "slug": "data-flow-debug"
+        },
+        {
+          "id": "c24-t063",
+          "title": "Source and sink transformations",
+          "slug": "source-and-sink-transformations"
+        },
+        {
+          "id": "c24-t064",
+          "title": "Derived column",
+          "slug": "derived-column"
+        },
+        {
+          "id": "c24-t065",
+          "title": "Filter, Join, Lookup",
+          "slug": "filter-join-lookup"
+        },
+        {
+          "id": "c24-t066",
+          "title": "Aggregate",
+          "slug": "aggregate"
+        },
+        {
+          "id": "c24-t067",
+          "title": "Conditional split",
+          "slug": "conditional-split"
+        },
+        {
+          "id": "c24-t068",
+          "title": "Surrogate key",
+          "slug": "surrogate-key"
+        },
+        {
+          "id": "c24-t069",
+          "title": "Alter row",
+          "slug": "alter-row"
+        },
+        {
+          "id": "c24-t070",
+          "title": "Data Flow performance",
+          "slug": "data-flow-performance"
+        }
+      ]
+    },
+    {
+      "id": "c24-m12",
+      "title": "REST API Integration",
+      "topics": [
+        {
+          "id": "c24-t071",
+          "title": "Ingest from REST API",
+          "slug": "ingest-from-rest-api"
+        },
+        {
+          "id": "c24-t072",
+          "title": "Pagination rules",
+          "slug": "pagination-rules"
+        },
+        {
+          "id": "c24-t073",
+          "title": "Authentication for APIs",
+          "slug": "authentication-for-apis"
+        },
+        {
+          "id": "c24-t074",
+          "title": "Web activity",
+          "slug": "web-activity"
+        }
+      ]
+    },
+    {
+      "id": "c24-m13",
+      "title": "Error Handling & Monitoring",
+      "topics": [
+        {
+          "id": "c24-t075",
+          "title": "Try-catch pattern",
+          "slug": "try-catch-pattern"
+        },
+        {
+          "id": "c24-t076",
+          "title": "Retry policies",
+          "slug": "retry-policies"
+        },
+        {
+          "id": "c24-t077",
+          "title": "Logging pipeline runs",
+          "slug": "logging-pipeline-runs"
+        },
+        {
+          "id": "c24-t078",
+          "title": "Alerts with Azure Monitor",
+          "slug": "alerts-with-azure-monitor"
+        },
+        {
+          "id": "c24-t079",
+          "title": "Monitoring pipeline runs",
+          "slug": "monitoring-pipeline-runs"
+        },
+        {
+          "id": "c24-t080",
+          "title": "Debugging failures",
+          "slug": "debugging-failures"
+        }
+      ]
+    },
+    {
+      "id": "c24-m14",
+      "title": "Security",
+      "topics": [
+        {
+          "id": "c24-t081",
+          "title": "Managed identity",
+          "slug": "managed-identity"
+        },
+        {
+          "id": "c24-t082",
+          "title": "Azure Key Vault integration",
+          "slug": "azure-key-vault-integration"
+        },
+        {
+          "id": "c24-t083",
+          "title": "Private endpoints",
+          "slug": "private-endpoints"
+        },
+        {
+          "id": "c24-t084",
+          "title": "Managed VNet",
+          "slug": "managed-vnet"
+        }
+      ]
+    },
+    {
+      "id": "c24-m15",
+      "title": "Git & CI/CD",
+      "topics": [
+        {
+          "id": "c24-t085",
+          "title": "Git integration",
+          "slug": "git-integration"
+        },
+        {
+          "id": "c24-t086",
+          "title": "Branching in ADF",
+          "slug": "branching-in-adf"
+        },
+        {
+          "id": "c24-t087",
+          "title": "ARM template deployment",
+          "slug": "arm-template-deployment"
+        },
+        {
+          "id": "c24-t088",
+          "title": "Azure DevOps pipelines for ADF",
+          "slug": "azure-devops-pipelines-for-adf"
+        },
+        {
+          "id": "c24-t089",
+          "title": "Environment parameters",
+          "slug": "environment-parameters"
+        }
+      ]
+    },
+    {
+      "id": "c24-m16",
+      "title": "ADF Projects",
+      "topics": [
+        {
+          "id": "c24-t090",
+          "title": "Multi-table SQL to ADLS ingestion",
+          "slug": "multi-table-sql-to-adls-ingestion"
+        },
+        {
+          "id": "c24-t091",
+          "title": "Incremental load with watermark",
+          "slug": "incremental-load-with-watermark"
+        },
+        {
+          "id": "c24-t092",
+          "title": "Metadata-driven framework",
+          "slug": "metadata-driven-framework"
+        },
+        {
+          "id": "c24-t093",
+          "title": "ADF + Databricks Medallion pipeline",
+          "slug": "adf-databricks-medallion-pipeline"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "c27",
+  "number": 27,
+  "title": "Data Quality, Governance & Security",
+  "track": "t3",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Keep data accurate, trusted, discoverable and protected.",
+  "technologies": [
+    "Data Governance",
+    "Security"
+  ],
+  "prerequisites": [
+    "c21"
+  ],
+  "modules": [
+    {
+      "id": "c27-m01",
+      "title": "Data Quality",
+      "topics": [
+        {
+          "id": "c27-t001",
+          "title": "What is data quality?",
+          "slug": "what-is-data-quality"
+        },
+        {
+          "id": "c27-t002",
+          "title": "Dimensions of data quality (accuracy, completeness, consistency, timeliness, validity, uniqueness)",
+          "slug": "dimensions-of-data-quality-accuracy-completeness-consistency-timelines"
+        },
+        {
+          "id": "c27-t003",
+          "title": "Data profiling",
+          "slug": "data-profiling"
+        },
+        {
+          "id": "c27-t004",
+          "title": "Data quality rules",
+          "slug": "data-quality-rules"
+        },
+        {
+          "id": "c27-t005",
+          "title": "Data quality frameworks",
+          "slug": "data-quality-frameworks"
+        },
+        {
+          "id": "c27-t006",
+          "title": "Great Expectations",
+          "slug": "great-expectations"
+        },
+        {
+          "id": "c27-t007",
+          "title": "DLT expectations",
+          "slug": "dlt-expectations"
+        },
+        {
+          "id": "c27-t008",
+          "title": "Quarantining bad data",
+          "slug": "quarantining-bad-data"
+        }
+      ]
+    },
+    {
+      "id": "c27-m02",
+      "title": "Data Observability",
+      "topics": [
+        {
+          "id": "c27-t009",
+          "title": "What is data observability?",
+          "slug": "what-is-data-observability"
+        },
+        {
+          "id": "c27-t010",
+          "title": "Freshness monitoring",
+          "slug": "freshness-monitoring"
+        },
+        {
+          "id": "c27-t011",
+          "title": "Volume monitoring",
+          "slug": "volume-monitoring"
+        },
+        {
+          "id": "c27-t012",
+          "title": "Schema change detection",
+          "slug": "schema-change-detection"
+        },
+        {
+          "id": "c27-t013",
+          "title": "Anomaly detection on data",
+          "slug": "anomaly-detection-on-data"
+        }
+      ]
+    },
+    {
+      "id": "c27-m03",
+      "title": "Data Governance",
+      "topics": [
+        {
+          "id": "c27-t014",
+          "title": "What is data governance?",
+          "slug": "what-is-data-governance"
+        },
+        {
+          "id": "c27-t015",
+          "title": "Data ownership and stewardship",
+          "slug": "data-ownership-and-stewardship"
+        },
+        {
+          "id": "c27-t016",
+          "title": "Data catalog",
+          "slug": "data-catalog"
+        },
+        {
+          "id": "c27-t017",
+          "title": "Metadata management",
+          "slug": "metadata-management"
+        },
+        {
+          "id": "c27-t018",
+          "title": "Data lineage",
+          "slug": "data-lineage"
+        },
+        {
+          "id": "c27-t019",
+          "title": "Microsoft Purview",
+          "slug": "microsoft-purview"
+        },
+        {
+          "id": "c27-t020",
+          "title": "Unity Catalog governance",
+          "slug": "unity-catalog-governance"
+        }
+      ]
+    },
+    {
+      "id": "c27-m04",
+      "title": "Data Security",
+      "topics": [
+        {
+          "id": "c27-t021",
+          "title": "Authentication vs authorization for data",
+          "slug": "authentication-vs-authorization-for-data"
+        },
+        {
+          "id": "c27-t022",
+          "title": "RBAC",
+          "slug": "rbac"
+        },
+        {
+          "id": "c27-t023",
+          "title": "ACLs on ADLS",
+          "slug": "acls-on-adls"
+        },
+        {
+          "id": "c27-t024",
+          "title": "Row-level security",
+          "slug": "row-level-security"
+        },
+        {
+          "id": "c27-t025",
+          "title": "Column-level security",
+          "slug": "column-level-security"
+        },
+        {
+          "id": "c27-t026",
+          "title": "Dynamic data masking",
+          "slug": "dynamic-data-masking"
+        },
+        {
+          "id": "c27-t027",
+          "title": "Encryption at rest and in transit",
+          "slug": "encryption-at-rest-and-in-transit"
+        },
+        {
+          "id": "c27-t028",
+          "title": "Key management",
+          "slug": "key-management"
+        }
+      ]
+    },
+    {
+      "id": "c27-m05",
+      "title": "Privacy & Compliance",
+      "topics": [
+        {
+          "id": "c27-t029",
+          "title": "What is PII?",
+          "slug": "what-is-pii"
+        },
+        {
+          "id": "c27-t030",
+          "title": "GDPR basics",
+          "slug": "gdpr-basics"
+        },
+        {
+          "id": "c27-t031",
+          "title": "Data retention policies",
+          "slug": "data-retention-policies"
+        },
+        {
+          "id": "c27-t032",
+          "title": "Data anonymization and pseudonymization",
+          "slug": "data-anonymization-and-pseudonymization"
+        },
+        {
+          "id": "c27-t033",
+          "title": "Audit logging",
+          "slug": "audit-logging"
+        }
+      ]
+    },
+    {
+      "id": "c27-m06",
+      "title": "Governance Projects",
+      "topics": [
+        {
+          "id": "c27-t034",
+          "title": "Build a data quality framework",
+          "slug": "build-a-data-quality-framework"
+        },
+        {
+          "id": "c27-t035",
+          "title": "Implement row-level security",
+          "slug": "implement-row-level-security"
+        },
+        {
+          "id": "c27-t036",
+          "title": "Set up lineage and cataloging",
+          "slug": "set-up-lineage-and-cataloging"
+        }
+      ]
+    }
+  ]
+}

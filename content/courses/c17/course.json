@@ -1,0 +1,310 @@
+{
+  "id": "c17",
+  "number": 17,
+  "title": "Data Engineering Fundamentals",
+  "track": "t3",
+  "level": "Beginner",
+  "syllabusStatus": "proposed",
+  "description": "Understand what Data Engineers do and how data moves from source to business value.",
+  "technologies": [
+    "Data Engineering"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c17-m01",
+      "title": "Introduction",
+      "topics": [
+        {
+          "id": "c17-t001",
+          "title": "What is Data Engineering?",
+          "slug": "what-is-data-engineering"
+        },
+        {
+          "id": "c17-t002",
+          "title": "What does a Data Engineer do?",
+          "slug": "what-does-a-data-engineer-do"
+        },
+        {
+          "id": "c17-t003",
+          "title": "Data Engineer vs Data Analyst vs Data Scientist",
+          "slug": "data-engineer-vs-data-analyst-vs-data-scientist"
+        },
+        {
+          "id": "c17-t004",
+          "title": "The data lifecycle",
+          "slug": "the-data-lifecycle"
+        },
+        {
+          "id": "c17-t005",
+          "title": "Modern data stack overview",
+          "slug": "modern-data-stack-overview"
+        }
+      ]
+    },
+    {
+      "id": "c17-m02",
+      "title": "Data Sources & Types",
+      "topics": [
+        {
+          "id": "c17-t006",
+          "title": "What are data sources?",
+          "slug": "what-are-data-sources"
+        },
+        {
+          "id": "c17-t007",
+          "title": "What is OLTP data?",
+          "slug": "what-is-oltp-data"
+        },
+        {
+          "id": "c17-t008",
+          "title": "What is log data?",
+          "slug": "what-is-log-data"
+        },
+        {
+          "id": "c17-t009",
+          "title": "What is API data?",
+          "slug": "what-is-api-data"
+        },
+        {
+          "id": "c17-t010",
+          "title": "What is file-based data?",
+          "slug": "what-is-file-based-data"
+        },
+        {
+          "id": "c17-t011",
+          "title": "What is streaming data?",
+          "slug": "what-is-streaming-data"
+        },
+        {
+          "id": "c17-t012",
+          "title": "Structured vs semi-structured vs unstructured",
+          "slug": "structured-vs-semi-structured-vs-unstructured"
+        }
+      ]
+    },
+    {
+      "id": "c17-m03",
+      "title": "Data Storage Concepts",
+      "topics": [
+        {
+          "id": "c17-t013",
+          "title": "What is a database vs data warehouse vs data lake?",
+          "slug": "what-is-a-database-vs-data-warehouse-vs-data-lake"
+        },
+        {
+          "id": "c17-t014",
+          "title": "What is a lakehouse?",
+          "slug": "what-is-a-lakehouse"
+        },
+        {
+          "id": "c17-t015",
+          "title": "What is row vs columnar storage?",
+          "slug": "what-is-row-vs-columnar-storage"
+        },
+        {
+          "id": "c17-t016",
+          "title": "What is object storage?",
+          "slug": "what-is-object-storage"
+        },
+        {
+          "id": "c17-t017",
+          "title": "What is partitioning?",
+          "slug": "what-is-partitioning"
+        },
+        {
+          "id": "c17-t018",
+          "title": "What is compression?",
+          "slug": "what-is-compression"
+        }
+      ]
+    },
+    {
+      "id": "c17-m04",
+      "title": "File Formats",
+      "topics": [
+        {
+          "id": "c17-t019",
+          "title": "What is CSV?",
+          "slug": "what-is-csv"
+        },
+        {
+          "id": "c17-t020",
+          "title": "What is JSON?",
+          "slug": "what-is-json"
+        },
+        {
+          "id": "c17-t021",
+          "title": "What is Parquet?",
+          "slug": "what-is-parquet"
+        },
+        {
+          "id": "c17-t022",
+          "title": "What is Avro?",
+          "slug": "what-is-avro"
+        },
+        {
+          "id": "c17-t023",
+          "title": "What is ORC?",
+          "slug": "what-is-orc"
+        },
+        {
+          "id": "c17-t024",
+          "title": "What is Delta format?",
+          "slug": "what-is-delta-format"
+        },
+        {
+          "id": "c17-t025",
+          "title": "How to choose a file format?",
+          "slug": "how-to-choose-a-file-format"
+        }
+      ]
+    },
+    {
+      "id": "c17-m05",
+      "title": "Data Processing Concepts",
+      "topics": [
+        {
+          "id": "c17-t026",
+          "title": "What is batch processing?",
+          "slug": "what-is-batch-processing"
+        },
+        {
+          "id": "c17-t027",
+          "title": "What is stream processing?",
+          "slug": "what-is-stream-processing"
+        },
+        {
+          "id": "c17-t028",
+          "title": "What is ETL?",
+          "slug": "what-is-etl"
+        },
+        {
+          "id": "c17-t029",
+          "title": "What is ELT?",
+          "slug": "what-is-elt"
+        },
+        {
+          "id": "c17-t030",
+          "title": "What is data transformation?",
+          "slug": "what-is-data-transformation"
+        },
+        {
+          "id": "c17-t031",
+          "title": "What is idempotency?",
+          "slug": "what-is-idempotency"
+        },
+        {
+          "id": "c17-t032",
+          "title": "What is data lineage?",
+          "slug": "what-is-data-lineage"
+        }
+      ]
+    },
+    {
+      "id": "c17-m06",
+      "title": "Data Architecture",
+      "topics": [
+        {
+          "id": "c17-t033",
+          "title": "What is the Medallion architecture?",
+          "slug": "what-is-the-medallion-architecture"
+        },
+        {
+          "id": "c17-t034",
+          "title": "What are Bronze, Silver and Gold layers?",
+          "slug": "what-are-bronze-silver-and-gold-layers"
+        },
+        {
+          "id": "c17-t035",
+          "title": "What is Lambda architecture?",
+          "slug": "what-is-lambda-architecture"
+        },
+        {
+          "id": "c17-t036",
+          "title": "What is Kappa architecture?",
+          "slug": "what-is-kappa-architecture"
+        },
+        {
+          "id": "c17-t037",
+          "title": "What is Data Mesh?",
+          "slug": "what-is-data-mesh"
+        },
+        {
+          "id": "c17-t038",
+          "title": "What is Data Fabric?",
+          "slug": "what-is-data-fabric"
+        }
+      ]
+    },
+    {
+      "id": "c17-m07",
+      "title": "Orchestration & Scheduling",
+      "topics": [
+        {
+          "id": "c17-t039",
+          "title": "What is orchestration?",
+          "slug": "what-is-orchestration"
+        },
+        {
+          "id": "c17-t040",
+          "title": "What is a DAG?",
+          "slug": "what-is-a-dag"
+        },
+        {
+          "id": "c17-t041",
+          "title": "What is Apache Airflow?",
+          "slug": "what-is-apache-airflow"
+        },
+        {
+          "id": "c17-t042",
+          "title": "What is a scheduler?",
+          "slug": "what-is-a-scheduler"
+        },
+        {
+          "id": "c17-t043",
+          "title": "What are dependencies and retries?",
+          "slug": "what-are-dependencies-and-retries"
+        }
+      ]
+    },
+    {
+      "id": "c17-m08",
+      "title": "Data Engineering Tools Landscape",
+      "topics": [
+        {
+          "id": "c17-t044",
+          "title": "Cloud data platforms (Azure, AWS, GCP)",
+          "slug": "cloud-data-platforms-azure-aws-gcp"
+        },
+        {
+          "id": "c17-t045",
+          "title": "Spark",
+          "slug": "spark"
+        },
+        {
+          "id": "c17-t046",
+          "title": "Databricks",
+          "slug": "databricks"
+        },
+        {
+          "id": "c17-t047",
+          "title": "Snowflake",
+          "slug": "snowflake"
+        },
+        {
+          "id": "c17-t048",
+          "title": "dbt",
+          "slug": "dbt"
+        },
+        {
+          "id": "c17-t049",
+          "title": "Kafka",
+          "slug": "kafka"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "c17-t012",
+  "title": "Structured vs semi-structured vs unstructured",
+  "slug": "structured-vs-semi-structured-vs-unstructured",
+  "definition": "Structured data has a predefined tabular schema; semi-structured data has flexible labeled structure; unstructured data lacks a consistent field schema.",
+  "explanation": "Structured data has a predefined tabular schema; semi-structured data has flexible labeled structure; unstructured data lacks a consistent field schema. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Rows / JSON / Images.",
+    "Step 2: Suitable processing."
+  ],
+  "realWorldExample": "Order rows are structured, JSON events semi-structured, and images unstructured.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Rows / JSON / Images > Suitable processing",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Rows / JSON / Images &gt; Suitable processing\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Rows / JSON / Images</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Suitable processing</text></svg>"
+  },
+  "commonMistakes": [
+    "Assuming JSON is always schema-free."
+  ],
+  "troubleshooting": [
+    "Validate nested fields and schema evolution."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain Structured vs semi-structured vs unstructured in a data engineering interview.",
+      "answer": "Structured data has a predefined tabular schema; semi-structured data has flexible labeled structure; unstructured data lacks a consistent field schema."
+    },
+    {
+      "question": "Give a practical example of Structured vs semi-structured vs unstructured.",
+      "answer": "Order rows are structured, JSON events semi-structured, and images unstructured."
+    },
+    {
+      "question": "What is one common mistake related to Structured vs semi-structured vs unstructured?",
+      "answer": "Assuming JSON is always schema-free. Validate nested fields and schema evolution."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

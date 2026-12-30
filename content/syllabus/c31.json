@@ -1,0 +1,227 @@
+{
+  "id": "c31",
+  "number": 31,
+  "title": "Azure AI Search",
+  "track": "t4",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Build keyword, vector and hybrid search for enterprise RAG.",
+  "technologies": [
+    "Azure",
+    "Search",
+    "RAG"
+  ],
+  "prerequisites": [
+    "c29",
+    "c12"
+  ],
+  "modules": [
+    {
+      "id": "c31-m01",
+      "title": "Search Fundamentals",
+      "topics": [
+        {
+          "id": "c31-t001",
+          "title": "What is Azure AI Search?",
+          "slug": "what-is-azure-ai-search"
+        },
+        {
+          "id": "c31-t002",
+          "title": "Search concepts",
+          "slug": "search-concepts"
+        },
+        {
+          "id": "c31-t003",
+          "title": "Tiers and capacity",
+          "slug": "tiers-and-capacity"
+        },
+        {
+          "id": "c31-t004",
+          "title": "Replicas and partitions",
+          "slug": "replicas-and-partitions"
+        }
+      ]
+    },
+    {
+      "id": "c31-m02",
+      "title": "Indexes",
+      "topics": [
+        {
+          "id": "c31-t005",
+          "title": "What is an index?",
+          "slug": "what-is-an-index"
+        },
+        {
+          "id": "c31-t006",
+          "title": "Fields and attributes",
+          "slug": "fields-and-attributes"
+        },
+        {
+          "id": "c31-t007",
+          "title": "Analyzers",
+          "slug": "analyzers"
+        },
+        {
+          "id": "c31-t008",
+          "title": "Index schema design",
+          "slug": "index-schema-design"
+        },
+        {
+          "id": "c31-t009",
+          "title": "Vector fields",
+          "slug": "vector-fields"
+        }
+      ]
+    },
+    {
+      "id": "c31-m03",
+      "title": "Data Ingestion",
+      "topics": [
+        {
+          "id": "c31-t010",
+          "title": "What is an indexer?",
+          "slug": "what-is-an-indexer"
+        },
+        {
+          "id": "c31-t011",
+          "title": "Data sources",
+          "slug": "data-sources"
+        },
+        {
+          "id": "c31-t012",
+          "title": "Skillsets",
+          "slug": "skillsets"
+        },
+        {
+          "id": "c31-t013",
+          "title": "AI enrichment",
+          "slug": "ai-enrichment"
+        },
+        {
+          "id": "c31-t014",
+          "title": "Integrated vectorization",
+          "slug": "integrated-vectorization"
+        },
+        {
+          "id": "c31-t015",
+          "title": "Push vs pull model",
+          "slug": "push-vs-pull-model"
+        }
+      ]
+    },
+    {
+      "id": "c31-m04",
+      "title": "Querying",
+      "topics": [
+        {
+          "id": "c31-t016",
+          "title": "Full-text search",
+          "slug": "full-text-search"
+        },
+        {
+          "id": "c31-t017",
+          "title": "Lucene query syntax",
+          "slug": "lucene-query-syntax"
+        },
+        {
+          "id": "c31-t018",
+          "title": "Filters and facets",
+          "slug": "filters-and-facets"
+        },
+        {
+          "id": "c31-t019",
+          "title": "Scoring profiles",
+          "slug": "scoring-profiles"
+        },
+        {
+          "id": "c31-t020",
+          "title": "Semantic ranker",
+          "slug": "semantic-ranker"
+        },
+        {
+          "id": "c31-t021",
+          "title": "Vector search",
+          "slug": "vector-search"
+        },
+        {
+          "id": "c31-t022",
+          "title": "Hybrid search",
+          "slug": "hybrid-search"
+        },
+        {
+          "id": "c31-t023",
+          "title": "RRF in Azure AI Search",
+          "slug": "rrf-in-azure-ai-search"
+        }
+      ]
+    },
+    {
+      "id": "c31-m05",
+      "title": "Security",
+      "topics": [
+        {
+          "id": "c31-t024",
+          "title": "Keys vs Entra ID",
+          "slug": "keys-vs-entra-id"
+        },
+        {
+          "id": "c31-t025",
+          "title": "Security trimming with filters",
+          "slug": "security-trimming-with-filters"
+        },
+        {
+          "id": "c31-t026",
+          "title": "Private endpoints",
+          "slug": "private-endpoints"
+        },
+        {
+          "id": "c31-t027",
+          "title": "Document-level permissions",
+          "slug": "document-level-permissions"
+        }
+      ]
+    },
+    {
+      "id": "c31-m06",
+      "title": "RAG with Azure AI Search",
+      "topics": [
+        {
+          "id": "c31-t028",
+          "title": "Azure AI Search + Azure OpenAI",
+          "slug": "azure-ai-search-azure-openai"
+        },
+        {
+          "id": "c31-t029",
+          "title": "Chunking strategies",
+          "slug": "chunking-strategies"
+        },
+        {
+          "id": "c31-t030",
+          "title": "Agentic retrieval",
+          "slug": "agentic-retrieval"
+        },
+        {
+          "id": "c31-t031",
+          "title": "Evaluation and tuning",
+          "slug": "evaluation-and-tuning"
+        }
+      ]
+    },
+    {
+      "id": "c31-m07",
+      "title": "Projects",
+      "topics": [
+        {
+          "id": "c31-t032",
+          "title": "Enterprise document search",
+          "slug": "enterprise-document-search"
+        },
+        {
+          "id": "c31-t033",
+          "title": "Secure RAG on SharePoint data",
+          "slug": "secure-rag-on-sharepoint-data"
+        }
+      ]
+    }
+  ]
+}

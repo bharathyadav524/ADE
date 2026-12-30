@@ -1,0 +1,304 @@
+{
+  "id": "c08",
+  "number": 8,
+  "title": "Natural Language Processing",
+  "track": "t2",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Understand how machines process, represent and understand human language.",
+  "technologies": [
+    "NLP"
+  ],
+  "prerequisites": [
+    "c07"
+  ],
+  "modules": [
+    {
+      "id": "c08-m01",
+      "title": "NLP Fundamentals",
+      "topics": [
+        {
+          "id": "c08-t001",
+          "title": "What is NLP?",
+          "slug": "what-is-nlp"
+        },
+        {
+          "id": "c08-t002",
+          "title": "Why is language hard for machines?",
+          "slug": "why-is-language-hard-for-machines"
+        },
+        {
+          "id": "c08-t003",
+          "title": "What are NLP tasks?",
+          "slug": "what-are-nlp-tasks"
+        },
+        {
+          "id": "c08-t004",
+          "title": "What is a corpus?",
+          "slug": "what-is-a-corpus"
+        },
+        {
+          "id": "c08-t005",
+          "title": "What is the NLP pipeline?",
+          "slug": "what-is-the-nlp-pipeline"
+        }
+      ]
+    },
+    {
+      "id": "c08-m02",
+      "title": "Text Preprocessing",
+      "topics": [
+        {
+          "id": "c08-t006",
+          "title": "What is text cleaning?",
+          "slug": "what-is-text-cleaning"
+        },
+        {
+          "id": "c08-t007",
+          "title": "What is tokenization?",
+          "slug": "what-is-tokenization"
+        },
+        {
+          "id": "c08-t008",
+          "title": "What is word vs subword vs character tokenization?",
+          "slug": "what-is-word-vs-subword-vs-character-tokenization"
+        },
+        {
+          "id": "c08-t009",
+          "title": "What is lowercasing and normalization?",
+          "slug": "what-is-lowercasing-and-normalization"
+        },
+        {
+          "id": "c08-t010",
+          "title": "What are stop words?",
+          "slug": "what-are-stop-words"
+        },
+        {
+          "id": "c08-t011",
+          "title": "What is stemming?",
+          "slug": "what-is-stemming"
+        },
+        {
+          "id": "c08-t012",
+          "title": "What is lemmatization?",
+          "slug": "what-is-lemmatization"
+        },
+        {
+          "id": "c08-t013",
+          "title": "What is POS tagging?",
+          "slug": "what-is-pos-tagging"
+        },
+        {
+          "id": "c08-t014",
+          "title": "What is Named Entity Recognition?",
+          "slug": "what-is-named-entity-recognition"
+        }
+      ]
+    },
+    {
+      "id": "c08-m03",
+      "title": "Text Representation",
+      "topics": [
+        {
+          "id": "c08-t015",
+          "title": "What is Bag of Words?",
+          "slug": "what-is-bag-of-words"
+        },
+        {
+          "id": "c08-t016",
+          "title": "What is TF-IDF?",
+          "slug": "what-is-tf-idf"
+        },
+        {
+          "id": "c08-t017",
+          "title": "What are n-grams?",
+          "slug": "what-are-n-grams"
+        },
+        {
+          "id": "c08-t018",
+          "title": "What is a word embedding?",
+          "slug": "what-is-a-word-embedding"
+        },
+        {
+          "id": "c08-t019",
+          "title": "What is Word2Vec?",
+          "slug": "what-is-word2vec"
+        },
+        {
+          "id": "c08-t020",
+          "title": "What are CBOW and Skip-gram?",
+          "slug": "what-are-cbow-and-skip-gram"
+        },
+        {
+          "id": "c08-t021",
+          "title": "What is GloVe?",
+          "slug": "what-is-glove"
+        },
+        {
+          "id": "c08-t022",
+          "title": "What is FastText?",
+          "slug": "what-is-fasttext"
+        },
+        {
+          "id": "c08-t023",
+          "title": "What are contextual embeddings?",
+          "slug": "what-are-contextual-embeddings"
+        }
+      ]
+    },
+    {
+      "id": "c08-m04",
+      "title": "Classic NLP Tasks",
+      "topics": [
+        {
+          "id": "c08-t024",
+          "title": "What is text classification?",
+          "slug": "what-is-text-classification"
+        },
+        {
+          "id": "c08-t025",
+          "title": "What is sentiment analysis?",
+          "slug": "what-is-sentiment-analysis"
+        },
+        {
+          "id": "c08-t026",
+          "title": "What is topic modeling?",
+          "slug": "what-is-topic-modeling"
+        },
+        {
+          "id": "c08-t027",
+          "title": "What is LDA?",
+          "slug": "what-is-lda"
+        },
+        {
+          "id": "c08-t028",
+          "title": "What is text similarity?",
+          "slug": "what-is-text-similarity"
+        },
+        {
+          "id": "c08-t029",
+          "title": "What is information extraction?",
+          "slug": "what-is-information-extraction"
+        },
+        {
+          "id": "c08-t030",
+          "title": "What is question answering?",
+          "slug": "what-is-question-answering"
+        },
+        {
+          "id": "c08-t031",
+          "title": "What is text summarization?",
+          "slug": "what-is-text-summarization"
+        },
+        {
+          "id": "c08-t032",
+          "title": "What is machine translation?",
+          "slug": "what-is-machine-translation"
+        }
+      ]
+    },
+    {
+      "id": "c08-m05",
+      "title": "Language Models",
+      "topics": [
+        {
+          "id": "c08-t033",
+          "title": "What is a language model?",
+          "slug": "what-is-a-language-model"
+        },
+        {
+          "id": "c08-t034",
+          "title": "What is an n-gram language model?",
+          "slug": "what-is-an-n-gram-language-model"
+        },
+        {
+          "id": "c08-t035",
+          "title": "What is perplexity?",
+          "slug": "what-is-perplexity"
+        },
+        {
+          "id": "c08-t036",
+          "title": "What are neural language models?",
+          "slug": "what-are-neural-language-models"
+        },
+        {
+          "id": "c08-t037",
+          "title": "Sequence models for NLP",
+          "slug": "sequence-models-for-nlp"
+        }
+      ]
+    },
+    {
+      "id": "c08-m06",
+      "title": "Attention & Pre-trained Models",
+      "topics": [
+        {
+          "id": "c08-t038",
+          "title": "What is attention in NLP?",
+          "slug": "what-is-attention-in-nlp"
+        },
+        {
+          "id": "c08-t039",
+          "title": "What is encoder-decoder with attention?",
+          "slug": "what-is-encoder-decoder-with-attention"
+        },
+        {
+          "id": "c08-t040",
+          "title": "What is BERT?",
+          "slug": "what-is-bert"
+        },
+        {
+          "id": "c08-t041",
+          "title": "What is GPT?",
+          "slug": "what-is-gpt"
+        },
+        {
+          "id": "c08-t042",
+          "title": "What is T5?",
+          "slug": "what-is-t5"
+        },
+        {
+          "id": "c08-t043",
+          "title": "What is fine-tuning a pre-trained NLP model?",
+          "slug": "what-is-fine-tuning-a-pre-trained-nlp-model"
+        }
+      ]
+    },
+    {
+      "id": "c08-m07",
+      "title": "NLP Tools & Projects",
+      "topics": [
+        {
+          "id": "c08-t044",
+          "title": "What is NLTK?",
+          "slug": "what-is-nltk"
+        },
+        {
+          "id": "c08-t045",
+          "title": "What is spaCy?",
+          "slug": "what-is-spacy"
+        },
+        {
+          "id": "c08-t046",
+          "title": "What is Hugging Face?",
+          "slug": "what-is-hugging-face"
+        },
+        {
+          "id": "c08-t047",
+          "title": "Project: Ticket classification",
+          "slug": "project-ticket-classification"
+        },
+        {
+          "id": "c08-t048",
+          "title": "Project: Sentiment analyzer",
+          "slug": "project-sentiment-analyzer"
+        },
+        {
+          "id": "c08-t049",
+          "title": "Project: Named entity extractor",
+          "slug": "project-named-entity-extractor"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+---
+id: c02-t138
+title: "What is an exception?"
+status: published
+sample: false
+difficulty: Intermediate
+version: 1.0.0
+updated: 2026-12-09
+tags: [python, what-is-an-exception, exception-handling]
+objectives:
+  - Explain "What is an exception?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t137]
+related: [c02-t139]
+glossary: []
+changelog:
+  - version: 1.0.0
+    date: 2026-12-09
+    note: Reviewed demonstration lesson with a tested code example.
+---
+
+## Interview Question
+
+**What is an exception?**
+
+## Technical Definition
+
+An exception is an object signaling an error or unusual condition that interrupts normal program flow. Python searches the call stack for a matching except handler, and finally blocks execute during unwinding.
+
+## Simple Explanation
+
+Use try/except to handle expected failures at the appropriate boundary. Think of the everyday scenario of handling a missing input file. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+Use try/except to handle expected failures at the appropriate boundary.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, handling a missing input file.
+2. **Follow the mechanism:** Catching every exception without logging can hide real bugs.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Exceptions signal failures and unwind stack frames until handled.
+
+## Visual Explanation
+
+This diagram shows how **What is an exception?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart TD
+  T["try: risky code"] --> Q{"exception raised?"}
+  Q -->|"no"| EL["else: success code"]
+  Q -->|"yes"| EX["except ValueError as e: handle"]
+  EL --> FI["finally: always runs (close file)"]
+  EX --> FI
+```
+
+## Real-World Example
+
+A developer is handling a missing input file. The program must follow Python's actual rules for this operation. Use try/except to handle expected failures at the appropriate boundary. Catching every exception without logging can hide real bugs.
+
+## Comparisons
+
+**Important boundary:** Exceptions signal failures and unwind stack frames until handled. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Syntax and Practical Example
+
+```python
+try:
+    int("abc")
+except ValueError:
+    print("Invalid number")
+```
+
+## Verified Output
+
+```text
+Invalid number
+```
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Exceptions signal failures and unwind stack frames until handled. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What is an exception?
+> level: Basic | type: Definition | exp: Fresher
+
+An exception is a runtime signal that interrupts normal control flow when an operation fails or encounters an exceptional condition.
+
+### Q: Explain the internal mechanism behind what is an exception.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+Catching every exception without logging can hide real bugs.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When handling a missing input file, the choice matters because exceptions signal failures and unwind stack frames until handled. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- An exception is a runtime signal that interrupts normal control flow when an operation fails or encounters an exceptional condition.
+- Exceptions signal failures and unwind stack frames until handled.

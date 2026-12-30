@@ -1,0 +1,38 @@
+{
+  "id": "c17-t015",
+  "title": "What is row vs columnar storage?",
+  "slug": "what-is-row-vs-columnar-storage",
+  "definition": "Row storage places fields of a record together; columnar storage groups values by column for efficient scans and compression.",
+  "explanation": "Row storage places fields of a record together; columnar storage groups values by column for efficient scans and compression. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Rows: record lookup / Columns: aggregate scan."
+  ],
+  "realWorldExample": "An order lookup favors rows while SUM(revenue) across millions of orders favors columns.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Rows: record lookup / Columns: aggregate scan",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Rows: record lookup / Columns: aggregate scan\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Rows: record lookup / Co</text></svg>"
+  },
+  "commonMistakes": [
+    "Assuming columnar storage is always faster."
+  ],
+  "troubleshooting": [
+    "Benchmark representative reads and writes."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is row vs columnar storage in a data engineering interview.",
+      "answer": "Row storage places fields of a record together; columnar storage groups values by column for efficient scans and compression."
+    },
+    {
+      "question": "Give a practical example of What is row vs columnar storage.",
+      "answer": "An order lookup favors rows while SUM(revenue) across millions of orders favors columns."
+    },
+    {
+      "question": "What is one common mistake related to What is row vs columnar storage?",
+      "answer": "Assuming columnar storage is always faster. Benchmark representative reads and writes."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

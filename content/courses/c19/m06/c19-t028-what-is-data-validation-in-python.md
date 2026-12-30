@@ -1,0 +1,133 @@
+---
+id: c19-t028
+title: "What is data validation in Python?"
+status: review
+sample: false
+difficulty: Intermediate
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, data-engineering, what-is-data-validation-in-python]
+objectives:
+  - Explain the concept accurately in a short interview answer.
+  - Understand relevant Python syntax and a practical scenario.
+prerequisites: [c19-t027]
+related: [c19-t029]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Topic-specific draft with examples, pending full editorial and browser review.
+---
+
+## Interview Question
+
+**What is data validation in Python?**
+
+## Short Interview Definition
+
+Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+
+## Technical Definition
+
+Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+
+## Detailed Explanation
+
+Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+
+**Practical context:** Reject an order with negative amount or missing order_id.
+
+## Simple Explanation
+
+Reject an order with negative amount or missing order_id. The Python code or library performs a defined operation on records, files or services. Understanding its inputs and output makes the operation easier to troubleshoot.
+
+## Why It Matters
+
+Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations. Reliable data pipelines need repeatable results, input validation, clear error handling and secure access to sources.
+
+## How It Works Internally
+
+1. **Identify the input.** Determine the source records, file, DataFrame or API request.
+2. **Apply the technique.** Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+3. **Observe the result.** Reject an order with negative amount or missing order_id.
+4. **Validate.** Check row counts, types, duplicates, errors and whether retries are safe.
+
+## Visual Explanation
+
+This diagram shows how **What is data validation in Python?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart LR
+  SRC[("source: 10,000 rows<br/>sum 5.2M")] --> CMP{"match?"}
+  TGT[("target: 10,000 rows<br/>sum 5.2M")] --> CMP
+  CMP -->|"yes"| OK["publish"]
+  CMP -->|"no"| AL["alert + block downstream"]
+```
+
+## Comparison Table
+
+| Rule | Example |
+| --- | --- |
+| Required key | id is not None |
+| Type | amount is numeric |
+| Range | amount >= 0 |
+| Uniqueness | No duplicate id |
+
+## Real-World Example
+
+Reject an order with negative amount or missing order_id.
+
+## Python Syntax and Verified Output
+
+```python
+def valid(r):return isinstance(r.get("id"),int) and r.get("amount",-1)>=0
+print(valid({"id":1,"amount":20}))
+```
+
+**Actual output (executed locally):**
+
+```text
+True
+```
+
+## Common Mistakes
+
+- Ignoring input schema, missing fields or unexpected types.
+- Treating an illustrative local example as a tested cloud integration.
+- Retrying a non-idempotent write without duplicate protection.
+
+## Troubleshooting
+
+Reproduce the problem with a small known dataset. Inspect source availability, parsing, schema, transformations, permissions and output counts. Separate malformed data from transient network or service errors.
+
+## Interview Questions
+
+### Q: What is data validation in Python?
+> level: Basic | type: Definition
+
+Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+
+### Q: Explain a practical use case.
+> level: Intermediate | type: Scenario-based
+
+Reject an order with negative amount or missing order_id.
+
+## Check Your Understanding
+
+<details>
+<summary>What does this concept do, and how would you verify it?</summary>
+
+**Answer:** Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations. Check the expected records or operation against the example.
+
+</details>
+
+## Practice
+
+1. Run or inspect the provided example and predict its result.
+2. Change one input and explain the expected behavior.
+3. Describe one data-quality check and one failure-handling step.
+
+## Summary
+
+- Data validation checks records against expected schemas, types, ranges, keys and business rules before or after transformations.
+- Reject an order with negative amount or missing order_id.

@@ -1,0 +1,288 @@
+{
+  "id": "c19",
+  "number": 19,
+  "title": "Python for Data Engineering",
+  "track": "t3",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Use Python to build reliable ingestion, transformation and automation code.",
+  "technologies": [
+    "Python",
+    "Data Engineering",
+    "Pandas"
+  ],
+  "prerequisites": [
+    "c02"
+  ],
+  "modules": [
+    {
+      "id": "c19-m01",
+      "title": "Python for Data Basics",
+      "topics": [
+        {
+          "id": "c19-t001",
+          "title": "Why Python for Data Engineering",
+          "slug": "why-python-for-data-engineering"
+        },
+        {
+          "id": "c19-t002",
+          "title": "Working with collections for data",
+          "slug": "working-with-collections-for-data"
+        },
+        {
+          "id": "c19-t003",
+          "title": "Generators for large data",
+          "slug": "generators-for-large-data"
+        },
+        {
+          "id": "c19-t004",
+          "title": "Environment and dependency management",
+          "slug": "environment-and-dependency-management"
+        }
+      ]
+    },
+    {
+      "id": "c19-m02",
+      "title": "Pandas",
+      "topics": [
+        {
+          "id": "c19-t005",
+          "title": "What is Pandas?",
+          "slug": "what-is-pandas"
+        },
+        {
+          "id": "c19-t006",
+          "title": "What is a DataFrame?",
+          "slug": "what-is-a-dataframe"
+        },
+        {
+          "id": "c19-t007",
+          "title": "Reading data (CSV, JSON, Parquet, SQL)",
+          "slug": "reading-data-csv-json-parquet-sql"
+        },
+        {
+          "id": "c19-t008",
+          "title": "Selecting and filtering",
+          "slug": "selecting-and-filtering"
+        },
+        {
+          "id": "c19-t009",
+          "title": "Adding and transforming columns",
+          "slug": "adding-and-transforming-columns"
+        },
+        {
+          "id": "c19-t010",
+          "title": "Grouping and aggregation",
+          "slug": "grouping-and-aggregation"
+        },
+        {
+          "id": "c19-t011",
+          "title": "Merging and joining",
+          "slug": "merging-and-joining"
+        },
+        {
+          "id": "c19-t012",
+          "title": "Handling missing data",
+          "slug": "handling-missing-data"
+        },
+        {
+          "id": "c19-t013",
+          "title": "Pandas performance limits",
+          "slug": "pandas-performance-limits"
+        }
+      ]
+    },
+    {
+      "id": "c19-m03",
+      "title": "Working with Files & Formats",
+      "topics": [
+        {
+          "id": "c19-t014",
+          "title": "Reading large CSV files in chunks",
+          "slug": "reading-large-csv-files-in-chunks"
+        },
+        {
+          "id": "c19-t015",
+          "title": "Working with Parquet using PyArrow",
+          "slug": "working-with-parquet-using-pyarrow"
+        },
+        {
+          "id": "c19-t016",
+          "title": "Working with JSON and nested data",
+          "slug": "working-with-json-and-nested-data"
+        },
+        {
+          "id": "c19-t017",
+          "title": "Compression formats",
+          "slug": "compression-formats"
+        },
+        {
+          "id": "c19-t018",
+          "title": "Working with cloud storage files",
+          "slug": "working-with-cloud-storage-files"
+        }
+      ]
+    },
+    {
+      "id": "c19-m04",
+      "title": "APIs & Ingestion",
+      "topics": [
+        {
+          "id": "c19-t019",
+          "title": "Ingesting data from REST APIs",
+          "slug": "ingesting-data-from-rest-apis"
+        },
+        {
+          "id": "c19-t020",
+          "title": "Pagination",
+          "slug": "pagination"
+        },
+        {
+          "id": "c19-t021",
+          "title": "Rate limits and retries",
+          "slug": "rate-limits-and-retries"
+        },
+        {
+          "id": "c19-t022",
+          "title": "Authentication (API keys, OAuth)",
+          "slug": "authentication-api-keys-oauth"
+        },
+        {
+          "id": "c19-t023",
+          "title": "Incremental API ingestion",
+          "slug": "incremental-api-ingestion"
+        }
+      ]
+    },
+    {
+      "id": "c19-m05",
+      "title": "Databases with Python",
+      "topics": [
+        {
+          "id": "c19-t024",
+          "title": "Connecting with pyodbc / psycopg2",
+          "slug": "connecting-with-pyodbc-psycopg2"
+        },
+        {
+          "id": "c19-t025",
+          "title": "SQLAlchemy for pipelines",
+          "slug": "sqlalchemy-for-pipelines"
+        },
+        {
+          "id": "c19-t026",
+          "title": "Bulk loading data",
+          "slug": "bulk-loading-data"
+        },
+        {
+          "id": "c19-t027",
+          "title": "Parameterized queries",
+          "slug": "parameterized-queries"
+        }
+      ]
+    },
+    {
+      "id": "c19-m06",
+      "title": "Data Validation",
+      "topics": [
+        {
+          "id": "c19-t028",
+          "title": "What is data validation in Python?",
+          "slug": "what-is-data-validation-in-python"
+        },
+        {
+          "id": "c19-t029",
+          "title": "Schema validation with Pydantic",
+          "slug": "schema-validation-with-pydantic"
+        },
+        {
+          "id": "c19-t030",
+          "title": "Great Expectations",
+          "slug": "great-expectations"
+        },
+        {
+          "id": "c19-t031",
+          "title": "Writing data quality checks",
+          "slug": "writing-data-quality-checks"
+        }
+      ]
+    },
+    {
+      "id": "c19-m07",
+      "title": "Pipeline Code Quality",
+      "topics": [
+        {
+          "id": "c19-t032",
+          "title": "Modular pipeline structure",
+          "slug": "modular-pipeline-structure"
+        },
+        {
+          "id": "c19-t033",
+          "title": "Configuration management",
+          "slug": "configuration-management"
+        },
+        {
+          "id": "c19-t034",
+          "title": "Logging for pipelines",
+          "slug": "logging-for-pipelines"
+        },
+        {
+          "id": "c19-t035",
+          "title": "Error handling and retries",
+          "slug": "error-handling-and-retries"
+        },
+        {
+          "id": "c19-t036",
+          "title": "Unit testing data code",
+          "slug": "unit-testing-data-code"
+        },
+        {
+          "id": "c19-t037",
+          "title": "Packaging pipeline code",
+          "slug": "packaging-pipeline-code"
+        }
+      ]
+    },
+    {
+      "id": "c19-m08",
+      "title": "Cloud SDKs",
+      "topics": [
+        {
+          "id": "c19-t038",
+          "title": "Azure Storage SDK (Blob, ADLS)",
+          "slug": "azure-storage-sdk-blob-adls"
+        },
+        {
+          "id": "c19-t039",
+          "title": "Azure Key Vault SDK",
+          "slug": "azure-key-vault-sdk"
+        },
+        {
+          "id": "c19-t040",
+          "title": "Calling Databricks and ADF APIs",
+          "slug": "calling-databricks-and-adf-apis"
+        }
+      ]
+    },
+    {
+      "id": "c19-m09",
+      "title": "Projects",
+      "topics": [
+        {
+          "id": "c19-t041",
+          "title": "Python ETL from API to database",
+          "slug": "python-etl-from-api-to-database"
+        },
+        {
+          "id": "c19-t042",
+          "title": "File-based ingestion with validation",
+          "slug": "file-based-ingestion-with-validation"
+        },
+        {
+          "id": "c19-t043",
+          "title": "Automated daily report pipeline",
+          "slug": "automated-daily-report-pipeline"
+        }
+      ]
+    }
+  ]
+}

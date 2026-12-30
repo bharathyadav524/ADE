@@ -1,0 +1,119 @@
+---
+id: c02-t003
+title: "How does Python execute code?"
+status: review
+sample: false
+difficulty: Beginner
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, how-does-python-execute-code, python-basics]
+objectives:
+  - Explain "How does Python execute code?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t002]
+related: [c02-t004]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**How does Python execute code?**
+
+## Technical Definition
+
+CPython parses Python source, compiles it to bytecode and executes that bytecode using a virtual machine.
+
+## Simple Explanation
+
+A .py script is not interpreted as individual characters by the CPU. Think of the everyday scenario of running a Python script that processes a CSV file. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+A .py script is not interpreted as individual characters by the CPU.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, running a Python script that processes a CSV file.
+2. **Follow the mechanism:** The operating system starts the Python executable, which loads code, creates objects and runs instructions.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Python executes code through a runtime; syntax and interpreter configuration matter.
+
+
+
+## Visual Explanation
+
+Concept map for **How does Python execute code?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+
+```mermaid
+flowchart TB
+  CTX["Python Programming: Beginner to Advanced<br/>module: Python Basics"] --> T(["How does Python execute<br/>code?"])
+  T --> D["What it is<br/>CPython parses Python source,<br/>compiles it to bytecode and<br/>executes that bytecode using a<br/>virtual machine."]
+  T --> W["Why it matters<br/>A .py script is not interpreted as<br/>individual characters by the CPU."]
+  D --> E["Real example<br/>A developer is running a Python<br/>script that processes a CSV file."]
+  D --> M["Watch out<br/>A frequent mistake is assuming<br/>that the surface syntax fully<br/>explains runtime behavior."]
+```
+
+## Real-World Example
+
+A developer is running a Python script that processes a CSV file. The program must follow Python's actual rules for this operation. A .py script is not interpreted as individual characters by the CPU. The operating system starts the Python executable, which loads code, creates objects and runs instructions.
+
+## Comparisons
+
+**Important boundary:** Python executes code through a runtime; syntax and interpreter configuration matter. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Practical Implementation
+
+**Related module example (illustration, not a complete implementation of this individual topic):**
+
+```python
+print("Python is running")
+```
+
+## Expected Output
+
+```text
+Python is running
+```
+
+This is a verified module-level example. A topic-specific implementation and explanation are still needed before this lesson is published.
+
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Python executes code through a runtime; syntax and interpreter configuration matter. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: How does Python execute code?
+> level: Basic | type: Definition | exp: Fresher
+
+CPython parses Python source, compiles it to bytecode and executes that bytecode using a virtual machine.
+
+### Q: Explain the internal mechanism behind how does python execute code.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+The operating system starts the Python executable, which loads code, creates objects and runs instructions.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When running a Python script that processes a CSV file, the choice matters because python executes code through a runtime; syntax and interpreter configuration matter. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- CPython parses Python source, compiles it to bytecode and executes that bytecode using a virtual machine.
+- Python executes code through a runtime; syntax and interpreter configuration matter.

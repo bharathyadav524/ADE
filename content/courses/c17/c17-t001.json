@@ -1,0 +1,41 @@
+{
+  "id": "c17-t001",
+  "title": "What is Data Engineering?",
+  "slug": "what-is-data-engineering",
+  "definition": "Data engineering is the discipline of designing, building, and operating reliable systems that collect, store, process, and deliver data for downstream use.",
+  "explanation": "Data engineering is the discipline of designing, building, and operating reliable systems that collect, store, process, and deliver data for downstream use. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Orders.",
+    "Step 2: Ingestion.",
+    "Step 3: Validation.",
+    "Step 4: Analytics."
+  ],
+  "realWorldExample": "An online store loads orders into an analytics table every hour.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Orders > Ingestion > Validation > Analytics",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 110\" role=\"img\" aria-label=\"Orders &gt; Ingestion &gt; Validation &gt; Analytics\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Orders</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Ingestion</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Validation</text><path d=\"M520 55 H537\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M531 50 L537 55 L531 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"541\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"618\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Analytics</text></svg>"
+  },
+  "commonMistakes": [
+    "Treating a successful job as proof that its data is correct."
+  ],
+  "troubleshooting": [
+    "Compare source and destination counts and validate key fields."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is Data Engineering in a data engineering interview.",
+      "answer": "Data engineering is the discipline of designing, building, and operating reliable systems that collect, store, process, and deliver data for downstream use."
+    },
+    {
+      "question": "Give a practical example of What is Data Engineering.",
+      "answer": "An online store loads orders into an analytics table every hour."
+    },
+    {
+      "question": "What is one common mistake related to What is Data Engineering?",
+      "answer": "Treating a successful job as proof that its data is correct. Compare source and destination counts and validate key fields."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

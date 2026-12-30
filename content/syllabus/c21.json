@@ -1,0 +1,303 @@
+{
+  "id": "c21",
+  "number": 21,
+  "title": "ETL, ELT & Data Pipelines",
+  "track": "t3",
+  "level": "Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Design, build and operate dependable data pipelines.",
+  "technologies": [
+    "ETL",
+    "Data Pipelines"
+  ],
+  "prerequisites": [
+    "c17",
+    "c19"
+  ],
+  "modules": [
+    {
+      "id": "c21-m01",
+      "title": "Pipeline Fundamentals",
+      "topics": [
+        {
+          "id": "c21-t001",
+          "title": "What is a data pipeline?",
+          "slug": "what-is-a-data-pipeline"
+        },
+        {
+          "id": "c21-t002",
+          "title": "ETL vs ELT in depth",
+          "slug": "etl-vs-elt-in-depth"
+        },
+        {
+          "id": "c21-t003",
+          "title": "Components of a pipeline",
+          "slug": "components-of-a-pipeline"
+        },
+        {
+          "id": "c21-t004",
+          "title": "Batch vs real-time pipelines",
+          "slug": "batch-vs-real-time-pipelines"
+        },
+        {
+          "id": "c21-t005",
+          "title": "Pipeline design principles",
+          "slug": "pipeline-design-principles"
+        }
+      ]
+    },
+    {
+      "id": "c21-m02",
+      "title": "Extraction",
+      "topics": [
+        {
+          "id": "c21-t006",
+          "title": "Extracting from databases",
+          "slug": "extracting-from-databases"
+        },
+        {
+          "id": "c21-t007",
+          "title": "Extracting from files",
+          "slug": "extracting-from-files"
+        },
+        {
+          "id": "c21-t008",
+          "title": "Extracting from APIs",
+          "slug": "extracting-from-apis"
+        },
+        {
+          "id": "c21-t009",
+          "title": "Full vs incremental extraction",
+          "slug": "full-vs-incremental-extraction"
+        },
+        {
+          "id": "c21-t010",
+          "title": "CDC-based extraction",
+          "slug": "cdc-based-extraction"
+        }
+      ]
+    },
+    {
+      "id": "c21-m03",
+      "title": "Transformation",
+      "topics": [
+        {
+          "id": "c21-t011",
+          "title": "Cleaning and standardizing",
+          "slug": "cleaning-and-standardizing"
+        },
+        {
+          "id": "c21-t012",
+          "title": "Joining and enriching",
+          "slug": "joining-and-enriching"
+        },
+        {
+          "id": "c21-t013",
+          "title": "Aggregating",
+          "slug": "aggregating"
+        },
+        {
+          "id": "c21-t014",
+          "title": "Deduplication",
+          "slug": "deduplication"
+        },
+        {
+          "id": "c21-t015",
+          "title": "Business rule transformations",
+          "slug": "business-rule-transformations"
+        },
+        {
+          "id": "c21-t016",
+          "title": "Where to transform (source, staging, warehouse)",
+          "slug": "where-to-transform-source-staging-warehouse"
+        }
+      ]
+    },
+    {
+      "id": "c21-m04",
+      "title": "Loading",
+      "topics": [
+        {
+          "id": "c21-t017",
+          "title": "Load strategies (append, overwrite, upsert)",
+          "slug": "load-strategies-append-overwrite-upsert"
+        },
+        {
+          "id": "c21-t018",
+          "title": "Staging tables",
+          "slug": "staging-tables"
+        },
+        {
+          "id": "c21-t019",
+          "title": "Bulk loading",
+          "slug": "bulk-loading"
+        },
+        {
+          "id": "c21-t020",
+          "title": "Partitioned loading",
+          "slug": "partitioned-loading"
+        },
+        {
+          "id": "c21-t021",
+          "title": "Loading into a lakehouse",
+          "slug": "loading-into-a-lakehouse"
+        }
+      ]
+    },
+    {
+      "id": "c21-m05",
+      "title": "Pipeline Patterns",
+      "topics": [
+        {
+          "id": "c21-t022",
+          "title": "Metadata-driven pipelines",
+          "slug": "metadata-driven-pipelines"
+        },
+        {
+          "id": "c21-t023",
+          "title": "Parameterized pipelines",
+          "slug": "parameterized-pipelines"
+        },
+        {
+          "id": "c21-t024",
+          "title": "Idempotent pipelines",
+          "slug": "idempotent-pipelines"
+        },
+        {
+          "id": "c21-t025",
+          "title": "Backfill pipelines",
+          "slug": "backfill-pipelines"
+        },
+        {
+          "id": "c21-t026",
+          "title": "Late-arriving data handling",
+          "slug": "late-arriving-data-handling"
+        },
+        {
+          "id": "c21-t027",
+          "title": "Reprocessing failed loads",
+          "slug": "reprocessing-failed-loads"
+        }
+      ]
+    },
+    {
+      "id": "c21-m06",
+      "title": "Orchestration",
+      "topics": [
+        {
+          "id": "c21-t028",
+          "title": "What is orchestration?",
+          "slug": "what-is-orchestration"
+        },
+        {
+          "id": "c21-t029",
+          "title": "DAGs and dependencies",
+          "slug": "dags-and-dependencies"
+        },
+        {
+          "id": "c21-t030",
+          "title": "Apache Airflow concepts",
+          "slug": "apache-airflow-concepts"
+        },
+        {
+          "id": "c21-t031",
+          "title": "ADF orchestration",
+          "slug": "adf-orchestration"
+        },
+        {
+          "id": "c21-t032",
+          "title": "Databricks Workflows",
+          "slug": "databricks-workflows"
+        },
+        {
+          "id": "c21-t033",
+          "title": "Scheduling and triggers",
+          "slug": "scheduling-and-triggers"
+        }
+      ]
+    },
+    {
+      "id": "c21-m07",
+      "title": "Reliability",
+      "topics": [
+        {
+          "id": "c21-t034",
+          "title": "Error handling",
+          "slug": "error-handling"
+        },
+        {
+          "id": "c21-t035",
+          "title": "Retries and alerts",
+          "slug": "retries-and-alerts"
+        },
+        {
+          "id": "c21-t036",
+          "title": "Checkpointing",
+          "slug": "checkpointing"
+        },
+        {
+          "id": "c21-t037",
+          "title": "Data reconciliation",
+          "slug": "data-reconciliation"
+        },
+        {
+          "id": "c21-t038",
+          "title": "Audit columns and logging tables",
+          "slug": "audit-columns-and-logging-tables"
+        },
+        {
+          "id": "c21-t039",
+          "title": "SLAs for pipelines",
+          "slug": "slas-for-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c21-m08",
+      "title": "Tools",
+      "topics": [
+        {
+          "id": "c21-t040",
+          "title": "What is dbt?",
+          "slug": "what-is-dbt"
+        },
+        {
+          "id": "c21-t041",
+          "title": "dbt models, tests and docs",
+          "slug": "dbt-models-tests-and-docs"
+        },
+        {
+          "id": "c21-t042",
+          "title": "What is Fivetran/Airbyte?",
+          "slug": "what-is-fivetran-airbyte"
+        },
+        {
+          "id": "c21-t043",
+          "title": "Choosing ETL tools",
+          "slug": "choosing-etl-tools"
+        }
+      ]
+    },
+    {
+      "id": "c21-m09",
+      "title": "Pipeline Projects",
+      "topics": [
+        {
+          "id": "c21-t044",
+          "title": "Batch ETL from SQL to data lake",
+          "slug": "batch-etl-from-sql-to-data-lake"
+        },
+        {
+          "id": "c21-t045",
+          "title": "Incremental pipeline with watermarks",
+          "slug": "incremental-pipeline-with-watermarks"
+        },
+        {
+          "id": "c21-t046",
+          "title": "Metadata-driven ingestion framework",
+          "slug": "metadata-driven-ingestion-framework"
+        }
+      ]
+    }
+  ]
+}

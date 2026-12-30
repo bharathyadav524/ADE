@@ -1,0 +1,1279 @@
+{
+  "id": "c02",
+  "number": 2,
+  "title": "Python Programming: Beginner to Advanced",
+  "track": "t1",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Write, read, debug and design Python programs, from first line of code to advanced internals used in AI and Data Engineering.",
+  "technologies": [
+    "Python"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c02-m01",
+      "title": "Python Basics",
+      "topics": [
+        {
+          "id": "c02-t001",
+          "title": "What is Python?",
+          "slug": "what-is-python"
+        },
+        {
+          "id": "c02-t002",
+          "title": "Why is Python popular?",
+          "slug": "why-is-python-popular"
+        },
+        {
+          "id": "c02-t003",
+          "title": "How does Python execute code?",
+          "slug": "how-does-python-execute-code"
+        },
+        {
+          "id": "c02-t004",
+          "title": "What is the Python interpreter?",
+          "slug": "what-is-the-python-interpreter"
+        },
+        {
+          "id": "c02-t005",
+          "title": "What is CPython?",
+          "slug": "what-is-cpython"
+        },
+        {
+          "id": "c02-t006",
+          "title": "What is bytecode?",
+          "slug": "what-is-bytecode"
+        },
+        {
+          "id": "c02-t007",
+          "title": "How to install Python?",
+          "slug": "how-to-install-python"
+        },
+        {
+          "id": "c02-t008",
+          "title": "What is a virtual environment?",
+          "slug": "what-is-a-virtual-environment"
+        },
+        {
+          "id": "c02-t009",
+          "title": "What is pip?",
+          "slug": "what-is-pip"
+        },
+        {
+          "id": "c02-t010",
+          "title": "What is a Python script vs interactive shell?",
+          "slug": "what-is-a-python-script-vs-interactive-shell"
+        },
+        {
+          "id": "c02-t011",
+          "title": "What is indentation in Python?",
+          "slug": "what-is-indentation-in-python"
+        },
+        {
+          "id": "c02-t012",
+          "title": "What are comments?",
+          "slug": "what-are-comments"
+        },
+        {
+          "id": "c02-t013",
+          "title": "What are keywords?",
+          "slug": "what-are-keywords"
+        },
+        {
+          "id": "c02-t014",
+          "title": "What are identifiers and naming rules?",
+          "slug": "what-are-identifiers-and-naming-rules"
+        },
+        {
+          "id": "c02-t015",
+          "title": "What is PEP 8?",
+          "slug": "what-is-pep-8"
+        }
+      ]
+    },
+    {
+      "id": "c02-m02",
+      "title": "Variables & Data Types",
+      "topics": [
+        {
+          "id": "c02-t016",
+          "title": "What is a variable in Python?",
+          "slug": "what-is-a-variable-in-python"
+        },
+        {
+          "id": "c02-t017",
+          "title": "How are variables stored in memory?",
+          "slug": "how-are-variables-stored-in-memory"
+        },
+        {
+          "id": "c02-t018",
+          "title": "What is dynamic typing?",
+          "slug": "what-is-dynamic-typing"
+        },
+        {
+          "id": "c02-t019",
+          "title": "What is an object reference?",
+          "slug": "what-is-an-object-reference"
+        },
+        {
+          "id": "c02-t020",
+          "title": "What is id() and is?",
+          "slug": "what-is-id-and-is"
+        },
+        {
+          "id": "c02-t021",
+          "title": "What is int?",
+          "slug": "what-is-int"
+        },
+        {
+          "id": "c02-t022",
+          "title": "What is float?",
+          "slug": "what-is-float"
+        },
+        {
+          "id": "c02-t023",
+          "title": "What is complex?",
+          "slug": "what-is-complex"
+        },
+        {
+          "id": "c02-t024",
+          "title": "What is bool?",
+          "slug": "what-is-bool"
+        },
+        {
+          "id": "c02-t025",
+          "title": "What is None?",
+          "slug": "what-is-none"
+        },
+        {
+          "id": "c02-t026",
+          "title": "What is str?",
+          "slug": "what-is-str"
+        },
+        {
+          "id": "c02-t027",
+          "title": "What is type conversion?",
+          "slug": "what-is-type-conversion"
+        },
+        {
+          "id": "c02-t028",
+          "title": "What is implicit vs explicit conversion?",
+          "slug": "what-is-implicit-vs-explicit-conversion"
+        },
+        {
+          "id": "c02-t029",
+          "title": "What are mutable and immutable types?",
+          "slug": "what-are-mutable-and-immutable-types"
+        },
+        {
+          "id": "c02-t030",
+          "title": "What is input() and print()?",
+          "slug": "what-is-input-and-print"
+        }
+      ]
+    },
+    {
+      "id": "c02-m03",
+      "title": "Operators",
+      "topics": [
+        {
+          "id": "c02-t031",
+          "title": "What are arithmetic operators?",
+          "slug": "what-are-arithmetic-operators"
+        },
+        {
+          "id": "c02-t032",
+          "title": "What are comparison operators?",
+          "slug": "what-are-comparison-operators"
+        },
+        {
+          "id": "c02-t033",
+          "title": "What are logical operators?",
+          "slug": "what-are-logical-operators"
+        },
+        {
+          "id": "c02-t034",
+          "title": "What are assignment operators?",
+          "slug": "what-are-assignment-operators"
+        },
+        {
+          "id": "c02-t035",
+          "title": "What are bitwise operators?",
+          "slug": "what-are-bitwise-operators"
+        },
+        {
+          "id": "c02-t036",
+          "title": "What are membership operators?",
+          "slug": "what-are-membership-operators"
+        },
+        {
+          "id": "c02-t037",
+          "title": "What are identity operators?",
+          "slug": "what-are-identity-operators"
+        },
+        {
+          "id": "c02-t038",
+          "title": "What is operator precedence?",
+          "slug": "what-is-operator-precedence"
+        },
+        {
+          "id": "c02-t039",
+          "title": "What is short-circuit evaluation?",
+          "slug": "what-is-short-circuit-evaluation"
+        },
+        {
+          "id": "c02-t040",
+          "title": "What is the walrus operator?",
+          "slug": "what-is-the-walrus-operator"
+        }
+      ]
+    },
+    {
+      "id": "c02-m04",
+      "title": "Strings",
+      "topics": [
+        {
+          "id": "c02-t041",
+          "title": "What is a string?",
+          "slug": "what-is-a-string"
+        },
+        {
+          "id": "c02-t042",
+          "title": "How is a string stored?",
+          "slug": "how-is-a-string-stored"
+        },
+        {
+          "id": "c02-t043",
+          "title": "What is indexing?",
+          "slug": "what-is-indexing"
+        },
+        {
+          "id": "c02-t044",
+          "title": "What is slicing?",
+          "slug": "what-is-slicing"
+        },
+        {
+          "id": "c02-t045",
+          "title": "What are string methods?",
+          "slug": "what-are-string-methods"
+        },
+        {
+          "id": "c02-t046",
+          "title": "What is string formatting?",
+          "slug": "what-is-string-formatting"
+        },
+        {
+          "id": "c02-t047",
+          "title": "What are f-strings?",
+          "slug": "what-are-f-strings"
+        },
+        {
+          "id": "c02-t048",
+          "title": "What are escape characters?",
+          "slug": "what-are-escape-characters"
+        },
+        {
+          "id": "c02-t049",
+          "title": "What are raw strings?",
+          "slug": "what-are-raw-strings"
+        },
+        {
+          "id": "c02-t050",
+          "title": "Why are strings immutable?",
+          "slug": "why-are-strings-immutable"
+        },
+        {
+          "id": "c02-t051",
+          "title": "What is string concatenation performance?",
+          "slug": "what-is-string-concatenation-performance"
+        },
+        {
+          "id": "c02-t052",
+          "title": "What is encoding and decoding?",
+          "slug": "what-is-encoding-and-decoding"
+        }
+      ]
+    },
+    {
+      "id": "c02-m05",
+      "title": "Conditional Statements",
+      "topics": [
+        {
+          "id": "c02-t053",
+          "title": "What is if?",
+          "slug": "what-is-if"
+        },
+        {
+          "id": "c02-t054",
+          "title": "What is if-else?",
+          "slug": "what-is-if-else"
+        },
+        {
+          "id": "c02-t055",
+          "title": "What is elif?",
+          "slug": "what-is-elif"
+        },
+        {
+          "id": "c02-t056",
+          "title": "What are nested conditions?",
+          "slug": "what-are-nested-conditions"
+        },
+        {
+          "id": "c02-t057",
+          "title": "What is the ternary expression?",
+          "slug": "what-is-the-ternary-expression"
+        },
+        {
+          "id": "c02-t058",
+          "title": "What is truthiness?",
+          "slug": "what-is-truthiness"
+        },
+        {
+          "id": "c02-t059",
+          "title": "What is match-case?",
+          "slug": "what-is-match-case"
+        }
+      ]
+    },
+    {
+      "id": "c02-m06",
+      "title": "Loops",
+      "topics": [
+        {
+          "id": "c02-t060",
+          "title": "What is a for loop?",
+          "slug": "what-is-a-for-loop"
+        },
+        {
+          "id": "c02-t061",
+          "title": "What is a while loop?",
+          "slug": "what-is-a-while-loop"
+        },
+        {
+          "id": "c02-t062",
+          "title": "What is range()?",
+          "slug": "what-is-range"
+        },
+        {
+          "id": "c02-t063",
+          "title": "What is break?",
+          "slug": "what-is-break"
+        },
+        {
+          "id": "c02-t064",
+          "title": "What is continue?",
+          "slug": "what-is-continue"
+        },
+        {
+          "id": "c02-t065",
+          "title": "What is pass?",
+          "slug": "what-is-pass"
+        },
+        {
+          "id": "c02-t066",
+          "title": "What is loop else?",
+          "slug": "what-is-loop-else"
+        },
+        {
+          "id": "c02-t067",
+          "title": "What are nested loops?",
+          "slug": "what-are-nested-loops"
+        },
+        {
+          "id": "c02-t068",
+          "title": "What is enumerate()?",
+          "slug": "what-is-enumerate"
+        },
+        {
+          "id": "c02-t069",
+          "title": "What is zip()?",
+          "slug": "what-is-zip"
+        },
+        {
+          "id": "c02-t070",
+          "title": "How to avoid infinite loops?",
+          "slug": "how-to-avoid-infinite-loops"
+        }
+      ]
+    },
+    {
+      "id": "c02-m07",
+      "title": "Lists",
+      "topics": [
+        {
+          "id": "c02-t071",
+          "title": "What is a list?",
+          "slug": "what-is-a-list"
+        },
+        {
+          "id": "c02-t072",
+          "title": "How is a list stored internally?",
+          "slug": "how-is-a-list-stored-internally"
+        },
+        {
+          "id": "c02-t073",
+          "title": "What is list indexing and slicing?",
+          "slug": "what-is-list-indexing-and-slicing"
+        },
+        {
+          "id": "c02-t074",
+          "title": "What are list methods?",
+          "slug": "what-are-list-methods"
+        },
+        {
+          "id": "c02-t075",
+          "title": "What is list comprehension?",
+          "slug": "what-is-list-comprehension"
+        },
+        {
+          "id": "c02-t076",
+          "title": "What is a nested list?",
+          "slug": "what-is-a-nested-list"
+        },
+        {
+          "id": "c02-t077",
+          "title": "What is shallow copy vs deep copy?",
+          "slug": "what-is-shallow-copy-vs-deep-copy"
+        },
+        {
+          "id": "c02-t078",
+          "title": "What is list sorting?",
+          "slug": "what-is-list-sorting"
+        },
+        {
+          "id": "c02-t079",
+          "title": "What is time complexity of list operations?",
+          "slug": "what-is-time-complexity-of-list-operations"
+        }
+      ]
+    },
+    {
+      "id": "c02-m08",
+      "title": "Tuples",
+      "topics": [
+        {
+          "id": "c02-t080",
+          "title": "What is a tuple?",
+          "slug": "what-is-a-tuple"
+        },
+        {
+          "id": "c02-t081",
+          "title": "Why use tuples?",
+          "slug": "why-use-tuples"
+        },
+        {
+          "id": "c02-t082",
+          "title": "What is tuple packing and unpacking?",
+          "slug": "what-is-tuple-packing-and-unpacking"
+        },
+        {
+          "id": "c02-t083",
+          "title": "What is a named tuple?",
+          "slug": "what-is-a-named-tuple"
+        },
+        {
+          "id": "c02-t084",
+          "title": "Tuple vs list?",
+          "slug": "tuple-vs-list"
+        }
+      ]
+    },
+    {
+      "id": "c02-m09",
+      "title": "Sets",
+      "topics": [
+        {
+          "id": "c02-t085",
+          "title": "What is a set?",
+          "slug": "what-is-a-set"
+        },
+        {
+          "id": "c02-t086",
+          "title": "How does a set work internally (hashing)?",
+          "slug": "how-does-a-set-work-internally-hashing"
+        },
+        {
+          "id": "c02-t087",
+          "title": "What are set operations?",
+          "slug": "what-are-set-operations"
+        },
+        {
+          "id": "c02-t088",
+          "title": "What is frozenset?",
+          "slug": "what-is-frozenset"
+        },
+        {
+          "id": "c02-t089",
+          "title": "When to use a set?",
+          "slug": "when-to-use-a-set"
+        }
+      ]
+    },
+    {
+      "id": "c02-m10",
+      "title": "Dictionaries",
+      "topics": [
+        {
+          "id": "c02-t090",
+          "title": "What is a dictionary?",
+          "slug": "what-is-a-dictionary"
+        },
+        {
+          "id": "c02-t091",
+          "title": "How does a dictionary work internally?",
+          "slug": "how-does-a-dictionary-work-internally"
+        },
+        {
+          "id": "c02-t092",
+          "title": "What is hashing?",
+          "slug": "what-is-hashing"
+        },
+        {
+          "id": "c02-t093",
+          "title": "What are dictionary methods?",
+          "slug": "what-are-dictionary-methods"
+        },
+        {
+          "id": "c02-t094",
+          "title": "What is dictionary comprehension?",
+          "slug": "what-is-dictionary-comprehension"
+        },
+        {
+          "id": "c02-t095",
+          "title": "What are nested dictionaries?",
+          "slug": "what-are-nested-dictionaries"
+        },
+        {
+          "id": "c02-t096",
+          "title": "What is defaultdict?",
+          "slug": "what-is-defaultdict"
+        },
+        {
+          "id": "c02-t097",
+          "title": "What is Counter?",
+          "slug": "what-is-counter"
+        },
+        {
+          "id": "c02-t098",
+          "title": "What is OrderedDict?",
+          "slug": "what-is-ordereddict"
+        },
+        {
+          "id": "c02-t099",
+          "title": "Dictionary vs list lookup performance?",
+          "slug": "dictionary-vs-list-lookup-performance"
+        }
+      ]
+    },
+    {
+      "id": "c02-m11",
+      "title": "Functions",
+      "topics": [
+        {
+          "id": "c02-t100",
+          "title": "What is a function?",
+          "slug": "what-is-a-function"
+        },
+        {
+          "id": "c02-t101",
+          "title": "What is def?",
+          "slug": "what-is-def"
+        },
+        {
+          "id": "c02-t102",
+          "title": "What is return?",
+          "slug": "what-is-return"
+        },
+        {
+          "id": "c02-t103",
+          "title": "What are parameters and arguments?",
+          "slug": "what-are-parameters-and-arguments"
+        },
+        {
+          "id": "c02-t104",
+          "title": "What are default arguments?",
+          "slug": "what-are-default-arguments"
+        },
+        {
+          "id": "c02-t105",
+          "title": "What are keyword arguments?",
+          "slug": "what-are-keyword-arguments"
+        },
+        {
+          "id": "c02-t106",
+          "title": "What are *args?",
+          "slug": "what-are-args"
+        },
+        {
+          "id": "c02-t107",
+          "title": "What are **kwargs?",
+          "slug": "what-are-kwargs"
+        },
+        {
+          "id": "c02-t108",
+          "title": "What is variable scope?",
+          "slug": "what-is-variable-scope"
+        },
+        {
+          "id": "c02-t109",
+          "title": "What is the LEGB rule?",
+          "slug": "what-is-the-legb-rule"
+        },
+        {
+          "id": "c02-t110",
+          "title": "What are global and nonlocal?",
+          "slug": "what-are-global-and-nonlocal"
+        },
+        {
+          "id": "c02-t111",
+          "title": "What is recursion?",
+          "slug": "what-is-recursion"
+        },
+        {
+          "id": "c02-t112",
+          "title": "What is a lambda function?",
+          "slug": "what-is-a-lambda-function"
+        },
+        {
+          "id": "c02-t113",
+          "title": "What are first-class functions?",
+          "slug": "what-are-first-class-functions"
+        },
+        {
+          "id": "c02-t114",
+          "title": "What are higher-order functions?",
+          "slug": "what-are-higher-order-functions"
+        },
+        {
+          "id": "c02-t115",
+          "title": "What are map, filter and reduce?",
+          "slug": "what-are-map-filter-and-reduce"
+        },
+        {
+          "id": "c02-t116",
+          "title": "What are type hints?",
+          "slug": "what-are-type-hints"
+        },
+        {
+          "id": "c02-t117",
+          "title": "What is a docstring?",
+          "slug": "what-is-a-docstring"
+        }
+      ]
+    },
+    {
+      "id": "c02-m12",
+      "title": "Modules & Packages",
+      "topics": [
+        {
+          "id": "c02-t118",
+          "title": "What is a module?",
+          "slug": "what-is-a-module"
+        },
+        {
+          "id": "c02-t119",
+          "title": "What is import?",
+          "slug": "what-is-import"
+        },
+        {
+          "id": "c02-t120",
+          "title": "How does Python find modules (sys.path)?",
+          "slug": "how-does-python-find-modules-sys-path"
+        },
+        {
+          "id": "c02-t121",
+          "title": "What is a package?",
+          "slug": "what-is-a-package"
+        },
+        {
+          "id": "c02-t122",
+          "title": "What is __init__.py?",
+          "slug": "what-is-init-py"
+        },
+        {
+          "id": "c02-t123",
+          "title": "What is __name__ == \"__main__\"?",
+          "slug": "what-is-name-main"
+        },
+        {
+          "id": "c02-t124",
+          "title": "What is the standard library?",
+          "slug": "what-is-the-standard-library"
+        },
+        {
+          "id": "c02-t125",
+          "title": "What are third-party packages?",
+          "slug": "what-are-third-party-packages"
+        },
+        {
+          "id": "c02-t126",
+          "title": "What is requirements.txt?",
+          "slug": "what-is-requirements-txt"
+        },
+        {
+          "id": "c02-t127",
+          "title": "What is pyproject.toml?",
+          "slug": "what-is-pyproject-toml"
+        }
+      ]
+    },
+    {
+      "id": "c02-m13",
+      "title": "File Handling",
+      "topics": [
+        {
+          "id": "c02-t128",
+          "title": "What is file handling?",
+          "slug": "what-is-file-handling"
+        },
+        {
+          "id": "c02-t129",
+          "title": "How to open and close files?",
+          "slug": "how-to-open-and-close-files"
+        },
+        {
+          "id": "c02-t130",
+          "title": "What are file modes?",
+          "slug": "what-are-file-modes"
+        },
+        {
+          "id": "c02-t131",
+          "title": "What is a context manager (with)?",
+          "slug": "what-is-a-context-manager-with"
+        },
+        {
+          "id": "c02-t132",
+          "title": "How to read and write text files?",
+          "slug": "how-to-read-and-write-text-files"
+        },
+        {
+          "id": "c02-t133",
+          "title": "How to work with CSV files?",
+          "slug": "how-to-work-with-csv-files"
+        },
+        {
+          "id": "c02-t134",
+          "title": "How to work with JSON files?",
+          "slug": "how-to-work-with-json-files"
+        },
+        {
+          "id": "c02-t135",
+          "title": "What is pathlib?",
+          "slug": "what-is-pathlib"
+        },
+        {
+          "id": "c02-t136",
+          "title": "What are binary files?",
+          "slug": "what-are-binary-files"
+        },
+        {
+          "id": "c02-t137",
+          "title": "How to handle large files?",
+          "slug": "how-to-handle-large-files"
+        }
+      ]
+    },
+    {
+      "id": "c02-m14",
+      "title": "Exception Handling",
+      "topics": [
+        {
+          "id": "c02-t138",
+          "title": "What is an exception?",
+          "slug": "what-is-an-exception"
+        },
+        {
+          "id": "c02-t139",
+          "title": "Syntax error vs exception?",
+          "slug": "syntax-error-vs-exception"
+        },
+        {
+          "id": "c02-t140",
+          "title": "What is try-except?",
+          "slug": "what-is-try-except"
+        },
+        {
+          "id": "c02-t141",
+          "title": "What is else and finally?",
+          "slug": "what-is-else-and-finally"
+        },
+        {
+          "id": "c02-t142",
+          "title": "What are built-in exceptions?",
+          "slug": "what-are-built-in-exceptions"
+        },
+        {
+          "id": "c02-t143",
+          "title": "What is raise?",
+          "slug": "what-is-raise"
+        },
+        {
+          "id": "c02-t144",
+          "title": "What are custom exceptions?",
+          "slug": "what-are-custom-exceptions"
+        },
+        {
+          "id": "c02-t145",
+          "title": "What is exception chaining?",
+          "slug": "what-is-exception-chaining"
+        },
+        {
+          "id": "c02-t146",
+          "title": "What is the traceback?",
+          "slug": "what-is-the-traceback"
+        },
+        {
+          "id": "c02-t147",
+          "title": "Best practices for error handling",
+          "slug": "best-practices-for-error-handling"
+        }
+      ]
+    },
+    {
+      "id": "c02-m15",
+      "title": "Object-Oriented Programming",
+      "topics": [
+        {
+          "id": "c02-t148",
+          "title": "What is OOP?",
+          "slug": "what-is-oop"
+        },
+        {
+          "id": "c02-t149",
+          "title": "What is a class?",
+          "slug": "what-is-a-class"
+        },
+        {
+          "id": "c02-t150",
+          "title": "What is an object?",
+          "slug": "what-is-an-object"
+        },
+        {
+          "id": "c02-t151",
+          "title": "What is __init__?",
+          "slug": "what-is-init"
+        },
+        {
+          "id": "c02-t152",
+          "title": "What is self?",
+          "slug": "what-is-self"
+        },
+        {
+          "id": "c02-t153",
+          "title": "What are instance and class variables?",
+          "slug": "what-are-instance-and-class-variables"
+        },
+        {
+          "id": "c02-t154",
+          "title": "What are instance, class and static methods?",
+          "slug": "what-are-instance-class-and-static-methods"
+        },
+        {
+          "id": "c02-t155",
+          "title": "What is encapsulation?",
+          "slug": "what-is-encapsulation"
+        },
+        {
+          "id": "c02-t156",
+          "title": "What is inheritance?",
+          "slug": "what-is-inheritance"
+        },
+        {
+          "id": "c02-t157",
+          "title": "What are the types of inheritance?",
+          "slug": "what-are-the-types-of-inheritance"
+        },
+        {
+          "id": "c02-t158",
+          "title": "What is MRO?",
+          "slug": "what-is-mro"
+        },
+        {
+          "id": "c02-t159",
+          "title": "What is super()?",
+          "slug": "what-is-super"
+        },
+        {
+          "id": "c02-t160",
+          "title": "What is polymorphism?",
+          "slug": "what-is-polymorphism"
+        },
+        {
+          "id": "c02-t161",
+          "title": "What is method overriding?",
+          "slug": "what-is-method-overriding"
+        },
+        {
+          "id": "c02-t162",
+          "title": "What is abstraction?",
+          "slug": "what-is-abstraction"
+        },
+        {
+          "id": "c02-t163",
+          "title": "What are abstract base classes?",
+          "slug": "what-are-abstract-base-classes"
+        },
+        {
+          "id": "c02-t164",
+          "title": "What are magic/dunder methods?",
+          "slug": "what-are-magic-dunder-methods"
+        },
+        {
+          "id": "c02-t165",
+          "title": "What is operator overloading?",
+          "slug": "what-is-operator-overloading"
+        },
+        {
+          "id": "c02-t166",
+          "title": "What is @property?",
+          "slug": "what-is-property"
+        },
+        {
+          "id": "c02-t167",
+          "title": "What are dataclasses?",
+          "slug": "what-are-dataclasses"
+        },
+        {
+          "id": "c02-t168",
+          "title": "Composition vs inheritance?",
+          "slug": "composition-vs-inheritance"
+        }
+      ]
+    },
+    {
+      "id": "c02-m16",
+      "title": "Iterators, Generators & Decorators",
+      "topics": [
+        {
+          "id": "c02-t169",
+          "title": "What is an iterable?",
+          "slug": "what-is-an-iterable"
+        },
+        {
+          "id": "c02-t170",
+          "title": "What is an iterator?",
+          "slug": "what-is-an-iterator"
+        },
+        {
+          "id": "c02-t171",
+          "title": "How does a for loop work internally?",
+          "slug": "how-does-a-for-loop-work-internally"
+        },
+        {
+          "id": "c02-t172",
+          "title": "What is a generator?",
+          "slug": "what-is-a-generator"
+        },
+        {
+          "id": "c02-t173",
+          "title": "What is yield?",
+          "slug": "what-is-yield"
+        },
+        {
+          "id": "c02-t174",
+          "title": "What is a generator expression?",
+          "slug": "what-is-a-generator-expression"
+        },
+        {
+          "id": "c02-t175",
+          "title": "What is lazy evaluation?",
+          "slug": "what-is-lazy-evaluation"
+        },
+        {
+          "id": "c02-t176",
+          "title": "What is a closure?",
+          "slug": "what-is-a-closure"
+        },
+        {
+          "id": "c02-t177",
+          "title": "What is a decorator?",
+          "slug": "what-is-a-decorator"
+        },
+        {
+          "id": "c02-t178",
+          "title": "How do decorators work internally?",
+          "slug": "how-do-decorators-work-internally"
+        },
+        {
+          "id": "c02-t179",
+          "title": "What are decorators with arguments?",
+          "slug": "what-are-decorators-with-arguments"
+        },
+        {
+          "id": "c02-t180",
+          "title": "What is functools.wraps?",
+          "slug": "what-is-functools-wraps"
+        }
+      ]
+    },
+    {
+      "id": "c02-m17",
+      "title": "Python Internals & Memory",
+      "topics": [
+        {
+          "id": "c02-t181",
+          "title": "How does Python manage memory?",
+          "slug": "how-does-python-manage-memory"
+        },
+        {
+          "id": "c02-t182",
+          "title": "What is reference counting?",
+          "slug": "what-is-reference-counting"
+        },
+        {
+          "id": "c02-t183",
+          "title": "What is garbage collection?",
+          "slug": "what-is-garbage-collection"
+        },
+        {
+          "id": "c02-t184",
+          "title": "What is the GIL?",
+          "slug": "what-is-the-gil"
+        },
+        {
+          "id": "c02-t185",
+          "title": "What is interning?",
+          "slug": "what-is-interning"
+        },
+        {
+          "id": "c02-t186",
+          "title": "What is the Python object model?",
+          "slug": "what-is-the-python-object-model"
+        },
+        {
+          "id": "c02-t187",
+          "title": "What is __slots__?",
+          "slug": "what-is-slots"
+        },
+        {
+          "id": "c02-t188",
+          "title": "How does Python bytecode run?",
+          "slug": "how-does-python-bytecode-run"
+        }
+      ]
+    },
+    {
+      "id": "c02-m18",
+      "title": "Concurrency & Parallelism",
+      "topics": [
+        {
+          "id": "c02-t189",
+          "title": "What is concurrency vs parallelism?",
+          "slug": "what-is-concurrency-vs-parallelism"
+        },
+        {
+          "id": "c02-t190",
+          "title": "What is threading?",
+          "slug": "what-is-threading"
+        },
+        {
+          "id": "c02-t191",
+          "title": "What is multiprocessing?",
+          "slug": "what-is-multiprocessing"
+        },
+        {
+          "id": "c02-t192",
+          "title": "What is asyncio?",
+          "slug": "what-is-asyncio"
+        },
+        {
+          "id": "c02-t193",
+          "title": "What are async and await?",
+          "slug": "what-are-async-and-await"
+        },
+        {
+          "id": "c02-t194",
+          "title": "What is concurrent.futures?",
+          "slug": "what-is-concurrent-futures"
+        },
+        {
+          "id": "c02-t195",
+          "title": "When to use threads vs processes vs async?",
+          "slug": "when-to-use-threads-vs-processes-vs-async"
+        }
+      ]
+    },
+    {
+      "id": "c02-m19",
+      "title": "Working with APIs & Databases",
+      "topics": [
+        {
+          "id": "c02-t196",
+          "title": "How to call an API with requests?",
+          "slug": "how-to-call-an-api-with-requests"
+        },
+        {
+          "id": "c02-t197",
+          "title": "How to handle JSON responses?",
+          "slug": "how-to-handle-json-responses"
+        },
+        {
+          "id": "c02-t198",
+          "title": "What is authentication in API calls?",
+          "slug": "what-is-authentication-in-api-calls"
+        },
+        {
+          "id": "c02-t199",
+          "title": "How to handle API errors and retries?",
+          "slug": "how-to-handle-api-errors-and-retries"
+        },
+        {
+          "id": "c02-t200",
+          "title": "How to connect Python to a database?",
+          "slug": "how-to-connect-python-to-a-database"
+        },
+        {
+          "id": "c02-t201",
+          "title": "What is a database cursor?",
+          "slug": "what-is-a-database-cursor"
+        },
+        {
+          "id": "c02-t202",
+          "title": "What is parameterized query?",
+          "slug": "what-is-parameterized-query"
+        },
+        {
+          "id": "c02-t203",
+          "title": "What is SQLAlchemy?",
+          "slug": "what-is-sqlalchemy"
+        }
+      ]
+    },
+    {
+      "id": "c02-m20",
+      "title": "Testing, Debugging & Logging",
+      "topics": [
+        {
+          "id": "c02-t204",
+          "title": "What is debugging?",
+          "slug": "what-is-debugging"
+        },
+        {
+          "id": "c02-t205",
+          "title": "How to use pdb?",
+          "slug": "how-to-use-pdb"
+        },
+        {
+          "id": "c02-t206",
+          "title": "What is logging module?",
+          "slug": "what-is-logging-module"
+        },
+        {
+          "id": "c02-t207",
+          "title": "What are log levels?",
+          "slug": "what-are-log-levels"
+        },
+        {
+          "id": "c02-t208",
+          "title": "What is unittest?",
+          "slug": "what-is-unittest"
+        },
+        {
+          "id": "c02-t209",
+          "title": "What is pytest?",
+          "slug": "what-is-pytest"
+        },
+        {
+          "id": "c02-t210",
+          "title": "What are fixtures?",
+          "slug": "what-are-fixtures"
+        },
+        {
+          "id": "c02-t211",
+          "title": "What is mocking?",
+          "slug": "what-is-mocking"
+        },
+        {
+          "id": "c02-t212",
+          "title": "What is code coverage?",
+          "slug": "what-is-code-coverage"
+        }
+      ]
+    },
+    {
+      "id": "c02-m21",
+      "title": "Code Quality & Performance",
+      "topics": [
+        {
+          "id": "c02-t213",
+          "title": "What is clean code?",
+          "slug": "what-is-clean-code"
+        },
+        {
+          "id": "c02-t214",
+          "title": "What is linting?",
+          "slug": "what-is-linting"
+        },
+        {
+          "id": "c02-t215",
+          "title": "What is formatting (black)?",
+          "slug": "what-is-formatting-black"
+        },
+        {
+          "id": "c02-t216",
+          "title": "What is profiling?",
+          "slug": "what-is-profiling"
+        },
+        {
+          "id": "c02-t217",
+          "title": "How to measure execution time?",
+          "slug": "how-to-measure-execution-time"
+        },
+        {
+          "id": "c02-t218",
+          "title": "What is algorithm complexity (Big O)?",
+          "slug": "what-is-algorithm-complexity-big-o"
+        },
+        {
+          "id": "c02-t219",
+          "title": "How to optimize Python code?",
+          "slug": "how-to-optimize-python-code"
+        }
+      ]
+    },
+    {
+      "id": "c02-m22",
+      "title": "Automation & Real Projects",
+      "topics": [
+        {
+          "id": "c02-t220",
+          "title": "Automating files and folders",
+          "slug": "automating-files-and-folders"
+        },
+        {
+          "id": "c02-t221",
+          "title": "Automating reports with Python",
+          "slug": "automating-reports-with-python"
+        },
+        {
+          "id": "c02-t222",
+          "title": "Building a CLI tool",
+          "slug": "building-a-cli-tool"
+        },
+        {
+          "id": "c02-t223",
+          "title": "Web scraping basics",
+          "slug": "web-scraping-basics"
+        },
+        {
+          "id": "c02-t224",
+          "title": "Scheduling Python scripts",
+          "slug": "scheduling-python-scripts"
+        },
+        {
+          "id": "c02-t225",
+          "title": "Mini project: Log analyzer",
+          "slug": "mini-project-log-analyzer"
+        },
+        {
+          "id": "c02-t226",
+          "title": "Mini project: API data collector",
+          "slug": "mini-project-api-data-collector"
+        }
+      ]
+    }
+  ]
+}

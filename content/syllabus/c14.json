@@ -1,0 +1,296 @@
+{
+  "id": "c14",
+  "number": 14,
+  "title": "LLM Fine-Tuning",
+  "track": "t2",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Adapt LLMs to specific tasks and domains efficiently and safely.",
+  "technologies": [
+    "Fine-Tuning",
+    "LLM"
+  ],
+  "prerequisites": [
+    "c09"
+  ],
+  "modules": [
+    {
+      "id": "c14-m01",
+      "title": "Fine-Tuning Fundamentals",
+      "topics": [
+        {
+          "id": "c14-t001",
+          "title": "What is fine-tuning?",
+          "slug": "what-is-fine-tuning"
+        },
+        {
+          "id": "c14-t002",
+          "title": "Why fine-tune an LLM?",
+          "slug": "why-fine-tune-an-llm"
+        },
+        {
+          "id": "c14-t003",
+          "title": "Fine-tuning vs RAG vs prompting",
+          "slug": "fine-tuning-vs-rag-vs-prompting"
+        },
+        {
+          "id": "c14-t004",
+          "title": "What is full fine-tuning?",
+          "slug": "what-is-full-fine-tuning"
+        },
+        {
+          "id": "c14-t005",
+          "title": "What is transfer learning in LLMs?",
+          "slug": "what-is-transfer-learning-in-llms"
+        },
+        {
+          "id": "c14-t006",
+          "title": "When NOT to fine-tune",
+          "slug": "when-not-to-fine-tune"
+        }
+      ]
+    },
+    {
+      "id": "c14-m02",
+      "title": "Data Preparation",
+      "topics": [
+        {
+          "id": "c14-t007",
+          "title": "What is a fine-tuning dataset?",
+          "slug": "what-is-a-fine-tuning-dataset"
+        },
+        {
+          "id": "c14-t008",
+          "title": "What is instruction data format?",
+          "slug": "what-is-instruction-data-format"
+        },
+        {
+          "id": "c14-t009",
+          "title": "What is chat data format (JSONL)?",
+          "slug": "what-is-chat-data-format-jsonl"
+        },
+        {
+          "id": "c14-t010",
+          "title": "How to clean and deduplicate training data?",
+          "slug": "how-to-clean-and-deduplicate-training-data"
+        },
+        {
+          "id": "c14-t011",
+          "title": "How much data is needed?",
+          "slug": "how-much-data-is-needed"
+        },
+        {
+          "id": "c14-t012",
+          "title": "What is synthetic data generation?",
+          "slug": "what-is-synthetic-data-generation"
+        },
+        {
+          "id": "c14-t013",
+          "title": "What is data quality in fine-tuning?",
+          "slug": "what-is-data-quality-in-fine-tuning"
+        }
+      ]
+    },
+    {
+      "id": "c14-m03",
+      "title": "Parameter-Efficient Fine-Tuning",
+      "topics": [
+        {
+          "id": "c14-t014",
+          "title": "What is PEFT?",
+          "slug": "what-is-peft"
+        },
+        {
+          "id": "c14-t015",
+          "title": "What is LoRA?",
+          "slug": "what-is-lora"
+        },
+        {
+          "id": "c14-t016",
+          "title": "How does LoRA work internally (low-rank matrices)?",
+          "slug": "how-does-lora-work-internally-low-rank-matrices"
+        },
+        {
+          "id": "c14-t017",
+          "title": "What is QLoRA?",
+          "slug": "what-is-qlora"
+        },
+        {
+          "id": "c14-t018",
+          "title": "What are adapters?",
+          "slug": "what-are-adapters"
+        },
+        {
+          "id": "c14-t019",
+          "title": "What is prefix tuning?",
+          "slug": "what-is-prefix-tuning"
+        },
+        {
+          "id": "c14-t020",
+          "title": "LoRA rank and alpha",
+          "slug": "lora-rank-and-alpha"
+        }
+      ]
+    },
+    {
+      "id": "c14-m04",
+      "title": "Training Process",
+      "topics": [
+        {
+          "id": "c14-t021",
+          "title": "What is the training loop for LLMs?",
+          "slug": "what-is-the-training-loop-for-llms"
+        },
+        {
+          "id": "c14-t022",
+          "title": "What are epochs, batch size and learning rate in fine-tuning?",
+          "slug": "what-are-epochs-batch-size-and-learning-rate-in-fine-tuning"
+        },
+        {
+          "id": "c14-t023",
+          "title": "What is gradient accumulation?",
+          "slug": "what-is-gradient-accumulation"
+        },
+        {
+          "id": "c14-t024",
+          "title": "What is mixed precision training?",
+          "slug": "what-is-mixed-precision-training"
+        },
+        {
+          "id": "c14-t025",
+          "title": "What is overfitting in fine-tuning?",
+          "slug": "what-is-overfitting-in-fine-tuning"
+        },
+        {
+          "id": "c14-t026",
+          "title": "What is catastrophic forgetting?",
+          "slug": "what-is-catastrophic-forgetting"
+        }
+      ]
+    },
+    {
+      "id": "c14-m05",
+      "title": "Alignment Techniques",
+      "topics": [
+        {
+          "id": "c14-t027",
+          "title": "What is SFT?",
+          "slug": "what-is-sft"
+        },
+        {
+          "id": "c14-t028",
+          "title": "What is RLHF?",
+          "slug": "what-is-rlhf"
+        },
+        {
+          "id": "c14-t029",
+          "title": "What is a reward model?",
+          "slug": "what-is-a-reward-model"
+        },
+        {
+          "id": "c14-t030",
+          "title": "What is PPO?",
+          "slug": "what-is-ppo"
+        },
+        {
+          "id": "c14-t031",
+          "title": "What is DPO?",
+          "slug": "what-is-dpo"
+        },
+        {
+          "id": "c14-t032",
+          "title": "What is ORPO?",
+          "slug": "what-is-orpo"
+        }
+      ]
+    },
+    {
+      "id": "c14-m06",
+      "title": "Tools & Platforms",
+      "topics": [
+        {
+          "id": "c14-t033",
+          "title": "What is Hugging Face Transformers?",
+          "slug": "what-is-hugging-face-transformers"
+        },
+        {
+          "id": "c14-t034",
+          "title": "What is the PEFT library?",
+          "slug": "what-is-the-peft-library"
+        },
+        {
+          "id": "c14-t035",
+          "title": "What is TRL?",
+          "slug": "what-is-trl"
+        },
+        {
+          "id": "c14-t036",
+          "title": "What is Azure AI Foundry fine-tuning?",
+          "slug": "what-is-azure-ai-foundry-fine-tuning"
+        },
+        {
+          "id": "c14-t037",
+          "title": "What is OpenAI fine-tuning?",
+          "slug": "what-is-openai-fine-tuning"
+        },
+        {
+          "id": "c14-t038",
+          "title": "GPU requirements",
+          "slug": "gpu-requirements"
+        }
+      ]
+    },
+    {
+      "id": "c14-m07",
+      "title": "Evaluation & Deployment",
+      "topics": [
+        {
+          "id": "c14-t039",
+          "title": "How to evaluate a fine-tuned model?",
+          "slug": "how-to-evaluate-a-fine-tuned-model"
+        },
+        {
+          "id": "c14-t040",
+          "title": "How to compare with the base model?",
+          "slug": "how-to-compare-with-the-base-model"
+        },
+        {
+          "id": "c14-t041",
+          "title": "How to merge LoRA weights?",
+          "slug": "how-to-merge-lora-weights"
+        },
+        {
+          "id": "c14-t042",
+          "title": "How to deploy a fine-tuned model?",
+          "slug": "how-to-deploy-a-fine-tuned-model"
+        },
+        {
+          "id": "c14-t043",
+          "title": "How to version fine-tuned models?",
+          "slug": "how-to-version-fine-tuned-models"
+        }
+      ]
+    },
+    {
+      "id": "c14-m08",
+      "title": "Fine-Tuning Projects",
+      "topics": [
+        {
+          "id": "c14-t044",
+          "title": "Fine-tune a classifier model",
+          "slug": "fine-tune-a-classifier-model"
+        },
+        {
+          "id": "c14-t045",
+          "title": "Fine-tune with LoRA for domain Q&A",
+          "slug": "fine-tune-with-lora-for-domain-q-a"
+        },
+        {
+          "id": "c14-t046",
+          "title": "Fine-tune for structured JSON output",
+          "slug": "fine-tune-for-structured-json-output"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "id": "c15",
+  "number": 15,
+  "title": "LLM Evaluation & Optimization",
+  "track": "t2",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Measure and improve LLM quality, speed, cost and safety.",
+  "technologies": [
+    "LLM Evaluation",
+    "LLM"
+  ],
+  "prerequisites": [
+    "c12"
+  ],
+  "modules": [
+    {
+      "id": "c15-m01",
+      "title": "Evaluation Fundamentals",
+      "topics": [
+        {
+          "id": "c15-t001",
+          "title": "What is LLM evaluation?",
+          "slug": "what-is-llm-evaluation"
+        },
+        {
+          "id": "c15-t002",
+          "title": "Why is evaluating LLMs hard?",
+          "slug": "why-is-evaluating-llms-hard"
+        },
+        {
+          "id": "c15-t003",
+          "title": "Offline vs online evaluation",
+          "slug": "offline-vs-online-evaluation"
+        },
+        {
+          "id": "c15-t004",
+          "title": "What is a golden dataset?",
+          "slug": "what-is-a-golden-dataset"
+        },
+        {
+          "id": "c15-t005",
+          "title": "What is benchmark evaluation?",
+          "slug": "what-is-benchmark-evaluation"
+        }
+      ]
+    },
+    {
+      "id": "c15-m02",
+      "title": "Metrics",
+      "topics": [
+        {
+          "id": "c15-t006",
+          "title": "What is exact match?",
+          "slug": "what-is-exact-match"
+        },
+        {
+          "id": "c15-t007",
+          "title": "What is BLEU?",
+          "slug": "what-is-bleu"
+        },
+        {
+          "id": "c15-t008",
+          "title": "What is ROUGE?",
+          "slug": "what-is-rouge"
+        },
+        {
+          "id": "c15-t009",
+          "title": "What is BERTScore?",
+          "slug": "what-is-bertscore"
+        },
+        {
+          "id": "c15-t010",
+          "title": "What is perplexity?",
+          "slug": "what-is-perplexity"
+        },
+        {
+          "id": "c15-t011",
+          "title": "What is accuracy for LLM tasks?",
+          "slug": "what-is-accuracy-for-llm-tasks"
+        },
+        {
+          "id": "c15-t012",
+          "title": "What is faithfulness?",
+          "slug": "what-is-faithfulness"
+        },
+        {
+          "id": "c15-t013",
+          "title": "What is relevance?",
+          "slug": "what-is-relevance"
+        },
+        {
+          "id": "c15-t014",
+          "title": "What is toxicity score?",
+          "slug": "what-is-toxicity-score"
+        }
+      ]
+    },
+    {
+      "id": "c15-m03",
+      "title": "LLM-as-a-Judge",
+      "topics": [
+        {
+          "id": "c15-t015",
+          "title": "What is LLM-as-a-judge?",
+          "slug": "what-is-llm-as-a-judge"
+        },
+        {
+          "id": "c15-t016",
+          "title": "How to design judge prompts?",
+          "slug": "how-to-design-judge-prompts"
+        },
+        {
+          "id": "c15-t017",
+          "title": "What is pairwise comparison?",
+          "slug": "what-is-pairwise-comparison"
+        },
+        {
+          "id": "c15-t018",
+          "title": "What are judge biases?",
+          "slug": "what-are-judge-biases"
+        },
+        {
+          "id": "c15-t019",
+          "title": "Human evaluation vs automated evaluation",
+          "slug": "human-evaluation-vs-automated-evaluation"
+        }
+      ]
+    },
+    {
+      "id": "c15-m04",
+      "title": "Evaluation Tools",
+      "topics": [
+        {
+          "id": "c15-t020",
+          "title": "What is RAGAS?",
+          "slug": "what-is-ragas"
+        },
+        {
+          "id": "c15-t021",
+          "title": "What is DeepEval?",
+          "slug": "what-is-deepeval"
+        },
+        {
+          "id": "c15-t022",
+          "title": "What is Promptfoo?",
+          "slug": "what-is-promptfoo"
+        },
+        {
+          "id": "c15-t023",
+          "title": "What is Azure AI evaluation?",
+          "slug": "what-is-azure-ai-evaluation"
+        },
+        {
+          "id": "c15-t024",
+          "title": "What is LangSmith?",
+          "slug": "what-is-langsmith"
+        }
+      ]
+    },
+    {
+      "id": "c15-m05",
+      "title": "Benchmarks",
+      "topics": [
+        {
+          "id": "c15-t025",
+          "title": "What is MMLU?",
+          "slug": "what-is-mmlu"
+        },
+        {
+          "id": "c15-t026",
+          "title": "What is HumanEval?",
+          "slug": "what-is-humaneval"
+        },
+        {
+          "id": "c15-t027",
+          "title": "What is GSM8K?",
+          "slug": "what-is-gsm8k"
+        },
+        {
+          "id": "c15-t028",
+          "title": "What are leaderboard limitations?",
+          "slug": "what-are-leaderboard-limitations"
+        }
+      ]
+    },
+    {
+      "id": "c15-m06",
+      "title": "Performance Optimization",
+      "topics": [
+        {
+          "id": "c15-t029",
+          "title": "What is latency in LLM apps?",
+          "slug": "what-is-latency-in-llm-apps"
+        },
+        {
+          "id": "c15-t030",
+          "title": "What is time to first token?",
+          "slug": "what-is-time-to-first-token"
+        },
+        {
+          "id": "c15-t031",
+          "title": "What is throughput?",
+          "slug": "what-is-throughput"
+        },
+        {
+          "id": "c15-t032",
+          "title": "What is caching (prompt and semantic caching)?",
+          "slug": "what-is-caching-prompt-and-semantic-caching"
+        },
+        {
+          "id": "c15-t033",
+          "title": "What is batching?",
+          "slug": "what-is-batching"
+        },
+        {
+          "id": "c15-t034",
+          "title": "What is model routing?",
+          "slug": "what-is-model-routing"
+        },
+        {
+          "id": "c15-t035",
+          "title": "What is streaming?",
+          "slug": "what-is-streaming"
+        }
+      ]
+    },
+    {
+      "id": "c15-m07",
+      "title": "Cost Optimization",
+      "topics": [
+        {
+          "id": "c15-t036",
+          "title": "How LLM cost is calculated",
+          "slug": "how-llm-cost-is-calculated"
+        },
+        {
+          "id": "c15-t037",
+          "title": "How to reduce token usage",
+          "slug": "how-to-reduce-token-usage"
+        },
+        {
+          "id": "c15-t038",
+          "title": "Choosing smaller models",
+          "slug": "choosing-smaller-models"
+        },
+        {
+          "id": "c15-t039",
+          "title": "Prompt compression",
+          "slug": "prompt-compression"
+        },
+        {
+          "id": "c15-t040",
+          "title": "Cost monitoring",
+          "slug": "cost-monitoring"
+        }
+      ]
+    },
+    {
+      "id": "c15-m08",
+      "title": "Safety & Red Teaming",
+      "topics": [
+        {
+          "id": "c15-t041",
+          "title": "What is red teaming?",
+          "slug": "what-is-red-teaming"
+        },
+        {
+          "id": "c15-t042",
+          "title": "What are adversarial prompts?",
+          "slug": "what-are-adversarial-prompts"
+        },
+        {
+          "id": "c15-t043",
+          "title": "What is safety evaluation?",
+          "slug": "what-is-safety-evaluation"
+        },
+        {
+          "id": "c15-t044",
+          "title": "What is bias evaluation?",
+          "slug": "what-is-bias-evaluation"
+        }
+      ]
+    }
+  ]
+}

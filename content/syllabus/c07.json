@@ -1,0 +1,468 @@
+{
+  "id": "c07",
+  "number": 7,
+  "title": "Deep Learning",
+  "track": "t2",
+  "level": "Intermediate → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Understand neural networks from a single neuron to modern architectures.",
+  "technologies": [
+    "Deep Learning",
+    "PyTorch"
+  ],
+  "prerequisites": [
+    "c06"
+  ],
+  "modules": [
+    {
+      "id": "c07-m01",
+      "title": "Neural Network Foundations",
+      "topics": [
+        {
+          "id": "c07-t001",
+          "title": "What is Deep Learning?",
+          "slug": "what-is-deep-learning"
+        },
+        {
+          "id": "c07-t002",
+          "title": "Why Deep Learning over classic ML?",
+          "slug": "why-deep-learning-over-classic-ml"
+        },
+        {
+          "id": "c07-t003",
+          "title": "What is a biological vs artificial neuron?",
+          "slug": "what-is-a-biological-vs-artificial-neuron"
+        },
+        {
+          "id": "c07-t004",
+          "title": "What is a perceptron?",
+          "slug": "what-is-a-perceptron"
+        },
+        {
+          "id": "c07-t005",
+          "title": "What are weights?",
+          "slug": "what-are-weights"
+        },
+        {
+          "id": "c07-t006",
+          "title": "What is bias?",
+          "slug": "what-is-bias"
+        },
+        {
+          "id": "c07-t007",
+          "title": "What is a layer?",
+          "slug": "what-is-a-layer"
+        },
+        {
+          "id": "c07-t008",
+          "title": "What are input, hidden and output layers?",
+          "slug": "what-are-input-hidden-and-output-layers"
+        },
+        {
+          "id": "c07-t009",
+          "title": "What is a multi-layer perceptron?",
+          "slug": "what-is-a-multi-layer-perceptron"
+        }
+      ]
+    },
+    {
+      "id": "c07-m02",
+      "title": "Activation Functions",
+      "topics": [
+        {
+          "id": "c07-t010",
+          "title": "What is an activation function?",
+          "slug": "what-is-an-activation-function"
+        },
+        {
+          "id": "c07-t011",
+          "title": "Why do we need non-linearity?",
+          "slug": "why-do-we-need-non-linearity"
+        },
+        {
+          "id": "c07-t012",
+          "title": "What is Sigmoid?",
+          "slug": "what-is-sigmoid"
+        },
+        {
+          "id": "c07-t013",
+          "title": "What is Tanh?",
+          "slug": "what-is-tanh"
+        },
+        {
+          "id": "c07-t014",
+          "title": "What is ReLU?",
+          "slug": "what-is-relu"
+        },
+        {
+          "id": "c07-t015",
+          "title": "What is Leaky ReLU?",
+          "slug": "what-is-leaky-relu"
+        },
+        {
+          "id": "c07-t016",
+          "title": "What is GELU?",
+          "slug": "what-is-gelu"
+        },
+        {
+          "id": "c07-t017",
+          "title": "What is Softmax?",
+          "slug": "what-is-softmax"
+        },
+        {
+          "id": "c07-t018",
+          "title": "How to choose an activation function?",
+          "slug": "how-to-choose-an-activation-function"
+        }
+      ]
+    },
+    {
+      "id": "c07-m03",
+      "title": "Training Neural Networks",
+      "topics": [
+        {
+          "id": "c07-t019",
+          "title": "What is forward propagation?",
+          "slug": "what-is-forward-propagation"
+        },
+        {
+          "id": "c07-t020",
+          "title": "What is a loss function?",
+          "slug": "what-is-a-loss-function"
+        },
+        {
+          "id": "c07-t021",
+          "title": "What is backpropagation?",
+          "slug": "what-is-backpropagation"
+        },
+        {
+          "id": "c07-t022",
+          "title": "How does backpropagation use the chain rule?",
+          "slug": "how-does-backpropagation-use-the-chain-rule"
+        },
+        {
+          "id": "c07-t023",
+          "title": "What is gradient descent in neural networks?",
+          "slug": "what-is-gradient-descent-in-neural-networks"
+        },
+        {
+          "id": "c07-t024",
+          "title": "What is batch, mini-batch and stochastic gradient descent?",
+          "slug": "what-is-batch-mini-batch-and-stochastic-gradient-descent"
+        },
+        {
+          "id": "c07-t025",
+          "title": "What is an epoch?",
+          "slug": "what-is-an-epoch"
+        },
+        {
+          "id": "c07-t026",
+          "title": "What is batch size?",
+          "slug": "what-is-batch-size"
+        },
+        {
+          "id": "c07-t027",
+          "title": "What is learning rate?",
+          "slug": "what-is-learning-rate"
+        }
+      ]
+    },
+    {
+      "id": "c07-m04",
+      "title": "Optimizers",
+      "topics": [
+        {
+          "id": "c07-t028",
+          "title": "What is an optimizer?",
+          "slug": "what-is-an-optimizer"
+        },
+        {
+          "id": "c07-t029",
+          "title": "What is Momentum?",
+          "slug": "what-is-momentum"
+        },
+        {
+          "id": "c07-t030",
+          "title": "What is RMSProp?",
+          "slug": "what-is-rmsprop"
+        },
+        {
+          "id": "c07-t031",
+          "title": "What is Adam?",
+          "slug": "what-is-adam"
+        },
+        {
+          "id": "c07-t032",
+          "title": "What is AdamW?",
+          "slug": "what-is-adamw"
+        },
+        {
+          "id": "c07-t033",
+          "title": "What is learning rate scheduling?",
+          "slug": "what-is-learning-rate-scheduling"
+        },
+        {
+          "id": "c07-t034",
+          "title": "What is warmup?",
+          "slug": "what-is-warmup"
+        }
+      ]
+    },
+    {
+      "id": "c07-m05",
+      "title": "Training Problems & Solutions",
+      "topics": [
+        {
+          "id": "c07-t035",
+          "title": "What is vanishing gradient?",
+          "slug": "what-is-vanishing-gradient"
+        },
+        {
+          "id": "c07-t036",
+          "title": "What is exploding gradient?",
+          "slug": "what-is-exploding-gradient"
+        },
+        {
+          "id": "c07-t037",
+          "title": "What is gradient clipping?",
+          "slug": "what-is-gradient-clipping"
+        },
+        {
+          "id": "c07-t038",
+          "title": "What is weight initialization?",
+          "slug": "what-is-weight-initialization"
+        },
+        {
+          "id": "c07-t039",
+          "title": "What is batch normalization?",
+          "slug": "what-is-batch-normalization"
+        },
+        {
+          "id": "c07-t040",
+          "title": "What is layer normalization?",
+          "slug": "what-is-layer-normalization"
+        },
+        {
+          "id": "c07-t041",
+          "title": "What is dropout?",
+          "slug": "what-is-dropout"
+        },
+        {
+          "id": "c07-t042",
+          "title": "What is early stopping?",
+          "slug": "what-is-early-stopping"
+        },
+        {
+          "id": "c07-t043",
+          "title": "What is weight decay?",
+          "slug": "what-is-weight-decay"
+        },
+        {
+          "id": "c07-t044",
+          "title": "What is residual connection?",
+          "slug": "what-is-residual-connection"
+        }
+      ]
+    },
+    {
+      "id": "c07-m06",
+      "title": "Convolutional Neural Networks",
+      "topics": [
+        {
+          "id": "c07-t045",
+          "title": "What is a CNN?",
+          "slug": "what-is-a-cnn"
+        },
+        {
+          "id": "c07-t046",
+          "title": "What is a convolution?",
+          "slug": "what-is-a-convolution"
+        },
+        {
+          "id": "c07-t047",
+          "title": "What is a filter/kernel?",
+          "slug": "what-is-a-filter-kernel"
+        },
+        {
+          "id": "c07-t048",
+          "title": "What is stride and padding?",
+          "slug": "what-is-stride-and-padding"
+        },
+        {
+          "id": "c07-t049",
+          "title": "What is pooling?",
+          "slug": "what-is-pooling"
+        },
+        {
+          "id": "c07-t050",
+          "title": "What is a feature map?",
+          "slug": "what-is-a-feature-map"
+        },
+        {
+          "id": "c07-t051",
+          "title": "CNN architecture end to end",
+          "slug": "cnn-architecture-end-to-end"
+        },
+        {
+          "id": "c07-t052",
+          "title": "What are LeNet, VGG, ResNet?",
+          "slug": "what-are-lenet-vgg-resnet"
+        },
+        {
+          "id": "c07-t053",
+          "title": "What is transfer learning?",
+          "slug": "what-is-transfer-learning"
+        }
+      ]
+    },
+    {
+      "id": "c07-m07",
+      "title": "Recurrent Neural Networks",
+      "topics": [
+        {
+          "id": "c07-t054",
+          "title": "What is sequence data?",
+          "slug": "what-is-sequence-data"
+        },
+        {
+          "id": "c07-t055",
+          "title": "What is an RNN?",
+          "slug": "what-is-an-rnn"
+        },
+        {
+          "id": "c07-t056",
+          "title": "How does an RNN remember?",
+          "slug": "how-does-an-rnn-remember"
+        },
+        {
+          "id": "c07-t057",
+          "title": "What is LSTM?",
+          "slug": "what-is-lstm"
+        },
+        {
+          "id": "c07-t058",
+          "title": "What are LSTM gates?",
+          "slug": "what-are-lstm-gates"
+        },
+        {
+          "id": "c07-t059",
+          "title": "What is GRU?",
+          "slug": "what-is-gru"
+        },
+        {
+          "id": "c07-t060",
+          "title": "What is a sequence-to-sequence model?",
+          "slug": "what-is-a-sequence-to-sequence-model"
+        },
+        {
+          "id": "c07-t061",
+          "title": "Why RNNs were replaced by Transformers?",
+          "slug": "why-rnns-were-replaced-by-transformers"
+        }
+      ]
+    },
+    {
+      "id": "c07-m08",
+      "title": "Advanced Architectures",
+      "topics": [
+        {
+          "id": "c07-t062",
+          "title": "What is an autoencoder?",
+          "slug": "what-is-an-autoencoder"
+        },
+        {
+          "id": "c07-t063",
+          "title": "What is a variational autoencoder?",
+          "slug": "what-is-a-variational-autoencoder"
+        },
+        {
+          "id": "c07-t064",
+          "title": "What is a GAN?",
+          "slug": "what-is-a-gan"
+        },
+        {
+          "id": "c07-t065",
+          "title": "What is a diffusion model (intro)?",
+          "slug": "what-is-a-diffusion-model-intro"
+        },
+        {
+          "id": "c07-t066",
+          "title": "What is attention (intro)?",
+          "slug": "what-is-attention-intro"
+        }
+      ]
+    },
+    {
+      "id": "c07-m09",
+      "title": "Deep Learning Frameworks",
+      "topics": [
+        {
+          "id": "c07-t067",
+          "title": "What is PyTorch?",
+          "slug": "what-is-pytorch"
+        },
+        {
+          "id": "c07-t068",
+          "title": "What is a tensor in PyTorch?",
+          "slug": "what-is-a-tensor-in-pytorch"
+        },
+        {
+          "id": "c07-t069",
+          "title": "What is autograd?",
+          "slug": "what-is-autograd"
+        },
+        {
+          "id": "c07-t070",
+          "title": "What is nn.Module?",
+          "slug": "what-is-nn-module"
+        },
+        {
+          "id": "c07-t071",
+          "title": "What is a DataLoader?",
+          "slug": "what-is-a-dataloader"
+        },
+        {
+          "id": "c07-t072",
+          "title": "Training loop in PyTorch",
+          "slug": "training-loop-in-pytorch"
+        },
+        {
+          "id": "c07-t073",
+          "title": "What is TensorFlow/Keras?",
+          "slug": "what-is-tensorflow-keras"
+        },
+        {
+          "id": "c07-t074",
+          "title": "What is GPU acceleration?",
+          "slug": "what-is-gpu-acceleration"
+        },
+        {
+          "id": "c07-t075",
+          "title": "What is CUDA?",
+          "slug": "what-is-cuda"
+        }
+      ]
+    },
+    {
+      "id": "c07-m10",
+      "title": "Deep Learning Projects",
+      "topics": [
+        {
+          "id": "c07-t076",
+          "title": "Handwritten digit classifier",
+          "slug": "handwritten-digit-classifier"
+        },
+        {
+          "id": "c07-t077",
+          "title": "Image classifier with transfer learning",
+          "slug": "image-classifier-with-transfer-learning"
+        },
+        {
+          "id": "c07-t078",
+          "title": "Text sentiment model with LSTM",
+          "slug": "text-sentiment-model-with-lstm"
+        }
+      ]
+    }
+  ]
+}

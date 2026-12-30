@@ -1,0 +1,120 @@
+---
+id: c02-t052
+title: "What is encoding and decoding?"
+status: review
+sample: false
+difficulty: Beginner
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, what-is-encoding-and-decoding, strings]
+objectives:
+  - Explain "What is encoding and decoding?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t051]
+related: [c02-t053]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**What is encoding and decoding?**
+
+## Technical Definition
+
+**encoding and decoding** is a Python-related concept used when cleaning a customer name from a CSV file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+## Simple Explanation
+
+This matters in Python applications when cleaning a customer name from a CSV file. It affects correctness, readability, performance or reliability depending on the operation. Think of the everyday scenario of cleaning a customer name from a CSV file. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+This matters in Python applications when cleaning a customer name from a CSV file. It affects correctness, readability, performance or reliability depending on the operation.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, cleaning a customer name from a CSV file.
+2. **Follow the mechanism:** Strings are immutable Unicode sequences in Python. A useful mental model is: text → string operation → new string. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Strings are immutable Unicode sequences in Python.
+
+
+
+## Visual Explanation
+
+This diagram shows how **What is encoding and decoding?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart LR
+  L["logits for 50k tokens"] --> T["/ temperature"]
+  T --> S["softmax -> probabilities"]
+  S --> F["top-k / top-p filter"]
+  F --> PICK["sample one token"]
+  PICK --> APP["append and repeat"]
+```
+
+## Real-World Example
+
+A developer is cleaning a customer name from a CSV file. The program must follow Python's actual rules for this operation. This matters in Python applications when cleaning a customer name from a CSV file. It affects correctness, readability, performance or reliability depending on the operation. Strings are immutable Unicode sequences in Python. A useful mental model is: text → string operation → new string. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+## Comparisons
+
+**Important boundary:** Strings are immutable Unicode sequences in Python. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Practical Implementation
+
+**Related module example (illustration, not a complete implementation of this individual topic):**
+
+```python
+name = "  Bharath Kumar  "
+print(name.strip().upper())
+```
+
+## Expected Output
+
+```text
+BHARATH KUMAR
+```
+
+This is a verified module-level example. A topic-specific implementation and explanation are still needed before this lesson is published.
+
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Strings are immutable Unicode sequences in Python. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What is encoding and decoding?
+> level: Basic | type: Definition | exp: Fresher
+
+**encoding and decoding** is a Python-related concept used when cleaning a customer name from a CSV file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+### Q: Explain the internal mechanism behind what is encoding and decoding.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+Strings are immutable Unicode sequences in Python. A useful mental model is: text → string operation → new string. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When cleaning a customer name from a CSV file, the choice matters because strings are immutable unicode sequences in python. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- **encoding and decoding** is a Python-related concept used when cleaning a customer name from a CSV file. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+- Strings are immutable Unicode sequences in Python.

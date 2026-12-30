@@ -1,0 +1,220 @@
+{
+  "id": "c40",
+  "number": 40,
+  "title": "Data Engineering Interview Preparation",
+  "track": "t6",
+  "level": "All levels",
+  "syllabusStatus": "proposed",
+  "description": "Prepare for Data Engineer interviews from fresher to 4+ years.",
+  "technologies": [
+    "Interviews",
+    "Data Engineering"
+  ],
+  "prerequisites": [
+    "c22",
+    "c24"
+  ],
+  "modules": [
+    {
+      "id": "c40-m01",
+      "title": "Fresher Level",
+      "topics": [
+        {
+          "id": "c40-t001",
+          "title": "SQL basics questions",
+          "slug": "sql-basics-questions"
+        },
+        {
+          "id": "c40-t002",
+          "title": "Python basics questions",
+          "slug": "python-basics-questions"
+        },
+        {
+          "id": "c40-t003",
+          "title": "Data engineering concepts",
+          "slug": "data-engineering-concepts"
+        },
+        {
+          "id": "c40-t004",
+          "title": "File formats",
+          "slug": "file-formats"
+        }
+      ]
+    },
+    {
+      "id": "c40-m02",
+      "title": "1–2 Years Level",
+      "topics": [
+        {
+          "id": "c40-t005",
+          "title": "Advanced SQL questions",
+          "slug": "advanced-sql-questions"
+        },
+        {
+          "id": "c40-t006",
+          "title": "PySpark questions",
+          "slug": "pyspark-questions"
+        },
+        {
+          "id": "c40-t007",
+          "title": "ADF questions",
+          "slug": "adf-questions"
+        },
+        {
+          "id": "c40-t008",
+          "title": "ETL and incremental load questions",
+          "slug": "etl-and-incremental-load-questions"
+        }
+      ]
+    },
+    {
+      "id": "c40-m03",
+      "title": "3–4 Years Level",
+      "topics": [
+        {
+          "id": "c40-t009",
+          "title": "Spark internals and tuning",
+          "slug": "spark-internals-and-tuning"
+        },
+        {
+          "id": "c40-t010",
+          "title": "Delta Lake questions",
+          "slug": "delta-lake-questions"
+        },
+        {
+          "id": "c40-t011",
+          "title": "Databricks questions",
+          "slug": "databricks-questions"
+        },
+        {
+          "id": "c40-t012",
+          "title": "Data modeling questions",
+          "slug": "data-modeling-questions"
+        },
+        {
+          "id": "c40-t013",
+          "title": "Streaming questions",
+          "slug": "streaming-questions"
+        }
+      ]
+    },
+    {
+      "id": "c40-m04",
+      "title": "4+ Years Level",
+      "topics": [
+        {
+          "id": "c40-t014",
+          "title": "Data platform design",
+          "slug": "data-platform-design"
+        },
+        {
+          "id": "c40-t015",
+          "title": "Governance and security",
+          "slug": "governance-and-security"
+        },
+        {
+          "id": "c40-t016",
+          "title": "Cost optimization",
+          "slug": "cost-optimization"
+        },
+        {
+          "id": "c40-t017",
+          "title": "Migration scenarios",
+          "slug": "migration-scenarios"
+        },
+        {
+          "id": "c40-t018",
+          "title": "Leadership and architecture decisions",
+          "slug": "leadership-and-architecture-decisions"
+        }
+      ]
+    },
+    {
+      "id": "c40-m05",
+      "title": "Question Types",
+      "topics": [
+        {
+          "id": "c40-t019",
+          "title": "Definition",
+          "slug": "definition"
+        },
+        {
+          "id": "c40-t020",
+          "title": "Conceptual",
+          "slug": "conceptual"
+        },
+        {
+          "id": "c40-t021",
+          "title": "Comparison",
+          "slug": "comparison"
+        },
+        {
+          "id": "c40-t022",
+          "title": "Internal working",
+          "slug": "internal-working"
+        },
+        {
+          "id": "c40-t023",
+          "title": "Coding (SQL/PySpark)",
+          "slug": "coding-sql-pyspark"
+        },
+        {
+          "id": "c40-t024",
+          "title": "Architecture",
+          "slug": "architecture"
+        },
+        {
+          "id": "c40-t025",
+          "title": "Troubleshooting",
+          "slug": "troubleshooting"
+        },
+        {
+          "id": "c40-t026",
+          "title": "Scenario-based",
+          "slug": "scenario-based"
+        },
+        {
+          "id": "c40-t027",
+          "title": "Production engineering",
+          "slug": "production-engineering"
+        }
+      ]
+    },
+    {
+      "id": "c40-m06",
+      "title": "Interview Practice",
+      "topics": [
+        {
+          "id": "c40-t028",
+          "title": "SQL coding rounds",
+          "slug": "sql-coding-rounds"
+        },
+        {
+          "id": "c40-t029",
+          "title": "PySpark coding rounds",
+          "slug": "pyspark-coding-rounds"
+        },
+        {
+          "id": "c40-t030",
+          "title": "Pipeline design rounds",
+          "slug": "pipeline-design-rounds"
+        },
+        {
+          "id": "c40-t031",
+          "title": "Project explanation",
+          "slug": "project-explanation"
+        },
+        {
+          "id": "c40-t032",
+          "title": "Behavioral questions",
+          "slug": "behavioral-questions"
+        },
+        {
+          "id": "c40-t033",
+          "title": "Mock interviews",
+          "slug": "mock-interviews"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+---
+id: c02-t207
+title: "What are log levels?"
+status: review
+sample: false
+difficulty: Advanced
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, what-are-log-levels, testing-debugging-logging]
+objectives:
+  - Explain "What are log levels?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t206]
+related: [c02-t208]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**What are log levels?**
+
+## Technical Definition
+
+**log levels** are related Python constructs or behaviors used when verifying that a function handles invalid inputs. The important distinction is what each construct accepts, how it executes, and which result it produces.
+
+## Simple Explanation
+
+This matters in Python applications when verifying that a function handles invalid inputs. It affects correctness, readability, performance or reliability depending on the operation. Think of the everyday scenario of verifying that a function handles invalid inputs. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+This matters in Python applications when verifying that a function handles invalid inputs. It affects correctness, readability, performance or reliability depending on the operation.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, verifying that a function handles invalid inputs.
+2. **Follow the mechanism:** Tests compare actual behavior with a precise expectation. A useful mental model is: test input → execute function → assert result. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** Tests compare actual behavior with a precise expectation.
+
+
+
+## Visual Explanation
+
+Concept map for **What are log levels?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+
+```mermaid
+flowchart TB
+  CTX["Python Programming: Beginner to Advanced<br/>module: Testing, Debugging & Logging"] --> T(["What are log levels?"])
+  T --> D["What it is<br/>log levels are related Python<br/>constructs or behaviors used when<br/>verifying that a function handles<br/>invalid inputs."]
+  T --> W["Why it matters<br/>This matters in Python<br/>applications when verifying that a<br/>function handles invalid inputs."]
+  D --> E["Real example<br/>A developer is verifying that a<br/>function handles invalid inputs."]
+  D --> M["Watch out<br/>A frequent mistake is assuming<br/>that the surface syntax fully<br/>explains runtime behavior."]
+```
+
+## Real-World Example
+
+A developer is verifying that a function handles invalid inputs. The program must follow Python's actual rules for this operation. This matters in Python applications when verifying that a function handles invalid inputs. It affects correctness, readability, performance or reliability depending on the operation. Tests compare actual behavior with a precise expectation. A useful mental model is: test input → execute function → assert result. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+## Comparisons
+
+**Important boundary:** Tests compare actual behavior with a precise expectation. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Practical Implementation
+
+**Related module example (illustration, not a complete implementation of this individual topic):**
+
+```python
+def add(a, b):
+    return a + b
+assert add(2, 3) == 5
+print("Test passed")
+```
+
+## Expected Output
+
+```text
+Test passed
+```
+
+This is a verified module-level example. A topic-specific implementation and explanation are still needed before this lesson is published.
+
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. Tests compare actual behavior with a precise expectation. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What are log levels?
+> level: Basic | type: Definition | exp: Fresher
+
+**log levels** are related Python constructs or behaviors used when verifying that a function handles invalid inputs. The important distinction is what each construct accepts, how it executes, and which result it produces.
+
+### Q: Explain the internal mechanism behind what are log levels.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+Tests compare actual behavior with a precise expectation. A useful mental model is: test input → execute function → assert result. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When verifying that a function handles invalid inputs, the choice matters because tests compare actual behavior with a precise expectation. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- **log levels** are related Python constructs or behaviors used when verifying that a function handles invalid inputs. The important distinction is what each construct accepts, how it executes, and which result it produces.
+- Tests compare actual behavior with a precise expectation.

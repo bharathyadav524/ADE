@@ -1,0 +1,363 @@
+{
+  "id": "c13",
+  "number": 13,
+  "title": "AI Agents & Agentic AI",
+  "track": "t2",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Design agents that reason, use tools, remember and work together safely.",
+  "technologies": [
+    "AI Agents",
+    "LLM"
+  ],
+  "prerequisites": [
+    "c12"
+  ],
+  "modules": [
+    {
+      "id": "c13-m01",
+      "title": "Agent Fundamentals",
+      "topics": [
+        {
+          "id": "c13-t001",
+          "title": "What is an AI agent?",
+          "slug": "what-is-an-ai-agent"
+        },
+        {
+          "id": "c13-t002",
+          "title": "Agent vs chatbot vs workflow",
+          "slug": "agent-vs-chatbot-vs-workflow"
+        },
+        {
+          "id": "c13-t003",
+          "title": "What is agentic AI?",
+          "slug": "what-is-agentic-ai"
+        },
+        {
+          "id": "c13-t004",
+          "title": "Components of an agent",
+          "slug": "components-of-an-agent"
+        },
+        {
+          "id": "c13-t005",
+          "title": "How does an agent loop work?",
+          "slug": "how-does-an-agent-loop-work"
+        },
+        {
+          "id": "c13-t006",
+          "title": "When should you use an agent?",
+          "slug": "when-should-you-use-an-agent"
+        }
+      ]
+    },
+    {
+      "id": "c13-m02",
+      "title": "Reasoning & Planning",
+      "topics": [
+        {
+          "id": "c13-t007",
+          "title": "What is planning in agents?",
+          "slug": "what-is-planning-in-agents"
+        },
+        {
+          "id": "c13-t008",
+          "title": "What is ReAct?",
+          "slug": "what-is-react"
+        },
+        {
+          "id": "c13-t009",
+          "title": "What is Plan-and-Execute?",
+          "slug": "what-is-plan-and-execute"
+        },
+        {
+          "id": "c13-t010",
+          "title": "What is reflection?",
+          "slug": "what-is-reflection"
+        },
+        {
+          "id": "c13-t011",
+          "title": "What is self-critique?",
+          "slug": "what-is-self-critique"
+        },
+        {
+          "id": "c13-t012",
+          "title": "What is task decomposition?",
+          "slug": "what-is-task-decomposition"
+        }
+      ]
+    },
+    {
+      "id": "c13-m03",
+      "title": "Tools & Function Calling",
+      "topics": [
+        {
+          "id": "c13-t013",
+          "title": "What is a tool?",
+          "slug": "what-is-a-tool"
+        },
+        {
+          "id": "c13-t014",
+          "title": "What is function calling?",
+          "slug": "what-is-function-calling"
+        },
+        {
+          "id": "c13-t015",
+          "title": "How does an LLM choose a tool?",
+          "slug": "how-does-an-llm-choose-a-tool"
+        },
+        {
+          "id": "c13-t016",
+          "title": "What is a tool schema?",
+          "slug": "what-is-a-tool-schema"
+        },
+        {
+          "id": "c13-t017",
+          "title": "How are tool results returned to the model?",
+          "slug": "how-are-tool-results-returned-to-the-model"
+        },
+        {
+          "id": "c13-t018",
+          "title": "What is tool error handling?",
+          "slug": "what-is-tool-error-handling"
+        },
+        {
+          "id": "c13-t019",
+          "title": "What is MCP (Model Context Protocol)?",
+          "slug": "what-is-mcp-model-context-protocol"
+        }
+      ]
+    },
+    {
+      "id": "c13-m04",
+      "title": "Memory",
+      "topics": [
+        {
+          "id": "c13-t020",
+          "title": "What is agent memory?",
+          "slug": "what-is-agent-memory"
+        },
+        {
+          "id": "c13-t021",
+          "title": "What is short-term memory?",
+          "slug": "what-is-short-term-memory"
+        },
+        {
+          "id": "c13-t022",
+          "title": "What is long-term memory?",
+          "slug": "what-is-long-term-memory"
+        },
+        {
+          "id": "c13-t023",
+          "title": "What is episodic vs semantic memory?",
+          "slug": "what-is-episodic-vs-semantic-memory"
+        },
+        {
+          "id": "c13-t024",
+          "title": "How is memory stored with vector databases?",
+          "slug": "how-is-memory-stored-with-vector-databases"
+        },
+        {
+          "id": "c13-t025",
+          "title": "What is memory summarization?",
+          "slug": "what-is-memory-summarization"
+        }
+      ]
+    },
+    {
+      "id": "c13-m05",
+      "title": "Multi-Agent Systems",
+      "topics": [
+        {
+          "id": "c13-t026",
+          "title": "What is a multi-agent system?",
+          "slug": "what-is-a-multi-agent-system"
+        },
+        {
+          "id": "c13-t027",
+          "title": "What is a supervisor/orchestrator agent?",
+          "slug": "what-is-a-supervisor-orchestrator-agent"
+        },
+        {
+          "id": "c13-t028",
+          "title": "What are hierarchical agents?",
+          "slug": "what-are-hierarchical-agents"
+        },
+        {
+          "id": "c13-t029",
+          "title": "What is agent-to-agent communication?",
+          "slug": "what-is-agent-to-agent-communication"
+        },
+        {
+          "id": "c13-t030",
+          "title": "What is handoff between agents?",
+          "slug": "what-is-handoff-between-agents"
+        },
+        {
+          "id": "c13-t031",
+          "title": "Multi-agent design patterns",
+          "slug": "multi-agent-design-patterns"
+        }
+      ]
+    },
+    {
+      "id": "c13-m06",
+      "title": "Agent Frameworks",
+      "topics": [
+        {
+          "id": "c13-t032",
+          "title": "What is LangGraph?",
+          "slug": "what-is-langgraph"
+        },
+        {
+          "id": "c13-t033",
+          "title": "What is AutoGen?",
+          "slug": "what-is-autogen"
+        },
+        {
+          "id": "c13-t034",
+          "title": "What is CrewAI?",
+          "slug": "what-is-crewai"
+        },
+        {
+          "id": "c13-t035",
+          "title": "What is Semantic Kernel agents?",
+          "slug": "what-is-semantic-kernel-agents"
+        },
+        {
+          "id": "c13-t036",
+          "title": "What is Azure AI Agent Service?",
+          "slug": "what-is-azure-ai-agent-service"
+        },
+        {
+          "id": "c13-t037",
+          "title": "How to choose an agent framework?",
+          "slug": "how-to-choose-an-agent-framework"
+        }
+      ]
+    },
+    {
+      "id": "c13-m07",
+      "title": "Workflows & State",
+      "topics": [
+        {
+          "id": "c13-t038",
+          "title": "What is a state machine for agents?",
+          "slug": "what-is-a-state-machine-for-agents"
+        },
+        {
+          "id": "c13-t039",
+          "title": "What is a graph-based workflow?",
+          "slug": "what-is-a-graph-based-workflow"
+        },
+        {
+          "id": "c13-t040",
+          "title": "What is human-in-the-loop?",
+          "slug": "what-is-human-in-the-loop"
+        },
+        {
+          "id": "c13-t041",
+          "title": "What are checkpoints?",
+          "slug": "what-are-checkpoints"
+        },
+        {
+          "id": "c13-t042",
+          "title": "What is retry and fallback?",
+          "slug": "what-is-retry-and-fallback"
+        }
+      ]
+    },
+    {
+      "id": "c13-m08",
+      "title": "Agent Safety & Governance",
+      "topics": [
+        {
+          "id": "c13-t043",
+          "title": "What are agent guardrails?",
+          "slug": "what-are-agent-guardrails"
+        },
+        {
+          "id": "c13-t044",
+          "title": "What is least-privilege for tools?",
+          "slug": "what-is-least-privilege-for-tools"
+        },
+        {
+          "id": "c13-t045",
+          "title": "What is tool-based prompt injection?",
+          "slug": "what-is-tool-based-prompt-injection"
+        },
+        {
+          "id": "c13-t046",
+          "title": "How to log and audit agent actions?",
+          "slug": "how-to-log-and-audit-agent-actions"
+        },
+        {
+          "id": "c13-t047",
+          "title": "How to limit cost and loops?",
+          "slug": "how-to-limit-cost-and-loops"
+        }
+      ]
+    },
+    {
+      "id": "c13-m09",
+      "title": "Agent Evaluation & Production",
+      "topics": [
+        {
+          "id": "c13-t048",
+          "title": "How to evaluate agents?",
+          "slug": "how-to-evaluate-agents"
+        },
+        {
+          "id": "c13-t049",
+          "title": "What is task success rate?",
+          "slug": "what-is-task-success-rate"
+        },
+        {
+          "id": "c13-t050",
+          "title": "What is trajectory evaluation?",
+          "slug": "what-is-trajectory-evaluation"
+        },
+        {
+          "id": "c13-t051",
+          "title": "How to monitor agents?",
+          "slug": "how-to-monitor-agents"
+        },
+        {
+          "id": "c13-t052",
+          "title": "How to deploy agents?",
+          "slug": "how-to-deploy-agents"
+        }
+      ]
+    },
+    {
+      "id": "c13-m10",
+      "title": "Agent Projects",
+      "topics": [
+        {
+          "id": "c13-t053",
+          "title": "Build a tool-using assistant",
+          "slug": "build-a-tool-using-assistant"
+        },
+        {
+          "id": "c13-t054",
+          "title": "Build an IT support triage agent",
+          "slug": "build-an-it-support-triage-agent"
+        },
+        {
+          "id": "c13-t055",
+          "title": "Build an access-review agent",
+          "slug": "build-an-access-review-agent"
+        },
+        {
+          "id": "c13-t056",
+          "title": "Build a multi-agent research workflow",
+          "slug": "build-a-multi-agent-research-workflow"
+        },
+        {
+          "id": "c13-t057",
+          "title": "Build a data analysis agent",
+          "slug": "build-a-data-analysis-agent"
+        }
+      ]
+    }
+  ]
+}

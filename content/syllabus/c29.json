@@ -1,0 +1,283 @@
+{
+  "id": "c29",
+  "number": 29,
+  "title": "Azure Storage & Databases",
+  "track": "t4",
+  "level": "Beginner → Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Choose and use the right Azure storage and database for every workload.",
+  "technologies": [
+    "Azure",
+    "Storage",
+    "Databases"
+  ],
+  "prerequisites": [
+    "c28"
+  ],
+  "modules": [
+    {
+      "id": "c29-m01",
+      "title": "Azure Storage Account",
+      "topics": [
+        {
+          "id": "c29-t001",
+          "title": "What is a storage account?",
+          "slug": "what-is-a-storage-account"
+        },
+        {
+          "id": "c29-t002",
+          "title": "Storage account types",
+          "slug": "storage-account-types"
+        },
+        {
+          "id": "c29-t003",
+          "title": "Performance tiers",
+          "slug": "performance-tiers"
+        },
+        {
+          "id": "c29-t004",
+          "title": "Redundancy (LRS, ZRS, GRS, GZRS)",
+          "slug": "redundancy-lrs-zrs-grs-gzrs"
+        },
+        {
+          "id": "c29-t005",
+          "title": "Access tiers (Hot, Cool, Cold, Archive)",
+          "slug": "access-tiers-hot-cool-cold-archive"
+        },
+        {
+          "id": "c29-t006",
+          "title": "Lifecycle management",
+          "slug": "lifecycle-management"
+        }
+      ]
+    },
+    {
+      "id": "c29-m02",
+      "title": "Blob Storage",
+      "topics": [
+        {
+          "id": "c29-t007",
+          "title": "What is Blob storage?",
+          "slug": "what-is-blob-storage"
+        },
+        {
+          "id": "c29-t008",
+          "title": "Containers and blobs",
+          "slug": "containers-and-blobs"
+        },
+        {
+          "id": "c29-t009",
+          "title": "Block, append and page blobs",
+          "slug": "block-append-and-page-blobs"
+        },
+        {
+          "id": "c29-t010",
+          "title": "Access with SAS tokens",
+          "slug": "access-with-sas-tokens"
+        },
+        {
+          "id": "c29-t011",
+          "title": "Access with Entra ID",
+          "slug": "access-with-entra-id"
+        }
+      ]
+    },
+    {
+      "id": "c29-m03",
+      "title": "ADLS Gen2",
+      "topics": [
+        {
+          "id": "c29-t012",
+          "title": "What is ADLS Gen2?",
+          "slug": "what-is-adls-gen2"
+        },
+        {
+          "id": "c29-t013",
+          "title": "Hierarchical namespace",
+          "slug": "hierarchical-namespace"
+        },
+        {
+          "id": "c29-t014",
+          "title": "ADLS vs Blob",
+          "slug": "adls-vs-blob"
+        },
+        {
+          "id": "c29-t015",
+          "title": "ACLs and permissions",
+          "slug": "acls-and-permissions"
+        },
+        {
+          "id": "c29-t016",
+          "title": "Folder design for data lakes",
+          "slug": "folder-design-for-data-lakes"
+        }
+      ]
+    },
+    {
+      "id": "c29-m04",
+      "title": "Other Storage",
+      "topics": [
+        {
+          "id": "c29-t017",
+          "title": "Azure Files",
+          "slug": "azure-files"
+        },
+        {
+          "id": "c29-t018",
+          "title": "Queue storage",
+          "slug": "queue-storage"
+        },
+        {
+          "id": "c29-t019",
+          "title": "Table storage",
+          "slug": "table-storage"
+        },
+        {
+          "id": "c29-t020",
+          "title": "Managed disks",
+          "slug": "managed-disks"
+        }
+      ]
+    },
+    {
+      "id": "c29-m05",
+      "title": "Azure SQL",
+      "topics": [
+        {
+          "id": "c29-t021",
+          "title": "Azure SQL Database",
+          "slug": "azure-sql-database"
+        },
+        {
+          "id": "c29-t022",
+          "title": "Azure SQL Managed Instance",
+          "slug": "azure-sql-managed-instance"
+        },
+        {
+          "id": "c29-t023",
+          "title": "SQL Server on VM",
+          "slug": "sql-server-on-vm"
+        },
+        {
+          "id": "c29-t024",
+          "title": "DTU vs vCore",
+          "slug": "dtu-vs-vcore"
+        },
+        {
+          "id": "c29-t025",
+          "title": "Serverless and elastic pools",
+          "slug": "serverless-and-elastic-pools"
+        },
+        {
+          "id": "c29-t026",
+          "title": "High availability and geo-replication",
+          "slug": "high-availability-and-geo-replication"
+        },
+        {
+          "id": "c29-t027",
+          "title": "Backups",
+          "slug": "backups"
+        }
+      ]
+    },
+    {
+      "id": "c29-m06",
+      "title": "Open-Source Databases",
+      "topics": [
+        {
+          "id": "c29-t028",
+          "title": "Azure Database for PostgreSQL",
+          "slug": "azure-database-for-postgresql"
+        },
+        {
+          "id": "c29-t029",
+          "title": "Azure Database for MySQL",
+          "slug": "azure-database-for-mysql"
+        }
+      ]
+    },
+    {
+      "id": "c29-m07",
+      "title": "Cosmos DB",
+      "topics": [
+        {
+          "id": "c29-t030",
+          "title": "What is Cosmos DB?",
+          "slug": "what-is-cosmos-db"
+        },
+        {
+          "id": "c29-t031",
+          "title": "APIs (NoSQL, MongoDB, Cassandra, Gremlin, Table)",
+          "slug": "apis-nosql-mongodb-cassandra-gremlin-table"
+        },
+        {
+          "id": "c29-t032",
+          "title": "Partition keys",
+          "slug": "partition-keys"
+        },
+        {
+          "id": "c29-t033",
+          "title": "Request units",
+          "slug": "request-units"
+        },
+        {
+          "id": "c29-t034",
+          "title": "Consistency levels",
+          "slug": "consistency-levels"
+        },
+        {
+          "id": "c29-t035",
+          "title": "Vector search in Cosmos DB",
+          "slug": "vector-search-in-cosmos-db"
+        }
+      ]
+    },
+    {
+      "id": "c29-m08",
+      "title": "Analytics Stores",
+      "topics": [
+        {
+          "id": "c29-t036",
+          "title": "Azure Synapse Analytics",
+          "slug": "azure-synapse-analytics"
+        },
+        {
+          "id": "c29-t037",
+          "title": "Microsoft Fabric OneLake",
+          "slug": "microsoft-fabric-onelake"
+        },
+        {
+          "id": "c29-t038",
+          "title": "Azure Data Explorer",
+          "slug": "azure-data-explorer"
+        }
+      ]
+    },
+    {
+      "id": "c29-m09",
+      "title": "Storage Security",
+      "topics": [
+        {
+          "id": "c29-t039",
+          "title": "Encryption",
+          "slug": "encryption"
+        },
+        {
+          "id": "c29-t040",
+          "title": "Private endpoints",
+          "slug": "private-endpoints"
+        },
+        {
+          "id": "c29-t041",
+          "title": "Firewalls",
+          "slug": "firewalls"
+        },
+        {
+          "id": "c29-t042",
+          "title": "Key Vault integration",
+          "slug": "key-vault-integration"
+        }
+      ]
+    }
+  ]
+}

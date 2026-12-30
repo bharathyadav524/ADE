@@ -1,0 +1,40 @@
+{
+  "id": "c17-t043",
+  "title": "What are dependencies and retries?",
+  "slug": "what-are-dependencies-and-retries",
+  "definition": "Dependencies specify prerequisites for tasks; retries rerun failed attempts according to a policy, ideally with idempotent operations.",
+  "explanation": "Dependencies specify prerequisites for tasks; retries rerun failed attempts according to a policy, ideally with idempotent operations. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Upstream success.",
+    "Step 2: Task attempt.",
+    "Step 3: Retry or finish."
+  ],
+  "realWorldExample": "A load retries a temporary API timeout but waits for extraction success.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Upstream success > Task attempt > Retry or finish",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Upstream success &gt; Task attempt &gt; Retry or finish\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Upstream success</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Task attempt</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Retry or finish</text></svg>"
+  },
+  "commonMistakes": [
+    "Retrying non-idempotent writes without safeguards."
+  ],
+  "troubleshooting": [
+    "Inspect error type, retry count, and duplicate records."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What are dependencies and retries in a data engineering interview.",
+      "answer": "Dependencies specify prerequisites for tasks; retries rerun failed attempts according to a policy, ideally with idempotent operations."
+    },
+    {
+      "question": "Give a practical example of What are dependencies and retries.",
+      "answer": "A load retries a temporary API timeout but waits for extraction success."
+    },
+    {
+      "question": "What is one common mistake related to What are dependencies and retries?",
+      "answer": "Retrying non-idempotent writes without safeguards. Inspect error type, retry count, and duplicate records."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

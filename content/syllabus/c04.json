@@ -1,0 +1,408 @@
+{
+  "id": "c04",
+  "number": 4,
+  "title": "Mathematics for AI & Machine Learning",
+  "track": "t1",
+  "level": "Beginner → Intermediate",
+  "syllabusStatus": "proposed",
+  "description": "Learn the maths behind ML and LLMs with simple numerical examples.",
+  "technologies": [
+    "Mathematics",
+    "Linear Algebra",
+    "Calculus",
+    "Statistics"
+  ],
+  "prerequisites": [
+    "c01"
+  ],
+  "modules": [
+    {
+      "id": "c04-m01",
+      "title": "Math Foundations",
+      "topics": [
+        {
+          "id": "c04-t001",
+          "title": "Numbers and number types",
+          "slug": "numbers-and-number-types"
+        },
+        {
+          "id": "c04-t002",
+          "title": "Functions and graphs",
+          "slug": "functions-and-graphs"
+        },
+        {
+          "id": "c04-t003",
+          "title": "Exponents and logarithms",
+          "slug": "exponents-and-logarithms"
+        },
+        {
+          "id": "c04-t004",
+          "title": "Summation notation",
+          "slug": "summation-notation"
+        },
+        {
+          "id": "c04-t005",
+          "title": "Sets and notation",
+          "slug": "sets-and-notation"
+        },
+        {
+          "id": "c04-t006",
+          "title": "Why maths is needed for AI",
+          "slug": "why-maths-is-needed-for-ai"
+        }
+      ]
+    },
+    {
+      "id": "c04-m02",
+      "title": "Linear Algebra",
+      "topics": [
+        {
+          "id": "c04-t007",
+          "title": "What is a scalar?",
+          "slug": "what-is-a-scalar"
+        },
+        {
+          "id": "c04-t008",
+          "title": "What is a vector?",
+          "slug": "what-is-a-vector"
+        },
+        {
+          "id": "c04-t009",
+          "title": "Vector addition and scaling",
+          "slug": "vector-addition-and-scaling"
+        },
+        {
+          "id": "c04-t010",
+          "title": "What is a dot product?",
+          "slug": "what-is-a-dot-product"
+        },
+        {
+          "id": "c04-t011",
+          "title": "What is vector norm (length)?",
+          "slug": "what-is-vector-norm-length"
+        },
+        {
+          "id": "c04-t012",
+          "title": "What is a matrix?",
+          "slug": "what-is-a-matrix"
+        },
+        {
+          "id": "c04-t013",
+          "title": "Matrix addition",
+          "slug": "matrix-addition"
+        },
+        {
+          "id": "c04-t014",
+          "title": "Matrix multiplication",
+          "slug": "matrix-multiplication"
+        },
+        {
+          "id": "c04-t015",
+          "title": "What is a transpose?",
+          "slug": "what-is-a-transpose"
+        },
+        {
+          "id": "c04-t016",
+          "title": "What is an identity matrix?",
+          "slug": "what-is-an-identity-matrix"
+        },
+        {
+          "id": "c04-t017",
+          "title": "What is a matrix inverse?",
+          "slug": "what-is-a-matrix-inverse"
+        },
+        {
+          "id": "c04-t018",
+          "title": "What is a tensor?",
+          "slug": "what-is-a-tensor"
+        },
+        {
+          "id": "c04-t019",
+          "title": "What is rank of a matrix?",
+          "slug": "what-is-rank-of-a-matrix"
+        },
+        {
+          "id": "c04-t020",
+          "title": "What are eigenvalues and eigenvectors?",
+          "slug": "what-are-eigenvalues-and-eigenvectors"
+        },
+        {
+          "id": "c04-t021",
+          "title": "What is SVD?",
+          "slug": "what-is-svd"
+        },
+        {
+          "id": "c04-t022",
+          "title": "How are vectors and matrices used in neural networks?",
+          "slug": "how-are-vectors-and-matrices-used-in-neural-networks"
+        }
+      ]
+    },
+    {
+      "id": "c04-m03",
+      "title": "Calculus",
+      "topics": [
+        {
+          "id": "c04-t023",
+          "title": "What is a function's slope?",
+          "slug": "what-is-a-function-s-slope"
+        },
+        {
+          "id": "c04-t024",
+          "title": "What is a derivative?",
+          "slug": "what-is-a-derivative"
+        },
+        {
+          "id": "c04-t025",
+          "title": "Rules of differentiation",
+          "slug": "rules-of-differentiation"
+        },
+        {
+          "id": "c04-t026",
+          "title": "What is the chain rule?",
+          "slug": "what-is-the-chain-rule"
+        },
+        {
+          "id": "c04-t027",
+          "title": "What is a partial derivative?",
+          "slug": "what-is-a-partial-derivative"
+        },
+        {
+          "id": "c04-t028",
+          "title": "What is a gradient?",
+          "slug": "what-is-a-gradient"
+        },
+        {
+          "id": "c04-t029",
+          "title": "What is a minimum and maximum?",
+          "slug": "what-is-a-minimum-and-maximum"
+        },
+        {
+          "id": "c04-t030",
+          "title": "What is a Jacobian (intro)?",
+          "slug": "what-is-a-jacobian-intro"
+        },
+        {
+          "id": "c04-t031",
+          "title": "How calculus powers backpropagation",
+          "slug": "how-calculus-powers-backpropagation"
+        }
+      ]
+    },
+    {
+      "id": "c04-m04",
+      "title": "Probability",
+      "topics": [
+        {
+          "id": "c04-t032",
+          "title": "What is probability?",
+          "slug": "what-is-probability"
+        },
+        {
+          "id": "c04-t033",
+          "title": "What is a random variable?",
+          "slug": "what-is-a-random-variable"
+        },
+        {
+          "id": "c04-t034",
+          "title": "What is conditional probability?",
+          "slug": "what-is-conditional-probability"
+        },
+        {
+          "id": "c04-t035",
+          "title": "What is independence?",
+          "slug": "what-is-independence"
+        },
+        {
+          "id": "c04-t036",
+          "title": "What is Bayes' theorem?",
+          "slug": "what-is-bayes-theorem"
+        },
+        {
+          "id": "c04-t037",
+          "title": "What is a probability distribution?",
+          "slug": "what-is-a-probability-distribution"
+        },
+        {
+          "id": "c04-t038",
+          "title": "What is the normal distribution?",
+          "slug": "what-is-the-normal-distribution"
+        },
+        {
+          "id": "c04-t039",
+          "title": "What are Bernoulli and binomial distributions?",
+          "slug": "what-are-bernoulli-and-binomial-distributions"
+        },
+        {
+          "id": "c04-t040",
+          "title": "What is expected value?",
+          "slug": "what-is-expected-value"
+        },
+        {
+          "id": "c04-t041",
+          "title": "What is softmax as probability?",
+          "slug": "what-is-softmax-as-probability"
+        }
+      ]
+    },
+    {
+      "id": "c04-m05",
+      "title": "Statistics",
+      "topics": [
+        {
+          "id": "c04-t042",
+          "title": "What is mean, median, mode?",
+          "slug": "what-is-mean-median-mode"
+        },
+        {
+          "id": "c04-t043",
+          "title": "What is variance and standard deviation?",
+          "slug": "what-is-variance-and-standard-deviation"
+        },
+        {
+          "id": "c04-t044",
+          "title": "What is a percentile?",
+          "slug": "what-is-a-percentile"
+        },
+        {
+          "id": "c04-t045",
+          "title": "What is correlation?",
+          "slug": "what-is-correlation"
+        },
+        {
+          "id": "c04-t046",
+          "title": "What is covariance?",
+          "slug": "what-is-covariance"
+        },
+        {
+          "id": "c04-t047",
+          "title": "What is sampling?",
+          "slug": "what-is-sampling"
+        },
+        {
+          "id": "c04-t048",
+          "title": "What is a hypothesis test?",
+          "slug": "what-is-a-hypothesis-test"
+        },
+        {
+          "id": "c04-t049",
+          "title": "What is a p-value?",
+          "slug": "what-is-a-p-value"
+        },
+        {
+          "id": "c04-t050",
+          "title": "What is a confidence interval?",
+          "slug": "what-is-a-confidence-interval"
+        },
+        {
+          "id": "c04-t051",
+          "title": "What is A/B testing?",
+          "slug": "what-is-a-b-testing"
+        }
+      ]
+    },
+    {
+      "id": "c04-m06",
+      "title": "Optimization",
+      "topics": [
+        {
+          "id": "c04-t052",
+          "title": "What is optimization?",
+          "slug": "what-is-optimization"
+        },
+        {
+          "id": "c04-t053",
+          "title": "What is a loss function?",
+          "slug": "what-is-a-loss-function"
+        },
+        {
+          "id": "c04-t054",
+          "title": "What is gradient descent?",
+          "slug": "what-is-gradient-descent"
+        },
+        {
+          "id": "c04-t055",
+          "title": "What is learning rate?",
+          "slug": "what-is-learning-rate"
+        },
+        {
+          "id": "c04-t056",
+          "title": "What are local vs global minima?",
+          "slug": "what-are-local-vs-global-minima"
+        },
+        {
+          "id": "c04-t057",
+          "title": "What is convexity?",
+          "slug": "what-is-convexity"
+        },
+        {
+          "id": "c04-t058",
+          "title": "What is regularization (math view)?",
+          "slug": "what-is-regularization-math-view"
+        }
+      ]
+    },
+    {
+      "id": "c04-m07",
+      "title": "Information Theory for ML",
+      "topics": [
+        {
+          "id": "c04-t059",
+          "title": "What is entropy?",
+          "slug": "what-is-entropy"
+        },
+        {
+          "id": "c04-t060",
+          "title": "What is cross-entropy?",
+          "slug": "what-is-cross-entropy"
+        },
+        {
+          "id": "c04-t061",
+          "title": "What is KL divergence?",
+          "slug": "what-is-kl-divergence"
+        },
+        {
+          "id": "c04-t062",
+          "title": "What is perplexity?",
+          "slug": "what-is-perplexity"
+        },
+        {
+          "id": "c04-t063",
+          "title": "How cross-entropy is used in LLM training",
+          "slug": "how-cross-entropy-is-used-in-llm-training"
+        }
+      ]
+    },
+    {
+      "id": "c04-m08",
+      "title": "Distance & Similarity",
+      "topics": [
+        {
+          "id": "c04-t064",
+          "title": "What is Euclidean distance?",
+          "slug": "what-is-euclidean-distance"
+        },
+        {
+          "id": "c04-t065",
+          "title": "What is Manhattan distance?",
+          "slug": "what-is-manhattan-distance"
+        },
+        {
+          "id": "c04-t066",
+          "title": "What is cosine similarity?",
+          "slug": "what-is-cosine-similarity"
+        },
+        {
+          "id": "c04-t067",
+          "title": "What is dot-product similarity?",
+          "slug": "what-is-dot-product-similarity"
+        },
+        {
+          "id": "c04-t068",
+          "title": "When to use each similarity measure",
+          "slug": "when-to-use-each-similarity-measure"
+        }
+      ]
+    }
+  ]
+}

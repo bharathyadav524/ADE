@@ -1,0 +1,261 @@
+{
+  "id": "c26",
+  "number": 26,
+  "title": "Streaming Data Engineering",
+  "track": "t3",
+  "level": "Advanced",
+  "syllabusStatus": "proposed",
+  "description": "Build real-time data pipelines that are correct under failure.",
+  "technologies": [
+    "Streaming",
+    "Kafka"
+  ],
+  "prerequisites": [
+    "c22"
+  ],
+  "modules": [
+    {
+      "id": "c26-m01",
+      "title": "Streaming Fundamentals",
+      "topics": [
+        {
+          "id": "c26-t001",
+          "title": "What is streaming data?",
+          "slug": "what-is-streaming-data"
+        },
+        {
+          "id": "c26-t002",
+          "title": "Batch vs streaming",
+          "slug": "batch-vs-streaming"
+        },
+        {
+          "id": "c26-t003",
+          "title": "Event-driven architecture",
+          "slug": "event-driven-architecture"
+        },
+        {
+          "id": "c26-t004",
+          "title": "Use cases for real-time data",
+          "slug": "use-cases-for-real-time-data"
+        }
+      ]
+    },
+    {
+      "id": "c26-m02",
+      "title": "Streaming Concepts",
+      "topics": [
+        {
+          "id": "c26-t005",
+          "title": "What is an event?",
+          "slug": "what-is-an-event"
+        },
+        {
+          "id": "c26-t006",
+          "title": "Event time vs processing time",
+          "slug": "event-time-vs-processing-time"
+        },
+        {
+          "id": "c26-t007",
+          "title": "What is a window?",
+          "slug": "what-is-a-window"
+        },
+        {
+          "id": "c26-t008",
+          "title": "Tumbling, sliding and session windows",
+          "slug": "tumbling-sliding-and-session-windows"
+        },
+        {
+          "id": "c26-t009",
+          "title": "What is a watermark?",
+          "slug": "what-is-a-watermark"
+        },
+        {
+          "id": "c26-t010",
+          "title": "Late data handling",
+          "slug": "late-data-handling"
+        },
+        {
+          "id": "c26-t011",
+          "title": "What is state?",
+          "slug": "what-is-state"
+        }
+      ]
+    },
+    {
+      "id": "c26-m03",
+      "title": "Delivery Guarantees",
+      "topics": [
+        {
+          "id": "c26-t012",
+          "title": "At-most-once",
+          "slug": "at-most-once"
+        },
+        {
+          "id": "c26-t013",
+          "title": "At-least-once",
+          "slug": "at-least-once"
+        },
+        {
+          "id": "c26-t014",
+          "title": "Exactly-once",
+          "slug": "exactly-once"
+        },
+        {
+          "id": "c26-t015",
+          "title": "Idempotent consumers",
+          "slug": "idempotent-consumers"
+        },
+        {
+          "id": "c26-t016",
+          "title": "Checkpointing",
+          "slug": "checkpointing"
+        }
+      ]
+    },
+    {
+      "id": "c26-m04",
+      "title": "Apache Kafka",
+      "topics": [
+        {
+          "id": "c26-t017",
+          "title": "What is Kafka?",
+          "slug": "what-is-kafka"
+        },
+        {
+          "id": "c26-t018",
+          "title": "Topics, partitions, offsets",
+          "slug": "topics-partitions-offsets"
+        },
+        {
+          "id": "c26-t019",
+          "title": "Producers and consumers",
+          "slug": "producers-and-consumers"
+        },
+        {
+          "id": "c26-t020",
+          "title": "Consumer groups",
+          "slug": "consumer-groups"
+        },
+        {
+          "id": "c26-t021",
+          "title": "Brokers and replication",
+          "slug": "brokers-and-replication"
+        },
+        {
+          "id": "c26-t022",
+          "title": "Kafka Connect",
+          "slug": "kafka-connect"
+        },
+        {
+          "id": "c26-t023",
+          "title": "Schema Registry",
+          "slug": "schema-registry"
+        }
+      ]
+    },
+    {
+      "id": "c26-m05",
+      "title": "Azure Streaming Services",
+      "topics": [
+        {
+          "id": "c26-t024",
+          "title": "What is Azure Event Hubs?",
+          "slug": "what-is-azure-event-hubs"
+        },
+        {
+          "id": "c26-t025",
+          "title": "What is Azure Stream Analytics?",
+          "slug": "what-is-azure-stream-analytics"
+        },
+        {
+          "id": "c26-t026",
+          "title": "What is Event Grid?",
+          "slug": "what-is-event-grid"
+        },
+        {
+          "id": "c26-t027",
+          "title": "What is IoT Hub?",
+          "slug": "what-is-iot-hub"
+        },
+        {
+          "id": "c26-t028",
+          "title": "Event Hubs Kafka endpoint",
+          "slug": "event-hubs-kafka-endpoint"
+        }
+      ]
+    },
+    {
+      "id": "c26-m06",
+      "title": "Stream Processing Engines",
+      "topics": [
+        {
+          "id": "c26-t029",
+          "title": "Spark Structured Streaming",
+          "slug": "spark-structured-streaming"
+        },
+        {
+          "id": "c26-t030",
+          "title": "Apache Flink overview",
+          "slug": "apache-flink-overview"
+        },
+        {
+          "id": "c26-t031",
+          "title": "Stream joins",
+          "slug": "stream-joins"
+        },
+        {
+          "id": "c26-t032",
+          "title": "Stateful aggregations",
+          "slug": "stateful-aggregations"
+        }
+      ]
+    },
+    {
+      "id": "c26-m07",
+      "title": "Streaming Architecture",
+      "topics": [
+        {
+          "id": "c26-t033",
+          "title": "Lambda vs Kappa",
+          "slug": "lambda-vs-kappa"
+        },
+        {
+          "id": "c26-t034",
+          "title": "Streaming into Delta Lake",
+          "slug": "streaming-into-delta-lake"
+        },
+        {
+          "id": "c26-t035",
+          "title": "Real-time dashboards",
+          "slug": "real-time-dashboards"
+        },
+        {
+          "id": "c26-t036",
+          "title": "Monitoring streaming pipelines",
+          "slug": "monitoring-streaming-pipelines"
+        }
+      ]
+    },
+    {
+      "id": "c26-m08",
+      "title": "Streaming Projects",
+      "topics": [
+        {
+          "id": "c26-t037",
+          "title": "Event Hubs to Databricks to Delta",
+          "slug": "event-hubs-to-databricks-to-delta"
+        },
+        {
+          "id": "c26-t038",
+          "title": "Real-time log monitoring",
+          "slug": "real-time-log-monitoring"
+        },
+        {
+          "id": "c26-t039",
+          "title": "Clickstream analytics",
+          "slug": "clickstream-analytics"
+        }
+      ]
+    }
+  ]
+}

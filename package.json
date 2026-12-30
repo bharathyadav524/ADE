@@ -1,0 +1,36 @@
+{
+  "name": "bharathyadav-portal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-content.mjs && vite",
+    "build": "node scripts/build-content.mjs && tsc -b && vite build",
+    "preview": "vite preview",
+    "content": "node scripts/build-content.mjs",
+    "validate": "node scripts/build-content.mjs --check",
+    "new-lesson": "node scripts/new-lesson.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "mermaid": "^11.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/prismjs": "^1.26.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "js-yaml": "^4.3.2",
+    "marked": "^14.1.4",
+    "prismjs": "^1.29.0",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  },
+  "description": "BharathYadav \u2013 AI + Data Engineering learning platform (static, GitHub Pages ready)",
+  "engines": {
+    "node": ">=18.18"
+  }
+}

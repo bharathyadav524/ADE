@@ -1,0 +1,39 @@
+{
+  "id": "c17-t037",
+  "title": "What is Data Mesh?",
+  "slug": "what-is-data-mesh",
+  "definition": "Data Mesh is an organizational and architectural approach where domain teams own data products with shared governance and self-service infrastructure.",
+  "explanation": "Data Mesh is an organizational and architectural approach where domain teams own data products with shared governance and self-service infrastructure. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Sales product + Logistics product.",
+    "Step 2: Shared platform."
+  ],
+  "realWorldExample": "Sales and logistics teams publish documented datasets with ownership and SLAs.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Sales product + Logistics product > Shared platform",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 620 110\" role=\"img\" aria-label=\"Sales product + Logistics product &gt; Shared platform\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Sales product + Logistic</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Shared platform</text></svg>"
+  },
+  "commonMistakes": [
+    "Renaming central tables as products without ownership."
+  ],
+  "troubleshooting": [
+    "Check contracts, discoverability, and domain accountability."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is Data Mesh in a data engineering interview.",
+      "answer": "Data Mesh is an organizational and architectural approach where domain teams own data products with shared governance and self-service infrastructure."
+    },
+    {
+      "question": "Give a practical example of What is Data Mesh.",
+      "answer": "Sales and logistics teams publish documented datasets with ownership and SLAs."
+    },
+    {
+      "question": "What is one common mistake related to What is Data Mesh?",
+      "answer": "Renaming central tables as products without ownership. Check contracts, discoverability, and domain accountability."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "c17-t030",
+  "title": "What is data transformation?",
+  "slug": "what-is-data-transformation",
+  "definition": "Data transformation converts data between forms by cleaning, standardizing, joining, filtering, or aggregating records.",
+  "explanation": "Data transformation converts data between forms by cleaning, standardizing, joining, filtering, or aggregating records. In practice, the key design question is how this concept affects correctness, scale, latency, cost, and the consumers of the data.",
+  "whyItMatters": "This concept helps engineers choose and operate data systems that meet business requirements without sacrificing data reliability.",
+  "howItWorks": [
+    "Step 1: Raw rows.",
+    "Step 2: Clean.",
+    "Step 3: Join.",
+    "Step 4: Aggregate."
+  ],
+  "realWorldExample": "Normalize country codes, join orders with products, and sum revenue.",
+  "visualExplanation": {
+    "type": "svg",
+    "alt": "Raw rows > Clean > Join > Aggregate",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 110\" role=\"img\" aria-label=\"Raw rows &gt; Clean &gt; Join &gt; Aggregate\"><rect width=\"100%\" height=\"100%\" rx=\"12\" fill=\"#11182d\"/><rect x=\"16\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"93\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Raw rows</text><path d=\"M170 55 H187\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M181 50 L187 55 L181 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"191\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"268\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Clean</text><path d=\"M345 55 H362\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M356 50 L362 55 L356 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"366\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"443\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Join</text><path d=\"M520 55 H537\" stroke=\"#f9c66a\" stroke-width=\"2\"/><path d=\"M531 50 L537 55 L531 60\" fill=\"none\" stroke=\"#f9c66a\"/><rect x=\"541\" y=\"24\" width=\"154\" height=\"62\" rx=\"9\" fill=\"#202842\" stroke=\"#fa699b\"/><text x=\"618\" y=\"59\" font-size=\"11\" text-anchor=\"middle\" fill=\"#fff\">Aggregate</text></svg>"
+  },
+  "commonMistakes": [
+    "Changing data meaning without documenting rules."
+  ],
+  "troubleshooting": [
+    "Reconcile totals and review transformation logic."
+  ],
+  "interviewQuestions": [
+    {
+      "question": "Explain What is data transformation in a data engineering interview.",
+      "answer": "Data transformation converts data between forms by cleaning, standardizing, joining, filtering, or aggregating records."
+    },
+    {
+      "question": "Give a practical example of What is data transformation.",
+      "answer": "Normalize country codes, join orders with products, and sum revenue."
+    },
+    {
+      "question": "What is one common mistake related to What is data transformation?",
+      "answer": "Changing data meaning without documenting rules. Reconcile totals and review transformation logic."
+    }
+  ],
+  "status": "draft-needs-editorial-review"
+}

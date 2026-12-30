@@ -1,0 +1,111 @@
+---
+id: c02-t075
+title: "What is list comprehension?"
+status: review
+sample: false
+difficulty: Intermediate
+version: 0.9.0
+updated: 2026-12-09
+tags: [python, what-is-list-comprehension, lists]
+objectives:
+  - Explain "What is list comprehension?" in simple English.
+  - Identify the role of this concept in a working Python program.
+prerequisites: [c02-t074]
+related: [c02-t076]
+glossary: []
+changelog:
+  - version: 0.9.0
+    date: 2026-12-09
+    note: Initial course-wide draft, awaiting detailed editorial and visual review.
+---
+
+## Interview Question
+
+**What is list comprehension?**
+
+## Technical Definition
+
+**list comprehension** is a Python-related concept used when storing order amounts in an ordered sequence. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+## Simple Explanation
+
+This matters in Python applications when storing order amounts in an ordered sequence. It affects correctness, readability, performance or reliability depending on the operation. Think of the everyday scenario of storing order amounts in an ordered sequence. Focus on what the input looks like, which Python feature handles it, and how the result changes.
+
+## Why It Matters
+
+This matters in Python applications when storing order amounts in an ordered sequence. It affects correctness, readability, performance or reliability depending on the operation.
+
+## How It Works Internally
+
+1. **Identify the input:** In the scenario, storing order amounts in an ordered sequence.
+2. **Follow the mechanism:** A list is mutable and preserves element order. A useful mental model is: list name → object → indexed elements. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+3. **Observe the output:** The program produces a value, change in state, or effect depending on the operation.
+4. **Check the rule:** A list is mutable and preserves element order.
+
+
+
+## Visual Explanation
+
+This diagram shows how **What is list comprehension?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+
+```mermaid
+flowchart LR
+  IN["[1, 2, 3, 4]"] --> F["filter(lambda x: x % 2 == 0)"] --> M["map(lambda x: x * 10)"] --> OUT["[20, 40]"]
+```
+
+## Real-World Example
+
+A developer is storing order amounts in an ordered sequence. The program must follow Python's actual rules for this operation. This matters in Python applications when storing order amounts in an ordered sequence. It affects correctness, readability, performance or reliability depending on the operation. A list is mutable and preserves element order. A useful mental model is: list name → object → indexed elements. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+## Comparisons
+
+**Important boundary:** A list is mutable and preserves element order. Do not assume the behavior is identical across Python implementations, data types or workloads.
+
+## Syntax and Practical Example
+
+```python
+squares = [x*x for x in range(4)]
+print(squares)
+```
+
+## Verified Output
+
+```text
+[0, 1, 4, 9]
+```
+
+## Common Mistakes
+
+A frequent mistake is assuming that the surface syntax fully explains runtime behavior. A list is mutable and preserves element order. Always check the actual type, value, input constraints and exception behavior rather than memorizing a label.
+
+## Troubleshooting
+
+If the example behaves unexpectedly, reproduce the input, inspect the type and value, read the exception traceback if one appears, and isolate the smallest expression that fails. For performance questions, measure first and compare alternatives on representative inputs.
+
+## Interview Questions
+
+### Q: What is list comprehension?
+> level: Basic | type: Definition | exp: Fresher
+
+**list comprehension** is a Python-related concept used when storing order amounts in an ordered sequence. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+### Q: Explain the internal mechanism behind what is list comprehension.
+> level: Intermediate | type: Internal working | exp: 1–2 years
+
+A list is mutable and preserves element order. A useful mental model is: list name → object → indexed elements. For an implementation-specific answer, inspect the behavior of the Python runtime and the data types involved.
+
+### Q: When would you use this in a real Python application?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
+
+When storing order amounts in an ordered sequence, the choice matters because a list is mutable and preserves element order. Validate assumptions with a focused test and consider edge cases.
+
+## Practice
+
+1. Read the example and predict its output before running it.
+2. Change one input value or data type. Explain the result.
+3. Describe one error case and how you would detect it.
+
+## Summary
+
+- **list comprehension** is a Python-related concept used when storing order amounts in an ordered sequence. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+- A list is mutable and preserves element order.
