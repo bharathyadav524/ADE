@@ -4,94 +4,110 @@ title: "What is a Computer?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-a-computer]
 objectives:
-  - Explain what is a computer in simple English.
-  - Describe the internal process and give a real example.
+  - "Define a computer using the input–process–output model."
+  - "Name the four basic jobs every computer does."
+  - "Give real examples of computers beyond laptops."
 prerequisites: []
 related: [c01-t002]
 glossary:
-  - term: "What is a Computer"
-    definition: "A computer is a programmable electronic system that accepts input, executes stored instructions to process data, retains information in memory or storage, and produces output."
+  - term: "Computer"
+    definition: "A programmable electronic machine that takes input, processes it by following stored instructions, stores data and produces output."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is a Computer?**
+**What is a computer?**
 
 ## Technical Definition
 
-A computer is a programmable electronic system that accepts input, executes stored instructions to process data, retains information in memory or storage, and produces output.
+A **computer** is a programmable electronic machine that **accepts input, processes data by following stored instructions (a program), stores data and results, and produces output**.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is a Computer** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+A computer does four jobs again and again:
+
+1. **Input** – it receives data (you type `25 + 15`).
+2. **Process** – the CPU follows the program’s instructions (adds the numbers).
+3. **Store** – it keeps data in memory (RAM) while working and in storage (SSD) for later.
+4. **Output** – it shows the result (the screen displays `40`).
+
+The key word is **programmable**: the same machine can be a calculator now and a video player a minute later, just by running a different program.
 
 ## Why It Matters
 
-Every Python program, SQL query, cloud service and AI model eventually runs as instructions on computing hardware.
+Every topic in this portal — Python, SQL, Spark, cloud, AI — runs on computers. When a data pipeline is slow or an AI model runs out of memory, the cause is almost always one of these four jobs: input (network/disk read), processing (CPU/GPU), storing (RAM/disk) or output (writing results).
 
 ## How It Works Internally
 
-1. **Step 1:** A keyboard, sensor, file or network supplies input.
-2. **Step 2:** The operating system loads the relevant program and data into RAM.
-3. **Step 3:** The CPU fetches, decodes and executes machine instructions.
-4. **Step 4:** The program writes results to memory, storage or an output device.
+1. You open an app. The operating system loads the program from **storage** into **RAM**.
+2. You give **input** with a keyboard, mouse, touch screen or network.
+3. The **CPU** fetches the program’s instructions from RAM, one after another, and executes them.
+4. Results are kept in **RAM** while the app runs, and saved to **storage** if you save a file.
+5. The result goes to an **output** device: screen, speaker, printer or the network.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Computer?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
-
-```mermaid
-flowchart LR
-  IN["Input devices<br/>keyboard, sensor, network"] --> CPU
-  subgraph SYS["Computer"]
-    CPU["CPU<br/>fetch - decode - execute"] <--> RAM["RAM<br/>running programs + data"]
-    RAM <--> DISK[("Storage<br/>SSD / HDD")]
-  end
-  CPU --> OUT["Output<br/>screen, file, network"]
-```
+![The input–processing–output model of a computer](images/courses/c01/computer-ipo.svg "Input → Processing (CPU + RAM) → Output, with storage for long-term data")
 
 ## Real-World Example
 
-When you search for a file, the keyboard provides input, the operating system locates the file, and the screen displays the result.
+| Device | Input | Processing | Output |
+|---|---|---|---|
+| ATM | card, PIN, amount | checks balance with the bank server | cash, receipt |
+| Smartphone | touch, camera, mic | runs apps on its processor | screen, sound |
+| Cloud server | web requests | runs a Python API | JSON response |
+| Smart watch | heart-rate sensor | calculates your heart rate | number on screen |
+
+A laptop is a computer, but so are phones, ATMs, cars and the servers that run Azure and Databricks.
 
 ## Comparisons
 
-A calculator follows a narrow set of operations; a general-purpose computer runs many different programs.
+| Computer | Simple calculator (non-programmable) |
+|---|---|
+| Runs any program you install | Does only fixed operations |
+| Has memory and storage for programs and files | Very little or no general storage |
+| Can connect to networks | Usually works alone |
 
 ## Common Mistakes
 
-A computer does not automatically understand a goal. Software specifies the operations to perform.
+- **Thinking “computer” means only a desktop or laptop.** Phones, servers and embedded devices are computers too.
+- **Mixing up memory and storage.** RAM is temporary working space; SSD/HDD keeps files after power off.
+- **Saying the CPU “stores” files.** The CPU processes; storage stores.
 
 ## Interview Questions
 
-### Q: What is a Computer?
+### Q: What is a computer?
 > level: Basic | type: Definition | exp: Fresher
 
-A computer is a programmable electronic system that accepts input, executes stored instructions to process data, retains information in memory or storage, and produces output.
+A computer is a programmable electronic machine that takes **input**, **processes** it by following stored instructions, **stores** data and produces **output**. For example, when you type `25 + 15` into a calculator app, the keyboard gives input, the CPU adds the numbers using the program in RAM, and the screen shows `40`.
 
-### Q: How does a computer execute a program?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What does “programmable” mean, and why is it important?
+> level: Intermediate | type: Conceptual | exp: Fresher
 
-The operating system loads the executable and its data into memory, schedules CPU time, and the CPU repeatedly fetches, decodes and executes instructions until the program exits.
+It means the machine’s behaviour is decided by software, not by fixed wiring. The same hardware can run a browser, a database or a machine learning model simply by loading a different program into memory. This is why one cloud server can serve many different workloads.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A data pipeline is slow. How can the input–process–store–output model help you find the cause?
+> level: Advanced | type: Scenario-based | exp: 1–2 years
 
-Every Python program, SQL query, cloud service and AI model eventually runs as instructions on computing hardware. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+Check each stage separately: **input** (is reading from the source or network slow?), **processing** (is CPU usage at 100%?), **storing** (is RAM full, causing swapping, or is disk write speed the limit?) and **output** (is writing to the target slow?). Measuring each stage tells you whether to add CPU, memory, faster storage or more network bandwidth, instead of guessing.
 
 ## Practice
 
-Explain **What is a Computer** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. List the input, processing, storage and output for a **food delivery app** order.
+2. Why can one computer play music and run Excel at the same time? (Hint: programs, RAM and the OS.)
 
 ## Summary
 
-- A computer is a programmable electronic system that accepts input, executes stored instructions to process data, retains information in memory or storage, and produces output.
-- Every Python program, SQL query, cloud service and AI model eventually runs as instructions on computing hardware.
+- A computer is a **programmable** machine: **input → process → store → output**.
+- The **CPU** processes, **RAM** holds working data, **storage** keeps files, **I/O devices** connect it to people and networks.
+- Phones, servers, ATMs and smart devices are all computers.

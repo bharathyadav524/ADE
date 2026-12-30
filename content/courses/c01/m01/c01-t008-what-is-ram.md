@@ -4,92 +4,114 @@ title: "What is RAM?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-ram]
 objectives:
-  - Explain what is ram in simple English.
-  - Describe the internal process and give a real example.
+  - "Explain what RAM is and why it is volatile."
+  - "Describe how programs use RAM while running."
+  - "Recognise out-of-memory and swapping problems."
 prerequisites: [c01-t007]
 related: [c01-t009]
 glossary:
-  - term: "What is RAM"
-    definition: "Random access memory (RAM) is fast, volatile working memory that holds active program code and data while a computer runs."
+  - term: "RAM"
+    definition: "Random Access Memory: fast, temporary, volatile main memory that holds running programs and their data."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
 **What is RAM?**
 
 ## Technical Definition
 
-Random access memory (RAM) is fast, volatile working memory that holds active program code and data while a computer runs.
+**RAM (Random Access Memory)** is the computer’s **main memory**: fast, **volatile** memory that holds the **programs currently running and the data they are using**. “Random access” means any location can be read or written directly in roughly the same time. Most PCs use **DRAM**.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is RAM** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+RAM is your **work desk**; storage (SSD) is your **cupboard**. To work on a file you take it out of the cupboard and put it on the desk. A bigger desk lets you work on more things at once. When the power goes off, the desk is cleared — that is why unsaved work is lost.
 
 ## Why It Matters
 
-Programs need quick access to working data; too little RAM causes paging or out-of-memory failures.
+In data engineering, RAM decides how much data you can process at once. Loading a 10 GB CSV into **pandas** on a laptop with 8 GB RAM will fail or become very slow. Spark spreads data across many machines’ RAM for exactly this reason.
 
 ## How It Works Internally
 
-1. **Step 1:** The OS allocates virtual memory to a process.
-2. **Step 2:** Frequently accessed pages reside in physical RAM.
-3. **Step 3:** The CPU accesses data through caches and memory controllers.
-4. **Step 4:** Modified data remains volatile unless explicitly saved to persistent storage.
+1. When you open an app, the OS loads it from storage into RAM.
+2. Each process gets its own **virtual address space**; the OS maps it to physical RAM.
+3. The CPU reads and writes RAM through the **memory controller**, using caches to avoid going to RAM every time.
+4. If RAM fills up, the OS moves less-used memory pages to disk (**swap / page file**). Disk is much slower, so everything slows down.
+5. If memory still runs out, a program can crash with an **out-of-memory (OOM)** error.
 
 ## Visual Explanation
 
-This diagram shows how **What is RAM?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Memory hierarchy: registers, cache, RAM, SSD and HDD](images/courses/c01/memory-hierarchy.svg "RAM sits between the fast CPU caches and the much slower storage")
 
-```mermaid
-flowchart TB
-  R["CPU registers<br/>~1 ns, bytes"] --> C["Cache L1/L2/L3<br/>~1-10 ns, MB"]
-  C --> M["RAM<br/>~100 ns, GB, volatile"]
-  M --> S[("SSD / HDD<br/>us-ms, TB, persistent")]
-  S --> N[("Network / cloud storage<br/>ms, PB")]
+## Practical Implementation
+
+See how much memory Python objects use:
+
+```python
+import sys
+
+numbers = list(range(1_000_000))
+print("One small int:", sys.getsizeof(0), "bytes")
+print("List object only:", round(sys.getsizeof(numbers) / 1_000_000, 1), "MB")
 ```
 
-## Real-World Example
+## Expected Output
 
-A PySpark executor uses RAM for in-memory data structures and may spill intermediate data to disk if memory is insufficient.
+```output
+One small int: 28 bytes
+List object only: 8.0 MB
+```
+
+Values are from 64-bit CPython and may differ slightly by version. The list stores 1,000,000 references (8 bytes each); the integer objects themselves use extra memory on top. This is why pure-Python data structures use much more RAM than the raw data.
 
 ## Comparisons
 
-RAM is volatile working memory; an SSD is nonvolatile persistent storage.
+| RAM | Storage (SSD/HDD) |
+|---|---|
+| Volatile: cleared at power off | Non-volatile: keeps data |
+| Very fast (~100 ns) | Slower (SSD ~0.1 ms, HDD ~10 ms) |
+| Smaller: 8–64 GB typical | Larger: 256 GB to many TB |
+| Holds running programs | Holds files and installed apps |
 
 ## Common Mistakes
 
-More RAM does not always make a program faster when its bottleneck is CPU or network bandwidth.
+- **Saying “my laptop has 512 GB memory” for SSD size.** That is storage; RAM is usually 8–32 GB.
+- **Loading an entire large file into memory** when you could read it in chunks.
+- **Ignoring swapping.** High disk activity with full RAM means the system is paging.
 
 ## Interview Questions
 
-### Q: What is RAM?
+### Q: What is RAM and why is it called volatile?
 > level: Basic | type: Definition | exp: Fresher
 
-Random access memory (RAM) is fast, volatile working memory that holds active program code and data while a computer runs.
+RAM is the main memory that holds running programs and their data so the CPU can access them quickly. It is volatile because it needs power to keep data; when the computer turns off, the contents are lost.
 
-### Q: What happens when RAM is insufficient?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What happens when a computer runs out of RAM?
+> level: Intermediate | type: Internal working | exp: Fresher
 
-The OS may move memory pages to disk, which slows execution, or reject allocations and terminate a process if memory cannot be provided.
+The OS starts **swapping/paging**: it moves less-used memory pages to a page file on disk. Because disk is thousands of times slower than RAM, the system becomes very slow. If memory is still not enough, the OS or runtime kills the process or it fails with an out-of-memory error.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A pandas job crashes on a 12 GB CSV with 16 GB RAM. How would you fix it?
+> level: Advanced | type: Scenario-based | exp: 1–2 years
 
-Programs need quick access to working data; too little RAM causes paging or out-of-memory failures. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+A 12 GB CSV can need several times that in RAM once parsed. Options: read in **chunks** (`chunksize=`), read only needed columns (`usecols=`), use smaller data types (`category`, `int32`), convert to **Parquet** and read selectively, or move to a distributed engine such as Spark when the data keeps growing.
 
 ## Practice
 
-Explain **What is RAM** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Open Task Manager → Memory. How much RAM is in use right now? Which app uses the most?
+2. Change `range(1_000_000)` to `range(10_000_000)`. Predict the list size before you run it.
 
 ## Summary
 
-- Random access memory (RAM) is fast, volatile working memory that holds active program code and data while a computer runs.
-- Programs need quick access to working data; too little RAM causes paging or out-of-memory failures.
+- RAM is **fast, temporary, volatile** main memory for running programs.
+- Full RAM causes **swapping** (slow) and then **out-of-memory** errors.
+- For big data, read **in chunks** or use **distributed** engines.

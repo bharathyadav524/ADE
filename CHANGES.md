@@ -1,0 +1,25 @@
+# Release: ADE learning experience update
+
+## Interface
+- New **Espresso Dark** theme (brown, apricot, sage) as the default, plus **Night Reading** (softer) and **Day** (light). The moon/sun button cycles through them.
+- Removed learner-facing internal labels: the IN REVIEW banner, the Available/Planned/Completed legend, status badges, version chips, version history and "Syllabus: Drafted".
+  Lesson status is still kept in the files, so validation and builds work as before.
+- Sidebar: simple empty ring for not-done lessons and a green tick for completed ones.
+- Every lesson section shows its learning step: Understand → See → Try → Verify → Troubleshoot → Interview → Practice, with a step strip under the lesson title.
+- Click any image or diagram to zoom full-screen (Esc or click to close).
+- Output blocks are green; code colours match the new theme.
+- Branding: "ADE · Bharath".
+
+## Homepage
+- **Quote of the Day** (from `content/quotes.json`, 31 quotes included).
+- Lessons completed today, learning streak, and progress in your current course.
+- Removed the "Sample lessons" section and "lessons available" counter.
+
+## Content
+- **Course 01 · Module 1 (Computer Fundamentals, 15 lessons) fully rewritten**: clear explanations, real examples, Python code with checked expected output, comparisons, common mistakes and three interview answers (basic, intermediate, advanced) per lesson.
+- **9 original SVG diagrams** in `public/images/courses/c01/`: computer IPO model, motherboard hardware, software layers, CPU architecture, fetch–decode–execute cycle, memory hierarchy, RAM vs ROM, HDD vs SSD, binary and bytes.
+- Other courses keep their current content; they will be upgraded in batches to the same standard.
+
+## Automation
+- `.github/workflows/daily-quote.yml` + `.github/ISSUE_TEMPLATE/daily-quote.yml` + `scripts/add-quote.mjs`: publish a quote by opening an Issue (owner only).
+- Quotes are validated during `npm run validate` / build.

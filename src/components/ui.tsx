@@ -3,23 +3,19 @@ import { Link } from 'react-router-dom';
 import type { Status } from '../types';
 import { Icon } from './Icon';
 
-const STATUS_LABEL: Record<Status, string> = { planned: 'Planned', draft: 'Draft', review: 'In review', published: 'Published' };
 
 export function StatusBadge({ status, sample }: { status: Status; sample?: boolean }) {
-  if (sample && status === 'published')
-    return (
-      <span className="badge badge-sample" title="Complete sample lesson that demonstrates the lesson standard">
-        <Icon name="spark" size={12} /> Sample lesson
-      </span>
-    );
-  return <span className={`badge badge-${status}`}>{STATUS_LABEL[status]}</span>;
+  // Editorial status (draft / review / published) is internal; learners only see "Coming soon".
+  void sample;
+  if (status !== 'planned') return null;
+  return <span className="badge badge-planned">Coming soon</span>;
 }
 
 /** Shape + text, never colour alone. */
 export function StatusDot({ status, done }: { status: Status; done: boolean }) {
   if (done) return <span className="dot dot-done" aria-label="Completed" title="Completed"><Icon name="check" size={11} /></span>;
-  if (status === 'planned') return <span className="dot dot-planned" aria-label="Planned" title="Planned – not written yet" />;
-  return <span className={`dot dot-${status}`} aria-label={STATUS_LABEL[status]} title={STATUS_LABEL[status]} />;
+  if (status === 'planned') return <span className="dot dot-planned" aria-label="Coming soon" title="Coming soon" />;
+  return <span className="dot dot-todo" aria-label="Not completed yet" title="Not completed yet" />;
 }
 
 export function ProgressBar({ value, label, small }: { value: number; label?: string; small?: boolean }) {

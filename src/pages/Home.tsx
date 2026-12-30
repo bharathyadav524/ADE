@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { useCatalog } from '../hooks/useData';
 import { useLearning } from '../features/learning-store';
 import { courseProgress } from '../features/progress';
-import { pad2 } from '../services/data';
+import { loadQuotes, pad2 } from '../services/data';
+import { useAsync } from '../hooks/useData';
 import { Icon } from '../components/Icon';
-import { ProgressBar, StatusBadge } from '../components/ui';
+import { ProgressBar } from '../components/ui';
 
 const SEQUENCE = [
   { title: 'Foundations', text: 'Computer science, Python, SQL, mathematics', courses: ['c01', 'c02', 'c03', 'c04'] },
@@ -18,23 +19,54 @@ const SEQUENCE = [
 ];
 const FEATURED = ['c01', 'c02', 'c12', 'c22', 'c24', 'c25'];
 
+const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Consecutive days (ending today or yesterday) on which the learner completed at least one lesson. */
+function learningStreak(completed: Record<string, { at: string }>) {
+  const days = new Set(Object.values(completed).map((c) => dayKey(new Date(c.at))));
+  const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+function QuoteOfTheDay() {
+  const res = useAsync(() => loadQuotes(), []);
+  const today = dayKey(new Date());
+  const list = res.data || [];
+  const q = [...list].reverse().find((x) => x.date <= today) || list[0];
+  if (!q) return null;
+  return (
+    <section className="quote-card" aria-label="Quote of the day">
+      <span className="q-label">Quote of the day</span>
+      <blockquote>“{q.text}”</blockquote>
+      <cite>— {q.author}</cite>
+    </section>
+  );
+}
+
 export default function Home() {
   const idx = useCatalog();
   const { state } = useLearning();
   const last = state.recent.map((r) => idx.lessonById.get(r.id)).find(Boolean);
-  const samples = idx.ordered.filter((l) => l.sample);
   const completed = Object.keys(state.completed).length;
+  const today = dayKey(new Date());
+  const doneToday = Object.values(state.completed).filter((c) => dayKey(new Date(c.at)) === today).length;
+  const streak = learningStreak(state.completed);
+  const activeCourse = last ? last.course : idx.courseById.get('c01')!;
+  const ap = courseProgress(activeCourse, state);
 
   return (
     <div className="page home">
       <section className="hero">
         <div className="hero-text">
-          <p className="eyebrow">AI + Data Engineering · beginner to 4+ years</p>
+          <p className="eyebrow">ADE · AI + Data Engineering lessons by Bharath</p>
           <h1>
             Learn how it <em>really</em> works —<br /> from the first bit to production AI.
           </h1>
           <p className="lead">
-            Textbook-depth lessons with visuals, real examples, code and interview preparation. One clear path through {idx.totals.courses} courses and {idx.totals.topics.toLocaleString()} topics.
+            Every lesson follows one clear path: <strong>Understand → See → Try → Verify → Troubleshoot → Interview</strong>. {idx.totals.courses} courses, {idx.totals.topics.toLocaleString()} lessons, one place.
           </p>
           <div className="hero-cta">
             {last ? (
@@ -59,12 +91,23 @@ export default function Home() {
         </div>
       </section>
 
+      <QuoteOfTheDay />
+
+      <section className="today-grid" aria-label="Your learning today">
+        <div className="today-card"><strong>{doneToday}</strong><span>lessons completed today</span></div>
+        <div className={`today-card${streak > 0 ? ' ok' : ''}`}><strong>{streak} {streak === 1 ? 'day' : 'days'}</strong><span>learning streak{streak === 0 ? ' · complete one lesson to start' : ''}</span></div>
+        <Link to={`/course/${activeCourse.id}`} className="today-card" style={{ textDecoration: 'none' }}>
+          <strong>{ap.done} / {ap.total}</strong>
+          <span>{pad2(activeCourse.number)} · {activeCourse.title}</span>
+          <ProgressBar value={ap.pct} small label={`${activeCourse.title} progress`} />
+        </Link>
+      </section>
+
       <section className="stats" aria-label="Platform statistics">
         <div><strong>{idx.totals.tracks}</strong><span>learning tracks</span></div>
         <div><strong>{idx.totals.courses}</strong><span>courses</span></div>
         <div><strong>{idx.totals.modules}</strong><span>modules</span></div>
-        <div><strong>{idx.totals.topics.toLocaleString()}</strong><span>planned topics</span></div>
-        <div><strong>{idx.totals.available}</strong><span>lessons available</span></div>
+        <div><strong>{idx.totals.topics.toLocaleString()}</strong><span>lessons</span></div>
         <div className="mine"><strong>{completed}</strong><span>completed by you</span></div>
       </section>
 
@@ -85,23 +128,6 @@ export default function Home() {
         </div>
       </section>
 
-      {samples.length > 0 && (
-        <section className="block">
-          <div className="block-head">
-            <h2>Sample lessons</h2>
-            <span className="muted small">Complete lessons that show the full lesson standard</span>
-          </div>
-          <div className="grid samples-grid">
-            {samples.map((l) => (
-              <Link key={l.id} to={`/lesson/${l.id}`} className="card sample-card">
-                <StatusBadge status={l.status} sample />
-                <h3>{l.title}</h3>
-                <p className="muted small">{l.course.title} · {l.module.title}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section className="block">
         <div className="block-head"><h2>Recommended learning sequence</h2></div>

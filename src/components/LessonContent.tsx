@@ -57,12 +57,17 @@ export async function renderMermaid(root: HTMLElement, dark: boolean) {
 export function useRichContent(deps: unknown[]) {
   const ref = useRef<HTMLDivElement>(null);
   const { state } = useLearning();
-  const dark = state.settings.theme === 'dark';
+  const dark = state.settings.theme !== 'light';
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const t = setTimeout(() => renderMermaid(el, dark), 30);
     const onClick = (e: MouseEvent) => {
+      const zoomTarget = (e.target as HTMLElement).closest<HTMLElement>('.lesson-figure img, .mermaid-out');
+      if (zoomTarget) {
+        openZoom(zoomTarget.tagName === 'IMG' ? zoomTarget.outerHTML : zoomTarget.innerHTML);
+        return;
+      }
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.copy-code');
       if (!btn) return;
       const code = btn.closest('.code-block')?.querySelector('code')?.textContent || '';
@@ -83,6 +88,46 @@ export function useRichContent(deps: unknown[]) {
   }, [dark, ...deps]);
   return ref;
 }
+
+/** Full-screen zoom for images and diagrams (click or Esc to close). */
+function openZoom(html: string) {
+  const overlay = document.createElement('div');
+  overlay.className = 'zoom-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Enlarged image');
+  overlay.innerHTML = `<button type="button" class="zoom-close">Close ✕</button><div class="zoom-box">${html}</div>`;
+  const close = () => { overlay.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(overlay);
+  overlay.querySelector<HTMLButtonElement>('.zoom-close')?.focus();
+}
+
+/** Learning flow: every section kind maps to one step. */
+export const FLOW = ['Understand', 'See', 'Try', 'Verify', 'Troubleshoot', 'Interview', 'Practice'] as const;
+const STEP: Record<string, (typeof FLOW)[number]> = {
+  question: 'Understand', definition: 'Understand', simple: 'Understand', why: 'Understand', types: 'Understand', comparison: 'Understand', math: 'Understand',
+  how: 'See', components: 'See', architecture: 'See', visual: 'See',
+  example: 'Try', implementation: 'Try',
+  output: 'Verify',
+  mistakes: 'Troubleshoot', troubleshooting: 'Troubleshoot',
+  interview: 'Interview',
+  practice: 'Practice',
+};
+export const stepOf = (kind: string, title = '') => {
+  if (STEP[kind]) return STEP[kind];
+  const t = title.toLowerCase();
+  if (/definition|explanation|overview|concept/.test(t)) return 'Understand';
+  if (/diagram|architecture|internal/.test(t)) return 'See';
+  if (/example|code|implementation|syntax/.test(t)) return 'Try';
+  if (/output|result/.test(t)) return 'Verify';
+  if (/mistake|troubleshoot|error|pitfall/.test(t)) return 'Troubleshoot';
+  if (/interview/.test(t)) return 'Interview';
+  if (/practice|exercise|check your understanding/.test(t)) return 'Practice';
+  return undefined;
+};
 
 export const Html = memo(function Html({ html, className }: { html: string; className?: string }) {
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
@@ -138,6 +183,7 @@ export function LessonBody({ lesson, mode, onCopyLink }: { lesson: Lesson; mode:
       {sections.map((s) => (
         <section key={s.id} id={s.id} className={`lsec k-${s.kind}`} aria-labelledby={`h-${s.id}`}>
           <h2 id={`h-${s.id}`}>
+            {stepOf(s.kind, s.title) && <span className={`step-chip s-${stepOf(s.kind, s.title)!.toLowerCase()}`}>{stepOf(s.kind, s.title)}</span>}
             {s.title}
             <button className="anchor-btn" onClick={() => onCopyLink(s.id)} aria-label={`Copy link to section ${s.title}`} title="Copy link to this section">
               <Icon name="link" size={15} />

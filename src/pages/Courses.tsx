@@ -78,7 +78,6 @@ export default function Courses() {
                   <article key={c.id} className="card course-card">
                     <div className="course-card-top">
                       <span className="course-badge">Course {pad2(c.number)}</span>
-                      <span className={`syl syl-${c.syllabusStatus}`} title="Syllabus status">Syllabus: {c.syllabusStatus === 'drafted' ? 'Drafted' : c.syllabusStatus === 'approved' ? 'Approved' : 'Proposed'}</span>
                     </div>
                     <h3><Link to={`/course/${c.id}`} className="stretched">{c.title}</Link></h3>
                     <p className="muted small">{c.description}</p>
@@ -86,8 +85,8 @@ export default function Courses() {
                     <dl className="course-facts">
                       <div><dt>Level</dt><dd>{c.level}</dd></div>
                       <div><dt>Modules</dt><dd>{c.modules.length}</dd></div>
-                      <div><dt>Topics</dt><dd>{p.total}</dd></div>
-                      <div><dt>Available</dt><dd>{p.available}</dd></div>
+                      <div><dt>Lessons</dt><dd>{p.total}</dd></div>
+                      <div><dt>Completed</dt><dd>{p.done}</dd></div>
                     </dl>
                     <div className="card-foot">
                       <ProgressBar value={p.pct} small label={`${c.title} progress`} />

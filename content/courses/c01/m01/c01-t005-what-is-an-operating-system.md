@@ -4,95 +4,123 @@ title: "What is an Operating System?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-an-operating-system]
 objectives:
-  - Explain what is an operating system in simple English.
-  - Describe the internal process and give a real example.
+  - "Explain what an operating system does."
+  - "List its core responsibilities: processes, memory, files, devices, security."
+  - "Check basic OS information with Python."
 prerequisites: [c01-t004]
 related: [c01-t006]
 glossary:
-  - term: "What is an Operating System"
-    definition: "An operating system (OS) is system software that manages hardware resources and provides standard services and interfaces for applications."
+  - term: "Operating system (OS)"
+    definition: "System software that manages hardware resources and provides services such as processes, memory, files, devices and security to applications."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is an Operating System?**
+**What is an operating system?**
 
 ## Technical Definition
 
-An operating system (OS) is system software that manages hardware resources and provides standard services and interfaces for applications.
+An **operating system (OS)** is system software that **manages the computer’s hardware resources** and **provides common services** to applications: running processes, managing memory, storing files, controlling devices and enforcing security. Its core part is the **kernel**.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is an Operating System** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+The OS is the **manager** of the computer. Apps do not talk to the hardware directly. They ask the OS:
+
+- “Please save this file.” → OS writes it to the SSD.
+- “I need more memory.” → OS gives RAM to the app.
+- “Show this on screen.” → OS uses the display driver.
+
+Examples: **Windows, Linux, macOS, Android, iOS**. Most cloud servers and Docker containers run **Linux**.
 
 ## Why It Matters
 
-Applications need a safe, consistent way to use CPUs, memory, disks, networks and devices without implementing hardware control themselves.
+Data and AI work happens on operating systems: Databricks and most Kubernetes clusters run on Linux, and your laptop may run Windows. File paths, permissions, environment variables and installed tools all depend on the OS. Many deployment errors are OS differences.
 
 ## How It Works Internally
 
-1. **Step 1:** Firmware starts the machine and loads the OS.
-2. **Step 2:** The OS kernel initializes memory management and device drivers.
-3. **Step 3:** The OS starts services and a user interface.
-4. **Step 4:** Applications request resources using system calls while the OS enforces access controls.
+1. **Boot:** firmware loads the OS kernel from storage into RAM.
+2. **Process management:** the kernel creates processes and schedules which one uses the CPU and when.
+3. **Memory management:** it gives each process its own memory space and uses virtual memory when RAM is full.
+4. **File system:** it organises data on disk as files and folders.
+5. **Device management:** drivers let it control the keyboard, disk, GPU and network.
+6. **Security:** it checks users, passwords and file permissions.
 
 ## Visual Explanation
 
-This diagram shows how **What is an Operating System?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![The OS sits between applications and hardware](images/courses/c01/software-layers.svg "Applications ask the operating system for resources; the OS controls the hardware through drivers")
 
-```mermaid
-flowchart TB
-  U["User applications<br/>browser, Python, database"] --> SC["System calls"]
-  SC --> K["Kernel"]
-  K --> PM["Process scheduler"]
-  K --> MM["Memory manager"]
-  K --> FS["File system"]
-  K --> DR["Device drivers"]
-  DR --> HW["Hardware: CPU, RAM, disk, NIC"]
+## Practical Implementation
+
+Check which OS your Python code is running on:
+
+```python
+import os
+import platform
+
+print("OS:", platform.system())
+print("CPU cores:", os.cpu_count())
+print("Path separator:", repr(os.sep))
 ```
 
-## Real-World Example
+## Expected Output
 
-When you open a browser, the OS creates its processes, allocates memory, schedules CPU time and provides network access.
+```output
+OS: Windows
+CPU cores: 8
+Path separator: '\\'
+```
+
+Your output depends on your machine. On Linux you would see `OS: Linux` and `Path separator: '/'`. This is why code should build paths with `os.path.join()` or `pathlib` instead of typing `\` or `/` by hand.
 
 ## Comparisons
 
-The OS is not the CPU: the CPU executes instructions, while the OS decides how applications share the CPU and other resources.
+| Windows | Linux |
+|---|---|
+| Most common on office laptops | Most common on servers, cloud and containers |
+| Paths like `C:\data\file.csv` | Paths like `/home/user/data/file.csv` |
+| Case-insensitive file names by default | Case-sensitive file names |
+| PowerShell, CMD | Bash shell |
 
 ## Common Mistakes
 
-A graphical desktop is not the entire OS; servers can run an OS without a GUI.
+- **Hard-coding Windows paths** in code that will run on Linux in the cloud.
+- **Thinking the OS is the same as the desktop/GUI.** The GUI is one part; servers often run Linux with no GUI at all.
+- **Ignoring file name case.** `Data.csv` and `data.csv` are different files on Linux.
 
 ## Interview Questions
 
-### Q: What is an Operating System?
+### Q: What is an operating system?
 > level: Basic | type: Definition | exp: Fresher
 
-An operating system (OS) is system software that manages hardware resources and provides standard services and interfaces for applications.
+An operating system is system software that manages hardware and provides services to applications. It manages processes (CPU time), memory, files, devices and security. Examples: Windows, Linux, macOS, Android.
 
-### Q: Why do we need an operating system?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the kernel?
+> level: Intermediate | type: Internal working | exp: Fresher
 
-It manages shared hardware, isolates processes, controls permissions and provides APIs so applications can run reliably and securely.
+The kernel is the core of the OS that runs with full access to the hardware. It schedules processes, manages memory, handles system calls from applications and talks to devices through drivers. Applications run in a restricted “user mode” and must ask the kernel for privileged operations.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A script reads `data\input.csv` on your laptop but fails in a Linux container. Why, and how do you fix it?
+> level: Advanced | type: Troubleshooting | exp: 1–2 years
 
-Applications need a safe, consistent way to use CPUs, memory, disks, networks and devices without implementing hardware control themselves. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+Linux uses `/` as the path separator and is case-sensitive, so a Windows-style path with `\` (or a file name with different capital letters) will not be found. Build paths with `pathlib.Path("data") / "input.csv"`, keep file names consistent in case, and read locations from configuration or environment variables rather than hard-coding them.
 
 ## Practice
 
-Explain **What is an Operating System** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Run the Python example. Write down your OS, number of cores and path separator.
+2. Rewrite `"data\\input.csv"` using `pathlib` so it works on both Windows and Linux.
 
 ## Summary
 
-- An operating system (OS) is system software that manages hardware resources and provides standard services and interfaces for applications.
-- Applications need a safe, consistent way to use CPUs, memory, disks, networks and devices without implementing hardware control themselves.
+- The OS **manages hardware** and gives apps **processes, memory, files, devices and security**.
+- The **kernel** is its core; apps ask it for resources through system calls.
+- Most cloud and container workloads run on **Linux** — write OS-independent code.

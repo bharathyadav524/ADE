@@ -48,9 +48,8 @@ export default function CourseOverview() {
           <div className="meta-row">
             <span className="chip"><Icon name="layers" size={13} /> {c.level}</span>
             <span className="chip">{c.modules.length} modules</span>
-            <span className="chip">{p.total} topics</span>
-            <span className="chip">{p.available} available</span>
-            <span className={`syl syl-${c.syllabusStatus}`}>Syllabus: {c.syllabusStatus === 'drafted' ? 'Drafted' : c.syllabusStatus === 'approved' ? 'Approved' : 'Proposed'}</span>
+            <span className="chip">{p.total} lessons</span>
+            <span className="chip">{p.done} completed</span>
           </div>
           <div className="tags">{c.technologies.map((t) => <Link key={t} to={`/courses?tech=${encodeURIComponent(t)}`} className="tag">{t}</Link>)}</div>
         </div>
@@ -85,7 +84,7 @@ export default function CourseOverview() {
                     <span className="module-num">{mi + 1}</span>
                     <span className="grow">
                       <strong>{m.title}</strong>
-                      <small className="muted block">{mp.total} topics · {mp.available} available · {mp.done} completed</small>
+                      <small className="muted block">{mp.total} lessons · {mp.done} completed</small>
                     </span>
                     <ProgressBar value={mp.pct} small label={`${m.title} progress`} />
                     <Icon name="chevron" size={16} className={`chev${open ? ' open' : ''}`} />

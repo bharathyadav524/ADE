@@ -105,13 +105,34 @@ for (const L of lessons.values()) {
   }
 }
 
+// ---------- daily quotes (content/quotes.json) ----------
+let quotes = [];
+const quotesFile = path.join(ROOT, 'content', 'quotes.json');
+if (fs.existsSync(quotesFile)) {
+  try {
+    const raw = JSON.parse(fs.readFileSync(quotesFile, 'utf8'));
+    if (!Array.isArray(raw)) throw new Error('must be a JSON array');
+    const seenDates = new Set();
+    raw.forEach((q, i) => {
+      if (!q || !/^\d{4}-\d{2}-\d{2}$/.test(String(q.date || ''))) errors.push(`content/quotes.json: item ${i + 1} needs "date" like 2026-12-09`);
+      else if (seenDates.has(q.date)) errors.push(`content/quotes.json: date ${q.date} is used twice`);
+      else seenDates.add(q.date);
+      if (!q || typeof q.text !== 'string' || !q.text.trim()) errors.push(`content/quotes.json: item ${i + 1} needs "text"`);
+    });
+    quotes = raw.filter((q) => q && q.text).map((q) => ({ date: q.date, text: String(q.text).trim(), author: String(q.author || 'Bharath').trim() }));
+    quotes.sort((a, b) => a.date.localeCompare(b.date));
+  } catch (e) {
+    errors.push(`content/quotes.json is not valid JSON: ${e.message} (check for a missing comma or quote mark)`);
+  }
+}
+
 if (warnings.length) console.warn(`\n⚠ ${warnings.length} warning(s):\n  - ` + warnings.join('\n  - '));
 if (errors.length) {
   console.error(`\n✖ Content validation failed with ${errors.length} error(s):\n  - ` + errors.join('\n  - '));
   process.exit(1);
 }
 if (process.argv.includes('--check')) {
-  console.log(`✔ Content valid: ${courses.length} courses, ${lessonIndex.size} topics, ${lessons.size} lesson files.`);
+  console.log(`✔ Content valid: ${courses.length} courses, ${lessonIndex.size} topics, ${lessons.size} lesson files, ${quotes.length} quotes.`);
   process.exit(0);
 }
 
@@ -137,6 +158,7 @@ const catalog = {
   })),
 };
 write('catalog.json', catalog);
+write('quotes.json', quotes);
 
 const search = [];
 const interview = [];

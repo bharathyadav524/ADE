@@ -4,94 +4,123 @@ title: "How Does a Computer Store Data?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, how-does-a-computer-store-data]
 objectives:
-  - Explain how does a computer store data in simple English.
-  - Describe the internal process and give a real example.
+  - "Explain how numbers, text, images and files are stored as bits."
+  - "Understand character encoding with UTF-8."
+  - "Calculate simple storage sizes."
 prerequisites: [c01-t014]
 related: [c01-t001]
 glossary:
-  - term: "How Does a Computer Store Data"
-    definition: "Computers store information as sequences of bits; formats and encodings define how those bits represent text, numbers, images, programs and structured records."
+  - term: "Encoding"
+    definition: "A rule that maps information such as characters or colours to numbers, which are then stored as bits."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**How Does a Computer Store Data?**
+**How does a computer store data?**
 
 ## Technical Definition
 
-Computers store information as sequences of bits; formats and encodings define how those bits represent text, numbers, images, programs and structured records.
+A computer stores all data as **bits (0s and 1s)** grouped into **bytes**. Different kinds of data use agreed **encodings**: integers in binary, decimals as floating point, text as character codes (**UTF-8**), images as pixel colour values, and sound as samples. These bytes are kept temporarily in **RAM** and permanently in **storage** as files, organised by the file system.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **How Does a Computer Store Data** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+The computer only understands numbers. So we turn everything into numbers first:
+
+| Data | Turned into numbers by… | Example |
+|---|---|---|
+| Whole number | binary | 77 → `01001101` |
+| Text | character codes (UTF-8) | `A` → 65 → `01000001` |
+| Image | red, green, blue value per pixel (0–255) | orange pixel → (255, 165, 0) |
+| Sound | thousands of loudness samples per second | music at 44,100 samples/second |
+| True/False | one bit | True → 1 |
 
 ## Why It Matters
 
-Understanding representation helps explain file formats, character-encoding problems, numeric precision and data compatibility.
+Encoding problems are common in data work: a CSV saved in one encoding and read in another shows broken characters such as `Ã©` instead of `é`. Knowing how data becomes bytes also explains file sizes and why formats like Parquet compress data so well.
 
 ## How It Works Internally
 
-1. **Step 1:** An application selects a data representation such as UTF-8 text or IEEE 754 floating point.
-2. **Step 2:** The representation is encoded into bytes.
-3. **Step 3:** A file system or database organizes the bytes and metadata.
-4. **Step 4:** A storage device persists the bytes.
-5. **Step 5:** A reader decodes the bytes using the same format rules.
+1. A program holds values in **RAM** as bytes according to their type (for example a 64-bit integer uses 8 bytes).
+2. Text is **encoded**: UTF-8 uses **1 byte for English letters** (ASCII) and **2–4 bytes** for other characters such as `é` or `₹`.
+3. When saved, bytes are written to a **file** on storage. The **file format** (CSV, JSON, PNG, Parquet) defines how bytes are arranged.
+4. The **file system** records where the file’s blocks are on the disk, its name, size and permissions.
+5. To read, the program loads bytes and **decodes** them with the same rules.
 
 ## Visual Explanation
 
-Concept map for **How Does a Computer Store Data?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![How the character A becomes the byte 01000001](images/courses/c01/binary-byte.svg "Character → number → bits")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Computer Fundamentals"] --> T(["How Does a Computer Store<br/>Data?"])
-  T --> D["What it is<br/>Computers store information as<br/>sequences of bits, formats and<br/>encodings define how those bits<br/>represent text, numbers ..."]
-  T --> W["Why it matters<br/>Understanding representation helps<br/>explain file formats,<br/>character-encoding problems,<br/>numeric ..."]
-  D --> E["Real example<br/>The word Hi in UTF-8 uses the<br/>bytes 0x48 and 0x69, a CSV file<br/>stores such encoded text plus<br/>delimiters and ..."]
-  D --> M["Watch out<br/>Never assume all text uses one<br/>byte per character, or that a file<br/>extension alone guarantees its ..."]
+## Practical Implementation
+
+```python
+text = "A"
+print(ord(text))                      # character -> number
+print(format(ord(text), "08b"))       # number -> bits
+print("é".encode("utf-8"), len("é".encode("utf-8")))
+print("₹".encode("utf-8"), len("₹".encode("utf-8")))
 ```
 
-## Real-World Example
+## Expected Output
 
-The word `Hi` in UTF-8 uses the bytes 0x48 and 0x69; a CSV file stores such encoded text plus delimiters and line breaks.
+```output
+65
+01000001
+b'\xc3\xa9' 2
+b'\xe2\x82\xb9' 3
+```
+
+`A` needs 1 byte, `é` needs 2 bytes and the rupee sign `₹` needs 3 bytes in UTF-8.
+
+**Size example:** a 1920 × 1080 photo has 2,073,600 pixels × 3 bytes (R, G, B) = about **6.2 MB** uncompressed. JPEG compression makes the file much smaller.
 
 ## Comparisons
 
-A byte is 8 bits; a character can occupy multiple bytes in UTF-8, so character count and byte count are not always equal.
+| ASCII | UTF-8 |
+|---|---|
+| 128 characters (English letters, digits, symbols) | All Unicode characters (Telugu, Hindi, emoji, ₹) |
+| 1 byte per character | 1–4 bytes per character |
+| Old standard | The standard for the web and modern data |
 
 ## Common Mistakes
 
-Never assume all text uses one byte per character, or that a file extension alone guarantees its contents are valid.
+- **Reading a file with the wrong encoding**, producing broken characters. Always state `encoding="utf-8"`.
+- **Assuming 1 character = 1 byte.** True only for ASCII.
+- **Thinking a file extension changes the data.** Renaming `.txt` to `.zip` does not change the bytes inside.
 
 ## Interview Questions
 
-### Q: How Does a Computer Store Data?
-> level: Basic | type: Definition | exp: Fresher
+### Q: How does a computer store text?
+> level: Basic | type: Internal working | exp: Fresher
 
-Computers store information as sequences of bits; formats and encodings define how those bits represent text, numbers, images, programs and structured records.
+Each character is mapped to a number (code point) by Unicode, and that number is stored as bytes using an encoding such as UTF-8. For example, `A` is 65, stored as one byte `01000001`. Non-English characters use 2–4 bytes in UTF-8.
 
-### Q: Why can the same bytes be interpreted differently?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between ASCII and UTF-8?
+> level: Intermediate | type: Comparison | exp: Fresher
 
-Bytes are raw patterns. Their meaning depends on the data type, encoding and file-format rules used to decode them.
+ASCII defines 128 characters, each stored in 1 byte. UTF-8 can encode every Unicode character using 1–4 bytes, and it is backward compatible with ASCII: English text is identical in both. UTF-8 is the standard for web pages, JSON and most data files.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A CSV from a vendor shows `Ã©` instead of `é` after loading. What happened and how do you fix it?
+> level: Advanced | type: Troubleshooting | exp: 1–2 years
 
-Understanding representation helps explain file formats, character-encoding problems, numeric precision and data compatibility. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+The file was written in UTF-8 (`é` = bytes `C3 A9`) but read as Windows-1252/Latin-1, which shows those two bytes as `Ã©`. Read it with the correct encoding (`encoding="utf-8"` in pandas or `.option("encoding", "UTF-8")` in Spark), agree on UTF-8 with the vendor, and add a data quality check for unexpected characters.
 
 ## Practice
 
-Explain **How Does a Computer Store Data** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Find the number for `a` (lowercase) with `ord("a")`. Is it the same as `A`?
+2. How many bytes does the string `"Hi₹"` use in UTF-8? Check with `len("Hi₹".encode("utf-8"))`.
 
 ## Summary
 
-- Computers store information as sequences of bits; formats and encodings define how those bits represent text, numbers, images, programs and structured records.
-- Understanding representation helps explain file formats, character-encoding problems, numeric precision and data compatibility.
+- Everything is stored as **bits and bytes**.
+- **Encodings** turn text, images and sound into numbers.
+- Use **UTF-8** for text, and always read files with the encoding they were written in.

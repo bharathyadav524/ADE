@@ -4,93 +4,114 @@ title: "What is Software?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-software]
 objectives:
-  - Explain what is software in simple English.
-  - Describe the internal process and give a real example.
+  - "Define software and how it differs from hardware."
+  - "Explain how a program becomes instructions the CPU runs."
+  - "Place software in layers from apps down to firmware."
 prerequisites: [c01-t002]
 related: [c01-t004]
 glossary:
-  - term: "What is Software"
-    definition: "Software is the collection of instructions, programs, configuration and associated data that directs a computer to perform tasks."
+  - term: "Software"
+    definition: "A set of programs (instructions) and data that tell the hardware what to do."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is Software?**
+**What is software?**
 
 ## Technical Definition
 
-Software is the collection of instructions, programs, configuration and associated data that directs a computer to perform tasks.
+**Software** is a collection of **programs, data and documentation** that instruct the hardware what to do. A program is a sequence of instructions that the CPU executes (directly as machine code, or through an interpreter or runtime).
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is Software** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+Hardware is the body; software is the set of instructions. A phone without software is just glass and metal. Install WhatsApp (software) and the same hardware becomes a messaging device.
+
+Software lives as **files** in storage. When you open it, the operating system copies it into **RAM**, and the **CPU** runs its instructions.
 
 ## Why It Matters
 
-Without software, general-purpose hardware cannot perform useful application-specific work.
+Everything you build as a data or AI engineer is software: Python scripts, SQL queries, ADF pipelines, APIs and ML models. Understanding that software is *instructions running on limited hardware* helps you write programs that are fast, correct and cheap to run.
 
 ## How It Works Internally
 
-1. **Step 1:** A developer writes source code.
-2. **Step 2:** A compiler or interpreter prepares instructions for execution.
-3. **Step 3:** The operating system loads the program and supplies resources.
-4. **Step 4:** The CPU executes instructions while the program reads and writes data.
+1. A developer writes **source code** (for example Python).
+2. The code is **compiled** to machine code (C, Go) or **interpreted/run by a runtime** (Python, Java).
+3. The program is installed as files on **storage**.
+4. When started, the **OS** loads it into **RAM** and creates a **process**.
+5. The **CPU** executes the instructions; the program asks the OS for files, network and screen access.
 
 ## Visual Explanation
 
-Concept map for **What is Software?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Software layers from the user down to the hardware](images/courses/c01/software-layers.svg "Applications run on the operating system, which uses drivers and firmware to control hardware")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Computer Fundamentals"] --> T(["What is Software?"])
-  T --> D["What it is<br/>Software is the collection of<br/>instructions, programs,<br/>configuration and associated data<br/>that directs a computer to ..."]
-  T --> W["Why it matters<br/>Without software, general-purpose<br/>hardware cannot perform useful<br/>application-specific work."]
-  D --> E["Real example<br/>A spreadsheet application accepts<br/>values, recalculates formulas and<br/>saves a workbook."]
-  D --> M["Watch out<br/>Not all software is an app with a<br/>visible screen: background<br/>services, firmware and drivers are<br/>..."]
+## Practical Implementation
+
+A tiny program and what the computer does with it:
+
+```python
+price = 250
+quantity = 3
+total = price * quantity
+print("Total:", total)
 ```
 
-## Real-World Example
+## Expected Output
 
-A spreadsheet application accepts values, recalculates formulas and saves a workbook.
+```output
+Total: 750
+```
+
+Python (software) is loaded into RAM, reads this script, and turns each line into work for the CPU: store `250`, store `3`, multiply, then ask the OS to print text on the screen.
 
 ## Comparisons
 
-Hardware is tangible equipment; software is the logic and data executed or interpreted by that equipment.
+| Software | Hardware |
+|---|---|
+| Instructions and data | Physical components |
+| Can be copied and updated instantly | Must be manufactured and replaced |
+| Can have bugs | Can have physical faults |
+| Examples: Windows, Chrome, Python | Examples: CPU, RAM, SSD |
 
 ## Common Mistakes
 
-Not all software is an app with a visible screen: background services, firmware and drivers are software too.
+- **Thinking software is only apps.** Operating systems, drivers and firmware are software too.
+- **Believing an installed program is always running.** It runs only after it is loaded into RAM as a process.
+- **Confusing a program with a process.** The program is the file; the process is the running copy.
 
 ## Interview Questions
 
-### Q: What is Software?
+### Q: What is software?
 > level: Basic | type: Definition | exp: Fresher
 
-Software is the collection of instructions, programs, configuration and associated data that directs a computer to perform tasks.
+Software is a set of programs and data that tell the hardware what to do. It is stored as files, loaded into RAM when you run it, and executed by the CPU. Examples are Windows (system software), Chrome (application software) and Python (programming software).
 
-### Q: What is the difference between source code and an executable?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a program and a process?
+> level: Intermediate | type: Comparison | exp: Fresher
 
-Source code is human-readable program text; an executable is a representation prepared for the machine or runtime to execute.
+A **program** is a passive file on storage, such as `python.exe`. A **process** is a running instance of that program in RAM, with its own memory, process ID and state. You can run the same program as several processes at once — for example three Chrome windows.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: Your Python script works on your laptop but fails on a server. Which software layers would you check?
+> level: Advanced | type: Troubleshooting | exp: 1–2 years
 
-Without software, general-purpose hardware cannot perform useful application-specific work. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+Check the layers from top to bottom: the **application** (code and configuration), its **dependencies** (library versions), the **runtime** (Python version), the **operating system** (Windows vs Linux paths, file permissions, environment variables), and **drivers** if hardware such as a GPU is involved. Most “works on my machine” problems come from different library versions, missing environment variables or OS differences, which is why teams use virtual environments and containers.
 
 ## Practice
 
-Explain **What is Software** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Run the Python example with `price = 120` and `quantity = 5`. What output do you expect before you run it?
+2. Name one piece of system software and one piece of application software you used today.
 
 ## Summary
 
-- Software is the collection of instructions, programs, configuration and associated data that directs a computer to perform tasks.
-- Without software, general-purpose hardware cannot perform useful application-specific work.
+- Software = **instructions + data** that control hardware.
+- Programs are files; when they run, they become **processes** in RAM, executed by the CPU.
+- Software comes in layers: **applications → OS → drivers → firmware → hardware**.

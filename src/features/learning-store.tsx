@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
  * All personal learning data lives in this browser only (localStorage).
  * It does NOT sync across devices. Use Export/Import on "My Learning" to move it.
  */
-export type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark' | 'night';
 export type Mode = 'learning' | 'interview';
 export type Width = 'narrow' | 'normal' | 'wide';
 
@@ -30,7 +30,6 @@ export interface LearningState {
 }
 
 const KEY = 'by:v1';
-const prefersDark = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
 
 export const emptyState = (): LearningState => ({
   schema: 1,
@@ -41,7 +40,7 @@ export const emptyState = (): LearningState => ({
   recent: [],
   notes: {},
   expanded: {},
-  settings: { theme: prefersDark() ? 'dark' : 'light', mode: 'learning', fontSize: 17, width: 'normal', sidebarCollapsed: false, panelCollapsed: false },
+  settings: { theme: 'dark', mode: 'learning', fontSize: 17, width: 'normal', sidebarCollapsed: false, panelCollapsed: false },
 });
 
 function sanitize(raw: unknown): LearningState {
@@ -109,7 +108,8 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     } catch {
       setStorageOk(false);
     }
-    document.documentElement.dataset.theme = state.settings.theme;
+    document.documentElement.dataset.theme = state.settings.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.variant = state.settings.theme;
     document.documentElement.style.setProperty('--reader-size', `${state.settings.fontSize}px`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);

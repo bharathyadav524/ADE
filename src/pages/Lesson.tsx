@@ -4,7 +4,7 @@ import { useAsync, useCatalog } from '../hooks/useData';
 import { loadLesson, pad2, type LessonRef } from '../services/data';
 import { useLearning, type Width } from '../features/learning-store';
 import { isOutdated, moduleProgress } from '../features/progress';
-import { LessonBody, visibleSections } from '../components/LessonContent';
+import { FLOW, LessonBody, stepOf, visibleSections } from '../components/LessonContent';
 import { Crumbs, ErrorBox, Loading, ProgressBar, StatusBadge } from '../components/ui';
 import { Icon } from '../components/Icon';
 import type { Lesson } from '../types';
@@ -95,9 +95,9 @@ function LessonView({ refL }: { refL: LessonRef }) {
 
   useEffect(() => {
     visit(refL.id);
-    document.title = `${refL.title} · BharathYadav`;
+    document.title = `${refL.title} · ADE`;
     return () => {
-      document.title = 'BharathYadav · AI + Data Engineering';
+      document.title = 'ADE · AI + Data Engineering by Bharath';
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refL.id]);
@@ -162,11 +162,15 @@ function LessonView({ refL }: { refL: LessonRef }) {
               <>
                 <span className="chip"><Icon name="layers" size={13} /> {lesson.difficulty}</span>
                 <span className="chip"><Icon name="clock" size={13} /> {lesson.readingTime} min read</span>
-                <span className="chip" title="Content version">v{lesson.version} · updated {lesson.updated}</span>
               </>
             )}
             {done && <span className="chip chip-ok"><Icon name="check" size={13} /> Completed</span>}
           </div>
+          {lesson && mode === 'learning' && (
+            <ol className="flow-strip" aria-label="How this lesson is organised">
+              {FLOW.map((f) => <li key={f} className={sections.some((s) => stepOf(s.kind, s.title) === f) ? 'on' : ''}>{f}</li>)}
+            </ol>
+          )}
           <div className="module-progress">
             <ProgressBar value={mp.pct} small label="Module progress" />
             <small className="muted">Module progress: {mp.done} of {mp.total} completed</small>
@@ -208,9 +212,6 @@ function LessonView({ refL }: { refL: LessonRef }) {
             <p className="callout-title">Updated since you completed it</p>
             <p>You completed v{state.completed[refL.id].version}; this lesson is now v{lesson?.version}. {lesson?.changelog.at(-1)?.note}</p>
           </div>
-        )}
-        {lesson && lesson.status !== 'published' && (
-          <div className="callout callout-warning"><p className="callout-title">{lesson.status === 'draft' ? 'Draft' : 'In review'}</p><p>This lesson is not final yet and may change.</p></div>
         )}
 
         <details className="mobile-panel only-mobile">
@@ -334,7 +335,7 @@ function LessonView({ refL }: { refL: LessonRef }) {
         {related.length > 0 && (
           <div className="panel-block">
             <h2 className="panel-h">Related lessons</h2>
-            <ul className="links">{related.map((r) => <li key={r.id}><Link to={`/lesson/${r.id}`}>{r.title}</Link>{r.status === 'planned' && <small className="muted"> · planned</small>}</li>)}</ul>
+            <ul className="links">{related.map((r) => <li key={r.id}><Link to={`/lesson/${r.id}`}>{r.title}</Link>{r.status === 'planned' && <small className="muted"> · coming soon</small>}</li>)}</ul>
           </div>
         )}
         {p.lesson && p.lesson.glossary.length > 0 && (
@@ -345,12 +346,6 @@ function LessonView({ refL }: { refL: LessonRef }) {
                 <div key={g.term}><dt>{g.term}</dt><dd>{g.definition}</dd></div>
               ))}
             </dl>
-          </div>
-        )}
-        {p.lesson && p.lesson.changelog.length > 0 && (
-          <div className="panel-block">
-            <h2 className="panel-h">Version history</h2>
-            <ul className="links small">{p.lesson.changelog.map((c) => <li key={c.version}><strong>v{c.version}</strong> · {c.date} — {c.note}</li>)}</ul>
           </div>
         )}
       </div>

@@ -48,7 +48,9 @@ export function AppShell() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const dark = state.settings.theme === 'dark';
+  const theme = state.settings.theme;
+  const nextTheme = theme === 'dark' ? 'night' : theme === 'night' ? 'light' : 'dark';
+  const themeName = { dark: 'Espresso Dark', night: 'Night Reading', light: 'Day' } as const;
   return (
     <div className={`shell${collapsed ? ' sidebar-collapsed' : ''}`}>
       <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>
@@ -67,9 +69,9 @@ export function AppShell() {
         >
           <Icon name="sidebar" />
         </button>
-        <Link to="/" className="brand" aria-label="BharathYadav home">
-          <span className="brand-mark" aria-hidden>B</span>
-          <span className="brand-name">Bharath<span>Yadav</span></span>
+        <Link to="/" className="brand" aria-label="ADE home">
+          <span className="brand-mark" aria-hidden>A</span>
+          <span className="brand-name">ADE<span> · Bharath</span></span>
         </Link>
         <nav className="topnav" aria-label="Main">
           {NAV.map((n) => (
@@ -82,8 +84,8 @@ export function AppShell() {
           <button className="search-trigger" onClick={() => setSearch(true)} aria-label="Search (Ctrl+K)">
             <Icon name="search" size={16} /> <span>Search</span> <kbd>Ctrl K</kbd>
           </button>
-          <button className="icon-btn" onClick={() => setSetting('theme', dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
-            <Icon name={dark ? 'sun' : 'moon'} />
+          <button className="icon-btn" onClick={() => setSetting('theme', nextTheme)} aria-label={`Theme: ${themeName[theme]}. Switch to ${themeName[nextTheme]}`} title={`${themeName[theme]} (click for ${themeName[nextTheme]})`}>
+            <Icon name={theme === 'light' ? 'sun' : 'moon'} />
           </button>
         </div>
       </header>
@@ -102,7 +104,7 @@ export function AppShell() {
           <div className="drawer-backdrop" onClick={() => setDrawer(false)}>
             <aside className="drawer" role="dialog" aria-modal="true" aria-label="Course navigation" onClick={(e) => e.stopPropagation()}>
               <div className="drawer-head">
-                <span className="brand-name">Bharath<span>Yadav</span></span>
+                <span className="brand-name">ADE<span> · Bharath</span></span>
                 <button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close navigation">
                   <Icon name="x" />
                 </button>
@@ -122,7 +124,7 @@ export function AppShell() {
           <Outlet />
           <footer className="site-footer">
             <span>
-              <strong className="brand-name sm">Bharath<span>Yadav</span></strong> · AI + Data Engineering learning platform
+              <strong className="brand-name sm">ADE<span> · Bharath</span></strong> · AI + Data Engineering learning platform
             </span>
             <span className="footer-links">
               <Link to="/glossary">Glossary</Link>

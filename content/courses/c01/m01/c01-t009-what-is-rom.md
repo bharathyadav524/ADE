@@ -4,93 +4,97 @@ title: "What is ROM?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-rom]
 objectives:
-  - Explain what is rom in simple English.
-  - Describe the internal process and give a real example.
+  - "Explain ROM and its role in starting a computer."
+  - "Compare ROM with RAM."
+  - "Know why modern firmware chips can be updated."
 prerequisites: [c01-t008]
 related: [c01-t010]
 glossary:
-  - term: "What is ROM"
-    definition: "Read-only memory (ROM) traditionally refers to nonvolatile memory containing instructions or data that persist without power; modern firmware commonly resides in rewritable flash memory."
+  - term: "ROM"
+    definition: "Read-Only Memory: non-volatile memory that stores firmware, such as the BIOS/UEFI that starts the computer."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
 **What is ROM?**
 
 ## Technical Definition
 
-Read-only memory (ROM) traditionally refers to nonvolatile memory containing instructions or data that persist without power; modern firmware commonly resides in rewritable flash memory.
+**ROM (Read-Only Memory)** is **non-volatile** memory used to store **firmware** — permanent low-level software such as the **BIOS/UEFI** that starts the computer. In modern computers this “ROM” is usually **flash memory (EEPROM)**, so it is mostly read but can be updated with special firmware updates.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is ROM** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+When you press the power button, RAM is empty, so the computer needs instructions from somewhere that **never forgets**. That place is ROM. It holds the startup program that checks the hardware and then loads the operating system from the SSD.
 
 ## Why It Matters
 
-A machine needs persistent startup instructions before the operating system has loaded.
+Firmware updates (BIOS/UEFI, SSD firmware, network card firmware) fix security issues and hardware bugs. In enterprise IT, keeping firmware updated is part of patch management, just like Windows updates.
 
 ## How It Works Internally
 
-1. **Step 1:** Power is applied.
-2. **Step 2:** Firmware stored in nonvolatile memory begins execution.
-3. **Step 3:** Firmware initializes hardware and selects a boot device.
-4. **Step 4:** The bootloader loads the operating system.
+1. You press power; the CPU starts executing code at a fixed address that points to the firmware in ROM/flash.
+2. The firmware runs the **POST** (power-on self-test) to check CPU, RAM and devices.
+3. It finds a bootable drive and loads the **boot loader**.
+4. The boot loader loads the OS kernel into **RAM**, and the OS takes over.
 
 ## Visual Explanation
 
-Concept map for **What is ROM?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
-
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Computer Fundamentals"] --> T(["What is ROM?"])
-  T --> D["What it is<br/>Read-only memory (ROM)<br/>traditionally refers to<br/>nonvolatile memory containing<br/>instructions or data that persist<br/>without ..."]
-  T --> W["Why it matters<br/>A machine needs persistent startup<br/>instructions before the operating<br/>system has loaded."]
-  D --> E["Real example<br/>A PC uses UEFI firmware stored in<br/>flash memory to initialize<br/>hardware and start the OS."]
-  D --> M["Watch out<br/>Do not assume all firmware is<br/>physically unchangeable ROM, many<br/>devices support signed firmware<br/>..."]
-```
+![RAM compared with ROM](images/courses/c01/ram-vs-rom.svg "RAM is temporary working memory; ROM keeps the startup firmware without power")
 
 ## Real-World Example
 
-A PC uses UEFI firmware stored in flash memory to initialize hardware and start the OS.
+When a laptop shows the manufacturer logo before Windows starts, that is the **UEFI firmware** stored in the flash chip on the motherboard. If you press a key such as F2 or Del during that moment, you open the firmware setup to change boot order or enable virtualisation.
 
 ## Comparisons
 
-RAM loses its contents without power; ROM or flash retains contents. Unlike traditional ROM, flash can be updated.
+| RAM | ROM |
+|---|---|
+| Read and write all the time | Mostly read; updated only by firmware updates |
+| Volatile | Non-volatile |
+| Holds running apps and data | Holds firmware (BIOS/UEFI) |
+| Large (GBs) | Small (typically MBs) |
+
+Types of ROM: **PROM** (written once), **EPROM** (erased with UV light), **EEPROM / flash** (erased and rewritten electrically — used today).
 
 ## Common Mistakes
 
-Do not assume all firmware is physically unchangeable ROM; many devices support signed firmware updates.
+- **Saying ROM can never change.** Modern firmware lives in flash and can be updated.
+- **Calling phone storage “ROM”.** Phone ads often say “128 GB ROM”, but that is flash **storage**, not firmware ROM.
+- **Interrupting a firmware update.** Losing power during an update can leave the device unable to start.
 
 ## Interview Questions
 
 ### Q: What is ROM?
 > level: Basic | type: Definition | exp: Fresher
 
-Read-only memory (ROM) traditionally refers to nonvolatile memory containing instructions or data that persist without power; modern firmware commonly resides in rewritable flash memory.
+ROM is non-volatile memory that stores firmware such as BIOS/UEFI. It keeps its data without power, so the computer can run startup instructions before the operating system is loaded into RAM.
 
-### Q: Is ROM the same as firmware?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between RAM and ROM?
+> level: Intermediate | type: Comparison | exp: Fresher
 
-ROM describes a memory technology or category; firmware is software stored in nonvolatile memory, often modern flash rather than fixed ROM.
+RAM is volatile, fast, read-write memory used for running programs. ROM is non-volatile memory for firmware that is mainly read and changed only through firmware updates. RAM is measured in GB; firmware ROM is usually only a few MB.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: What role does firmware play when a server boots, and why should it be patched?
+> level: Advanced | type: Production engineering | exp: 3–4 years
 
-A machine needs persistent startup instructions before the operating system has loaded. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+Firmware initialises the hardware, runs POST, and hands control to the boot loader and OS. Because it runs before the OS and with full hardware access, vulnerabilities in firmware are serious. Vendors release firmware updates for security fixes and hardware compatibility, so they should be part of regular patching, tested first and applied with a stable power supply.
 
 ## Practice
 
-Explain **What is ROM** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+Explain to a friend why a computer needs ROM even though it already has RAM.
 
 ## Summary
 
-- Read-only memory (ROM) traditionally refers to nonvolatile memory containing instructions or data that persist without power; modern firmware commonly resides in rewritable flash memory.
-- A machine needs persistent startup instructions before the operating system has loaded.
+- ROM is **non-volatile** memory for **firmware** (BIOS/UEFI).
+- Firmware starts the computer and loads the OS into RAM.
+- Modern ROM is **flash**, so firmware can be updated.

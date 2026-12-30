@@ -4,94 +4,109 @@ title: "How Does a Computer Work Internally?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, how-does-a-computer-work-internally]
 objectives:
-  - Explain how does a computer work internally in simple English.
-  - Describe the internal process and give a real example.
+  - "Trace what happens inside a computer when a program runs."
+  - "Explain the fetch–decode–execute cycle with an example."
+  - "Connect CPU, RAM, storage and I/O in one flow."
 prerequisites: [c01-t005]
 related: [c01-t007]
 glossary:
-  - term: "How Does a Computer Work Internally"
-    definition: "A computer executes programs through coordinated hardware and software: firmware starts the system, the OS loads programs, RAM holds working data, and the CPU executes instructions."
+  - term: "Instruction cycle"
+    definition: "The repeating fetch–decode–execute–write-back steps a CPU uses to run each machine instruction."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**How Does a Computer Work Internally?**
+**How does a computer work internally?**
 
 ## Technical Definition
 
-A computer executes programs through coordinated hardware and software: firmware starts the system, the OS loads programs, RAM holds working data, and the CPU executes instructions.
+Internally, a computer runs programs by having the **CPU repeatedly fetch instructions from memory, decode them, execute them and write back the results** (the *instruction cycle*), while the **operating system** moves programs and data between **storage, RAM and I/O devices**.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **How Does a Computer Work Internally** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+Imagine you double-click **Calculator** and type `25 + 15`:
+
+1. The OS copies the Calculator program from the **SSD** into **RAM**.
+2. Your key presses travel from the **keyboard** to the OS, which passes them to Calculator.
+3. The **CPU** runs Calculator’s instructions: it puts 25 and 15 into **registers** and the **ALU** adds them.
+4. The result `40` goes back to RAM, and the OS asks the display driver to draw it on the **screen**.
+
+All of this takes a tiny fraction of a second because a modern CPU can execute billions of simple instructions per second.
 
 ## Why It Matters
 
-This model explains performance bottlenecks, program execution and the difference between processing and persistent storage.
+When code is slow, it is slow at one of these steps: waiting for **disk** to load data, waiting for **RAM**, doing heavy **CPU** work, or waiting for **network/output**. Engineers who understand this flow make better decisions about caching, batching and parallelism.
 
 ## How It Works Internally
 
-1. **Step 1:** Power-on firmware performs hardware initialization and locates a bootloader.
-2. **Step 2:** The bootloader starts the operating-system kernel.
-3. **Step 3:** The OS launches a process and maps code and data into memory.
-4. **Step 4:** The CPU fetches, decodes and executes instructions while caches reduce memory access time.
-5. **Step 5:** Results are sent to devices or persisted on storage.
+**The instruction cycle (repeats for every instruction):**
+
+1. **Fetch** – the CPU reads the next instruction from the address in the **Program Counter (PC)**, usually from cache or RAM.
+2. **Decode** – the **control unit** works out what the instruction means, for example `ADD R1, R2`.
+3. **Execute** – the **ALU** performs the operation: `25 + 15 = 40`.
+4. **Write back** – the result is stored in a register (or memory) and the PC moves to the next instruction.
+
+Modern CPUs **pipeline** these steps (work on several instructions at different stages at the same time) and have several **cores** running in parallel.
 
 ## Visual Explanation
 
-Concept map for **How Does a Computer Work Internally?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The fetch, decode, execute and write-back cycle](images/courses/c01/fetch-decode-execute.svg "The CPU repeats fetch → decode → execute → write back for every instruction")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Computer Fundamentals"] --> T(["How Does a Computer Work<br/>Internally?"])
-  T --> D["What it is<br/>A computer executes programs<br/>through coordinated hardware and<br/>software: firmware starts the<br/>system, the OS loads ..."]
-  T --> W["Why it matters<br/>This model explains performance<br/>bottlenecks, program execution and<br/>the difference between ..."]
-  D --> E["Real example<br/>For 2 + 3, a running program<br/>places values in registers or<br/>memory, the CPU performs<br/>arithmetic, and the ..."]
-  D --> M["Watch out<br/>The CPU does not usually read<br/>application instructions directly<br/>from an SSD one at a time, the OS<br/>..."]
-```
+![Input, processing, storage and output](images/courses/c01/computer-ipo.svg "The full path from keyboard to screen")
 
 ## Real-World Example
 
-For `2 + 3`, a running program places values in registers or memory, the CPU performs arithmetic, and the result can be printed.
+**Opening a 2 GB CSV in Excel takes time even on a fast PC.** The CPU is fast, but the data must first be read from **storage** into **RAM**. On an old HDD this takes much longer than on an NVMe SSD. Once the data is in RAM, sorting and filtering are much faster. This is the same reason Spark caches frequently used data in memory.
 
 ## Comparisons
 
-A CPU register is extremely fast and tiny; cache is larger and slower; RAM is much larger and slower; SSD is persistent and slower again.
+| Step | Main hardware | Typical bottleneck |
+|---|---|---|
+| Load program/data | Storage → RAM | slow disk |
+| Process | CPU (registers, ALU, cache) | heavy calculations |
+| Hold working data | RAM | not enough RAM → swapping |
+| Show/send result | GPU, display, network | slow network |
 
 ## Common Mistakes
 
-The CPU does not usually read application instructions directly from an SSD one at a time; the OS loads program pages into memory.
+- **Thinking the CPU works directly on files on disk.** Data must be loaded into RAM (and cache/registers) first.
+- **Believing higher GHz always means faster.** Cores, cache size, memory speed and the type of work matter too.
+- **Ignoring I/O.** Many data jobs are limited by disk or network, not CPU.
 
 ## Interview Questions
 
-### Q: How Does a Computer Work Internally?
-> level: Basic | type: Definition | exp: Fresher
+### Q: Explain the fetch–decode–execute cycle.
+> level: Basic | type: Internal working | exp: Fresher
 
-A computer executes programs through coordinated hardware and software: firmware starts the system, the OS loads programs, RAM holds working data, and the CPU executes instructions.
+The CPU **fetches** the next instruction from memory using the program counter, the control unit **decodes** it to understand the operation and operands, the ALU or another unit **executes** it, and the result is **written back** to a register or memory. Then the program counter moves on and the cycle repeats.
 
-### Q: Explain the fetch-decode-execute cycle.
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why does a program need to be in RAM to run?
+> level: Intermediate | type: Conceptual | exp: Fresher
 
-The CPU fetches an instruction from memory or cache, decodes its operation and operands, executes it, then updates its state and proceeds to the next instruction.
+The CPU can fetch instructions and data quickly only from its registers, caches and main memory. Storage such as an SSD is far slower and is accessed through I/O, so the OS loads the program and the data it is using into RAM first.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A report job spends most of its time with low CPU usage. What does that suggest?
+> level: Advanced | type: Troubleshooting | exp: 1–2 years
 
-This model explains performance bottlenecks, program execution and the difference between processing and persistent storage. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+The CPU is waiting, so the job is likely **I/O-bound**: reading from disk, waiting for the network or database, or swapping because RAM is full. Check disk and network throughput and memory usage, then improve the slow stage — use faster storage, columnar formats such as Parquet, push filters to the source, or read in parallel.
 
 ## Practice
 
-Explain **How Does a Computer Work Internally** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Write the four steps the CPU uses to run `ADD R1, R2` when R1 = 7 and R2 = 5. What is in R1 at the end?
+2. Open Task Manager and copy a large file. Which resource rises the most: CPU, memory or disk?
 
 ## Summary
 
-- A computer executes programs through coordinated hardware and software: firmware starts the system, the OS loads programs, RAM holds working data, and the CPU executes instructions.
-- This model explains performance bottlenecks, program execution and the difference between processing and persistent storage.
+- Programs move **storage → RAM → CPU**; results go to **RAM → storage or output**.
+- The CPU repeats **fetch → decode → execute → write back** billions of times per second.
+- Slow programs are usually waiting on **disk, memory or network**, not just the CPU.

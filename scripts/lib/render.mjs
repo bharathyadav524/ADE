@@ -56,6 +56,12 @@ export function createRenderer() {
         const isOut = raw === 'text' || raw === 'output';
         return `<div class="code-block${isOut ? ' is-output' : ''}"><div class="code-head"><span>${esc(label)}</span><button type="button" class="copy-code" aria-label="Copy ${esc(label)} code">Copy</button></div><pre class="language-${esc(lng)}"><code>${body}</code></pre></div>\n`;
       },
+      image({ href, title, text }) {
+        // Relative paths (images/courses/c01/x.svg) work on localhost and under /ADE/ on GitHub Pages.
+        const src = String(href || '').replace(/^\//, '');
+        const cap = title || text;
+        return `<figure class="lesson-figure"><img src="${esc(src)}" alt="${esc(text || '')}" loading="lazy" decoding="async" />${cap ? `<figcaption>${esc(cap)} · click to zoom</figcaption>` : ''}</figure>`;
+      },
       heading({ tokens, depth }) {
         const html = this.parser.parseInline(tokens);
         const id = slugify(html);
@@ -73,6 +79,7 @@ export function createRenderer() {
   const render = (md) =>
     marked
       .parse(md)
+      .replace(/<p>\s*(<figure class="lesson-figure">[\s\S]*?<\/figure>)\s*<\/p>/g, '$1')
       .replace(/<blockquote>\s*<p>\[!(NOTE|TIP|WARNING|IMPORTANT|EXAMPLE)\]\s*/g, (_, k) => `<blockquote class="callout callout-${k.toLowerCase()}"><p class="callout-title">${k[0] + k.slice(1).toLowerCase()}</p><p>`);
   return { render, renderInline: (md) => marked.parseInline(md) };
 }

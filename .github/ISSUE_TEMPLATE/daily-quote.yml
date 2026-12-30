@@ -1,0 +1,24 @@
+name: Daily Quote
+description: Add the Quote of the Day to the ADE homepage (owner only)
+title: "Quote"
+labels: ["daily-quote"]
+body:
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote
+      description: Type only the quote. It is published for today's date (India time) unless you set a date below.
+      placeholder: Small progress every day becomes big skill.
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author (optional)
+      placeholder: Bharath
+  - type: input
+    id: date
+    attributes:
+      label: Date (optional, YYYY-MM-DD)
+      description: Leave empty for today. Use a future date to schedule a quote.
+      placeholder: "2026-12-25"

@@ -1,0 +1,43 @@
+name: Daily Quote from Issue
+
+# Owner opens an Issue with the "Daily Quote" form -> quote is saved to
+# content/quotes.json -> the site is rebuilt and deployed -> issue is closed.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  add-quote:
+    # Only the repository owner can publish quotes.
+    if: (contains(github.event.issue.labels.*.name, 'daily-quote') || startsWith(github.event.issue.title, 'Quote')) && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - id: quote
+        name: Add quote to content/quotes.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/add-quote.mjs
+      - name: Commit quote
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/quotes.json
+          git diff --cached --quiet || git commit -m "Quote of the day: ${{ steps.quote.outputs.date }}"
+          git push
+      - name: Rebuild and deploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --comment "Quote saved for ${{ steps.quote.outputs.date }}. The website will update in 2–3 minutes."

@@ -142,11 +142,6 @@ export const Sidebar = memo(function Sidebar({ onNavigate }: { onNavigate?: () =
           ))}
         </ul>
       )}
-      <div className="sidebar-legend" aria-label="Legend">
-        <span><StatusDot status="published" done={false} /> Available</span>
-        <span><StatusDot status="planned" done={false} /> Planned</span>
-        <span><StatusDot status="published" done /> Completed</span>
-      </div>
     </nav>
   );
 });

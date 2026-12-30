@@ -4,93 +4,113 @@ title: "What is Hardware?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
+version: 2.0.0
 updated: 2026-12-09
 tags: [computer-science, fundamentals, what-is-hardware]
 objectives:
-  - Explain what is hardware in simple English.
-  - Describe the internal process and give a real example.
+  - "Explain what hardware is and name its main parts."
+  - "Describe what each part on the motherboard does."
+  - "Relate hardware choices to real workloads."
 prerequisites: [c01-t001]
 related: [c01-t003]
 glossary:
-  - term: "What is Hardware"
-    definition: "Hardware means the physical parts of a computing system: CPU, RAM, motherboard, storage, network adapters and input/output devices."
+  - term: "Hardware"
+    definition: "The physical parts of a computer that you can touch, such as the CPU, RAM, storage, motherboard and I/O devices."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: First complete lesson.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-09
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is Hardware?**
+**What is hardware?**
 
 ## Technical Definition
 
-Hardware means the physical parts of a computing system: CPU, RAM, motherboard, storage, network adapters and input/output devices.
+**Hardware** is the set of **physical components** of a computer system — the CPU, memory, storage, motherboard, power supply, graphics card and input/output devices. Software runs **on** hardware.
 
 ## Simple Explanation
 
-Think about what happens when a computer is given a task. **What is Hardware** is one piece of that process. The important point is to identify what the component or idea does, what information enters it, and what result comes out. The definition above gives the precise meaning; the example below shows it in everyday work.
+If you can touch it, it is hardware. The keyboard, the screen and the chips inside the laptop are hardware. The apps you install are software.
+
+| Part | Job in one line |
+|---|---|
+| **CPU** | Runs program instructions (the “brain”). |
+| **RAM** | Fast, temporary working memory for running apps. |
+| **Storage (SSD/HDD)** | Keeps files and apps even when power is off. |
+| **Motherboard** | The main circuit board that connects every part. |
+| **GPU** | Draws graphics; also speeds up AI training. |
+| **Power supply (PSU)** | Converts wall AC power to the DC power the parts need. |
+| **I/O devices** | Keyboard, mouse, monitor, speakers, network card. |
 
 ## Why It Matters
 
-Hardware provides the processing, memory, storage and connectivity on which software depends.
+Hardware sets the limits. A Spark job with 8 GB RAM per executor cannot hold 20 GB of data in memory; a deep learning model trains far faster on a GPU than on a CPU. In the cloud, choosing a **VM size** is really choosing hardware: cores, RAM, disk and network.
 
 ## How It Works Internally
 
-1. **Step 1:** A power supply delivers electrical power.
-2. **Step 2:** Firmware initializes essential components.
-3. **Step 3:** The operating system detects and controls devices through drivers.
-4. **Step 4:** Applications request services, and hardware performs the underlying work.
+1. The **PSU** powers the motherboard and every component.
+2. The **firmware (BIOS/UEFI)** on the motherboard checks the hardware and starts the operating system from storage.
+3. The OS loads programs into **RAM**.
+4. The **CPU** reads instructions and data from RAM, processes them, and sends results back.
+5. **I/O controllers** (USB, display, network) move data between the computer and the outside world.
 
 ## Visual Explanation
 
-Concept map for **What is Hardware?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
-
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Computer Fundamentals"] --> T(["What is Hardware?"])
-  T --> D["What it is<br/>Hardware means the physical parts<br/>of a computing system: CPU, RAM,<br/>motherboard, storage, network<br/>adapters and ..."]
-  T --> W["Why it matters<br/>Hardware provides the processing,<br/>memory, storage and connectivity<br/>on which software depends."]
-  D --> E["Real example<br/>When a Python program saves a CSV<br/>file, the operating system uses a<br/>storage driver to write data to an<br/>SSD."]
-  D --> M["Watch out<br/>A GPU is not automatically faster<br/>for every task, its architecture<br/>benefits suitable parallel ..."]
-```
+![Main hardware parts on a desktop motherboard](images/courses/c01/hardware-parts.svg "The motherboard connects the CPU, RAM, SSD, GPU, power supply and ports")
 
 ## Real-World Example
 
-When a Python program saves a CSV file, the operating system uses a storage driver to write data to an SSD.
+**Choosing an Azure VM for a data job.** A job that reads 50 GB of CSV files and aggregates them needs:
+
+- enough **CPU cores** to process files in parallel,
+- enough **RAM** to hold intermediate results,
+- fast **disk/network** to read the files.
+
+If the job is slow and CPU is at 100%, choose a VM with more cores. If RAM is full and the job crashes with *out of memory*, choose more RAM.
 
 ## Comparisons
 
-Hardware is physical; software consists of executable instructions and associated data.
+| Hardware | Software |
+|---|---|
+| Physical, you can touch it | Instructions and data, you cannot touch it |
+| Wears out over time | Does not wear out, but can have bugs |
+| Upgraded by replacing parts | Upgraded by installing updates |
+| Example: RAM stick, SSD | Example: Windows, Python, Excel |
 
 ## Common Mistakes
 
-A GPU is not automatically faster for every task; its architecture benefits suitable parallel workloads.
+- **Calling the whole computer box “the CPU”.** The CPU is one chip inside the box.
+- **Thinking more RAM makes everything faster.** It helps only when RAM was the bottleneck.
+- **Ignoring storage speed.** An old HDD can make a powerful PC feel slow.
 
 ## Interview Questions
 
-### Q: What is Hardware?
+### Q: What is hardware? Give examples.
 > level: Basic | type: Definition | exp: Fresher
 
-Hardware means the physical parts of a computing system: CPU, RAM, motherboard, storage, network adapters and input/output devices.
+Hardware is the physical part of a computer. Examples: CPU (processing), RAM (temporary memory), SSD/HDD (permanent storage), motherboard (connects parts), GPU (graphics and parallel computing), power supply, and I/O devices such as keyboard, monitor and network card.
 
-### Q: How does software communicate with hardware?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the role of the motherboard?
+> level: Intermediate | type: Internal working | exp: Fresher
 
-Applications use operating-system interfaces; the kernel and device drivers translate requests into device-specific operations.
+The motherboard is the main circuit board. It holds the CPU socket and RAM slots, provides PCIe and M.2 slots for GPUs and SSDs, contains the chipset and firmware (BIOS/UEFI), and carries power and data between all components.
 
-### Q: Where could this concept matter in AI or Data Engineering?
-> level: Advanced | type: Scenario-based | exp: 3–4 years
+### Q: A Spark executor keeps failing with out-of-memory errors. Is this a hardware or software problem?
+> level: Advanced | type: Troubleshooting | exp: 3–4 years
 
-Hardware provides the processing, memory, storage and connectivity on which software depends. In an engineering interview, connect this idea to a measurable concern such as latency, capacity, throughput, reliability or correctness, rather than repeating only the definition.
+It can be both. The **hardware** limit is the RAM available to the executor. But the **software** configuration (executor memory setting, partition size, data skew, caching too much data) decides how that RAM is used. First fix the software side — more partitions, handle skew, avoid unnecessary caching — and increase executor/VM memory only if the workload genuinely needs it.
 
 ## Practice
 
-Explain **What is Hardware** to a beginner in two sentences. Then describe the steps shown in the diagram without looking at the notes. Finally, relate the concept to the real-world example.
+1. Open **Task Manager → Performance** (Windows) and note your CPU, RAM and disk. Which one is busiest while you browse?
+2. Match each part to its job: GPU, PSU, SSD, RAM.
 
 ## Summary
 
-- Hardware means the physical parts of a computing system: CPU, RAM, motherboard, storage, network adapters and input/output devices.
-- Hardware provides the processing, memory, storage and connectivity on which software depends.
+- Hardware = the **physical** parts: CPU, RAM, storage, motherboard, GPU, PSU, I/O devices.
+- The **motherboard** connects everything; the **firmware** starts the system.
+- Hardware sets performance limits; in the cloud you choose hardware through **VM sizes**.

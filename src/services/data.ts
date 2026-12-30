@@ -19,6 +19,8 @@ export const loadLesson = (id: string) => fetchJSON<Lesson>(`lessons/${id}.json`
 export const loadSearch = () => fetchJSON<SearchDoc[]>('search.json');
 export const loadInterview = () => fetchJSON<InterviewItem[]>('interview.json');
 export const loadGlossary = () => fetchJSON<GlossaryItem[]>('glossary.json');
+export interface Quote { date: string; text: string; author: string }
+export const loadQuotes = () => fetchJSON<Quote[]>('quotes.json');
 export const loadProjects = () => fetchJSON<{ standard: string[]; projects: Project[] }>('projects.json');
 
 export interface LessonRef {
