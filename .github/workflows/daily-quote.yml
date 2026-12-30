@@ -1,10 +1,14 @@
 name: Daily Quote from Issue
 
-# Owner opens an Issue with the "Daily Quote" form -> quote is saved to
-# content/quotes.json -> the site is rebuilt and deployed -> issue is closed.
 on:
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Existing Daily Quote issue number (for example 1)'
+        required: true
+        type: number
 
 permissions:
   contents: write
@@ -13,31 +17,55 @@ permissions:
 
 jobs:
   add-quote:
-    # Only the repository owner can publish quotes.
-    if: (contains(github.event.issue.labels.*.name, 'daily-quote') || startsWith(github.event.issue.title, 'Quote')) && github.event.issue.user.login == github.repository_owner
+    # Only the repository owner can submit. Do not depend on a manually applied label.
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - id: quote
-        name: Add quote to content/quotes.json
+      - name: Read and validate quote issue
+        id: issue
         env:
-          ISSUE_BODY: ${{ github.event.issue.body }}
-        run: node scripts/add-quote.mjs
-      - name: Commit quote
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ISSUE: ${{ github.event.issue.number }}
+          INPUT_ISSUE: ${{ inputs.issue_number }}
+          REPO_OWNER: ${{ github.repository_owner }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          NUMBER="$EVENT_ISSUE"
+          if [ "$EVENT_NAME" = 'workflow_dispatch' ]; then NUMBER="$INPUT_ISSUE"; fi
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER" > "$RUNNER_TEMP/quote-issue.json"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const i = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/quote-issue.json", "utf8"));
+            if (i.user.login.toLowerCase() !== process.env.REPO_OWNER.toLowerCase()) throw new Error("Only the repository owner can publish quotes.");
+            if (!/^### Quote\s*\n/m.test(i.body || "")) throw new Error("Use the Daily Quote issue form, including the Quote field.");
+            fs.writeFileSync(process.env.RUNNER_TEMP + "/quote-body.txt", i.body);
+          '
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+      - name: Save quote
+        id: quote
+        env:
+          ISSUE_BODY_FILE: ${{ runner.temp }}/quote-body.txt
+        run: node scripts/add-quote.mjs
+      - name: Commit updated quote
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add content/quotes.json
-          git diff --cached --quiet || git commit -m "Quote of the day: ${{ steps.quote.outputs.date }}"
-          git push
-      - name: Rebuild and deploy the site
+          if ! git diff --cached --quiet; then
+            git commit -m "Quote of the day: ${{ steps.quote.outputs.date }}"
+            git push origin HEAD:main
+          fi
+      - name: Deploy updated website
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
-      - name: Close the issue
+      - name: Close published issue
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh issue close ${{ github.event.issue.number }} --comment "Quote saved for ${{ steps.quote.outputs.date }}. The website will update in 2–3 minutes."
+        run: gh issue close '${{ steps.issue.outputs.number }}' --comment 'Quote saved for ${{ steps.quote.outputs.date }}. Deployment has been requested.'

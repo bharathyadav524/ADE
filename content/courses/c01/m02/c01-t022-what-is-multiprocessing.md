@@ -4,107 +4,119 @@ title: "What is Multiprocessing?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
-updated: 2026-12-09
+version: 2.0.0
+updated: 2026-12-10
 tags: [computer-science, operating-systems, what-is-multiprocessing]
 objectives:
-  - Explain the concept accurately in an interview.
-  - Describe the mechanism and a real example.
+  - "Define multiprocessing and parallelism."
+  - "Use Python multiprocessing for CPU-bound work."
+  - "Know when multiprocessing helps and when it does not."
 prerequisites: [c01-t021]
 related: [c01-t023]
-glossary: []
+glossary:
+  - term: "Multiprocessing"
+    definition: "Running tasks truly in parallel on multiple CPU cores or processors, usually as separate processes."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: Topic-specific rewrite with technical definition and operating-system example.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-10
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is Multiprocessing?**
+**What is multiprocessing?**
 
 ## Technical Definition
 
-Multiprocessing is the use of multiple processes or processors to execute work, often in parallel across CPU cores. Processes provide memory isolation and communicate through operating-system mechanisms.
-
-## Detailed Explanation
-
-A parent program creates worker processes. The OS schedules each independently on available cores. Workers exchange data using pipes, queues, sockets or shared memory, then return results to a coordinator.
-
-The important distinction is that the operating system coordinates shared resources and enforces protection boundaries. Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading.
+**Multiprocessing** means a computer uses **two or more CPUs or cores to execute tasks at the same time** (true parallelism). In programming, it also means splitting work across **multiple processes**, each with its own memory, so that they can run on different cores.
 
 ## Simple Explanation
 
-Imagine the computer running several applications at once. The operating system provides the services that let those applications work without each application having to manage hardware directly. **A data-processing application launches four worker processes to transform separate CSV partitions on four CPU cores.**
+Multitasking is **one cook** switching between dishes. Multiprocessing is **four cooks** each making a dish at the same time. Four cooks finish four dishes about four times faster — if there is enough kitchen space and they do not keep waiting for each other.
 
 ## Why It Matters
 
-Understanding this topic helps diagnose resource conflicts, application failures and performance problems. A parent program creates worker processes. The OS schedules each independently on available cores. Workers exchange data using pipes, queues, sockets or shared memory, then return results to a coordinator.
+CPU-heavy work — parsing millions of records, image processing, feature engineering — finishes much faster when spread over all cores. Spark takes this idea further, spreading work over the cores of **many machines**.
 
 ## How It Works Internally
 
-1. **Request or event.** A data-processing application launches four worker processes to transform separate CSV partitions on four CPU cores.
-2. **OS mechanism.** A parent program creates worker processes. The OS schedules each independently on available cores. Workers exchange data using pipes, queues, sockets or shared memory, then return results to a coordinator.
-3. **Result.** The requested operation proceeds only if the operating system and the relevant resources can support it.
-4. **Boundary to remember.** Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading.
+1. The OS sees each core as a separate CPU it can schedule on (**symmetric multiprocessing, SMP**).
+2. A program starts several worker **processes** (or the OS runs several programs).
+3. The scheduler places them on different cores, so they run at the same moment.
+4. Workers exchange data through **pipes, queues or shared memory**; this costs time (data is copied/serialised).
+5. Results are combined at the end.
+
+**Speed-up limit (Amdahl’s law):** if 20% of a job cannot be parallelised, even infinite cores give at most 5× speed-up.
 
 ## Visual Explanation
 
-Concept map for **What is Multiprocessing?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Multitasking vs multiprocessing](images/courses/c01/multitasking-vs-multiprocessing.svg "Three cores run three tasks at the same time")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Operating System Fundamentals"] --> T(["What is Multiprocessing?"])
-  T --> D["What it is<br/>Multiprocessing is the use of<br/>multiple processes or processors<br/>to execute work, often in parallel<br/>across CPU cores."]
-  T --> W["Why it matters<br/>Understanding this topic helps<br/>diagnose resource conflicts,<br/>application failures and<br/>performance ..."]
-  D --> E["Real example<br/>A data-processing application<br/>launches four worker processes to<br/>transform separate CSV partitions<br/>on four CPU ..."]
-  D --> M["Watch out<br/>Processes have greater isolation<br/>and communication overhead than<br/>threads, multiprocessing is not<br/>..."]
+## Practical Implementation
+
+Square numbers using all cores with a process pool:
+
+```python
+from multiprocessing import Pool
+
+def square(n):
+    return n * n
+
+if __name__ == "__main__":          # required on Windows
+    with Pool(processes=4) as pool:
+        result = pool.map(square, [1, 2, 3, 4, 5, 6, 7, 8])
+    print(result)
 ```
 
-## Real-World Example
+## Expected Output
 
-A data-processing application launches four worker processes to transform separate CSV partitions on four CPU cores.
+```output
+[1, 4, 9, 16, 25, 36, 49, 64]
+```
+
+`pool.map` keeps the original order even though the work ran in parallel. For tiny tasks like this the overhead of starting processes is larger than the work; multiprocessing pays off for heavy calculations.
 
 ## Comparisons
 
-| Related idea | Key distinction |
+| Multiprocessing | Multithreading (Python) |
 |---|---|
-| **What is Multiprocessing** | Multiprocessing is the use of multiple processes or processors to execute work, often in parallel across CPU cores. Processes provide memory isolation and communicate through operating-system mechanisms. |
-| **Common misconception** | Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading. |
+| Separate processes, separate memory | Threads share one process’s memory |
+| Real parallel CPU work (each has its own GIL) | GIL limits CPU-bound Python code |
+| Higher memory use, data must be copied | Lighter, easy data sharing |
+| Best for CPU-bound work | Best for I/O-bound work |
 
 ## Common Mistakes
 
-- Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading.
-- Confusing a visible interface with the underlying resource or mechanism. Identify the kernel, process, memory, storage or driver that actually performs the operation.
-
-## Troubleshooting
-
-If the example fails, first identify the operation and its error message. Check the relevant process state, permissions and resource availability. Reproduce the failure, examine operating-system logs or diagnostics, then verify one suspected cause at a time.
+- **Missing `if __name__ == "__main__":` on Windows**, causing errors or endless process creation.
+- **Sending huge data to workers**, so copying costs more than the computation saves.
+- **Using more processes than cores** for CPU work — extra processes just compete.
 
 ## Interview Questions
 
-### Q: What is Multiprocessing?
+### Q: What is multiprocessing?
 > level: Basic | type: Definition | exp: Fresher
 
-Multiprocessing is the use of multiple processes or processors to execute work, often in parallel across CPU cores. Processes provide memory isolation and communicate through operating-system mechanisms.
+Multiprocessing is using multiple CPUs or cores to run tasks truly in parallel. In software, work is split across separate processes that the OS can schedule on different cores at the same time.
 
-### Q: How does this work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between multitasking and multiprocessing?
+> level: Intermediate | type: Comparison | exp: Fresher
 
-A parent program creates worker processes. The OS schedules each independently on available cores. Workers exchange data using pipes, queues, sockets or shared memory, then return results to a coordinator.
+Multitasking shares one CPU’s time among many tasks by switching quickly (concurrency). Multiprocessing uses several CPUs or cores so tasks run at the same instant (parallelism). Modern systems do both.
 
-### Q: Why can multiprocessing help CPU-bound Python code?
-> level: Advanced | type: Conceptual | exp: 3–4 years
+### Q: You parallelised a Python job over 8 processes but it is only 2× faster. Why?
+> level: Advanced | type: Troubleshooting | exp: 3–4 years
 
-Independent processes can execute Python bytecode on different cores without sharing the traditional CPython global interpreter lock.
+Possible reasons: part of the job is sequential (Amdahl’s law); the job is I/O-bound, so cores wait on disk or network; large data is pickled and copied to each worker; uneven task sizes leave some workers idle; or the machine has fewer physical cores than assumed. Profile first, send smaller inputs (file paths instead of data), balance chunks with `chunksize`, and consider Spark or vectorised libraries.
 
 ## Practice
 
-1. Explain the definition in your own words without reading it.
-2. Identify the responsible operating-system component in this example: A data-processing application launches four worker processes to transform separate CSV partitions on four CPU cores.
-3. Explain the distinction: Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading.
+1. Run the example with `range(1, 11)`. What is the output?
+2. If 10% of a job is sequential, what is the maximum speed-up with unlimited cores?
 
 ## Summary
 
-- Multiprocessing is the use of multiple processes or processors to execute work, often in parallel across CPU cores. Processes provide memory isolation and communicate through operating-system mechanisms.
-- Processes have greater isolation and communication overhead than threads; multiprocessing is not the same as multithreading.
+- Multiprocessing = **true parallel** execution on **multiple cores**.
+- In Python, use it for **CPU-bound** work; remember `__main__` on Windows.
+- Speed-up is limited by **sequential parts** and **data copying**.

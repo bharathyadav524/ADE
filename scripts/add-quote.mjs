@@ -2,14 +2,14 @@
 // Used by .github/workflows/daily-quote.yml. Reads the issue body from the ISSUE_BODY env variable.
 import fs from 'node:fs';
 
-const body = process.env.ISSUE_BODY || '';
+const body = process.env.ISSUE_BODY_FILE ? fs.readFileSync(process.env.ISSUE_BODY_FILE, 'utf8') : (process.env.ISSUE_BODY || '');
 const section = (label) => {
   const m = body.match(new RegExp(`###\\s*${label}[^\\n]*\\n+([\\s\\S]*?)(?=\\n###|$)`, 'i'));
   const v = (m ? m[1] : '').trim();
   return v === '_No response_' ? '' : v;
 };
-const text = (section('Quote') || body).replace(/\s+/g, ' ').trim();
-const author = section('Author') || 'Bharath';
+const text = section('Quote').replace(/\r\n/g, '\n').trim();
+const author = section('Author') || 'ADE';
 const indiaToday = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 let date = section('Date') || indiaToday;
 

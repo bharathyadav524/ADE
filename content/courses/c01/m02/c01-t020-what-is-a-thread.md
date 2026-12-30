@@ -3,117 +3,126 @@ id: c01-t020
 title: "What is a Thread?"
 status: published
 sample: false
-difficulty: Intermediate
-version: 1.0.0
-updated: 2026-12-09
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-10
 tags: [computer-science, operating-systems, what-is-a-thread]
 objectives:
-  - Explain the concept accurately in an interview.
-  - Describe the mechanism and a real example.
+  - "Define a thread and how it differs from a process."
+  - "Explain what threads share and what they do not."
+  - "Run a simple multi-threaded Python example."
 prerequisites: [c01-t019]
 related: [c01-t021]
-glossary: []
+glossary:
+  - term: "Thread"
+    definition: "The smallest unit of execution scheduled by the OS; threads inside one process share its memory but have their own stack and registers."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: Topic-specific rewrite with technical definition and operating-system example.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-10
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is a Thread?**
+**What is a thread?**
 
 ## Technical Definition
 
-A thread is the smallest independently schedulable execution sequence within a process. Threads in one process share the address space and open resources but have separate stacks, registers and execution state.
-
-## Detailed Explanation
-
-The OS scheduler selects runnable threads and assigns CPU time. Each thread has a stack and program counter. Threads share heap objects, so simultaneous access to mutable state may require locks or other synchronization.
-
-The important distinction is that the operating system coordinates shared resources and enforces protection boundaries. Threads share memory; separate processes ordinarily do not. Shared memory makes races possible.
+A **thread** is the **smallest unit of execution** that the OS schedules on a CPU core. A process has one or more threads. Threads of the same process **share** its code, heap memory and open files, but each has its **own stack, registers and program counter**.
 
 ## Simple Explanation
 
-Imagine the computer running several applications at once. The operating system provides the services that let those applications work without each application having to manage hardware directly. **A web server may use threads to handle several network connections while sharing application configuration.**
+A process is a **restaurant kitchen**; threads are the **cooks** in it. All cooks share the same fridge and ingredients (shared memory), but each cook follows their own recipe step (own stack and program counter). More cooks can finish more dishes — but if two grab the same pan at once, there is trouble (race condition).
 
 ## Why It Matters
 
-Understanding this topic helps diagnose resource conflicts, application failures and performance problems. The OS scheduler selects runnable threads and assigns CPU time. Each thread has a stack and program counter. Threads share heap objects, so simultaneous access to mutable state may require locks or other synchronization.
+Web servers handle many requests with threads, browsers render pages and download files in parallel threads, and Python data tools use threads for **I/O-bound** work such as calling many APIs at once.
 
 ## How It Works Internally
 
-1. **Request or event.** A web server may use threads to handle several network connections while sharing application configuration.
-2. **OS mechanism.** The OS scheduler selects runnable threads and assigns CPU time. Each thread has a stack and program counter. Threads share heap objects, so simultaneous access to mutable state may require locks or other synchronization.
-3. **Result.** The requested operation proceeds only if the operating system and the relevant resources can support it.
-4. **Boundary to remember.** Threads share memory; separate processes ordinarily do not. Shared memory makes races possible.
+1. A process starts with a **main thread**.
+2. The program creates more threads (for example `threading.Thread` in Python).
+3. The OS scheduler runs threads on available cores, switching between them (**context switch**).
+4. Because threads share memory, changing the same variable from two threads needs a **lock**.
+5. In CPython, the **GIL** lets only one thread run Python bytecode at a time, so threads help with **I/O waiting**, not with CPU-heavy Python code (use processes for that). Python 3.13 added an optional free-threaded build without the GIL.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Thread?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![One process with three threads sharing memory](images/courses/c01/process-vs-thread.svg "Threads share code, heap and files; each has its own stack, registers and program counter")
 
-```mermaid
-flowchart TB
-  subgraph P1["Process A (own memory space)"]
-    H1["Heap + code + data"]
-    T1["Thread 1<br/>stack, registers"]
-    T2["Thread 2<br/>stack, registers"]
-    T1 --- H1
-    T2 --- H1
-  end
-  subgraph P2["Process B (isolated)"]
-    H2["Heap + code + data"]
-    T3["Thread 1"] --- H2
-  end
-  OS["Operating system scheduler"] --> T1
-  OS --> T2
-  OS --> T3
+## Practical Implementation
+
+Download three “files” at the same time. Each download waits 1 second (like a network call):
+
+```python
+import threading, time
+
+results = {}
+
+def download(name):
+    time.sleep(1)               # pretend network wait
+    results[name] = f"{name} done"
+
+start = time.time()
+threads = [threading.Thread(target=download, args=(f"file{i}",)) for i in range(1, 4)]
+for t in threads: t.start()
+for t in threads: t.join()      # wait for all threads
+
+print(sorted(results.values()))
+print(f"Took about {round(time.time() - start)} second(s)")
 ```
 
-## Real-World Example
+## Expected Output
 
-A web server may use threads to handle several network connections while sharing application configuration.
+```output
+['file1 done', 'file2 done', 'file3 done']
+Took about 1 second(s)
+```
+
+Done one after another, this would take about 3 seconds. Threads overlap the waiting, so it takes about 1 second.
 
 ## Comparisons
 
-| Related idea | Key distinction |
+| Process | Thread |
 |---|---|
-| **What is a Thread** | A thread is the smallest independently schedulable execution sequence within a process. Threads in one process share the address space and open resources but have separate stacks, registers and execution state. |
-| **Common misconception** | Threads share memory; separate processes ordinarily do not. Shared memory makes races possible. |
+| Own memory space | Shares the process’s memory |
+| Heavier to create | Lighter to create |
+| Isolated: a crash does not affect others | A crash can bring down the whole process |
+| Communicate via pipes, sockets, files | Communicate through shared variables (needs locks) |
+| Python: good for CPU-heavy work | Python: good for I/O-heavy work |
 
 ## Common Mistakes
 
-- Threads share memory; separate processes ordinarily do not. Shared memory makes races possible.
-- Confusing a visible interface with the underlying resource or mechanism. Identify the kernel, process, memory, storage or driver that actually performs the operation.
-
-## Troubleshooting
-
-If the example fails, first identify the operation and its error message. Check the relevant process state, permissions and resource availability. Reproduce the failure, examine operating-system logs or diagnostics, then verify one suspected cause at a time.
+- **Using threads to speed up CPU-heavy Python code.** The GIL limits this; use `multiprocessing`.
+- **Updating shared data without a lock** — results become wrong randomly (race condition).
+- **Forgetting `join()`**, so the program continues before threads finish.
 
 ## Interview Questions
 
-### Q: What is a Thread?
+### Q: What is a thread?
 > level: Basic | type: Definition | exp: Fresher
 
-A thread is the smallest independently schedulable execution sequence within a process. Threads in one process share the address space and open resources but have separate stacks, registers and execution state.
+A thread is the smallest unit of execution scheduled by the OS. A process can have many threads; they share its memory and resources but each has its own stack, registers and program counter.
 
-### Q: How does this work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a process and a thread?
+> level: Intermediate | type: Comparison | exp: Fresher
 
-The OS scheduler selects runnable threads and assigns CPU time. Each thread has a stack and program counter. Threads share heap objects, so simultaneous access to mutable state may require locks or other synchronization.
+A process has its own isolated memory and resources; a thread runs inside a process and shares its memory with other threads. Threads are lighter and communicate easily but need synchronisation; processes are heavier but isolated, so one crashing does not affect another.
 
-### Q: What is a race condition?
-> level: Advanced | type: Conceptual | exp: 3–4 years
+### Q: When would you use threads vs processes in Python for a data pipeline?
+> level: Advanced | type: Scenario-based | exp: 1–2 years
 
-A race condition occurs when a result depends on the timing of unsynchronized operations by multiple threads or tasks.
+Use **threads** (`ThreadPoolExecutor`, or `asyncio`) for I/O-bound work: calling REST APIs, downloading files, querying databases — the GIL is released while waiting. Use **processes** (`ProcessPoolExecutor`, `multiprocessing`) for CPU-bound Python work such as parsing or heavy transformations, because each process has its own interpreter and GIL. For very large data, use a distributed engine such as Spark instead.
 
 ## Practice
 
-1. Explain the definition in your own words without reading it.
-2. Identify the responsible operating-system component in this example: A web server may use threads to handle several network connections while sharing application configuration.
-3. Explain the distinction: Threads share memory; separate processes ordinarily do not. Shared memory makes races possible.
+1. Change the example to 5 files. How long should it take?
+2. Explain in one sentence why two threads adding to the same counter can give a wrong total.
 
 ## Summary
 
-- A thread is the smallest independently schedulable execution sequence within a process. Threads in one process share the address space and open resources but have separate stacks, registers and execution state.
-- Threads share memory; separate processes ordinarily do not. Shared memory makes races possible.
+- A thread is the **unit of execution**; a process can have many.
+- Threads **share memory**, so they are fast but need **locks**.
+- In Python: **threads for I/O**, **processes for CPU**.

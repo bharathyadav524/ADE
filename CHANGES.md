@@ -23,3 +23,12 @@
 ## Automation
 - `.github/workflows/daily-quote.yml` + `.github/ISSUE_TEMPLATE/daily-quote.yml` + `scripts/add-quote.mjs`: publish a quote by opening an Issue (owner only).
 - Quotes are validated during `npm run validate` / build.
+
+---
+
+# Batch 2: Course 01 · Module 2 (Operating System Fundamentals)
+
+- All **15 lessons rewritten** (c01-t016 to c01-t030): operating system, OS types, kernel, process, thread, multitasking, multiprocessing, memory management, virtual memory, file system, file permissions, CLI, GUI, environment variables, how the OS runs a program.
+- **8 new original SVG diagrams** in `public/images/courses/c01/`: os-architecture, process-vs-thread, process-states, virtual-memory, file-system-tree, file-permissions, program-execution, multitasking-vs-multiprocessing.
+- Python, Bash and PowerShell examples with expected output (deterministic outputs were run and checked).
+- Progress: Course 01 Modules 1–2 done (30 of 170 lessons). Next: Module 3 Programming Fundamentals.

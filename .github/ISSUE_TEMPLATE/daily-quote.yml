@@ -15,7 +15,7 @@ body:
     id: author
     attributes:
       label: Author (optional)
-      placeholder: Bharath
+      placeholder: ADE
   - type: input
     id: date
     attributes:

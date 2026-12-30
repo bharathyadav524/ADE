@@ -4,107 +4,127 @@ title: "What is an Environment Variable?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
-updated: 2026-12-09
+version: 2.0.0
+updated: 2026-12-10
 tags: [computer-science, operating-systems, what-is-an-environment-variable]
 objectives:
-  - Explain the concept accurately in an interview.
-  - Describe the mechanism and a real example.
+  - "Explain environment variables and the PATH variable."
+  - "Read and set environment variables in PowerShell, Bash and Python."
+  - "Use environment variables for configuration and secrets safely."
 prerequisites: [c01-t028]
 related: [c01-t030]
-glossary: []
+glossary:
+  - term: "Environment variable"
+    definition: "A named value stored by the OS for a process and its children, used for configuration such as PATH or connection settings."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: Topic-specific rewrite with technical definition and operating-system example.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-10
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What is an Environment Variable?**
+**What is an environment variable?**
 
 ## Technical Definition
 
-An environment variable is a named string value supplied to a process as part of its execution environment, commonly used for configuration such as PATH, temporary directories and application settings.
-
-## Detailed Explanation
-
-A parent process creates a child with an environment mapping. The child reads values through operating-system APIs or language libraries. Changing a user-level environment setting usually affects new processes, not already running ones.
-
-The important distinction is that the operating system coordinates shared resources and enforces protection boundaries. Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes.
+An **environment variable** is a **name–value pair** that the OS provides to a process, for example `PATH`, `HOME`, `TEMP` or `APP_ENV=production`. Each process gets a **copy** of its parent’s environment when it starts. Programs read these values for configuration without hard-coding them in the code.
 
 ## Simple Explanation
 
-Imagine the computer running several applications at once. The operating system provides the services that let those applications work without each application having to manage hardware directly. **After installing Node.js on Windows, adding its directory to PATH lets a new CMD window find `node.exe` by name.**
+Environment variables are **sticky notes** the OS hands to every program when it starts: “here is where programs are installed (`PATH`)”, “this is the test environment (`APP_ENV=test`)”. Change the note, and the same code behaves differently — no code change needed.
 
 ## Why It Matters
 
-Understanding this topic helps diagnose resource conflicts, application failures and performance problems. A parent process creates a child with an environment mapping. The child reads values through operating-system APIs or language libraries. Changing a user-level environment setting usually affects new processes, not already running ones.
+The same pipeline code runs in dev, test and production by reading values such as storage account name or log level from environment variables. Docker, Kubernetes, GitHub Actions, Azure App Service and Databricks all inject configuration this way.
 
 ## How It Works Internally
 
-1. **Request or event.** After installing Node.js on Windows, adding its directory to PATH lets a new CMD window find `node.exe` by name.
-2. **OS mechanism.** A parent process creates a child with an environment mapping. The child reads values through operating-system APIs or language libraries. Changing a user-level environment setting usually affects new processes, not already running ones.
-3. **Result.** The requested operation proceeds only if the operating system and the relevant resources can support it.
-4. **Boundary to remember.** Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes.
+1. The OS stores system-wide and user-level variables (Windows: System Properties; Linux: shell profiles such as `~/.bashrc`).
+2. When a process starts, it receives a copy of its parent’s environment.
+3. Changes made inside a process affect **only that process and its future children**, not the parent or other programs.
+4. **PATH** is a list of folders the shell searches, in order, to find commands such as `python` or `git`.
 
 ## Visual Explanation
 
-Concept map for **What is an Environment Variable?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
-
 ```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Operating System Fundamentals"] --> T(["What is an Environment<br/>Variable?"])
-  T --> D["What it is<br/>An environment variable is a named<br/>string value supplied to a process<br/>as part of its execution<br/>environment, commonly ..."]
-  T --> W["Why it matters<br/>Understanding this topic helps<br/>diagnose resource conflicts,<br/>application failures and<br/>performance ..."]
-  D --> E["Real example<br/>After installing Node.js on<br/>Windows, adding its directory to<br/>PATH lets a new CMD window find<br/>node.exe by name."]
-  D --> M["Watch out<br/>Environment variables are process<br/>configuration, not encrypted<br/>secret storage, values may be ..."]
+flowchart LR
+  OS["OS / user settings<br/>PATH, TEMP, APP_ENV"] --> SH["Terminal (shell)<br/>gets a copy"]
+  SH --> PY["python job.py<br/>gets a copy"]
+  PY --> CH["child process<br/>gets a copy"]
+  PY -. "changes stay here" .-> PY
 ```
 
-## Real-World Example
+## Practical Implementation
 
-After installing Node.js on Windows, adding its directory to PATH lets a new CMD window find `node.exe` by name.
+```python
+import os
+
+os.environ["APP_ENV"] = "test"                  # set for this process only
+env = os.environ.get("APP_ENV", "dev")          # read with a default
+log_level = os.environ.get("LOG_LEVEL", "INFO") # not set -> default used
+
+print("Environment:", env)
+print("Log level:", log_level)
+print("PATH has", len(os.environ["PATH"].split(os.pathsep)), "folders")
+```
+
+## Expected Output
+
+```output
+Environment: test
+Log level: INFO
+PATH has 14 folders
+```
+
+The PATH count depends on your machine. Setting variables in the shell:
+
+| Task | PowerShell | Bash |
+|---|---|---|
+| Show one | `$env:PATH` | `echo $PATH` |
+| Set (this session) | `$env:APP_ENV = "test"` | `export APP_ENV=test` |
+| Show all | `Get-ChildItem env:` | `env` |
 
 ## Comparisons
 
-| Related idea | Key distinction |
+| Environment variable | Config file |
 |---|---|
-| **What is an Environment Variable** | An environment variable is a named string value supplied to a process as part of its execution environment, commonly used for configuration such as PATH, temporary directories and application settings. |
-| **Common misconception** | Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes. |
+| Set outside the code by the platform | Stored as a file (YAML, JSON, .env) |
+| Easy to change per environment | Easy to version and review |
+| Good for small values and secrets injected at runtime | Good for larger structured settings |
 
 ## Common Mistakes
 
-- Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes.
-- Confusing a visible interface with the underlying resource or mechanism. Identify the kernel, process, memory, storage or driver that actually performs the operation.
-
-## Troubleshooting
-
-If the example fails, first identify the operation and its error message. Check the relevant process state, permissions and resource availability. Reproduce the failure, examine operating-system logs or diagnostics, then verify one suspected cause at a time.
+- **Setting a variable in one terminal and expecting another terminal to see it.** Each process has its own copy; reopen the terminal after changing system variables.
+- **Committing secrets in `.env` files to Git.** Add `.env` to `.gitignore`; in production use **Azure Key Vault** or managed identity.
+- **“python is not recognized”** — Python’s folder is not in `PATH`.
 
 ## Interview Questions
 
-### Q: What is an Environment Variable?
+### Q: What is an environment variable?
 > level: Basic | type: Definition | exp: Fresher
 
-An environment variable is a named string value supplied to a process as part of its execution environment, commonly used for configuration such as PATH, temporary directories and application settings.
+It is a named value the OS gives to a process, such as `PATH` or `APP_ENV`. Programs read it to configure behaviour without changing code. Child processes inherit a copy.
 
-### Q: How does this work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the PATH variable and why do we get “command not found”?
+> level: Intermediate | type: Troubleshooting | exp: Fresher
 
-A parent process creates a child with an environment mapping. The child reads values through operating-system APIs or language libraries. Changing a user-level environment setting usually affects new processes, not already running ones.
+PATH is a list of folders the shell searches for executables. If a program’s folder is not in PATH, the shell cannot find it and reports “command not found” or “is not recognized”. Fix by adding the folder to PATH (and opening a new terminal) or using the full path.
 
-### Q: Why must you reopen CMD after changing PATH?
-> level: Advanced | type: Conceptual | exp: 3–4 years
+### Q: How should a data pipeline handle configuration and secrets across dev, test and prod?
+> level: Advanced | type: Production engineering | exp: 3–4 years
 
-A running CMD process has an existing environment snapshot; a new CMD inherits updated values from its parent environment.
+Keep code identical across environments and read environment-specific values (storage names, endpoints, log level) from environment variables or parameter files supplied by the deployment pipeline. Never store secrets in code or Git: keep them in Azure Key Vault and access them with a managed identity, or inject them at runtime from the CI/CD secret store. Validate required variables at start-up and fail fast with a clear message.
 
 ## Practice
 
-1. Explain the definition in your own words without reading it.
-2. Identify the responsible operating-system component in this example: After installing Node.js on Windows, adding its directory to PATH lets a new CMD window find `node.exe` by name.
-3. Explain the distinction: Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes.
+1. In PowerShell, run `$env:USERNAME`. What do you see?
+2. Change the Python example to read `DATA_FOLDER` with default `"./data"`.
 
 ## Summary
 
-- An environment variable is a named string value supplied to a process as part of its execution environment, commonly used for configuration such as PATH, temporary directories and application settings.
-- Environment variables are process configuration, not encrypted secret storage; values may be visible to other authorized processes.
+- Environment variables are **name–value settings** given to each process.
+- **PATH** tells the shell where to find programs.
+- Use them for **configuration**; keep **secrets** in a vault.

@@ -71,7 +71,7 @@ export function AppShell() {
         </button>
         <Link to="/" className="brand" aria-label="ADE home">
           <span className="brand-mark" aria-hidden>A</span>
-          <span className="brand-name">ADE<span> · Bharath</span></span>
+          <span className="brand-name">ADE</span>
         </Link>
         <nav className="topnav" aria-label="Main">
           {NAV.map((n) => (
@@ -104,7 +104,7 @@ export function AppShell() {
           <div className="drawer-backdrop" onClick={() => setDrawer(false)}>
             <aside className="drawer" role="dialog" aria-modal="true" aria-label="Course navigation" onClick={(e) => e.stopPropagation()}>
               <div className="drawer-head">
-                <span className="brand-name">ADE<span> · Bharath</span></span>
+                <span className="brand-name">ADE</span>
                 <button className="icon-btn" onClick={() => setDrawer(false)} aria-label="Close navigation">
                   <Icon name="x" />
                 </button>
@@ -124,7 +124,7 @@ export function AppShell() {
           <Outlet />
           <footer className="site-footer">
             <span>
-              <strong className="brand-name sm">ADE<span> · Bharath</span></strong> · AI + Data Engineering learning platform
+              <strong className="brand-name sm">ADE</strong> · AI + Data Engineering learning platform
             </span>
             <span className="footer-links">
               <Link to="/glossary">Glossary</Link>

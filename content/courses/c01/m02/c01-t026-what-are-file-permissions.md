@@ -4,107 +4,125 @@ title: "What are File Permissions?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
-updated: 2026-12-09
+version: 2.0.0
+updated: 2026-12-10
 tags: [computer-science, operating-systems, what-are-file-permissions]
 objectives:
-  - Explain the concept accurately in an interview.
-  - Describe the mechanism and a real example.
+  - "Read and set Linux permissions (rwx, 755, 644)."
+  - "Understand Windows NTFS permissions."
+  - "Fix common “permission denied” errors safely."
 prerequisites: [c01-t025]
 related: [c01-t027]
-glossary: []
+glossary:
+  - term: "File permissions"
+    definition: "Rules stored by the file system that decide which users can read, write or execute a file or folder."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: Topic-specific rewrite with technical definition and operating-system example.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-10
+    note: Rewritten with clearer explanations, original diagrams, code with expected output and detailed interview answers.
 ---
-
 ## Interview Question
 
-**What are File Permissions?**
+**What are file permissions?**
 
 ## Technical Definition
 
-File permissions are access-control rules that determine which identities may read, write, execute or otherwise manipulate files and directories.
-
-## Detailed Explanation
-
-When a process opens a file, the OS evaluates the process identity against file ownership, permission bits or access-control lists. Directory permissions also govern traversal and creation, so file permissions alone may not grant access.
-
-The important distinction is that the operating system coordinates shared resources and enforces protection boundaries. Read permission on a file differs from execute or traversal permission on its parent directory.
+**File permissions** are access rules stored by the file system that decide **who** (owner, group, others — or specific users and groups) can **read, write or execute** a file or directory. Linux uses the **rwx** model with numeric modes such as `755`; Windows NTFS uses **ACLs** (access control lists) with permissions such as Read, Write, Modify and Full control.
 
 ## Simple Explanation
 
-Imagine the computer running several applications at once. The operating system provides the services that let those applications work without each application having to manage hardware directly. **A service account can read a log directory but cannot edit protected system configuration files.**
+Permissions are like **keys to rooms**. The owner may have keys to read and change a document; the team (group) may only read it; everyone else may not even open it. The OS checks your “keys” every time you open a file.
 
 ## Why It Matters
 
-Understanding this topic helps diagnose resource conflicts, application failures and performance problems. When a process opens a file, the OS evaluates the process identity against file ownership, permission bits or access-control lists. Directory permissions also govern traversal and creation, so file permissions alone may not grant access.
+“Permission denied” is a top error in pipelines: a scheduled job running as a service account cannot read a folder, a shell script cannot be executed, or a Databricks job cannot write to a storage path. Security reviews also check that sensitive data is not readable by everyone.
 
 ## How It Works Internally
 
-1. **Request or event.** A service account can read a log directory but cannot edit protected system configuration files.
-2. **OS mechanism.** When a process opens a file, the OS evaluates the process identity against file ownership, permission bits or access-control lists. Directory permissions also govern traversal and creation, so file permissions alone may not grant access.
-3. **Result.** The requested operation proceeds only if the operating system and the relevant resources can support it.
-4. **Boundary to remember.** Read permission on a file differs from execute or traversal permission on its parent directory.
+**Linux:** each file has an **owner**, a **group** and three sets of permissions.
+
+| Symbol | Value | On a file | On a folder |
+|---|---|---|---|
+| `r` | 4 | read contents | list names inside |
+| `w` | 2 | change contents | create/delete files inside |
+| `x` | 1 | run as a program | enter it (`cd`) |
+
+Add the values per set: `rwx` = 7, `r-x` = 5, `r--` = 4. So `755` = owner rwx, group r-x, others r-x.
+
+When a process opens a file, the **kernel** compares the process’s user and groups with the file’s owner, group and mode, and allows or denies the request.
 
 ## Visual Explanation
 
-Concept map for **What are File Permissions?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Reading Linux permissions -rwxr-x---](images/courses/c01/file-permissions.svg "Owner rwx (7), group r-x (5), others --- (0): permission 750")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Operating System Fundamentals"] --> T(["What are File Permissions?"])
-  T --> D["What it is<br/>File permissions are<br/>access-control rules that<br/>determine which identities may<br/>read, write, execute or otherwise<br/>..."]
-  T --> W["Why it matters<br/>Understanding this topic helps<br/>diagnose resource conflicts,<br/>application failures and<br/>performance ..."]
-  D --> E["Real example<br/>A service account can read a log<br/>directory but cannot edit<br/>protected system configuration<br/>files."]
-  D --> M["Watch out<br/>Read permission on a file differs<br/>from execute or traversal<br/>permission on its parent<br/>directory."]
+## Practical Implementation
+
+Linux / macOS terminal:
+
+```bash
+ls -l run_pipeline.sh
+chmod 750 run_pipeline.sh
+ls -l run_pipeline.sh
 ```
 
-## Real-World Example
+## Expected Output
 
-A service account can read a log directory but cannot edit protected system configuration files.
+```output
+-rw-r--r-- 1 bharath data 120 Dec  9 10:15 run_pipeline.sh
+-rwxr-x--- 1 bharath data 120 Dec  9 10:15 run_pipeline.sh
+```
+
+Before: 644 (only the owner can write; nobody can execute). After: 750 (owner can run and edit, the `data` group can run it, others have no access). Date and size will differ on your system.
+
+**Windows (PowerShell):** `Get-Acl .\sales.csv | Format-List` shows the ACL; `icacls .\sales.csv` lists who has which rights.
 
 ## Comparisons
 
-| Related idea | Key distinction |
+| Common mode | Meaning | Typical use |
+|---|---|---|
+| `644` | owner read/write; others read | normal files |
+| `600` | owner read/write only | secrets, SSH private keys |
+| `755` | owner all; others read/execute | scripts, folders |
+| `777` | everyone everything | avoid — insecure |
+
+| Linux rwx | Windows NTFS ACL |
 |---|---|
-| **What are File Permissions** | File permissions are access-control rules that determine which identities may read, write, execute or otherwise manipulate files and directories. |
-| **Common misconception** | Read permission on a file differs from execute or traversal permission on its parent directory. |
+| owner / group / others | many users and groups per file |
+| 3 permissions | fine-grained rights + inheritance from folders |
 
 ## Common Mistakes
 
-- Read permission on a file differs from execute or traversal permission on its parent directory.
-- Confusing a visible interface with the underlying resource or mechanism. Identify the kernel, process, memory, storage or driver that actually performs the operation.
-
-## Troubleshooting
-
-If the example fails, first identify the operation and its error message. Check the relevant process state, permissions and resource availability. Reproduce the failure, examine operating-system logs or diagnostics, then verify one suspected cause at a time.
+- **Fixing “permission denied” with `chmod 777`.** It works but opens the file to everyone. Give only the needed rights to the right user/group.
+- **Forgetting folder `x` permission** — you cannot open a file inside a folder you cannot enter.
+- **Testing as your own admin user** while the scheduled job runs as a different service account.
 
 ## Interview Questions
 
-### Q: What are File Permissions?
-> level: Basic | type: Definition | exp: Fresher
+### Q: What do the permissions 755 mean?
+> level: Basic | type: Conceptual | exp: Fresher
 
-File permissions are access-control rules that determine which identities may read, write, execute or otherwise manipulate files and directories.
+7 for the owner (read 4 + write 2 + execute 1), 5 for the group (read + execute) and 5 for others (read + execute). The owner can do everything; others can read and run but not change the file.
 
-### Q: How does this work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why might `cat` work on a file but running it fails with “Permission denied”?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-When a process opens a file, the OS evaluates the process identity against file ownership, permission bits or access-control lists. Directory permissions also govern traversal and creation, so file permissions alone may not grant access.
+Reading needs `r`, but running needs `x`. A file with `644` can be read but not executed. Fix with `chmod u+x script.sh` (or `chmod 750`), or run it through its interpreter, for example `bash script.sh`.
 
-### Q: What does least privilege mean for file access?
-> level: Advanced | type: Conceptual | exp: 3–4 years
+### Q: A nightly job writing to `/data/output` fails with permission denied, but it works when you run it manually. How do you solve it properly?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
 
-Give users and services only the permissions needed for their tasks, limiting accidental changes and unauthorized access.
+The scheduler runs as a different user (service account). Check which user the job uses, then check the folder’s owner, group and mode (`ls -ld /data/output`) and parent folders’ `x` permission. Grant access with least privilege — add the service account to the owning group and give the group `rwx` on that folder, or set an ACL (`setfacl`). In Azure, the equivalent is granting the managed identity the right RBAC role or ADLS ACL on that path only.
 
 ## Practice
 
-1. Explain the definition in your own words without reading it.
-2. Identify the responsible operating-system component in this example: A service account can read a log directory but cannot edit protected system configuration files.
-3. Explain the distinction: Read permission on a file differs from execute or traversal permission on its parent directory.
+1. Convert `rw-r-----` to a number.
+2. Which mode would you use for a file containing a database password?
 
 ## Summary
 
-- File permissions are access-control rules that determine which identities may read, write, execute or otherwise manipulate files and directories.
-- Read permission on a file differs from execute or traversal permission on its parent directory.
+- Permissions decide who can **read, write, execute**.
+- Linux: **owner/group/others** with numbers (r=4, w=2, x=1).
+- Fix access with **least privilege**, never `777`.
