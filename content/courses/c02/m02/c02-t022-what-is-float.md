@@ -134,6 +134,22 @@ Use `Decimal` with string inputs and explicit rounding (for example `ROUND_HALF_
 2. Repeat with `Decimal("0.1")`.
 3. Use `math.isclose` with a custom `rel_tol`.
 
+## Guided Textbook Review
+
+**Definition to remember:** `float` is Python's built-in type for **floating-point numbers**, that is, numbers with a fractional part. In CPython it is a **64-bit IEEE 754 double-precision** value, giving about **15–17 significant decimal digits**. Many decimal fractions such as `0.1` cannot be represented exactly, so small rounding errors are normal.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is float? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - `float` is a 64-bit IEEE 754 double in CPython.

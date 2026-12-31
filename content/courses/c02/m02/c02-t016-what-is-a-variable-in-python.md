@@ -132,6 +132,22 @@ Because `x` is assigned inside `f`, Python treats `x` as local for the whole fun
 2. Rebind `age` to `age + 1`. Explain why the old object is not modified.
 3. Predict and test what happens when you print a variable before assigning it.
 
+## Guided Textbook Review
+
+**Definition to remember:** A variable in Python is a **name that refers to an object**. The assignment statement `=` binds the name to an object in the current namespace. Python variables are not declared and have no fixed type; the **object** they refer to has the type.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is a variable in Python? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - A variable is a name that refers to an object.

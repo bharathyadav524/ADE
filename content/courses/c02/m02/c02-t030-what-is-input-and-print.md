@@ -146,6 +146,22 @@ Automated runs have no interactive user, so `input()` blocks or raises `EOFError
 2. Print the numbers 1 to 5 on one line separated by commas.
 3. Add validation that repeats the question until a valid number is entered.
 
+## Guided Textbook Review
+
+**Definition to remember:** `input()` reads one line of text from **standard input** (usually the keyboard), removes the trailing newline and **always returns a `str`**; an optional prompt is shown first. `print()` converts objects to text with `str()` and writes them to **standard output**, separated by `sep` (default a space) and followed by `end` (default a newline).
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is input() and print()? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - `input()` always returns `str`; convert explicitly.

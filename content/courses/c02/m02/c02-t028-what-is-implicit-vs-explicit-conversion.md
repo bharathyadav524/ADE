@@ -142,6 +142,22 @@ No. Python is strongly typed; `"5" + 5` raises `TypeError`. You must use `int()`
 2. Fix `"Total: " + 10`.
 3. Show precision loss with `float(2**53 + 1)`.
 
+## Guided Textbook Review
+
+**Definition to remember:** **Implicit conversion** (coercion) is a type change that Python performs **automatically**, which it does only between related numeric types: `bool → int → float → complex`. **Explicit conversion** is a change you request yourself by calling a constructor such as `int()` or `str()`. Python never implicitly converts between text and numbers.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is implicit vs explicit conversion? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - Implicit conversion only promotes numeric types.

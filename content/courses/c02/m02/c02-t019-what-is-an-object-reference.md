@@ -150,6 +150,22 @@ The default list is created once, when the function is defined, and the same ref
 2. Demonstrate the mutable default argument bug and fix it.
 3. Explain the difference between `items.clear()` and `items = []` inside a function.
 
+## Guided Textbook Review
+
+**Definition to remember:** An **object reference** is the link that lets a name, list slot, dictionary value or attribute reach an object. Python always works with references: assignment copies the reference, and function calls pass references to the same objects (often called **call by object reference** or **call by sharing**).
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is an object reference? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - Names and containers hold references, not values.

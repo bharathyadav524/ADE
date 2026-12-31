@@ -152,6 +152,22 @@ The tuple's slots cannot be reassigned, but the list inside can be mutated. Such
 2. Use a tuple as a dictionary key.
 3. Explain the output of `hash(([1], 2))`.
 
+## Guided Textbook Review
+
+**Definition to remember:** A **mutable** object can be changed **in place** after creation, while keeping the same identity; examples are `list`, `dict`, `set` and `bytearray`. An **immutable** object cannot be changed after creation; any "change" produces a new object. Examples are `int`, `float`, `bool`, `str`, `tuple`, `frozenset` and `bytes`.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What are mutable and immutable types? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - Mutable: list, dict, set, bytearray. Immutable: numbers, str, tuple, frozenset, bytes.

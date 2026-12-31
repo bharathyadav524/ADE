@@ -105,6 +105,22 @@ When looking up a user by email address, the choice matters because dictionary k
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** A dictionary is a mutable mapping from hashable keys to values. Modern Python dictionaries preserve insertion order and typically provide efficient key lookup through hashing.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is a dictionary? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Dictionaries. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Dictionaries](/images/courses/c02/concept-10.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - A dictionary is a mutable mapping of hashable keys to values; modern Python preserves insertion order.

@@ -114,6 +114,22 @@ When importing reusable validation code, the choice matters because imports reso
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** The __name__ variable is set to "__main__" when a Python module runs as the entry point.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is __name__ == "__main__"? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Modules & Packages. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Modules & Packages](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - The __name__ variable is set to "__main__" when a Python module runs as the entry point.

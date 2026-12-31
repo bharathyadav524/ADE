@@ -114,6 +114,22 @@ When profiling a slow CSV processing script, the choice matters because performa
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** This question concerns the execution process involved in profiling a slow CSV processing script. The relevant sequence is: measure → locate bottleneck → optimize → measure again. The details vary by Python implementation and by the inputs.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define How to optimize Python code? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Code Quality & Performance. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Code Quality & Performance](/images/courses/c02/concept-01.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - This question concerns the execution process involved in profiling a slow CSV processing script. The relevant sequence is: measure → locate bottleneck → optimize → measure again. The details vary by Python implementation and by the inputs.

@@ -138,6 +138,22 @@ Add type hints and run a static checker such as mypy in CI, validate external da
 2. Write a function with type hints and call it with the wrong type. Observe that Python does not stop you.
 3. Explain why `"3" * 2` works but `"3" + 2` fails.
 
+## Guided Textbook Review
+
+**Definition to remember:** **Dynamic typing** means Python checks types **at runtime**, and types belong to objects rather than to variables. The same name can refer to an `int` now and a `str` later. Python is also **strongly typed**: it does not silently convert unrelated types, so `"1" + 1` raises `TypeError`.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is dynamic typing? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - Types are checked at runtime and belong to objects.

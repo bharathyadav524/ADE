@@ -144,6 +144,22 @@ The singleton constant of type `NoneType` that represents the absence of a value
 2. Use `dict.get` with and without a default value.
 3. Fix `def add(x, items=[])` using `None`.
 
+## Guided Textbook Review
+
+**Definition to remember:** `None` is a built-in constant that represents **the absence of a value**. It is the only instance of the type `NoneType` (a **singleton**), so it should be compared using `is None`. Functions that do not explicitly return a value return `None`.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is None? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - `None` means no value; it is the only `NoneType` object.

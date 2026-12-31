@@ -123,6 +123,22 @@ When representing a ticket as an object, the choice matters because objects comb
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** **encapsulation** is a Python-related concept used when representing a ticket as an object. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is encapsulation? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Object-Oriented Programming. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Object-Oriented Programming](/images/courses/c02/concept-05.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - **encapsulation** is a Python-related concept used when representing a ticket as an object. Its exact behavior depends on the language rules or runtime implementation; this lesson introduces the concept and the mechanism that makes it useful.

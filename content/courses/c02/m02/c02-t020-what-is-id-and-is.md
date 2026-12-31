@@ -139,6 +139,22 @@ CPython pre-creates and reuses small integers from -5 to 256, so both names refe
 2. Show that `c = a` makes `a is c` true.
 3. Explain why `if value is None:` is preferred.
 
+## Guided Textbook Review
+
+**Definition to remember:** `id(obj)` returns an integer that **uniquely identifies an object during its lifetime**. The `is` operator checks whether two references point to the **same object** (identity), while `==` checks whether two objects have **equal values**. In CPython, `id()` happens to be the object's memory address, but that is an implementation detail.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is id() and is? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Variables & Data Types. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Variables & Data Types](/images/courses/c02/concept-02.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - `is` = same object; `==` = equal value.

@@ -114,6 +114,22 @@ When removing repeated customer IDs, the choice matters because sets provide uni
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** **set operations** are related Python constructs or behaviors used when removing repeated customer IDs. The important distinction is what each construct accepts, how it executes, and which result it produces.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What are set operations? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Sets. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Sets](/images/courses/c02/concept-09.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - **set operations** are related Python constructs or behaviors used when removing repeated customer IDs. The important distinction is what each construct accepts, how it executes, and which result it produces.

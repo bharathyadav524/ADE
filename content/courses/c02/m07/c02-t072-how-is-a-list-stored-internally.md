@@ -114,6 +114,22 @@ When storing order amounts in an ordered sequence, the choice matters because a 
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** This question concerns the execution process involved in storing order amounts in an ordered sequence. The relevant sequence is: list name → object → indexed elements. The details vary by Python implementation and by the inputs.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define How is a list stored internally? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Lists. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Lists](/images/courses/c02/concept-07.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - This question concerns the execution process involved in storing order amounts in an ordered sequence. The relevant sequence is: list name → object → indexed elements. The details vary by Python implementation and by the inputs.

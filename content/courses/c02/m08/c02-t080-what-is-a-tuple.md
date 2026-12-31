@@ -105,6 +105,22 @@ When storing an immutable coordinate pair, the choice matters because tuples are
 2. Change one input value or data type. Explain the result.
 3. Describe one error case and how you would detect it.
 
+## Guided Textbook Review
+
+**Definition to remember:** A tuple is an immutable, ordered Python sequence. Its element references cannot be replaced, although mutable objects inside a tuple can still change.
+
+**Learning method:** Read the technical explanation above. Trace the input through each operation in the code example. Predict the output before checking it. Then change one value, execute again and explain why the output changed.
+
+**Interview check:** Define What is a tuple? in your own words. Explain the relevant Python behavior, show the example from this lesson, and identify a practical mistake to avoid.
+
+**Module context:** Tuples. Connect this concept to the previous lesson and explain where it is useful in a small Python application.
+
+![Concept illustration for Tuples](/images/courses/c02/concept-08.png)
+
+*Conceptual illustration for this module; exact behavior is described by the code and technical explanation.*
+
+**Practice:** (1) Reproduce the output. (2) Modify the input. (3) Explain the result. (4) If it fails, use the traceback to identify the error type and line.
+
 ## Summary
 
 - A tuple is an immutable ordered Python sequence.
