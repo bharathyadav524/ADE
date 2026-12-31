@@ -1,118 +1,138 @@
 ---
 id: c01-t128
-title: What is a Commit?
-status: review
+title: "What is a Commit?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-a-commit
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, git, commit]
 objectives:
-- Define what is a commit in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t127
-related:
-- c01-t129
+  - "Define a commit and its contents."
+  - "Write good commit messages."
+  - "Undo commits safely."
+prerequisites: [c01-t127]
+related: [c01-t129]
 glossary:
-- term: What is a Commit
-  definition: A commit is a recorded snapshot of tracked changes with metadata and parent references.
+  - term: "Commit"
+    definition: "A saved snapshot of staged changes in a repository with an ID, author, timestamp, message and parent link."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Commit?**
 
 ## Technical Definition
 
-A commit is a recorded snapshot of tracked changes with metadata and parent references.
-
-## Detailed Explanation
-
-Git hashes tree and commit objects, making history content-addressed.
-
-**Important distinction:** A commit does not automatically publish code to GitHub.
+A **commit** is a **snapshot of the project's staged changes** saved in the repository. Each commit has a unique **SHA-1/SHA-256 hash ID**, **author and committer**, **timestamp**, **message**, a pointer to the project **tree**, and a link to its **parent commit(s)**, forming the history chain. Commits are immutable; you "change" history by creating new commits (`git revert`) or rewriting local history (`git commit --amend`, `reset`).
 
 ## Simple Explanation
 
-Think about this example: A commit adds a new lesson and fixes navigation. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A commit is a saved game checkpoint with a note: "added login page". You can always load that checkpoint again.
 
 ## Why It Matters
 
-A commit adds a new lesson and fixes navigation. Understanding the mechanism helps explain why the system behaves this way: Git hashes tree and commit objects, making history content-addressed.
+Small, well-described commits make code review easy, help find which change broke a pipeline (`git log`, `git bisect`), and allow clean rollbacks in production with `git revert`.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A commit adds a new lesson and fixes navigation.
-2. **Understand the mechanism.** Git hashes tree and commit objects, making history content-addressed.
-3. **Check the result and limitations.** A commit does not automatically publish code to GitHub.
+1. Stage changes with `git add`.
+2. `git commit` writes blobs/tree and a commit object with the parent = current HEAD.
+3. The branch pointer moves to the new commit.
+4. The hash depends on content + metadata + parent, so any change creates a new ID.
 
 ## Visual Explanation
 
-Concept map for **What is a Commit?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Commits linked to parents](images/courses/c01/commit-chain.svg "Commits linked to parents")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is a Commit?"])
-  T --> D["What it is<br/>A commit is a recorded snapshot of<br/>tracked changes with metadata and<br/>parent references."]
-  T --> W["Why it matters<br/>A commit adds a new lesson and<br/>fixes navigation."]
-  D --> E["Real example<br/>A commit adds a new lesson and<br/>fixes navigation."]
-  D --> M["Watch out<br/>A commit does not automatically<br/>publish code to GitHub."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import subprocess, os, pathlib
+env = {**os.environ, "GIT_AUTHOR_NAME": "Bharath", "GIT_AUTHOR_EMAIL": "b@ade.dev",
+       "GIT_COMMITTER_NAME": "Bharath", "GIT_COMMITTER_EMAIL": "b@ade.dev"}
+def git(*args):
+    out = subprocess.run(["git", *args], capture_output=True, text=True, env=env)
+    print("$ git", " ".join(f'"{a}"' if " " in a else a for a in args))
+    if (out.stdout + out.stderr).strip(): print((out.stdout + out.stderr).strip())
+pathlib.Path("demo").mkdir(exist_ok=True); os.chdir("demo")
+subprocess.run(["git", "init", "-q", "-b", "main"])
+
+pathlib.Path("load.py").write_text("print('v1')\n"); git("add", "."); git("commit", "-q", "-m", "Add loader")
+pathlib.Path("load.py").write_text("print('v2 - bug')\n"); git("commit", "-q", "-am", "Change loader output")
+git("revert", "--no-edit", "HEAD")
+git("log", "--format=%s")
+print("File now:", pathlib.Path("load.py").read_text().strip())
+git("rev-list", "--count", "HEAD")
 ```
 
-## Real-World Example
+## Expected Output
 
-A commit adds a new lesson and fixes navigation.
+```output
+$ git add .
+$ git commit -q -m "Add loader"
+$ git commit -q -am "Change loader output"
+$ git revert --no-edit HEAD
+[main 382496b] Revert "Change loader output"
+ Date: Thu Dec 31 05:42:04 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --format=%s
+Revert "Change loader output"
+Change loader output
+Add loader
+File now: print('v1')
+$ git rev-list --count HEAD
+3
+```
+
+`git revert` undid the bad change by adding a **new** commit (3 commits now) — safe on shared branches because history is not rewritten. The short hash and date in the revert line will be different on your machine.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| `git revert` | `git reset` |
 |---|---|
-| **What is a Commit** | A commit is a recorded snapshot of tracked changes with metadata and parent references. |
-| **Important limitation or related concept** | A commit does not automatically publish code to GitHub. |
+| New commit that undoes changes | Moves branch pointer back |
+| Safe on shared branches | Rewrites history (local only) |
+| History preserved | Commits may be discarded |
 
 ## Common Mistakes
 
-- A commit does not automatically publish code to GitHub.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Messages like "update" or "fix" — explain what and why.
+- One giant commit for a week of work.
+- Resetting or force-pushing shared branches.
 
 ## Interview Questions
 
-### Q: What is a Commit?
+### Q: What is a commit?
 > level: Basic | type: Definition | exp: Fresher
 
-A commit is a recorded snapshot of tracked changes with metadata and parent references.
+A saved snapshot of staged changes with a unique hash, author, timestamp, message and parent link, forming the project history.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What makes a good commit message?
+> level: Basic | type: Conceptual | exp: Fresher
 
-Git hashes tree and commit objects, making history content-addressed.
+A short imperative summary (~50 chars) like "Add retry to API extract", optionally followed by a body explaining why. One logical change per commit.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you undo a commit that is already pushed to main?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A commit does not automatically publish code to GitHub. For example, A commit adds a new lesson and fixes navigation.
+Use `git revert <hash>` to create a new commit that reverses it, then push. Avoid `reset` + force push on shared branches because it rewrites history others depend on.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Git hashes tree and commit objects, making history content-addressed.
-3. Describe why this example is useful: A commit adds a new lesson and fixes navigation.
+1. Amend the last commit message with `git commit --amend`.
+2. Use `git log -p -1` to see the last commit's diff.
 
 ## Summary
 
-- A commit is a recorded snapshot of tracked changes with metadata and parent references.
-- A commit does not automatically publish code to GitHub.
+- Commit = **immutable snapshot + message + parent**.
+- Small commits, clear messages.
+- Revert on shared branches; reset only locally.

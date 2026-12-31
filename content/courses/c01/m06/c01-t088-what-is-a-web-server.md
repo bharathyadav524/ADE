@@ -1,118 +1,132 @@
 ---
 id: c01-t088
-title: What is a Web Server?
-status: review
+title: "What is a Web Server?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-a-web-server
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, web-server]
 objectives:
-- Define what is a web server in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t087
-related:
-- c01-t089
+  - "Define a web server."
+  - "Explain what it does with requests."
+  - "Run a simple web server."
+prerequisites: [c01-t087]
+related: [c01-t089]
 glossary:
-- term: What is a Web Server
-  definition: A web server accepts HTTP requests and returns web content or forwards requests.
+  - term: "Web server"
+    definition: "Software (and the machine running it) that accepts HTTP requests and returns responses such as files or proxied content."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Web Server?**
 
 ## Technical Definition
 
-A web server accepts HTTP requests and returns web content or forwards requests.
-
-## Detailed Explanation
-
-It listens on a port, maps routes and returns files or proxies requests.
-
-**Important distinction:** A web server can be separate from application business logic.
+A **web server** is software — and by extension the machine running it — that **listens for HTTP(S) requests** and returns **responses**, typically **static files** (HTML, CSS, JS, images), and often acts as a **reverse proxy** that forwards dynamic requests to application servers. Popular web servers: **Nginx, Apache HTTP Server, Microsoft IIS**. It handles TLS, compression, caching headers and connection management.
 
 ## Simple Explanation
 
-Think about this example: Nginx serves a built React application. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A web server is the counter clerk who hands out ready-made printed brochures instantly, and passes special requests to the back office (application server).
 
 ## Why It Matters
 
-Nginx serves a built React application. Understanding the mechanism helps explain why the system behaves this way: It listens on a port, maps routes and returns files or proxies requests.
+Web servers sit in front of APIs and dashboards you consume, and you may run simple ones to serve files or test locally. Error codes such as **502 Bad Gateway** and **504 Gateway Timeout** come from a web server/proxy that could not get a good answer from the app behind it.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Nginx serves a built React application.
-2. **Understand the mechanism.** It listens on a port, maps routes and returns files or proxies requests.
-3. **Check the result and limitations.** A web server can be separate from application business logic.
+1. Listens on ports 80/443.
+2. Parses the HTTP request (method, path, headers).
+3. Maps the path to a file on disk (document root) or to a proxy rule.
+4. Returns the file with the correct `Content-Type`, or forwards to an app server.
+5. Logs the request (access log) with status and timing.
 
 ## Visual Explanation
 
-Concept map for **What is a Web Server?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The web server tier](images/courses/c01/three-tier-web.svg "The web server tier")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Web & API Fundamentals"] --> T(["What is a Web Server?"])
-  T --> D["What it is<br/>A web server accepts HTTP requests<br/>and returns web content or<br/>forwards requests."]
-  T --> W["Why it matters<br/>Nginx serves a built React<br/>application."]
-  D --> E["Real example<br/>Nginx serves a built React<br/>application."]
-  D --> M["Watch out<br/>A web server can be separate from<br/>application business logic."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import http.server, threading, urllib.request, os
+from pathlib import Path
+
+root = Path("www"); root.mkdir(exist_ok=True)
+(root / "index.html").write_text("<h1>Hello from the web server</h1>")
+os.chdir(root)
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{srv.server_address[1]}"
+
+with urllib.request.urlopen(base + "/") as r:
+    print(r.status, r.headers["Content-Type"], r.read().decode())
+try:
+    urllib.request.urlopen(base + "/missing.html")
+except urllib.error.HTTPError as e:
+    print(e.code, "for a file that does not exist")
+srv.shutdown()
 ```
 
-## Real-World Example
+## Expected Output
 
-Nginx serves a built React application.
+```output
+200 text/html <h1>Hello from the web server</h1>
+404 for a file that does not exist
+```
+
+The same idea runs on any machine with `python -m http.server 8000` — handy to serve local files for testing.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Web server | Application server |
 |---|---|
-| **What is a Web Server** | A web server accepts HTTP requests and returns web content or forwards requests. |
-| **Important limitation or related concept** | A web server can be separate from application business logic. |
+| Serves static content, TLS, proxy | Runs business logic code |
+| Nginx, Apache, IIS | Gunicorn/Uvicorn, Tomcat, Kestrel |
+| Very fast for files | Talks to databases and services |
 
 ## Common Mistakes
 
-- A web server can be separate from application business logic.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Serving the whole project folder (including `.env`/`.git`) as document root.
+- Ignoring 502/504 — usually the app behind is down or slow.
+- No HTTPS on public web servers.
 
 ## Interview Questions
 
-### Q: What is a Web Server?
+### Q: What is a web server?
 > level: Basic | type: Definition | exp: Fresher
 
-A web server accepts HTTP requests and returns web content or forwards requests.
+Software that accepts HTTP(S) requests and returns responses — mainly static files — and often forwards dynamic requests to application servers. Examples: Nginx, Apache, IIS.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What do 502 and 504 errors mean?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-It listens on a port, maps routes and returns files or proxies requests.
+Both come from a gateway/proxy. 502 Bad Gateway: it got an invalid response or connection failure from the upstream app server. 504 Gateway Timeout: the upstream did not respond in time.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why put Nginx in front of a Python app?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-A web server can be separate from application business logic. For example, Nginx serves a built React application.
+Nginx efficiently serves static files, terminates TLS, handles many slow client connections, compresses, caches and load-balances, while the Python app server focuses on business logic.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: It listens on a port, maps routes and returns files or proxies requests.
-3. Describe why this example is useful: Nginx serves a built React application.
+1. Run `python -m http.server 8000` in a folder and open it in a browser.
+2. Read an Nginx access log line and identify the status code.
 
 ## Summary
 
-- A web server accepts HTTP requests and returns web content or forwards requests.
-- A web server can be separate from application business logic.
+- Web server = **HTTP front door**: files, TLS, proxying.
+- Nginx, Apache, IIS.
+- 502/504 point to the app behind it.

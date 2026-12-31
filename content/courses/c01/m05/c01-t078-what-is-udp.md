@@ -1,121 +1,126 @@
 ---
 id: c01-t078
-title: What is UDP?
-status: review
+title: "What is UDP?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-udp
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, udp]
 objectives:
-- Define what is udp in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t077
-related:
-- c01-t079
+  - "Define UDP."
+  - "Explain when speed beats reliability."
+  - "Compare TCP and UDP."
+prerequisites: [c01-t077]
+related: [c01-t079]
 glossary:
-- term: What is UDP
-  definition: User Datagram Protocol (UDP) sends independent datagrams without built-in delivery or ordering guarantees.
+  - term: "UDP"
+    definition: "User Datagram Protocol: a connectionless transport protocol that sends datagrams without delivery guarantees."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is UDP?**
 
 ## Technical Definition
 
-User Datagram Protocol (UDP) sends independent datagrams without built-in delivery or ordering guarantees.
-
-## Detailed Explanation
-
-Applications send datagrams directly and handle any needed reliability themselves.
-
-**Important distinction:** UDP is not always faster for every application; behavior depends on the protocol built above it.
+**UDP (User Datagram Protocol)** is a **connectionless** transport protocol that sends independent messages called **datagrams** with minimal overhead (an 8-byte header). It provides **no handshake, no acknowledgements, no ordering and no retransmission** — only port numbers and a checksum. Applications that need speed or handle loss themselves use it: DNS, DHCP, VoIP, video calls, online gaming and **QUIC/HTTP/3**.
 
 ## Simple Explanation
 
-Think about this example: DNS queries commonly use UDP. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+UDP is like shouting announcements: quick, no waiting for replies. If someone misses a word, nobody repeats it — fine for live video, not fine for bank transfers.
 
 ## Why It Matters
 
-DNS queries commonly use UDP. Understanding the mechanism helps explain why the system behaves this way: Applications send datagrams directly and handle any needed reliability themselves.
+DNS queries use UDP 53, so a firewall blocking UDP breaks name resolution. Syslog and some metrics/telemetry use UDP. HTTP/3 runs over QUIC, which is built on UDP and adds its own reliability.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** DNS queries commonly use UDP.
-2. **Understand the mechanism.** Applications send datagrams directly and handle any needed reliability themselves.
-3. **Check the result and limitations.** UDP is not always faster for every application; behavior depends on the protocol built above it.
+1. The sender wraps data in a datagram with source/destination ports.
+2. It is sent immediately — no connection setup.
+3. Each datagram travels independently and may be lost, duplicated or reordered.
+4. The application decides whether to ignore loss (video) or retry (DNS client).
 
 ## Visual Explanation
 
-This diagram shows how **What is UDP?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![TCP vs UDP](images/courses/c01/tcp-vs-udp.svg "TCP vs UDP")
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant S as Server
-  C->>S: SYN
-  S-->>C: SYN-ACK
-  C->>S: ACK (connection open)
-  C->>S: Data segments
-  S-->>C: ACK
-  C->>S: FIN (close)
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import socket
+
+receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+receiver.bind(("127.0.0.1", 0))
+sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+for i in range(3):
+    sender.sendto(f"reading-{i}".encode(), receiver.getsockname())   # no connect, no handshake
+
+receiver.settimeout(1)
+for _ in range(3):
+    data, addr = receiver.recvfrom(1024)
+    print("Got datagram:", data.decode())
+sender.close(); receiver.close()
 ```
 
-## Real-World Example
+## Expected Output
 
-DNS queries commonly use UDP.
+```output
+Got datagram: reading-0
+Got datagram: reading-1
+Got datagram: reading-2
+```
+
+On the local loopback all datagrams arrive. On a real network some could be lost or reordered, and UDP would not notice.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| TCP | UDP |
 |---|---|
-| **What is UDP** | User Datagram Protocol (UDP) sends independent datagrams without built-in delivery or ordering guarantees. |
-| **Important limitation or related concept** | UDP is not always faster for every application; behavior depends on the protocol built above it. |
+| Connection-oriented | Connectionless |
+| Reliable, ordered | Best effort |
+| Higher overhead (20+ byte header, handshake) | Low overhead (8-byte header) |
+| HTTP/1.1–2, SQL, SSH | DNS, DHCP, VoIP, video, QUIC |
 
 ## Common Mistakes
 
-- UDP is not always faster for every application; behavior depends on the protocol built above it.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Allowing only TCP 53 in firewalls; DNS needs UDP 53 too.
+- Using UDP for data that must not be lost without adding application-level checks.
+- Thinking UDP is "unreliable" means "bad" — it is a deliberate trade-off.
 
 ## Interview Questions
 
 ### Q: What is UDP?
 > level: Basic | type: Definition | exp: Fresher
 
-User Datagram Protocol (UDP) sends independent datagrams without built-in delivery or ordering guarantees.
+A connectionless transport protocol that sends datagrams with minimal overhead and no guarantees of delivery, order or duplication protection.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: When would you choose UDP over TCP?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Applications send datagrams directly and handle any needed reliability themselves.
+When low latency matters more than perfect delivery or the application handles loss itself: live video/voice, gaming, DNS queries, telemetry, and QUIC-based HTTP/3.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why does DNS use UDP?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-UDP is not always faster for every application; behavior depends on the protocol built above it. For example, DNS queries commonly use UDP.
+Queries and answers are small, so one request and one reply is faster without a handshake. If no reply comes, the client simply retries. DNS switches to TCP for large responses and zone transfers.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Applications send datagrams directly and handle any needed reliability themselves.
-3. Describe why this example is useful: DNS queries commonly use UDP.
+1. Send 100 UDP datagrams locally and count how many arrive.
+2. List three apps on your phone that likely use UDP.
 
 ## Summary
 
-- User Datagram Protocol (UDP) sends independent datagrams without built-in delivery or ordering guarantees.
-- UDP is not always faster for every application; behavior depends on the protocol built above it.
+- UDP = **fast, connectionless, no guarantees**.
+- Used by DNS, DHCP, streaming, QUIC.
+- Choose by need: reliability (TCP) or speed (UDP).

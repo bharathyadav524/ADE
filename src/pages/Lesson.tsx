@@ -97,7 +97,7 @@ function LessonView({ refL }: { refL: LessonRef }) {
     visit(refL.id);
     document.title = `${refL.title} · ADE`;
     return () => {
-      document.title = 'ADE · AI + Data Engineering';
+      document.title = 'ADE · AI + Data Engineering by Bharath';
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refL.id]);

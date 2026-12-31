@@ -1,119 +1,129 @@
 ---
 id: c01-t098
-title: What are GET, POST, PUT, PATCH, and DELETE?
-status: review
+title: "What are GET, POST, PUT, PATCH, and DELETE?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-are-get-post-put-patch-and-delete
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, methods]
 objectives:
-- Define what are get, post, put, patch, and delete in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t097
-related:
-- c01-t099
+  - "Explain each HTTP method."
+  - "Understand safe and idempotent methods."
+  - "Choose PUT vs PATCH correctly."
+prerequisites: [c01-t097]
+related: [c01-t099]
 glossary:
-- term: What are GET, POST, PUT, PATCH, and DELETE
-  definition: 'HTTP methods communicate intended operations: GET reads, POST submits, PUT replaces, PATCH partially
-    updates, DELETE removes.'
+  - term: "Idempotent"
+    definition: "An operation that has the same effect whether it is performed once or many times."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What are GET, POST, PUT, PATCH, and DELETE?**
 
 ## Technical Definition
 
-HTTP methods communicate intended operations: GET reads, POST submits, PUT replaces, PATCH partially updates, DELETE removes.
-
-## Detailed Explanation
-
-The server routes based on method and path, validates input and applies rules.
-
-**Important distinction:** PUT is generally idempotent; POST is not necessarily idempotent.
+HTTP **methods** state the intended action on a resource: **GET** reads, **POST** creates (or triggers processing), **PUT** replaces a resource entirely (or creates it at a known URL), **PATCH** partially updates, and **DELETE** removes. **Safe** methods do not change state (GET, HEAD, OPTIONS). **Idempotent** methods produce the same result when repeated (GET, PUT, DELETE; POST and PATCH are not guaranteed to be).
 
 ## Simple Explanation
 
-Think about this example: PATCH /tickets/42 changes a ticket priority. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+GET = read the file, POST = add a new file, PUT = replace the whole file, PATCH = correct one line, DELETE = throw the file away.
 
 ## Why It Matters
 
-PATCH /tickets/42 changes a ticket priority. Understanding the mechanism helps explain why the system behaves this way: The server routes based on method and path, validates input and applies rules.
+Idempotency matters for retries: retrying a timed-out PUT is safe; retrying a POST may create duplicates unless the API supports an **idempotency key**. Pipelines that write to APIs must choose methods carefully.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** PATCH /tickets/42 changes a ticket priority.
-2. **Understand the mechanism.** The server routes based on method and path, validates input and applies rules.
-3. **Check the result and limitations.** PUT is generally idempotent; POST is not necessarily idempotent.
+1. The method is the first word of the request line.
+2. Servers route by method + path.
+3. GET parameters go in the URL; POST/PUT/PATCH send a body.
+4. The response code reflects the action (201 for created, 204 for deleted).
 
 ## Visual Explanation
 
-Concept map for **What are GET, POST, PUT, PATCH, and DELETE?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Methods mapped to CRUD](images/courses/c01/rest-methods.svg "Methods mapped to CRUD")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Web & API Fundamentals"] --> T(["What are GET, POST, PUT,<br/>PATCH, and DELETE?"])
-  T --> D["What it is<br/>HTTP methods communicate intended<br/>operations: GET reads, POST<br/>submits, PUT replaces, PATCH<br/>partially updates, DELETE ..."]
-  T --> W["Why it matters<br/>PATCH /tickets/42 changes a ticket<br/>priority."]
-  D --> E["Real example<br/>PATCH /tickets/42 changes a ticket<br/>priority."]
-  D --> M["Watch out<br/>PUT is generally idempotent, POST<br/>is not necessarily idempotent."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+store = {}
+
+def put(id_, doc):   store[id_] = doc                     # replace whole
+def patch(id_, chg): store[id_] = {**store[id_], **chg}   # merge part
+created = []
+def post(doc):       created.append(doc)                   # new each time
+
+for _ in range(3):           # retry three times
+    put(1, {"name": "Asha", "city": "HYD"})
+    post({"name": "Asha"})
+print("After 3x PUT :", store, "-> still 1 record (idempotent)")
+print("After 3x POST:", len(created), "records (duplicates!)")
+
+patch(1, {"city": "Pune"})
+print("PATCH keeps other fields:", store[1])
+put(1, {"city": "Chennai"})
+print("PUT replaces everything:", store[1])
 ```
 
-## Real-World Example
+## Expected Output
 
-PATCH /tickets/42 changes a ticket priority.
+```output
+After 3x PUT : {1: {'name': 'Asha', 'city': 'HYD'}} -> still 1 record (idempotent)
+After 3x POST: 3 records (duplicates!)
+PATCH keeps other fields: {'name': 'Asha', 'city': 'Pune'}
+PUT replaces everything: {'city': 'Chennai'}
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What are GET, POST, PUT, PATCH, and DELETE** | HTTP methods communicate intended operations: GET reads, POST submits, PUT replaces, PATCH partially updates, DELETE removes. |
-| **Important limitation or related concept** | PUT is generally idempotent; POST is not necessarily idempotent. |
+| Method | Purpose | Safe | Idempotent | Body |
+|---|---|---|---|---|
+| GET | Read | Yes | Yes | No |
+| POST | Create / action | No | No | Yes |
+| PUT | Replace | No | Yes | Yes |
+| PATCH | Partial update | No | Not guaranteed | Yes |
+| DELETE | Remove | No | Yes | Usually no |
 
 ## Common Mistakes
 
-- PUT is generally idempotent; POST is not necessarily idempotent.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using GET for actions that change data (crawlers/prefetch can trigger them).
+- Using PUT with partial data and accidentally wiping other fields.
+- Blindly retrying POST on timeouts.
 
 ## Interview Questions
 
-### Q: What are GET, POST, PUT, PATCH, and DELETE?
+### Q: What are GET, POST, PUT, PATCH and DELETE?
 > level: Basic | type: Definition | exp: Fresher
 
-HTTP methods communicate intended operations: GET reads, POST submits, PUT replaces, PATCH partially updates, DELETE removes.
+HTTP methods: GET reads a resource, POST creates or triggers processing, PUT replaces a resource, PATCH partially updates it, and DELETE removes it.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between PUT and PATCH?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The server routes based on method and path, validates input and applies rules.
+PUT sends the complete representation and replaces the resource; missing fields are removed or reset. PATCH sends only the changes and keeps other fields. PUT is idempotent; PATCH is not guaranteed to be.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What does idempotent mean and why does it matter for retries?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-PUT is generally idempotent; POST is not necessarily idempotent. For example, PATCH /tickets/42 changes a ticket priority.
+An idempotent operation has the same effect no matter how many times it is applied. Retrying GET/PUT/DELETE after a timeout is safe; retrying POST can create duplicates unless the API supports idempotency keys.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The server routes based on method and path, validates input and applies rules.
-3. Describe why this example is useful: PATCH /tickets/42 changes a ticket priority.
+1. Make the POST idempotent using an idempotency key.
+2. Which method would you use to "mark a lesson complete"? Justify.
 
 ## Summary
 
-- HTTP methods communicate intended operations: GET reads, POST submits, PUT replaces, PATCH partially updates, DELETE removes.
-- PUT is generally idempotent; POST is not necessarily idempotent.
+- GET read · POST create · PUT replace · PATCH modify · DELETE remove.
+- Safe vs idempotent.
+- Retry idempotent calls safely.

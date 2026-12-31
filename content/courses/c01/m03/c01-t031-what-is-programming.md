@@ -1,118 +1,117 @@
 ---
 id: c01-t031
-title: What is Programming?
-status: review
+title: "What is Programming?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-programming
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, fundamentals, problem-solving]
 objectives:
-- Define what is programming in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t030
-related:
-- c01-t032
+  - "Define programming precisely."
+  - "Turn a real problem into steps (an algorithm)."
+  - "Write and run a small program that solves it."
+prerequisites: [c01-t030]
+related: [c01-t032]
 glossary:
-- term: What is Programming
-  definition: Programming is writing instructions that a computer can execute to solve a problem.
+  - term: "Programming"
+    definition: "Writing precise instructions, in a language a computer can run, that turn input into the required output."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Programming?**
 
 ## Technical Definition
 
-Programming is writing instructions that a computer can execute to solve a problem.
-
-## Detailed Explanation
-
-Define inputs, operations, conditions, outputs and error handling before implementation.
-
-**Important distinction:** A working program should be correct, readable and maintainable.
+**Programming** is the process of designing a step-by-step solution (an **algorithm**) for a problem and expressing it as **source code** in a programming language so that a computer can execute it. It includes understanding the requirement, designing logic, writing code, testing it and fixing defects.
 
 ## Simple Explanation
 
-Think about this example: A script reads CSV rows and calculates totals. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A computer is very fast but has no common sense. Programming is writing a recipe so exact that a machine can follow it with no guessing. "Find total sales per city" becomes: read each order → look at its city → add the amount to that city's total → print the totals.
 
 ## Why It Matters
 
-A script reads CSV rows and calculates totals. Understanding the mechanism helps explain why the system behaves this way: Define inputs, operations, conditions, outputs and error handling before implementation.
+Every data engineering job is programming: Python scripts that clean files, SQL that builds tables, PySpark jobs that process billions of rows, and pipeline expressions in Azure Data Factory. Interviewers test whether you can break a problem into steps before you type code.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A script reads CSV rows and calculates totals.
-2. **Understand the mechanism.** Define inputs, operations, conditions, outputs and error handling before implementation.
-3. **Check the result and limitations.** A working program should be correct, readable and maintainable.
+1. **Understand the requirement** — inputs, expected output, rules and edge cases (empty file, bad value).
+2. **Design an algorithm** — ordered, unambiguous steps. Write it in plain English or pseudocode first.
+3. **Write source code** — express the steps with variables, conditions, loops and functions.
+4. **Translate** — a compiler or interpreter converts the code into instructions the CPU can execute.
+5. **Test and debug** — compare actual output with expected output, fix logic errors, repeat.
 
 ## Visual Explanation
 
-Concept map for **What is Programming?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![From a business question to a tested program](images/courses/c01/programming-flow.svg "From a business question to a tested program")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is Programming?"])
-  T --> D["What it is<br/>Programming is writing<br/>instructions that a computer can<br/>execute to solve a problem."]
-  T --> W["Why it matters<br/>A script reads CSV rows and<br/>calculates totals."]
-  D --> E["Real example<br/>A script reads CSV rows and<br/>calculates totals."]
-  D --> M["Watch out<br/>A working program should be<br/>correct, readable and<br/>maintainable."]
+## Practical Implementation
+
+The requirement: total the sales per city. The algorithm is written as comments, then each comment becomes code.
+
+```python
+orders = [("Hyderabad", 500), ("Chennai", 300), ("Hyderabad", 250), ("Pune", 400)]
+
+totals = {}                      # 1. start with empty totals
+for city, amount in orders:      # 2. look at every order
+    totals[city] = totals.get(city, 0) + amount   # 3. add to that city
+for city in sorted(totals):      # 4. print in a fixed order
+    print(city, totals[city])
 ```
 
-## Real-World Example
+## Expected Output
 
-A script reads CSV rows and calculates totals.
+```output
+Chennai 300
+Hyderabad 750
+Pune 400
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Programming | Coding |
 |---|---|
-| **What is Programming** | Programming is writing instructions that a computer can execute to solve a problem. |
-| **Important limitation or related concept** | A working program should be correct, readable and maintainable. |
+| Whole process: understand, design, write, test, maintain | Mainly the act of writing code |
+| Starts before the keyboard (algorithm) | Starts at the keyboard |
+| Includes debugging and testing | Often used loosely for the same thing |
 
 ## Common Mistakes
 
-- A working program should be correct, readable and maintainable.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Starting to type before the steps are clear — leads to messy, buggy code.
+- Testing only the "happy path"; real data has empty values, duplicates and wrong types.
+- Confusing "it runs" with "it is correct" — always compare with a known expected result.
 
 ## Interview Questions
 
-### Q: What is Programming?
+### Q: What is programming?
 > level: Basic | type: Definition | exp: Fresher
 
-Programming is writing instructions that a computer can execute to solve a problem.
+Programming is designing an algorithm for a problem and writing it as source code in a programming language so a computer can execute it. It covers understanding the requirement, writing the logic, testing and debugging.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is an algorithm, and how is it different from a program?
+> level: Basic | type: Comparison | exp: Fresher
 
-Define inputs, operations, conditions, outputs and error handling before implementation.
+An algorithm is the language-independent list of steps that solves a problem. A program is that algorithm written in a specific language (Python, Java, SQL) so a machine can run it. One algorithm can be implemented in many languages.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you approach a new data task before writing code?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A working program should be correct, readable and maintainable. For example, A script reads CSV rows and calculates totals.
+Clarify input, output and rules; look at sample data; list edge cases such as nulls, duplicates and bad formats; write the steps in pseudocode; define a small test with a known expected result; then code and test against it.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Define inputs, operations, conditions, outputs and error handling before implementation.
-3. Describe why this example is useful: A script reads CSV rows and calculates totals.
+1. Change the program to also print the number of orders per city.
+2. Write the algorithm (in plain English) for finding the highest sale.
 
 ## Summary
 
-- Programming is writing instructions that a computer can execute to solve a problem.
-- A working program should be correct, readable and maintainable.
+- Programming = **algorithm + code + testing**.
+- Think in steps first, then write code.
+- A correct program matches the expected output for normal *and* edge cases.

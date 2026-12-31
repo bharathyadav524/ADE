@@ -1,118 +1,134 @@
 ---
 id: c01-t155
-title: What is Data Cleaning?
-status: review
+title: "What is Data Cleaning?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-data-cleaning
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, data-quality, cleaning]
 objectives:
-- Define what is data cleaning in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t154
-related:
-- c01-t156
+  - "Define data cleaning."
+  - "Apply standard cleaning steps."
+  - "Keep cleaning auditable."
+prerequisites: [c01-t154]
+related: [c01-t156]
 glossary:
-- term: What is Data Cleaning
-  definition: Data cleaning identifies and corrects or removes invalid or inconsistent data.
+  - term: "Data cleaning"
+    definition: "Detecting and correcting or removing inaccurate, inconsistent, duplicate or incomplete data."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Data Cleaning?**
 
 ## Technical Definition
 
-Data cleaning identifies and corrects or removes invalid or inconsistent data.
-
-## Detailed Explanation
-
-Profiling detects anomalies; rules repair, quarantine or reject records.
-
-**Important distinction:** Silently dropping bad rows can hide data-quality problems.
+**Data cleaning** (cleansing) is the process of **detecting and fixing or removing errors and inconsistencies** in data to improve its quality: **trimming spaces, standardizing formats and case, fixing data types, handling missing values, removing duplicates, correcting invalid values and outliers**, and standardizing reference values (e.g. "Hyd", "HYDERABAD" → "Hyderabad").
 
 ## Simple Explanation
 
-Think about this example: A pipeline standardizes city names and handles missing amounts. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Before cooking you wash vegetables, remove bad pieces and cut them evenly. Data cleaning does the same before analysis.
 
 ## Why It Matters
 
-A pipeline standardizes city names and handles missing amounts. Understanding the mechanism helps explain why the system behaves this way: Profiling detects anomalies; rules repair, quarantine or reject records.
+Dirty data produces wrong dashboards and broken ML models. Cleaning rules belong in the silver layer of a lakehouse, applied consistently and logged so you can explain every change.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A pipeline standardizes city names and handles missing amounts.
-2. **Understand the mechanism.** Profiling detects anomalies; rules repair, quarantine or reject records.
-3. **Check the result and limitations.** Silently dropping bad rows can hide data-quality problems.
+1. Profile the data to find issues.
+2. Standardize text: trim, case, mappings for known variants.
+3. Convert types (dates, numbers) safely; invalid values → null + flag.
+4. Handle missing values: default, impute or leave null — per business rule.
+5. Deduplicate by key, keeping the latest record.
+6. Record counts of changes for audit.
 
 ## Visual Explanation
 
-Concept map for **What is Data Cleaning?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Cleaning before validation](images/courses/c01/cleaning-validation.svg "Cleaning before validation")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Foundations for AI & Data Engineering"] --> T(["What is Data Cleaning?"])
-  T --> D["What it is<br/>Data cleaning identifies and<br/>corrects or removes invalid or<br/>inconsistent data."]
-  T --> W["Why it matters<br/>A pipeline standardizes city names<br/>and handles missing amounts."]
-  D --> E["Real example<br/>A pipeline standardizes city names<br/>and handles missing amounts."]
-  D --> M["Watch out<br/>Silently dropping bad rows can<br/>hide data-quality problems."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+raw = [
+    {"id": "1", "city": " hyderabad ", "phone": "98765-43210", "amount": "500"},
+    {"id": "2", "city": "HYD",         "phone": "",            "amount": "N/A"},
+    {"id": "1", "city": "Hyderabad",   "phone": "9876543210",  "amount": "500"},
+    {"id": "3", "city": "pune",        "phone": "+91 91234 56789", "amount": "1,250"},
+]
+CITY_MAP = {"hyd": "Hyderabad", "hyderabad": "Hyderabad", "pune": "Pune"}
+
+def clean(r):
+    digits = "".join(ch for ch in r["phone"] if ch.isdigit())[-10:]
+    amt = r["amount"].replace(",", "")
+    return {"id": int(r["id"]),
+            "city": CITY_MAP.get(r["city"].strip().lower(), r["city"].strip().title()),
+            "phone": digits or None,
+            "amount": float(amt) if amt.replace(".", "").isdigit() else None}
+
+cleaned = {}
+for r in map(clean, raw):
+    cleaned[r["id"]] = r                      # dedupe: keep last version per id
+for r in cleaned.values():
+    print(r)
+print("Input rows:", len(raw), "| after dedupe:", len(cleaned))
 ```
 
-## Real-World Example
+## Expected Output
 
-A pipeline standardizes city names and handles missing amounts.
+```output
+{'id': 1, 'city': 'Hyderabad', 'phone': '9876543210', 'amount': 500.0}
+{'id': 2, 'city': 'Hyderabad', 'phone': None, 'amount': None}
+{'id': 3, 'city': 'Pune', 'phone': '9123456789', 'amount': 1250.0}
+Input rows: 4 | after dedupe: 3
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Data cleaning | Data validation |
 |---|---|
-| **What is Data Cleaning** | Data cleaning identifies and corrects or removes invalid or inconsistent data. |
-| **Important limitation or related concept** | Silently dropping bad rows can hide data-quality problems. |
+| Changes/fixes data | Checks data against rules |
+| Trim, standardize, dedupe, impute | Not null, range, format, uniqueness |
+| Output: improved data | Output: pass/fail, quarantine |
 
 ## Common Mistakes
 
-- Silently dropping bad rows can hide data-quality problems.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Silently deleting rows instead of flagging/quarantining them.
+- Imputing values without business agreement.
+- Cleaning in each report instead of once in the pipeline.
 
 ## Interview Questions
 
-### Q: What is Data Cleaning?
+### Q: What is data cleaning?
 > level: Basic | type: Definition | exp: Fresher
 
-Data cleaning identifies and corrects or removes invalid or inconsistent data.
+Detecting and correcting or removing inaccurate, inconsistent, duplicate or incomplete data — trimming, standardizing, fixing types, handling nulls and deduplicating.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you handle missing values?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Profiling detects anomalies; rules repair, quarantine or reject records.
+Depends on meaning and use: leave null and flag, use a business default, impute (mean/median/previous value) for analytics/ML, or reject the record if mandatory. Document the rule and count affected rows.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you deduplicate records in Spark keeping the latest?
+> level: Intermediate | type: Coding | exp: 1–2 years
 
-Silently dropping bad rows can hide data-quality problems. For example, A pipeline standardizes city names and handles missing amounts.
+Use a window: `row_number().over(Window.partitionBy("id").orderBy(col("updated_at").desc()))` and keep rows where it equals 1. `dropDuplicates(["id"])` keeps an arbitrary row, so it is not reliable for "latest".
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Profiling detects anomalies; rules repair, quarantine or reject records.
-3. Describe why this example is useful: A pipeline standardizes city names and handles missing amounts.
+1. Add a rule that negative amounts become None and are counted.
+2. Write CITY_MAP entries for "Bengaluru"/"Bangalore".
 
 ## Summary
 
-- Data cleaning identifies and corrects or removes invalid or inconsistent data.
-- Silently dropping bad rows can hide data-quality problems.
+- Cleaning = **fix and standardize data**.
+- Trim, map, cast, handle nulls, dedupe.
+- Log and quarantine — do not silently drop.

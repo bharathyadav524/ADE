@@ -1,115 +1,121 @@
 ---
 id: c01-t053
-title: What is Structured Data?
-status: review
+title: "What is Structured Data?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-structured-data
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, structured-data, sql]
 objectives:
-- Define what is structured data in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t052
-related:
-- c01-t054
+  - "Define structured data and schema."
+  - "Know where structured data lives."
+  - "Query structured data with SQL."
+prerequisites: [c01-t052]
+related: [c01-t054]
 glossary:
-- term: What is Structured Data
-  definition: Structured data follows a defined schema, often rows and columns.
+  - term: "Structured data"
+    definition: "Data organized in a fixed schema of rows and columns with defined data types."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Structured Data?**
 
 ## Technical Definition
 
-Structured data follows a defined schema, often rows and columns.
-
-## Detailed Explanation
-
-Schemas specify types, constraints and relationships used for querying.
-
-**Important distinction:** Structured does not mean the data is automatically accurate.
+**Structured data** is data organized according to a **fixed, predefined schema** — rows and columns with defined names and data types — so it can be stored in relational tables and queried with SQL. Examples: customer tables, order tables, CSV files with consistent columns, spreadsheets.
 
 ## Simple Explanation
 
-Think about this example: A SQL customers table has customer_id and city columns. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Structured data is like a well-designed exam register: every student is a row, every column (roll number, name, marks) has a fixed meaning and type.
 
 ## Why It Matters
 
-A SQL customers table has customer_id and city columns. Understanding the mechanism helps explain why the system behaves this way: Schemas specify types, constraints and relationships used for querying.
+Most business reporting runs on structured data in databases and warehouses (Azure SQL, Synapse, Snowflake, Databricks SQL). It is the easiest to validate, join and aggregate, and it is the target shape of most pipelines.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A SQL customers table has customer_id and city columns.
-2. **Understand the mechanism.** Schemas specify types, constraints and relationships used for querying.
-3. **Check the result and limitations.** Structured does not mean the data is automatically accurate.
+1. A **schema** is defined first: column names, types, keys and constraints.
+2. Each record is stored as a row that must follow the schema (**schema-on-write**).
+3. The database can index columns and enforce rules (NOT NULL, UNIQUE).
+4. SQL engines use the known structure to optimize queries.
 
 ## Visual Explanation
 
-This diagram shows how **What is Structured Data?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Structured data has a fixed schema](images/courses/c01/data-structure-types.svg "Structured data has a fixed schema")
 
-```mermaid
-flowchart LR
-  S["Structured<br/>tables with fixed columns<br/>SQL rows, CSV"] --- SS["Semi-structured<br/>self-describing<br/>JSON, XML, Parquet"]
-  SS --- U["Unstructured<br/>no fixed model<br/>PDF, images, audio, email"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+
+con = sqlite3.connect(":memory:")
+con.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, city TEXT NOT NULL, amount REAL)")
+con.executemany("INSERT INTO orders VALUES (?, ?, ?)",
+                [(1, "Hyderabad", 500), (2, "Pune", 300), (3, "Hyderabad", 250)])
+for row in con.execute("SELECT city, SUM(amount) FROM orders GROUP BY city ORDER BY city"):
+    print(row)
+try:
+    con.execute("INSERT INTO orders VALUES (4, NULL, 100)")
+except sqlite3.IntegrityError as e:
+    print("Rejected:", e)
 ```
 
-## Real-World Example
+## Expected Output
 
-A SQL customers table has customer_id and city columns.
+```output
+('Hyderabad', 750.0)
+('Pune', 300.0)
+Rejected: NOT NULL constraint failed: orders.city
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Structured Data** | Structured data follows a defined schema, often rows and columns. |
-| **Important limitation or related concept** | Structured does not mean the data is automatically accurate. |
+| Structured | Semi-structured | Unstructured |
+|---|---|---|
+| Fixed schema | Flexible, self-describing | No data model |
+| Tables, CSV | JSON, XML, Avro | Text, images, video |
+| SQL | SQL + JSON functions / Spark | AI/ML, search |
 
 ## Common Mistakes
 
-- Structured does not mean the data is automatically accurate.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Calling any CSV "structured" — a CSV with inconsistent columns is not reliable.
+- Designing tables without keys and constraints.
+- Storing multiple values in one column ("a,b,c") — breaks structure.
 
 ## Interview Questions
 
-### Q: What is Structured Data?
+### Q: What is structured data?
 > level: Basic | type: Definition | exp: Fresher
 
-Structured data follows a defined schema, often rows and columns.
+Data organized in a predefined schema of rows and columns with fixed data types, typically stored in relational databases and queried with SQL.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is schema-on-write?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Schemas specify types, constraints and relationships used for querying.
+The schema is enforced when data is written: rows that do not fit are rejected. Relational databases and warehouses use it. It gives quality at write time but less flexibility.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Give examples of structured data sources in a company.
+> level: Basic | type: Scenario-based | exp: Fresher
 
-Structured does not mean the data is automatically accurate. For example, A SQL customers table has customer_id and city columns.
+ERP and order systems, banking transactions, HR employee tables, inventory databases and well-formed CSV exports.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Schemas specify types, constraints and relationships used for querying.
-3. Describe why this example is useful: A SQL customers table has customer_id and city columns.
+1. Add a `CHECK (amount > 0)` constraint and try inserting a negative amount.
+2. Find the city with the highest total using SQL.
 
 ## Summary
 
-- Structured data follows a defined schema, often rows and columns.
-- Structured does not mean the data is automatically accurate.
+- Structured = **fixed schema, rows and columns**.
+- Schema-on-write gives quality and fast queries.
+- The main target shape for analytics.

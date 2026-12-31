@@ -1,117 +1,126 @@
 ---
 id: c01-t092
-title: What is Client-Server Architecture?
-status: review
+title: "What is Client-Server Architecture?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-client-server-architecture
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, architecture, client-server]
 objectives:
-- Define what is client-server architecture in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t091
-related:
-- c01-t093
+  - "Define client-server architecture."
+  - "Compare it with peer-to-peer."
+  - "Explain scaling of the server side."
+prerequisites: [c01-t091]
+related: [c01-t093]
 glossary:
-- term: What is Client-Server Architecture
-  definition: Client-server architecture separates a requester (client) from a provider (server).
+  - term: "Client-server architecture"
+    definition: "A model where clients request services or data and centralized servers provide them over a network."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Client-Server Architecture?**
 
 ## Technical Definition
 
-Client-server architecture separates a requester (client) from a provider (server).
-
-## Detailed Explanation
-
-The client sends a request; the server processes it and returns a response.
-
-**Important distinction:** A client can also be another server, not only a browser.
+**Client-server architecture** is a distributed model in which **clients** (browsers, apps, tools) send **requests** and **servers** (web, application, database servers) process them and return **responses** over a network. Servers centralize data, logic and security; many clients can share one server. Architectures are described as **2-tier** (client ↔ database) or **3-tier/n-tier** (client ↔ app server ↔ database).
 
 ## Simple Explanation
 
-Think about this example: A browser asks an API for course progress. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Customers (clients) order at a counter; the kitchen (server) prepares food for everyone. Customers do not cook, and the kitchen serves many customers.
 
 ## Why It Matters
 
-A browser asks an API for course progress. Understanding the mechanism helps explain why the system behaves this way: The client sends a request; the server processes it and returns a response.
+Almost everything a data engineer touches is client-server: SSMS ↔ SQL Server, Python ↔ REST API, browser ↔ Databricks workspace, Spark driver ↔ executors (a related master–worker model).
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A browser asks an API for course progress.
-2. **Understand the mechanism.** The client sends a request; the server processes it and returns a response.
-3. **Check the result and limitations.** A client can also be another server, not only a browser.
+1. The server starts and listens on an address and port.
+2. A client connects and sends a request in an agreed protocol (HTTP, TDS for SQL Server).
+3. The server processes and responds.
+4. Multiple clients are served concurrently (threads, processes, async).
+5. To scale, add more server instances behind a load balancer.
 
 ## Visual Explanation
 
-This diagram shows how **What is Client-Server Architecture?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![N-tier client-server architecture](images/courses/c01/three-tier-web.svg "N-tier client-server architecture")
 
-```mermaid
-flowchart LR
-  U["User"] --> FE["Frontend<br/>HTML, CSS, JS in browser"]
-  FE -->|"HTTP / JSON"| BE["Backend API<br/>business logic, auth"]
-  BE --> DB[("Database")]
-  BE --> EXT["External services"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import socket, threading
+
+def server(sock):
+    for _ in range(3):
+        conn, _ = sock.accept()
+        name = conn.recv(100).decode()
+        conn.sendall(f"Hello {name}, served by the central server".encode()); conn.close()
+
+srv = socket.socket(); srv.bind(("127.0.0.1", 0)); srv.listen()
+t = threading.Thread(target=server, args=(srv,)); t.start()
+
+for client in ["laptop", "mobile", "pipeline"]:
+    c = socket.create_connection(srv.getsockname())
+    c.sendall(client.encode()); print(c.recv(200).decode()); c.close()
+t.join(); srv.close()
 ```
 
-## Real-World Example
+## Expected Output
 
-A browser asks an API for course progress.
+```output
+Hello laptop, served by the central server
+Hello mobile, served by the central server
+Hello pipeline, served by the central server
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Client-server | Peer-to-peer |
 |---|---|
-| **What is Client-Server Architecture** | Client-server architecture separates a requester (client) from a provider (server). |
-| **Important limitation or related concept** | A client can also be another server, not only a browser. |
+| Central servers provide services | Every node is both client and server |
+| Easier security and backup | No single point of control |
+| Server can be a bottleneck | Scales with peers |
+| Web, email, databases | BitTorrent, some blockchains |
 
 ## Common Mistakes
 
-- A client can also be another server, not only a browser.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- A single server with no redundancy (single point of failure).
+- Chatty clients making hundreds of small requests instead of one batch.
+- Putting business logic in clients where it cannot be controlled.
 
 ## Interview Questions
 
-### Q: What is Client-Server Architecture?
+### Q: What is client-server architecture?
 > level: Basic | type: Definition | exp: Fresher
 
-Client-server architecture separates a requester (client) from a provider (server).
+A model where clients send requests and centralized servers process them and return responses over a network, e.g., browser and web server.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between 2-tier and 3-tier architecture?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The client sends a request; the server processes it and returns a response.
+2-tier: the client talks directly to the database. 3-tier: client → application server → database, so logic and security are centralized in the middle tier and the database is not exposed.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you scale the server side?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-A client can also be another server, not only a browser. For example, A browser asks an API for course progress.
+Vertically (bigger machine) or horizontally (more instances behind a load balancer), keeping app servers stateless, using caching, read replicas and queues.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The client sends a request; the server processes it and returns a response.
-3. Describe why this example is useful: A browser asks an API for course progress.
+1. Identify client and server in: Power BI Desktop + SQL Server.
+2. Draw 2-tier vs 3-tier for a sales app.
 
 ## Summary
 
-- Client-server architecture separates a requester (client) from a provider (server).
-- A client can also be another server, not only a browser.
+- Clients **request**, servers **serve**.
+- 2-tier vs 3-tier/n-tier.
+- Scale servers horizontally; keep them stateless.

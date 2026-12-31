@@ -1,119 +1,125 @@
 ---
 id: c01-t158
-title: What is ELT?
-status: review
+title: "What is ELT?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-elt
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, elt]
 objectives:
-- Define what is elt in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t157
-related:
-- c01-t159
+  - "Define ELT."
+  - "Explain why cloud made ELT popular."
+  - "Implement ELT in SQL."
+prerequisites: [c01-t157]
+related: [c01-t159]
 glossary:
-- term: What is ELT
-  definition: Extract-Load-Transform (ELT) loads source data first, then transforms it in the target platform.
+  - term: "ELT"
+    definition: "Extract, Load, Transform: raw data is loaded first and transformed inside the target platform."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is ELT?**
 
 ## Technical Definition
 
-Extract-Load-Transform (ELT) loads source data first, then transforms it in the target platform.
-
-## Detailed Explanation
-
-The target engine performs transformations after ingestion.
-
-**Important distinction:** ELT still requires quality checks and governance.
+**ELT (Extract, Load, Transform)** **loads raw data into the target platform first** — a cloud data warehouse or lakehouse — and then **transforms it there** using the platform's scalable compute (SQL, Spark), often with tools like **dbt** or Databricks. It keeps raw data for reprocessing and separates ingestion from business logic.
 
 ## Simple Explanation
 
-Think about this example: Raw data lands in a lakehouse Bronze layer before Silver processing. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+ELT is like bringing all groceries home first and cooking later in your own big kitchen whenever you decide what to make.
 
 ## Why It Matters
 
-Raw data lands in a lakehouse Bronze layer before Silver processing. Understanding the mechanism helps explain why the system behaves this way: The target engine performs transformations after ingestion.
+Modern cloud platforms (Databricks, Snowflake, Synapse, Fabric) favour ELT: cheap storage, elastic compute, and the medallion architecture (bronze raw → silver → gold) is ELT in practice.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Raw data lands in a lakehouse Bronze layer before Silver processing.
-2. **Understand the mechanism.** The target engine performs transformations after ingestion.
-3. **Check the result and limitations.** ELT still requires quality checks and governance.
+1. **Extract** from sources with simple copy tools.
+2. **Load** raw data as-is into bronze/staging.
+3. **Transform** with SQL/Spark inside the platform into silver and gold.
+4. Re-run transformations anytime from stored raw data.
+5. Version transformations as code (dbt, notebooks) with tests.
 
 ## Visual Explanation
 
-This diagram shows how **What is ELT?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![ELT loads raw first](images/courses/c01/etl-vs-elt.svg "ELT loads raw first")
 
-```mermaid
-flowchart TB
-  subgraph ETL["ETL"]
-    E1["Extract"] --> T1["Transform on ETL server"] --> L1["Load clean data"]
-  end
-  subgraph ELT["ELT"]
-    E2["Extract"] --> L2["Load raw into lake/warehouse"] --> T2["Transform with SQL / Spark there"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3, json
+lake = sqlite3.connect(":memory:")
+lake.execute("CREATE TABLE bronze_events (payload TEXT)")          # load raw JSON as-is
+events = [{"user": "asha", "action": "view", "lesson": "c01-t158"},
+          {"user": "ravi", "action": "complete", "lesson": "c01-t157"},
+          {"user": "asha", "action": "complete", "lesson": "c01-t158"}]
+lake.executemany("INSERT INTO bronze_events VALUES (?)", [(json.dumps(e),) for e in events])
+
+lake.execute("""CREATE TABLE silver_events AS
+SELECT json_extract(payload, '$.user') AS user, json_extract(payload, '$.action') AS action,
+       json_extract(payload, '$.lesson') AS lesson FROM bronze_events""")
+lake.execute("""CREATE TABLE gold_completions AS
+SELECT user, COUNT(*) AS completed FROM silver_events WHERE action = 'complete' GROUP BY user""")
+print(lake.execute("SELECT * FROM gold_completions ORDER BY user").fetchall())
+print("Raw rows kept for reprocessing:", lake.execute("SELECT COUNT(*) FROM bronze_events").fetchone()[0])
 ```
 
-## Real-World Example
+## Expected Output
 
-Raw data lands in a lakehouse Bronze layer before Silver processing.
+```output
+[('asha', 1), ('ravi', 1)]
+Raw rows kept for reprocessing: 3
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is ELT** | Extract-Load-Transform (ELT) loads source data first, then transforms it in the target platform. |
-| **Important limitation or related concept** | ELT still requires quality checks and governance. |
+| Point | ETL | ELT |
+|---|---|---|
+| Transform location | Separate engine | Inside target platform |
+| Raw data kept | Usually not | Yes (bronze) |
+| Scalability | Limited by ETL server | Elastic cloud compute |
+| Typical tools | SSIS, Informatica | dbt, Databricks, Snowflake |
 
 ## Common Mistakes
 
-- ELT still requires quality checks and governance.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Loading sensitive raw data without access controls.
+- Letting bronze become a swamp with no catalog or retention.
+- Transforming in BI tools instead of the platform.
 
 ## Interview Questions
 
 ### Q: What is ELT?
 > level: Basic | type: Definition | exp: Fresher
 
-Extract-Load-Transform (ELT) loads source data first, then transforms it in the target platform.
+Extract, Load, Transform: raw data is loaded into the target platform first and transformed there using its compute.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between ETL and ELT?
+> level: Basic | type: Comparison | exp: Fresher
 
-The target engine performs transformations after ingestion.
+ETL transforms data in a separate engine before loading clean data. ELT loads raw data first and transforms inside the warehouse/lakehouse, keeping raw data and using scalable cloud compute.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why did ELT become popular with cloud platforms?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-ELT still requires quality checks and governance. For example, Raw data lands in a lakehouse Bronze layer before Silver processing.
+Cheap scalable storage and elastic compute make it practical to store raw data and transform in-platform; SQL-based tools like dbt made transformations versioned and testable; and reprocessing from raw is easy when logic changes.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The target engine performs transformations after ingestion.
-3. Describe why this example is useful: Raw data lands in a lakehouse Bronze layer before Silver processing.
+1. Add a silver rule that drops events without a lesson.
+2. Draw your platform as bronze/silver/gold.
 
 ## Summary
 
-- Extract-Load-Transform (ELT) loads source data first, then transforms it in the target platform.
-- ELT still requires quality checks and governance.
+- ELT = **load raw, transform in platform**.
+- Keeps raw data; scales with cloud compute.
+- Medallion architecture is ELT.

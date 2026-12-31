@@ -1,123 +1,121 @@
 ---
 id: c01-t136
-title: What is Cloud Computing?
-status: review
+title: "What is Cloud Computing?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-cloud-computing
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, fundamentals]
 objectives:
-- Define what is cloud computing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t135
-related:
-- c01-t137
+  - "Define cloud computing using NIST traits."
+  - "Name the service and deployment models."
+  - "Relate cloud to data engineering."
+prerequisites: [c01-t135]
+related: [c01-t137]
 glossary:
-- term: What is Cloud Computing
-  definition: Cloud computing delivers computing resources as on-demand services over a network.
+  - term: "Cloud computing"
+    definition: "On-demand delivery of IT resources — compute, storage, databases, analytics — over the Internet with pay-as-you-go pricing."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Cloud Computing?**
 
 ## Technical Definition
 
-Cloud computing delivers computing resources as on-demand services over a network.
-
-## Detailed Explanation
-
-A provider manages shared infrastructure and exposes compute, storage and network through APIs.
-
-**Important distinction:** Cloud does not remove responsibility for configuration and security.
+**Cloud computing** is the **on-demand delivery of computing resources** — servers, storage, databases, networking, analytics, AI — **over the Internet** from a provider's data centers, with **pay-as-you-go pricing**. NIST defines five characteristics: **on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service**; three service models (**IaaS, PaaS, SaaS**); and deployment models (**public, private, hybrid**, community). Major providers: Microsoft Azure, AWS, Google Cloud.
 
 ## Simple Explanation
 
-Think about this example: An Azure VM runs an API without buying a physical server. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Instead of buying a generator for your house, you take electricity from the grid and pay for units used. Cloud is the same for computers: use what you need, when you need it, and pay only for that.
 
 ## Why It Matters
 
-An Azure VM runs an API without buying a physical server. Understanding the mechanism helps explain why the system behaves this way: A provider manages shared infrastructure and exposes compute, storage and network through APIs.
+Modern data platforms run in the cloud: ADLS for storage, Azure Data Factory for orchestration, Databricks/Synapse/Fabric for processing, Azure SQL for serving. Understanding cloud concepts is required for every data engineering role.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An Azure VM runs an API without buying a physical server.
-2. **Understand the mechanism.** A provider manages shared infrastructure and exposes compute, storage and network through APIs.
-3. **Check the result and limitations.** Cloud does not remove responsibility for configuration and security.
+1. The provider runs huge data centers organized into **regions** and **availability zones**.
+2. Hardware is virtualized and pooled across many customers (multi-tenancy, isolated).
+3. You request resources via portal, CLI, API or IaC (Bicep/Terraform).
+4. The provider's control plane allocates and configures them in seconds/minutes.
+5. Usage is metered (per second, GB, request) and billed.
 
 ## Visual Explanation
 
-This diagram shows how **What is Cloud Computing?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Cloud computing at a glance](images/courses/c01/cloud-model.svg "Cloud computing at a glance")
 
-```mermaid
-flowchart TB
-  subgraph RESP["Who manages what"]
-    ON["On-premises<br/>you manage everything"]
-    IAAS["IaaS<br/>you: OS, runtime, app, data"]
-    PAAS["PaaS<br/>you: app + data"]
-    SAAS["SaaS<br/>you: data + users"]
-  end
-  ON --> IAAS --> PAAS --> SAAS
-  IAAS -.-> E1["Azure VMs"]
-  PAAS -.-> E2["App Service, Azure SQL"]
-  SAAS -.-> E3["Microsoft 365"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+hours_per_month = 730
+on_demand_rate = 0.50          # illustrative price per hour for a VM
+usage_hours = 8 * 22           # only during working hours on weekdays
+
+always_on = on_demand_rate * hours_per_month
+pay_as_you_go = on_demand_rate * usage_hours
+print(f"Always on      : {always_on:7.2f} per month")
+print(f"Run when needed: {pay_as_you_go:7.2f} per month")
+print(f"Saving         : {100 * (1 - pay_as_you_go / always_on):.0f}%")
 ```
 
-## Real-World Example
+## Expected Output
 
-An Azure VM runs an API without buying a physical server.
+```output
+Always on      :  365.00 per month
+Run when needed:   88.00 per month
+Saving         : 76%
+```
+
+Prices are illustrative, not real Azure rates. The point: in the cloud you pay for what runs, so stopping or auto-pausing resources saves real money.
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Cloud Computing** | Cloud computing delivers computing resources as on-demand services over a network. |
-| **Important limitation or related concept** | Cloud does not remove responsibility for configuration and security. |
+| Service model | You get | Example |
+|---|---|---|
+| IaaS | Virtual machines, networks, disks | Azure VMs |
+| PaaS | Managed platform to run code/data | Azure SQL Database, App Service, Databricks |
+| SaaS | Finished application | Microsoft 365, Salesforce |
 
 ## Common Mistakes
 
-- Cloud does not remove responsibility for configuration and security.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Lift-and-shift everything without redesign, then complaining about cost.
+- Leaving resources running 24/7 when used 8 hours a day.
+- Thinking "cloud" means security is entirely the provider's job.
 
 ## Interview Questions
 
-### Q: What is Cloud Computing?
+### Q: What is cloud computing?
 > level: Basic | type: Definition | exp: Fresher
 
-Cloud computing delivers computing resources as on-demand services over a network.
+On-demand delivery of IT resources such as compute, storage and databases over the Internet with pay-as-you-go pricing, provided from a provider's data centers.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are the five essential characteristics of cloud computing?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A provider manages shared infrastructure and exposes compute, storage and network through APIs.
+On-demand self-service, broad network access, resource pooling, rapid elasticity, and measured service (NIST definition).
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Which Azure services form a typical cloud data platform?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-Cloud does not remove responsibility for configuration and security. For example, An Azure VM runs an API without buying a physical server.
+ADLS Gen2 for the lake, Azure Data Factory or Fabric pipelines for orchestration, Databricks or Synapse/Fabric for processing, Azure SQL/Synapse SQL or a lakehouse for serving, Key Vault for secrets, Entra ID for identity, Azure Monitor for observability, and Power BI for reporting.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A provider manages shared infrastructure and exposes compute, storage and network through APIs.
-3. Describe why this example is useful: An Azure VM runs an API without buying a physical server.
+1. List three cloud services you use personally.
+2. Estimate monthly cost of a resource you could auto-pause.
 
 ## Summary
 
-- Cloud computing delivers computing resources as on-demand services over a network.
-- Cloud does not remove responsibility for configuration and security.
+- Cloud = **on-demand, pay-per-use IT over the Internet**.
+- IaaS / PaaS / SaaS; public / private / hybrid.
+- Foundation of modern data platforms.

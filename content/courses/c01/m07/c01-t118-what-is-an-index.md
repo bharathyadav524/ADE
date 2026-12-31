@@ -1,118 +1,132 @@
 ---
 id: c01-t118
-title: What is an Index?
-status: review
+title: "What is an Index?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-an-index
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, index, performance]
 objectives:
-- Define what is an index in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t117
-related:
-- c01-t119
+  - "Define an index and how a B-tree works."
+  - "Compare clustered and non-clustered indexes."
+  - "Measure index impact."
+prerequisites: [c01-t117]
+related: [c01-t119]
 glossary:
-- term: What is an Index
-  definition: A database index is an auxiliary structure that speeds up locating matching rows.
+  - term: "Index"
+    definition: "A database structure that speeds up data retrieval on chosen columns at the cost of extra storage and slower writes."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an Index?**
 
 ## Technical Definition
 
-A database index is an auxiliary structure that speeds up locating matching rows.
-
-## Detailed Explanation
-
-The engine navigates an index, often a B-tree, instead of scanning every row.
-
-**Important distinction:** Indexes speed some reads but consume storage and add write overhead.
+An **index** is a separate database structure — usually a **B-tree** — built on one or more columns that lets the DBMS **find rows quickly without scanning the whole table**. A **clustered index** defines the physical order of table rows (one per table in SQL Server); **non-clustered indexes** store key values with pointers to the rows. Indexes speed up reads (WHERE, JOIN, ORDER BY) but **cost storage and slow down writes**.
 
 ## Simple Explanation
 
-Think about this example: An index on ticket_id helps find one ticket quickly. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+An index is the index at the back of a textbook: instead of reading every page for "TCP", you look it up and jump to page 77.
 
 ## Why It Matters
 
-An index on ticket_id helps find one ticket quickly. Understanding the mechanism helps explain why the system behaves this way: The engine navigates an index, often a B-tree, instead of scanning every row.
+Slow extraction queries, slow incremental loads (`WHERE modified_date > @watermark`) and slow lookups are often fixed with the right index. For bulk loads, engineers sometimes drop/disable indexes and rebuild them afterwards. Lakehouse equivalents are partitioning, Z-ordering and data skipping.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An index on ticket_id helps find one ticket quickly.
-2. **Understand the mechanism.** The engine navigates an index, often a B-tree, instead of scanning every row.
-3. **Check the result and limitations.** Indexes speed some reads but consume storage and add write overhead.
+1. The index stores sorted keys in a balanced tree of pages.
+2. A lookup walks root → branch → leaf: about 3–4 page reads even for millions of rows.
+3. Leaf entries point to the row (or contain it, for clustered indexes).
+4. Every INSERT/UPDATE/DELETE must also update the index.
+5. The optimizer decides whether using the index is cheaper than scanning, based on statistics.
 
 ## Visual Explanation
 
-Concept map for **What is an Index?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![B-tree index lookup](images/courses/c01/btree-index.svg "B-tree index lookup")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is an Index?"])
-  T --> D["What it is<br/>A database index is an auxiliary<br/>structure that speeds up locating<br/>matching rows."]
-  T --> W["Why it matters<br/>An index on ticket_id helps find<br/>one ticket quickly."]
-  D --> E["Real example<br/>An index on ticket_id helps find<br/>one ticket quickly."]
-  D --> M["Watch out<br/>Indexes speed some reads but<br/>consume storage and add write<br/>overhead."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3, time, random
+random.seed(7)
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE events (id INTEGER PRIMARY KEY, user_id INT, amount INT)")
+db.executemany("INSERT INTO events (user_id, amount) VALUES (?, ?)",
+               [(random.randint(1, 50000), random.randint(1, 999)) for _ in range(300000)])
+
+def timed(label):
+    plan = db.execute("EXPLAIN QUERY PLAN SELECT SUM(amount) FROM events WHERE user_id = 4242").fetchone()[-1]
+    t = time.perf_counter()
+    for _ in range(20): db.execute("SELECT SUM(amount) FROM events WHERE user_id = 4242").fetchone()
+    return plan, time.perf_counter() - t
+
+plan1, t1 = timed("before")
+db.execute("CREATE INDEX ix_events_user ON events(user_id)")
+plan2, t2 = timed("after")
+print("Before:", plan1)
+print("After :", plan2)
+print("Index made the lookup faster:", t2 < t1)
 ```
 
-## Real-World Example
+## Expected Output
 
-An index on ticket_id helps find one ticket quickly.
+```output
+Before: SCAN events
+After : SEARCH events USING INDEX ix_events_user (user_id=?)
+Index made the lookup faster: True
+```
+
+The plan changed from a full **SCAN** to a **SEARCH using the index**. Exact timings depend on the machine, so only the comparison is printed.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Clustered index | Non-clustered index |
 |---|---|
-| **What is an Index** | A database index is an auxiliary structure that speeds up locating matching rows. |
-| **Important limitation or related concept** | Indexes speed some reads but consume storage and add write overhead. |
+| Table rows stored in index order | Separate structure with pointers |
+| One per table | Many per table |
+| Great for range scans on the key | Great for selective lookups |
+| Usually on the primary key | On frequently filtered/joined columns |
 
 ## Common Mistakes
 
-- Indexes speed some reads but consume storage and add write overhead.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Indexing every column — slows inserts and wastes space.
+- Functions on indexed columns (`WHERE YEAR(order_date) = 2026`) prevent index seeks; use ranges.
+- Ignoring outdated statistics.
 
 ## Interview Questions
 
-### Q: What is an Index?
+### Q: What is an index?
 > level: Basic | type: Definition | exp: Fresher
 
-A database index is an auxiliary structure that speeds up locating matching rows.
+A data structure, usually a B-tree, on one or more columns that lets the database find rows quickly without scanning the entire table.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between clustered and non-clustered indexes?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The engine navigates an index, often a B-tree, instead of scanning every row.
+A clustered index determines the physical order of rows and the table is stored in it (one per table). A non-clustered index is a separate sorted structure with pointers to rows; a table can have many.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why can too many indexes hurt?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Indexes speed some reads but consume storage and add write overhead. For example, An index on ticket_id helps find one ticket quickly.
+Every insert, update and delete must maintain all indexes, slowing writes and bulk loads, increasing storage and log volume. Index only columns that queries really filter, join or sort on.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The engine navigates an index, often a B-tree, instead of scanning every row.
-3. Describe why this example is useful: An index on ticket_id helps find one ticket quickly.
+1. Rewrite `WHERE substr(order_date,1,7) = '2026-12'` as an index-friendly range.
+2. Find which columns in your main query should be indexed.
 
 ## Summary
 
-- A database index is an auxiliary structure that speeds up locating matching rows.
-- Indexes speed some reads but consume storage and add write overhead.
+- Index = **fast lookup structure (B-tree)**.
+- Clustered (one) vs non-clustered (many).
+- Faster reads, slower writes — index wisely.

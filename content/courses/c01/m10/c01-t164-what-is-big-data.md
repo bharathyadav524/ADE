@@ -1,118 +1,120 @@
 ---
 id: c01-t164
-title: What is Big Data?
-status: review
+title: "What is Big Data?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-big-data
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, big-data]
 objectives:
-- Define what is big data in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t163
-related:
-- c01-t165
+  - "Define big data and the Vs."
+  - "Explain why distributed systems are needed."
+  - "Know the big data ecosystem."
+prerequisites: [c01-t163]
+related: [c01-t165]
 glossary:
-- term: What is Big Data
-  definition: Big Data describes datasets and processing needs that challenge traditional single-system approaches.
+  - term: "Big data"
+    definition: "Data whose volume, velocity or variety exceeds what traditional single-machine systems can store or process in time."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Big Data?**
 
 ## Technical Definition
 
-Big Data describes datasets and processing needs that challenge traditional single-system approaches.
-
-## Detailed Explanation
-
-Distributed storage and parallel compute split work across machines.
-
-**Important distinction:** Data size alone does not determine whether a distributed system is appropriate.
+**Big data** refers to datasets so large, fast or varied that **traditional single-machine tools cannot store or process them in acceptable time**. It is commonly described by the **Vs**: **Volume** (TBs–PBs), **Velocity** (high-speed streams), **Variety** (structured, semi-structured, unstructured), plus **Veracity** (trustworthiness) and **Value**. Big data is handled with **distributed storage and compute**: HDFS/ADLS, Spark, Kafka, Databricks.
 
 ## Simple Explanation
 
-Think about this example: Billions of clickstream events require distributed processing. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+One person can count the coins in a jar; counting all coins in a country needs thousands of people counting in parallel. Big data needs many computers working together.
 
 ## Why It Matters
 
-Billions of clickstream events require distributed processing. Understanding the mechanism helps explain why the system behaves this way: Distributed storage and parallel compute split work across machines.
+Data engineering grew from big data: clickstreams, IoT telemetry, logs and transactions at scale. Knowing why Spark partitions data and why file formats matter comes from big data constraints.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Billions of clickstream events require distributed processing.
-2. **Understand the mechanism.** Distributed storage and parallel compute split work across machines.
-3. **Check the result and limitations.** Data size alone does not determine whether a distributed system is appropriate.
+1. Data is split into blocks/partitions across many machines.
+2. Compute is sent to where data lives (data locality).
+3. Work runs in parallel; results are combined.
+4. Replication protects against machine failures.
+5. Columnar formats and compression reduce I/O.
 
 ## Visual Explanation
 
-Concept map for **What is Big Data?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The Vs of big data](images/courses/c01/big-data-vs.svg "The Vs of big data")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Foundations for AI & Data Engineering"] --> T(["What is Big Data?"])
-  T --> D["What it is<br/>Big Data describes datasets and<br/>processing needs that challenge<br/>traditional single-system<br/>approaches."]
-  T --> W["Why it matters<br/>Billions of clickstream events<br/>require distributed processing."]
-  D --> E["Real example<br/>Billions of clickstream events<br/>require distributed processing."]
-  D --> M["Watch out<br/>Data size alone does not determine<br/>whether a distributed system is<br/>appropriate."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+events_per_sec = 50_000
+bytes_per_event = 1_000
+per_day_tb = events_per_sec * bytes_per_event * 86_400 / 1e12
+print(f"Clickstream volume: {per_day_tb:.2f} TB/day, {per_day_tb * 365:.0f} TB/year")
+
+single_disk_mb_s = 500
+hours_to_scan = per_day_tb * 1e6 / single_disk_mb_s / 3600
+print(f"One machine scanning one day of data: {hours_to_scan:.1f} hours")
+print(f"100 machines in parallel: {hours_to_scan * 60 / 100:.1f} minutes")
 ```
 
-## Real-World Example
+## Expected Output
 
-Billions of clickstream events require distributed processing.
+```output
+Clickstream volume: 4.32 TB/day, 1577 TB/year
+One machine scanning one day of data: 2.4 hours
+100 machines in parallel: 1.4 minutes
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Traditional data | Big data |
 |---|---|
-| **What is Big Data** | Big Data describes datasets and processing needs that challenge traditional single-system approaches. |
-| **Important limitation or related concept** | Data size alone does not determine whether a distributed system is appropriate. |
+| GBs on one server | TBs–PBs across clusters |
+| Mostly structured | All varieties |
+| Scale up | Scale out |
+| RDBMS | Spark, Kafka, data lakes |
 
 ## Common Mistakes
 
-- Data size alone does not determine whether a distributed system is appropriate.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using big data tools for small data (overhead without benefit).
+- Ignoring veracity — more data does not fix bad data.
+- Collecting everything without a value case or retention policy.
 
 ## Interview Questions
 
-### Q: What is Big Data?
+### Q: What is big data?
 > level: Basic | type: Definition | exp: Fresher
 
-Big Data describes datasets and processing needs that challenge traditional single-system approaches.
+Data whose volume, velocity or variety exceeds the capacity of traditional single-machine systems to store and process in time, requiring distributed technologies.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Explain the Vs of big data.
+> level: Basic | type: Conceptual | exp: Fresher
 
-Distributed storage and parallel compute split work across machines.
+Volume (amount), Velocity (speed of generation), Variety (formats), Veracity (quality/trust) and Value (business usefulness).
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why is Spark faster than Hadoop MapReduce?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Data size alone does not determine whether a distributed system is appropriate. For example, Billions of clickstream events require distributed processing.
+Spark keeps intermediate data in memory across stages, builds an optimized DAG of operations, and uses the Catalyst optimizer and Tungsten engine, while MapReduce writes intermediate results to disk between every map and reduce step.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Distributed storage and parallel compute split work across machines.
-3. Describe why this example is useful: Billions of clickstream events require distributed processing.
+1. Estimate yearly volume for 5,000 events/s of 2 KB each.
+2. List one tool for each V.
 
 ## Summary
 
-- Big Data describes datasets and processing needs that challenge traditional single-system approaches.
-- Data size alone does not determine whether a distributed system is appropriate.
+- Big data = **too big/fast/varied for one machine**.
+- 5 Vs.
+- Solved by distributed storage and compute.

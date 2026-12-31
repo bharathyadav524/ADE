@@ -1,115 +1,122 @@
 ---
 id: c01-t055
-title: What is Unstructured Data?
-status: review
+title: "What is Unstructured Data?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-unstructured-data
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, unstructured, ai]
 objectives:
-- Define what is unstructured data in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t054
-related:
-- c01-t056
+  - "Define unstructured data."
+  - "Describe how it is stored and processed."
+  - "Relate it to AI and search."
+prerequisites: [c01-t054]
+related: [c01-t056]
 glossary:
-- term: What is Unstructured Data
-  definition: Unstructured data does not naturally fit a fixed table of fields.
+  - term: "Unstructured data"
+    definition: "Data with no predefined data model, such as free text, documents, images, audio and video."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Unstructured Data?**
 
 ## Technical Definition
 
-Unstructured data does not naturally fit a fixed table of fields.
-
-## Detailed Explanation
-
-Extraction tools may use OCR, parsing or ML to derive structured features.
-
-**Important distinction:** Unstructured files still have binary formats and metadata.
+**Unstructured data** has **no predefined data model or schema**: free text, emails, PDFs, images, audio, video, chat messages. It is commonly estimated to be the majority of enterprise data. It is stored as files or blobs and needs techniques such as text parsing, OCR, NLP, computer vision or embeddings to extract structured information.
 
 ## Simple Explanation
 
-Think about this example: PDF reports, images and audio files are unstructured sources. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A scanned invoice image contains a vendor, date and amount, but the computer just sees pixels. Extracting "Vendor: ABC, Amount: 5000" from it turns unstructured data into structured data.
 
 ## Why It Matters
 
-PDF reports, images and audio files are unstructured sources. Understanding the mechanism helps explain why the system behaves this way: Extraction tools may use OCR, parsing or ML to derive structured features.
+Generative AI and search systems (Azure AI Search, vector databases) are built on unstructured data. Data engineers store these files in data lakes (ADLS, S3), track metadata, and build pipelines to extract text and embeddings.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** PDF reports, images and audio files are unstructured sources.
-2. **Understand the mechanism.** Extraction tools may use OCR, parsing or ML to derive structured features.
-3. **Check the result and limitations.** Unstructured files still have binary formats and metadata.
+1. Files are stored as blobs/objects in a data lake with **metadata** (name, size, type, upload time).
+2. Processing extracts features: OCR for scans, speech-to-text for audio, parsers for PDFs.
+3. NLP or ML models turn content into structured fields or **embeddings** (vectors).
+4. Results are stored in tables or search indexes for querying.
 
 ## Visual Explanation
 
-This diagram shows how **What is Unstructured Data?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Unstructured data has no data model](images/courses/c01/data-structure-types.svg "Unstructured data has no data model")
 
-```mermaid
-flowchart LR
-  S["Structured<br/>tables with fixed columns<br/>SQL rows, CSV"] --- SS["Semi-structured<br/>self-describing<br/>JSON, XML, Parquet"]
-  SS --- U["Unstructured<br/>no fixed model<br/>PDF, images, audio, email"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import re
+
+email = """Hi team, invoice INV-2041 for Rs. 45,000 is due on 15-01-2027.
+Please pay vendor ABC Traders. Contact: accounts@abc.example"""
+
+record = {
+    "invoice": re.search(r"INV-\d+", email).group(),
+    "amount": int(re.search(r"Rs\. ([\d,]+)", email).group(1).replace(",", "")),
+    "due": re.search(r"\d{2}-\d{2}-\d{4}", email).group(),
+    "email": re.search(r"[\w.]+@[\w.]+", email).group(),
+}
+print(record)
 ```
 
-## Real-World Example
+## Expected Output
 
-PDF reports, images and audio files are unstructured sources.
+```output
+{'invoice': 'INV-2041', 'amount': 45000, 'due': '15-01-2027', 'email': 'accounts@abc.example'}
+```
+
+Simple patterns turned free text into a structured record. Real systems use AI models because human-written text varies much more.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Unstructured | Structured |
 |---|---|
-| **What is Unstructured Data** | Unstructured data does not naturally fit a fixed table of fields. |
-| **Important limitation or related concept** | Unstructured files still have binary formats and metadata. |
+| No schema | Fixed schema |
+| Files / blobs | Tables |
+| Needs extraction (OCR, NLP, ML) | Directly queryable with SQL |
+| Images, PDFs, emails | Orders, customers |
 
 ## Common Mistakes
 
-- Unstructured files still have binary formats and metadata.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Storing files without metadata — they become impossible to find.
+- Relying on fragile regex for varied human text.
+- Ignoring privacy: documents often contain personal data that needs masking.
 
 ## Interview Questions
 
-### Q: What is Unstructured Data?
+### Q: What is unstructured data?
 > level: Basic | type: Definition | exp: Fresher
 
-Unstructured data does not naturally fit a fixed table of fields.
+Data without a predefined model or schema, such as text documents, emails, images, audio and video.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you make unstructured data usable for analytics?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Extraction tools may use OCR, parsing or ML to derive structured features.
+Store files in a data lake with metadata, then extract information with OCR, NLP, speech-to-text or ML models, and write the results as structured tables or vector embeddings for search.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Where is unstructured data stored in Azure?
+> level: Basic | type: Conceptual | exp: Fresher
 
-Unstructured files still have binary formats and metadata. For example, PDF reports, images and audio files are unstructured sources.
+Typically in Azure Blob Storage or ADLS Gen2 as files, with metadata in tables or a catalog, and extracted content in Azure AI Search or a database.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Extraction tools may use OCR, parsing or ML to derive structured features.
-3. Describe why this example is useful: PDF reports, images and audio files are unstructured sources.
+1. Extract all phone numbers from a paragraph using a regex.
+2. List three unstructured data sources in your current job.
 
 ## Summary
 
-- Unstructured data does not naturally fit a fixed table of fields.
-- Unstructured files still have binary formats and metadata.
+- Unstructured = **no data model**: text, images, audio, video.
+- Store in a lake with metadata; extract with AI/NLP.
+- Foundation of search and GenAI systems.

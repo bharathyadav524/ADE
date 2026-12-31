@@ -1,117 +1,118 @@
 ---
 id: c01-t090
-title: What is Frontend?
-status: review
+title: "What is Frontend?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-frontend
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, frontend]
 objectives:
-- Define what is frontend in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t089
-related:
-- c01-t091
+  - "Define frontend development."
+  - "Explain HTML, CSS and JavaScript roles."
+  - "Know how the frontend talks to APIs."
+prerequisites: [c01-t089]
+related: [c01-t091]
 glossary:
-- term: What is Frontend
-  definition: Frontend is the user-facing part of an application running in a browser or client.
+  - term: "Frontend"
+    definition: "The client-side part of an application that users see and interact with, built with HTML, CSS and JavaScript."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Frontend?**
 
 ## Technical Definition
 
-Frontend is the user-facing part of an application running in a browser or client.
-
-## Detailed Explanation
-
-HTML structures content, CSS styles it, and JavaScript handles interaction.
-
-**Important distinction:** Frontend validation alone cannot protect a backend.
+The **frontend** is the **client-side** part of an application — the user interface that runs in the browser or app. It is built with **HTML** (structure), **CSS** (presentation) and **JavaScript/TypeScript** (behaviour), often using frameworks such as **React**, Angular or Vue. It renders data, handles user input and calls **backend APIs**.
 
 ## Simple Explanation
 
-Think about this example: A React course page displays lesson text and navigation. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The frontend is the shop floor customers see: displays, buttons, forms. The backend is the stockroom and office behind it.
 
 ## Why It Matters
 
-A React course page displays lesson text and navigation. Understanding the mechanism helps explain why the system behaves this way: HTML structures content, CSS styles it, and JavaScript handles interaction.
+Dashboards (Power BI embedded, custom React portals like this ADE site) are frontends over data. Data engineers often provide the APIs and tables these frontends depend on, so understanding what the frontend needs (fast, paginated, well-shaped JSON) helps design better data products.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A React course page displays lesson text and navigation.
-2. **Understand the mechanism.** HTML structures content, CSS styles it, and JavaScript handles interaction.
-3. **Check the result and limitations.** Frontend validation alone cannot protect a backend.
+1. Browser downloads HTML and builds the **DOM** tree.
+2. CSS rules are applied for layout and style.
+3. JavaScript runs, attaches event handlers and calls APIs with `fetch()`.
+4. Data returned as JSON updates the DOM.
+5. Build tools (Vite) bundle and optimize files for production.
 
 ## Visual Explanation
 
-This diagram shows how **What is Frontend?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![The frontend runs in the browser](images/courses/c01/three-tier-web.svg "The frontend runs in the browser")
 
-```mermaid
-flowchart LR
-  U["User"] --> FE["Frontend<br/>HTML, CSS, JS in browser"]
-  FE -->|"HTTP / JSON"| BE["Backend API<br/>business logic, auth"]
-  BE --> DB[("Database")]
-  BE --> EXT["External services"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json
+
+api_response = json.loads('[{"course": "C01", "lessons": 170}, {"course": "C02", "lessons": 60}]')
+
+rows = "".join(f"<tr><td>{c['course']}</td><td>{c['lessons']}</td></tr>" for c in api_response)
+html = f"<table><tr><th>Course</th><th>Lessons</th></tr>{rows}</table>"
+print(html)
 ```
 
-## Real-World Example
+## Expected Output
 
-A React course page displays lesson text and navigation.
+```output
+<table><tr><th>Course</th><th>Lessons</th></tr><tr><td>C01</td><td>170</td></tr><tr><td>C02</td><td>60</td></tr></table>
+```
+
+This is what frontend code does after `fetch()`: turn JSON from an API into HTML the user sees. In the browser JavaScript/React does it; Python just illustrates the idea.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Frontend | Backend |
 |---|---|
-| **What is Frontend** | Frontend is the user-facing part of an application running in a browser or client. |
-| **Important limitation or related concept** | Frontend validation alone cannot protect a backend. |
+| Runs in the browser | Runs on servers |
+| UI, layout, user input | Logic, security, data |
+| HTML, CSS, JS, React | Python, Java, C#, SQL |
+| Code visible to users | Code hidden from users |
 
 ## Common Mistakes
 
-- Frontend validation alone cannot protect a backend.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Putting secrets or business rules only in frontend code — anyone can read it.
+- Fetching thousands of rows to the browser instead of paginating on the server.
+- Not handling loading and error states.
 
 ## Interview Questions
 
-### Q: What is Frontend?
+### Q: What is frontend development?
 > level: Basic | type: Definition | exp: Fresher
 
-Frontend is the user-facing part of an application running in a browser or client.
+Building the client-side user interface that runs in the browser using HTML, CSS and JavaScript (often React/Angular), which displays data and calls backend APIs.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are the roles of HTML, CSS and JavaScript?
+> level: Basic | type: Conceptual | exp: Fresher
 
-HTML structures content, CSS styles it, and JavaScript handles interaction.
+HTML defines structure and content, CSS controls appearance and layout, JavaScript adds behaviour and interactivity, including calling APIs.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why must validation also happen on the backend?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Frontend validation alone cannot protect a backend. For example, A React course page displays lesson text and navigation.
+Frontend code runs on the user's machine and can be bypassed or modified, and APIs can be called directly. Only backend validation is trustworthy; frontend validation is for user experience.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: HTML structures content, CSS styles it, and JavaScript handles interaction.
-3. Describe why this example is useful: A React course page displays lesson text and navigation.
+1. Inspect this portal with DevTools and find the API/data files it loads.
+2. Change a CSS colour in DevTools and watch the page update.
 
 ## Summary
 
-- Frontend is the user-facing part of an application running in a browser or client.
-- Frontend validation alone cannot protect a backend.
+- Frontend = **what users see and use**.
+- HTML structure, CSS style, JS behaviour.
+- Calls backend APIs; never holds secrets.

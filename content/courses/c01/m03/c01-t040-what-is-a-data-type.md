@@ -1,118 +1,129 @@
 ---
 id: c01-t040
-title: What is a Data Type?
-status: review
+title: "What is a Data Type?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-a-data-type
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, data-types, python]
 objectives:
-- Define what is a data type in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t039
-related:
-- c01-t041
+  - "Define a data type."
+  - "List Python's core data types and their uses."
+  - "Convert types safely when reading data."
+prerequisites: [c01-t039]
+related: [c01-t041]
 glossary:
-- term: What is a Data Type
-  definition: A data type defines what kind of values are represented and which operations are valid.
+  - term: "Data type"
+    definition: "A classification of a value that defines what it can store and which operations are allowed on it."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Data Type?**
 
 ## Technical Definition
 
-A data type defines what kind of values are represented and which operations are valid.
-
-## Detailed Explanation
-
-The runtime or compiler uses type rules to interpret operations and memory representations.
-
-**Important distinction:** The same characters 42 can be text or a number depending on type.
+A **data type** defines the **kind of value** a piece of data holds, how it is stored in memory and which operations are allowed on it. Python's built-in types include `int`, `float`, `str`, `bool`, `NoneType`, `list`, `tuple`, `dict` and `set`. Databases and file formats have their own types such as `INT`, `DECIMAL(10,2)`, `VARCHAR`, `DATE`.
 
 ## Simple Explanation
 
-Think about this example: An integer supports arithmetic while a string represents text. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The type tells the computer how to treat a value. `"10" + "5"` joins text into `"105"`; `10 + 5` adds numbers to `15`. Same symbols, different types, different results.
 
 ## Why It Matters
 
-An integer supports arithmetic while a string represents text. Understanding the mechanism helps explain why the system behaves this way: The runtime or compiler uses type rules to interpret operations and memory representations.
+Type problems are one of the most common data pipeline bugs: amounts read from CSV as text, dates stored as strings, IDs with leading zeros turned into numbers (`007` → `7`), and floating-point rounding in money columns. Schemas in Spark, Parquet and SQL exist to control types.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An integer supports arithmetic while a string represents text.
-2. **Understand the mechanism.** The runtime or compiler uses type rules to interpret operations and memory representations.
-3. **Check the result and limitations.** The same characters 42 can be text or a number depending on type.
+1. Every value in Python is an object that knows its type (`type(x)`).
+2. The type decides allowed operations: `+` adds ints but joins strings.
+3. Python is **dynamically typed** (types are checked at run time) and **strongly typed** (`"5" + 5` is an error, not silently converted).
+4. When reading files, everything arrives as text; you **cast** to the correct type (`int()`, `float()`, `Decimal`, `date.fromisoformat`).
 
 ## Visual Explanation
 
-Concept map for **What is a Data Type?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Python data types](images/courses/c01/python-data-types.svg "Python data types")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is a Data Type?"])
-  T --> D["What it is<br/>A data type defines what kind of<br/>values are represented and which<br/>operations are valid."]
-  T --> W["Why it matters<br/>An integer supports arithmetic<br/>while a string represents text."]
-  D --> E["Real example<br/>An integer supports arithmetic<br/>while a string represents text."]
-  D --> M["Watch out<br/>The same characters 42 can be text<br/>or a number depending on type."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from decimal import Decimal
+from datetime import date
+
+row = {"id": "007", "amount": "499.90", "qty": "3", "order_date": "2026-12-31", "paid": "true"}
+
+amount = Decimal(row["amount"])
+qty = int(row["qty"])
+print("Text join:", row["qty"] + row["qty"])
+print("Number add:", qty + qty)
+print("Total:", amount * qty, type(amount * qty).__name__)
+print("Date:", date.fromisoformat(row["order_date"]).strftime("%d %b %Y"))
+print("Keep id as text:", row["id"], "| as int:", int(row["id"]))
+print("Float rounding:", 0.1 + 0.2)
 ```
 
-## Real-World Example
+## Expected Output
 
-An integer supports arithmetic while a string represents text.
+```output
+Text join: 33
+Number add: 6
+Total: 1499.70 Decimal
+Date: 31 Dec 2026
+Keep id as text: 007 | as int: 7
+Float rounding: 0.30000000000000004
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Data Type** | A data type defines what kind of values are represented and which operations are valid. |
-| **Important limitation or related concept** | The same characters 42 can be text or a number depending on type. |
+| Python | SQL | Use for |
+|---|---|---|
+| `int` | `INT`, `BIGINT` | Counts, IDs that are truly numbers |
+| `float` | `FLOAT` | Measurements, scientific values |
+| `Decimal` | `DECIMAL(p,s)` | Money (exact) |
+| `str` | `VARCHAR` | Names, codes, IDs with leading zeros |
+| `bool` | `BIT` / `BOOLEAN` | Flags |
+| `date` | `DATE` | Calendar dates |
 
 ## Common Mistakes
 
-- The same characters 42 can be text or a number depending on type.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using `float` for money — `0.1 + 0.2` is not exactly `0.3`. Use `Decimal` / `DECIMAL`.
+- Converting codes like PIN codes or `007` to numbers and losing leading zeros.
+- `bool("false")` is `True` (any non-empty string is truthy) — parse text flags explicitly.
+- Letting tools guess schemas (infer) in production; define schemas explicitly.
 
 ## Interview Questions
 
-### Q: What is a Data Type?
+### Q: What is a data type?
 > level: Basic | type: Definition | exp: Fresher
 
-A data type defines what kind of values are represented and which operations are valid.
+A classification of data that defines what values it can hold, how it is stored and which operations are valid. Examples: int, float, str, bool in Python; INT, VARCHAR, DATE in SQL.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why should money not be stored as float?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-The runtime or compiler uses type rules to interpret operations and memory representations.
+Floats are binary approximations, so many decimal values cannot be stored exactly (`0.1 + 0.2 = 0.30000000000000004`). Errors add up across millions of rows. Use Decimal in Python and DECIMAL(p,s) in databases.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between dynamic and static typing?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The same characters 42 can be text or a number depending on type. For example, An integer supports arithmetic while a string represents text.
+In static typing (Java, C#, Scala) variable types are declared and checked at compile time. In dynamic typing (Python) types belong to values and are checked at run time. Python is still strongly typed: it will not silently add a string to an int.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The runtime or compiler uses type rules to interpret operations and memory representations.
-3. Describe why this example is useful: An integer supports arithmetic while a string represents text.
+1. Read `"12.50"` and `"4"` as text, convert them and calculate the total with Decimal.
+2. Write a function that converts "yes"/"no" text to True/False safely.
 
 ## Summary
 
-- A data type defines what kind of values are represented and which operations are valid.
-- The same characters 42 can be text or a number depending on type.
+- A data type defines **what a value is and what you can do with it**.
+- Cast text input to the right types deliberately.
+- Use **Decimal for money** and **str for codes with leading zeros**.

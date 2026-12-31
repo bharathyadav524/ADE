@@ -1,126 +1,126 @@
 ---
 id: c01-t074
-title: What is DNS?
-status: review
+title: "What is DNS?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-dns
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, dns]
 objectives:
-- Define what is dns in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t073
-related:
-- c01-t075
+  - "Define DNS and record types."
+  - "Trace a DNS lookup."
+  - "Troubleshoot DNS issues."
+prerequisites: [c01-t073]
+related: [c01-t075]
 glossary:
-- term: What is DNS
-  definition: Domain Name System (DNS) translates domain names into records such as IP addresses.
+  - term: "DNS"
+    definition: "Domain Name System: the distributed directory that translates domain names into IP addresses."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is DNS?**
 
 ## Technical Definition
 
-Domain Name System (DNS) translates domain names into records such as IP addresses.
-
-## Detailed Explanation
-
-A resolver checks cache, then queries DNS servers for the requested record.
-
-**Important distinction:** DNS resolves names; it does not deliver the website content.
+**DNS (Domain Name System)** is a distributed, hierarchical system that translates human-readable **domain names** (`www.example.com`) into **IP addresses**. Data is stored as **records**: `A` (IPv4), `AAAA` (IPv6), `CNAME` (alias), `MX` (mail), `TXT` (verification/SPF), `NS` (name servers). Each record has a **TTL** that controls caching. DNS mainly uses **UDP port 53** (TCP for large responses).
 
 ## Simple Explanation
 
-Think about this example: A browser resolves example.com before opening a connection. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+DNS is the phone contacts app of the Internet: you tap a name, it finds the number (IP address).
 
 ## Why It Matters
 
-A browser resolves example.com before opening a connection. Understanding the mechanism helps explain why the system behaves this way: A resolver checks cache, then queries DNS servers for the requested record.
+"It's always DNS" is a real joke in operations. **Azure Private Endpoints** depend on private DNS zones (`privatelink.blob.core.windows.net`); if DNS returns the public IP instead of the private one, ADF/Databricks connections fail or are blocked.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A browser resolves example.com before opening a connection.
-2. **Understand the mechanism.** A resolver checks cache, then queries DNS servers for the requested record.
-3. **Check the result and limitations.** DNS resolves names; it does not deliver the website content.
+1. The OS checks its cache and the `hosts` file.
+2. It asks a **recursive resolver** (ISP, corporate DNS, 8.8.8.8, Azure DNS 168.63.129.16).
+3. The resolver asks a **root** server, then the **TLD** server (.com), then the domain's **authoritative** server.
+4. The answer (e.g. A record) is returned and cached for its TTL.
+5. The application connects to the IP.
 
 ## Visual Explanation
 
-This diagram shows how **What is DNS?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Recursive DNS resolution](images/courses/c01/dns-resolution.svg "Recursive DNS resolution")
 
-```mermaid
-sequenceDiagram
-  participant B as Browser
-  participant R as DNS resolver
-  participant Root as Root server
-  participant TLD as .com server
-  participant A as Authoritative DNS
-  B->>R: Where is example.com?
-  R->>Root: example.com?
-  Root-->>R: Ask .com server
-  R->>TLD: example.com?
-  TLD-->>R: Ask authoritative server
-  R->>A: example.com?
-  A-->>R: 93.184.216.34
-  R-->>B: 93.184.216.34 (cached with TTL)
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import socket
+
+print("localhost ->", socket.gethostbyname("localhost"))
+
+records = {"www.shop.example": ("CNAME", "shop-app.azurewebsites.net"),
+           "shop-app.azurewebsites.net": ("A", "20.40.1.10")}
+name = "www.shop.example"
+while True:
+    rtype, value = records[name]
+    print(f"{name} {rtype} {value}")
+    if rtype == "A": break
+    name = value
 ```
 
-## Real-World Example
+## Expected Output
 
-A browser resolves example.com before opening a connection.
+```output
+localhost -> 127.0.0.1
+www.shop.example CNAME shop-app.azurewebsites.net
+shop-app.azurewebsites.net A 20.40.1.10
+```
+
+The second part simulates following a CNAME alias to the final A record, exactly what resolvers do.
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is DNS** | Domain Name System (DNS) translates domain names into records such as IP addresses. |
-| **Important limitation or related concept** | DNS resolves names; it does not deliver the website content. |
+| Record | Purpose | Example |
+|---|---|---|
+| A | Name → IPv4 | `app → 20.40.1.10` |
+| AAAA | Name → IPv6 | `app → 2001:db8::5` |
+| CNAME | Alias to another name | `www → app.azurewebsites.net` |
+| MX | Mail server | `example.com → mail.example.com` |
+| TXT | Text (verification, SPF) | domain ownership proof |
 
 ## Common Mistakes
 
-- DNS resolves names; it does not deliver the website content.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Changing DNS and expecting instant effect — old answers stay cached until TTL expires.
+- Private endpoints without linked private DNS zones.
+- Editing the `hosts` file for testing and forgetting to remove it.
 
 ## Interview Questions
 
 ### Q: What is DNS?
 > level: Basic | type: Definition | exp: Fresher
 
-Domain Name System (DNS) translates domain names into records such as IP addresses.
+The Domain Name System translates domain names into IP addresses using a distributed hierarchy of servers and cached records.
 
-### Q: How does this concept work internally?
+### Q: Explain what happens during a DNS lookup.
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-A resolver checks cache, then queries DNS servers for the requested record.
+The client checks local cache, then asks a recursive resolver. If not cached, the resolver queries a root server, then the TLD server, then the authoritative server, returns the record to the client and caches it for the TTL.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: A Databricks job fails to reach a storage account after a private endpoint was added. What do you check?
+> level: Advanced | type: Troubleshooting | exp: 3–4 years
 
-DNS resolves names; it does not deliver the website content. For example, A browser resolves example.com before opening a connection.
+Run `nslookup <account>.dfs.core.windows.net` from the cluster: it should resolve to a private IP via a privatelink CNAME. If it returns a public IP, the private DNS zone is missing or not linked to the VNet (or custom DNS is not forwarding to Azure DNS). Also check NSG/firewall rules.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A resolver checks cache, then queries DNS servers for the requested record.
-3. Describe why this example is useful: A browser resolves example.com before opening a connection.
+1. Run `nslookup microsoft.com` and identify the record types.
+2. Find the TTL of a record with `nslookup -debug` or `dig`.
 
 ## Summary
 
-- Domain Name System (DNS) translates domain names into records such as IP addresses.
-- DNS resolves names; it does not deliver the website content.
+- DNS = **names → IP addresses**.
+- Root → TLD → authoritative; cached by TTL.
+- Private endpoints depend on correct DNS.

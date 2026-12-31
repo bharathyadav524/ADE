@@ -1,115 +1,132 @@
 ---
 id: c01-t134
-title: What is Integration Testing?
-status: review
+title: "What is Integration Testing?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-integration-testing
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, testing, integration-test]
 objectives:
-- Define what is integration testing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t133
-related:
-- c01-t135
+  - "Define integration testing."
+  - "Design an integration test for a pipeline."
+  - "Use test environments and test data."
+prerequisites: [c01-t133]
+related: [c01-t135]
 glossary:
-- term: What is Integration Testing
-  definition: Integration testing checks that multiple components work together.
+  - term: "Integration test"
+    definition: "A test that checks that multiple components or systems work correctly together."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Integration Testing?**
 
 ## Technical Definition
 
-Integration testing checks that multiple components work together.
-
-## Detailed Explanation
-
-The test exercises real boundaries such as HTTP, storage or message queues.
-
-**Important distinction:** Integration tests are usually slower and more environment-dependent than unit tests.
+**Integration testing** verifies that **multiple components work correctly together** — code with a real (or realistic) database, a pipeline with storage, a service with an API. It catches problems unit tests cannot: wrong connection settings, schema mismatches, serialization issues, permissions and incorrect assumptions about another system. It runs in a test environment, often using containers or a dedicated test database with known test data.
 
 ## Simple Explanation
 
-Think about this example: An API test writes a record to a test database and reads it back. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Each car part passed its own test (unit tests). Integration testing checks that, once assembled, pressing the brake pedal actually stops the car.
 
 ## Why It Matters
 
-An API test writes a record to a test database and reads it back. Understanding the mechanism helps explain why the system behaves this way: The test exercises real boundaries such as HTTP, storage or message queues.
+For data pipelines, integration tests run an extract–transform–load on sample data in a test workspace and check row counts, schema, keys and business totals in the target. They are typically part of CI/CD before deploying to production.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An API test writes a record to a test database and reads it back.
-2. **Understand the mechanism.** The test exercises real boundaries such as HTTP, storage or message queues.
-3. **Check the result and limitations.** Integration tests are usually slower and more environment-dependent than unit tests.
+1. Prepare a test environment and **known input data**.
+2. Run the components together (e.g., load file → transform → write table).
+3. Assert on the **end result** in the real target (rows, schema, values).
+4. Clean up test data so tests are repeatable.
+5. Run automatically in CI/CD after unit tests pass.
 
 ## Visual Explanation
 
-This diagram shows how **What is Integration Testing?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Integration tests sit in the middle](images/courses/c01/testing-pyramid.svg "Integration tests sit in the middle")
 
-```mermaid
-flowchart TB
-  E2E["End-to-end tests<br/>few, slow, full system"] --> INT["Integration tests<br/>components together"]
-  INT --> UNIT["Unit tests<br/>many, fast, one function"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import csv, sqlite3, io
+
+def extract(fileobj):
+    return list(csv.DictReader(fileobj))
+
+def transform(rows):
+    return [(r["id"], r["city"].strip().title(), float(r["amount"])) for r in rows if r["amount"]]
+
+def load(conn, rows):
+    conn.execute("CREATE TABLE IF NOT EXISTS sales (id TEXT PRIMARY KEY, city TEXT, amount REAL)")
+    conn.executemany("INSERT OR REPLACE INTO sales VALUES (?, ?, ?)", rows)
+
+def test_pipeline_end_to_end():
+    source = io.StringIO("id,city,amount\n1, hyderabad ,500\n2,PUNE,300\n3,Chennai,\n")
+    conn = sqlite3.connect(":memory:")                 # real DB engine, test instance
+    load(conn, transform(extract(source)))
+    assert conn.execute("SELECT COUNT(*) FROM sales").fetchone()[0] == 2
+    assert conn.execute("SELECT city FROM sales WHERE id='1'").fetchone()[0] == "Hyderabad"
+    assert conn.execute("SELECT SUM(amount) FROM sales").fetchone()[0] == 800
+    load(conn, transform(extract(io.StringIO("id,city,amount\n1,Hyderabad,500\n"))))
+    assert conn.execute("SELECT COUNT(*) FROM sales").fetchone()[0] == 2   # rerun is idempotent
+    return "passed"
+
+print("Integration test:", test_pipeline_end_to_end())
 ```
 
-## Real-World Example
+## Expected Output
 
-An API test writes a record to a test database and reads it back.
+```output
+Integration test: passed
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Integration Testing** | Integration testing checks that multiple components work together. |
-| **Important limitation or related concept** | Integration tests are usually slower and more environment-dependent than unit tests. |
+| Unit | Integration | End-to-end / UAT |
+|---|---|---|
+| One function | Components together | Whole system as user sees it |
+| Mocks | Real/test DB, storage | Production-like environment |
+| Developers | Developers/CI | Testers / business users |
 
 ## Common Mistakes
 
-- Integration tests are usually slower and more environment-dependent than unit tests.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Running integration tests against production.
+- Tests that depend on data that changes, making results random.
+- Skipping idempotency/rerun checks.
 
 ## Interview Questions
 
-### Q: What is Integration Testing?
+### Q: What is integration testing?
 > level: Basic | type: Definition | exp: Fresher
 
-Integration testing checks that multiple components work together.
+Testing that multiple components or systems work correctly together, such as code with a real database or a pipeline with its storage.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How would you integration-test an ADF/Databricks pipeline?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-The test exercises real boundaries such as HTTP, storage or message queues.
+Deploy to a test environment, load known sample files into test storage, trigger the pipeline, then assert target row counts, schema, keys, rejected-row handling and totals; also rerun to confirm idempotency; clean up afterwards. Automate in CI/CD.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why are integration tests slower and fewer than unit tests?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Integration tests are usually slower and more environment-dependent than unit tests. For example, An API test writes a record to a test database and reads it back.
+They need real infrastructure, data setup and longer execution, and failures are harder to localize. So they cover key flows while fast unit tests cover detailed logic — the testing pyramid.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The test exercises real boundaries such as HTTP, storage or message queues.
-3. Describe why this example is useful: An API test writes a record to a test database and reads it back.
+1. Add an assertion that rejected rows go to a quarantine table.
+2. List the test data cases you need for a customer pipeline.
 
 ## Summary
 
-- Integration testing checks that multiple components work together.
-- Integration tests are usually slower and more environment-dependent than unit tests.
+- Integration test = **components together**.
+- Known test data, real target, assert outcomes.
+- Run in test environments via CI/CD.

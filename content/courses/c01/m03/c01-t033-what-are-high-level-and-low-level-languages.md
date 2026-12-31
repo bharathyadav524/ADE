@@ -1,118 +1,122 @@
 ---
 id: c01-t033
-title: What are High-Level and Low-Level Languages?
-status: review
+title: "What are High-Level and Low-Level Languages?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-are-high-level-and-low-level-languages
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, languages, abstraction]
 objectives:
-- Define what are high-level and low-level languages in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t032
-related:
-- c01-t034
+  - "Compare high-level and low-level languages."
+  - "Explain abstraction and portability."
+  - "Place real languages on the scale."
+prerequisites: [c01-t032]
+related: [c01-t034]
 glossary:
-- term: What are High-Level and Low-Level Languages
-  definition: High-level languages hide many hardware details; low-level languages expose machine-oriented operations.
+  - term: "Abstraction"
+    definition: "Hiding hardware details so the programmer works with simpler, human-friendly ideas."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What are High-Level and Low-Level Languages?**
 
 ## Technical Definition
 
-High-level languages hide many hardware details; low-level languages expose machine-oriented operations.
-
-## Detailed Explanation
-
-Compilers or runtimes map abstractions to machine operations.
-
-**Important distinction:** High-level does not necessarily mean slow in every workload.
+A **high-level language** (Python, Java, SQL) uses human-readable syntax and hides hardware details such as registers and memory addresses; it is portable across machines. A **low-level language** (assembly, machine code) maps closely to a specific CPU's instruction set, giving maximum control and speed but little portability and more effort.
 
 ## Simple Explanation
 
-Think about this example: Python works with lists while assembly uses registers and instructions. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+High-level is like telling a driver "take me to the airport". Low-level is giving every instruction: "press clutch, first gear, turn wheel 30 degrees". Both reach the airport; one is much easier to write.
 
 ## Why It Matters
 
-Python works with lists while assembly uses registers and instructions. Understanding the mechanism helps explain why the system behaves this way: Compilers or runtimes map abstractions to machine operations.
+Most data engineering is high-level (Python, SQL), but performance comes from low-level work underneath: NumPy, pandas and Spark's Tungsten engine use C/C++ or JVM-optimized code. Knowing this explains why a vectorized operation is far faster than a Python loop.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Python works with lists while assembly uses registers and instructions.
-2. **Understand the mechanism.** Compilers or runtimes map abstractions to machine operations.
-3. **Check the result and limitations.** High-level does not necessarily mean slow in every workload.
+1. You write `total = price * qty` in a high-level language.
+2. The translator turns it into lower-level instructions: load `price`, load `qty`, multiply, store `total`.
+3. Each instruction becomes **machine code** — numeric opcodes for that CPU (x86, ARM).
+4. The CPU executes these instructions in its fetch–decode–execute cycle.
 
 ## Visual Explanation
 
-Concept map for **What are High-Level and Low-Level Languages?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The same calculation at four levels](images/courses/c01/language-levels.svg "The same calculation at four levels")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What are High-Level and<br/>Low-Level Languages?"])
-  T --> D["What it is<br/>High-level languages hide many<br/>hardware details, low-level<br/>languages expose machine-oriented<br/>operations."]
-  T --> W["Why it matters<br/>Python works with lists while<br/>assembly uses registers and<br/>instructions."]
-  D --> E["Real example<br/>Python works with lists while<br/>assembly uses registers and<br/>instructions."]
-  D --> M["Watch out<br/>High-level does not necessarily<br/>mean slow in every workload."]
+## Practical Implementation
+
+Python can show its lower-level **bytecode**, one step closer to the machine:
+
+```python
+import dis
+
+def total(price, qty):
+    return price * qty
+
+dis.dis(total)
 ```
 
-## Real-World Example
+## Expected Output
 
-Python works with lists while assembly uses registers and instructions.
+```output
+  3           0 RESUME                   0
+
+  4           2 LOAD_FAST                0 (price)
+              4 LOAD_FAST                1 (qty)
+              6 BINARY_OP                5 (*)
+             10 RETURN_VALUE
+```
+
+Exact bytecode names differ between Python versions, but you will always see loads of `price` and `qty`, a multiply operation and a return — the low-level steps behind one high-level line.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| High-level | Low-level |
 |---|---|
-| **What are High-Level and Low-Level Languages** | High-level languages hide many hardware details; low-level languages expose machine-oriented operations. |
-| **Important limitation or related concept** | High-level does not necessarily mean slow in every workload. |
+| Human-readable | Close to CPU instructions |
+| Portable (runs on many systems) | CPU-specific |
+| Automatic memory management (often) | Manual control of memory/registers |
+| Faster to write, easier to maintain | Faster to execute, harder to write |
+| Python, Java, C#, SQL | Assembly, machine code |
 
 ## Common Mistakes
 
-- High-level does not necessarily mean slow in every workload.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Calling C "low-level" without nuance — it is usually called *mid-level*: high-level syntax but direct memory access.
+- Assuming high-level always means slow — libraries written in C make Python fast for bulk work.
+- Forgetting that portability depends on the translator existing for the target platform.
 
 ## Interview Questions
 
-### Q: What are High-Level and Low-Level Languages?
-> level: Basic | type: Definition | exp: Fresher
+### Q: What is the difference between high-level and low-level languages?
+> level: Basic | type: Comparison | exp: Fresher
 
-High-level languages hide many hardware details; low-level languages expose machine-oriented operations.
+High-level languages are human-readable, portable and hide hardware details (Python, Java). Low-level languages map closely to a CPU's instruction set (assembly, machine code), offering more control and speed but less portability and more effort.
 
-### Q: How does this concept work internally?
+### Q: Why is pandas fast even though Python is high-level?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-Compilers or runtimes map abstractions to machine operations.
+pandas stores columns in NumPy arrays and runs operations in compiled C code over the whole array (vectorization). The slow Python interpreter is only used once per operation, not once per row.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Is C high-level or low-level?
+> level: Follow-up | type: Conceptual | exp: 1–2 years
 
-High-level does not necessarily mean slow in every workload. For example, Python works with lists while assembly uses registers and instructions.
+Usually called mid-level. It has high-level constructs (functions, loops, types) but allows direct memory access with pointers and compiles to efficient machine code, which is why OS kernels and databases are written in it.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Compilers or runtimes map abstractions to machine operations.
-3. Describe why this example is useful: Python works with lists while assembly uses registers and instructions.
+1. Disassemble a function that adds three numbers and count the load instructions.
+2. List three tools you use and whether they are high- or low-level underneath.
 
 ## Summary
 
-- High-level languages hide many hardware details; low-level languages expose machine-oriented operations.
-- High-level does not necessarily mean slow in every workload.
+- High-level = **readable and portable**; low-level = **close to hardware**.
+- Translation always ends in machine code.
+- Fast Python libraries are high-level wrappers over low-level code.

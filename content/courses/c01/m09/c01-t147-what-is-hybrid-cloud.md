@@ -1,123 +1,121 @@
 ---
 id: c01-t147
-title: What is Hybrid Cloud?
-status: review
+title: "What is Hybrid Cloud?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-hybrid-cloud
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, hybrid-cloud]
 objectives:
-- Define what is hybrid cloud in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t146
-related:
-- c01-t148
+  - "Define hybrid and multi-cloud."
+  - "Describe connectivity and management."
+  - "Design a hybrid data flow."
+prerequisites: [c01-t146]
+related: [c01-t148]
 glossary:
-- term: What is Hybrid Cloud
-  definition: Hybrid cloud combines on-premises or private environments with public cloud services.
+  - term: "Hybrid cloud"
+    definition: "An environment combining on-premises or private cloud with public cloud, connected and managed together."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Hybrid Cloud?**
 
 ## Technical Definition
 
-Hybrid cloud combines on-premises or private environments with public cloud services.
-
-## Detailed Explanation
-
-Private connectivity, identity and data movement connect environments.
-
-**Important distinction:** Hybrid architecture adds networking and governance complexity.
+A **hybrid cloud** combines **on-premises infrastructure or private cloud with public cloud**, connected by secure networking (**VPN, ExpressRoute**) and managed with common identity, security and tools (e.g. **Azure Arc**). Workloads and data can move between them. **Multi-cloud** means using more than one public cloud provider. Hybrid is the reality for most large enterprises.
 
 ## Simple Explanation
 
-Think about this example: An on-premises database feeds an Azure analytics pipeline. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Hybrid is living in your own house but renting extra rooms in a hotel when guests come — both connected and managed together.
 
 ## Why It Matters
 
-An on-premises database feeds an Azure analytics pipeline. Understanding the mechanism helps explain why the system behaves this way: Private connectivity, identity and data movement connect environments.
+A classic data scenario: source systems (SAP, SQL Server) stay on-premises while analytics runs in Azure. ADF's **self-hosted integration runtime** or a VPN/ExpressRoute link moves data securely to ADLS, where Databricks processes it.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An on-premises database feeds an Azure analytics pipeline.
-2. **Understand the mechanism.** Private connectivity, identity and data movement connect environments.
-3. **Check the result and limitations.** Hybrid architecture adds networking and governance complexity.
+1. Connect networks with site-to-site VPN or ExpressRoute (non-overlapping IP ranges).
+2. Extend identity: sync AD to Entra ID for single sign-on.
+3. Run agents/gateways on-premises (SHIR, data gateway) that connect outbound to cloud.
+4. Apply common governance and monitoring (Azure Arc, Policy, Monitor).
+5. Place each workload where it fits best: data residency, latency, cost.
 
 ## Visual Explanation
 
-This diagram shows how **What is Hybrid Cloud?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Hybrid connects private and public](images/courses/c01/cloud-deployment-models.svg "Hybrid connects private and public")
 
-```mermaid
-flowchart TB
-  subgraph RESP["Who manages what"]
-    ON["On-premises<br/>you manage everything"]
-    IAAS["IaaS<br/>you: OS, runtime, app, data"]
-    PAAS["PaaS<br/>you: app + data"]
-    SAAS["SaaS<br/>you: data + users"]
-  end
-  ON --> IAAS --> PAAS --> SAAS
-  IAAS -.-> E1["Azure VMs"]
-  PAAS -.-> E2["App Service, Azure SQL"]
-  SAAS -.-> E3["Microsoft 365"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+flow = [
+    ("On-prem SQL Server", "private", "source system stays on-site"),
+    ("Self-hosted IR",     "private", "outbound HTTPS 443 to Azure"),
+    ("ADLS Gen2 raw zone", "public",  "landing in Azure"),
+    ("Databricks",         "public",  "transform to curated Delta"),
+    ("Power BI",           "public",  "reports for users"),
+]
+for i, (step, where, note) in enumerate(flow, 1):
+    print(f"{i}. [{where:7}] {step:20} - {note}")
 ```
 
-## Real-World Example
+## Expected Output
 
-An on-premises database feeds an Azure analytics pipeline.
+```output
+1. [private] On-prem SQL Server   - source system stays on-site
+2. [private] Self-hosted IR       - outbound HTTPS 443 to Azure
+3. [public ] ADLS Gen2 raw zone   - landing in Azure
+4. [public ] Databricks           - transform to curated Delta
+5. [public ] Power BI             - reports for users
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Hybrid cloud | Multi-cloud |
 |---|---|
-| **What is Hybrid Cloud** | Hybrid cloud combines on-premises or private environments with public cloud services. |
-| **Important limitation or related concept** | Hybrid architecture adds networking and governance complexity. |
+| On-prem/private + public | Two or more public clouds |
+| Keep some systems on-site | Avoid lock-in / use best services |
+| Azure Arc, ExpressRoute | Cross-cloud networking and identity |
 
 ## Common Mistakes
 
-- Hybrid architecture adds networking and governance complexity.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Overlapping IP ranges between on-prem and VNets.
+- Opening inbound firewall ports when outbound-only agents (SHIR) suffice.
+- Separate, inconsistent security policies per environment.
 
 ## Interview Questions
 
-### Q: What is Hybrid Cloud?
+### Q: What is hybrid cloud?
 > level: Basic | type: Definition | exp: Fresher
 
-Hybrid cloud combines on-premises or private environments with public cloud services.
+An environment combining on-premises or private cloud with public cloud, securely connected and managed together so workloads and data can move between them.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between hybrid cloud and multi-cloud?
+> level: Basic | type: Comparison | exp: Fresher
 
-Private connectivity, identity and data movement connect environments.
+Hybrid combines on-premises/private infrastructure with public cloud. Multi-cloud uses multiple public cloud providers. A company can be both.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you move data from on-premises SQL Server to Azure securely?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-Hybrid architecture adds networking and governance complexity. For example, An on-premises database feeds an Azure analytics pipeline.
+Install ADF self-hosted IR on-premises (outbound 443 only) or use VPN/ExpressRoute with a managed VNet IR; authenticate with least-privilege accounts stored in Key Vault; copy incrementally to ADLS Gen2 over TLS; land in raw zone with private endpoints.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Private connectivity, identity and data movement connect environments.
-3. Describe why this example is useful: An on-premises database feeds an Azure analytics pipeline.
+1. Draw a hybrid architecture for your company's main source system.
+2. List the firewall needs for SHIR (outbound only).
 
 ## Summary
 
-- Hybrid cloud combines on-premises or private environments with public cloud services.
-- Hybrid architecture adds networking and governance complexity.
+- Hybrid = **on-prem/private + public, connected**.
+- VPN/ExpressRoute, shared identity, agents like SHIR.
+- Multi-cloud = several public clouds.

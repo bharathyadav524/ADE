@@ -1,117 +1,130 @@
 ---
 id: c01-t163
-title: What is a Data Lakehouse?
-status: review
+title: "What is a Data Lakehouse?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-a-data-lakehouse
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, lakehouse, delta-lake]
 objectives:
-- Define what is a data lakehouse in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t162
-related:
-- c01-t164
+  - "Define a lakehouse."
+  - "Explain table formats like Delta Lake."
+  - "Use MERGE and time travel concepts."
+prerequisites: [c01-t162]
+related: [c01-t164]
 glossary:
-- term: What is a Data Lakehouse
-  definition: A data lakehouse combines lake storage flexibility with warehouse-style table management.
+  - term: "Data lakehouse"
+    definition: "An architecture that adds warehouse capabilities — ACID transactions, schemas, performance — on top of data lake storage."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Data Lakehouse?**
 
 ## Technical Definition
 
-A data lakehouse combines lake storage flexibility with warehouse-style table management.
-
-## Detailed Explanation
-
-An open table format adds transactions, schema control and metadata over data files.
-
-**Important distinction:** A lakehouse is an architecture, not just a folder named lakehouse.
+A **data lakehouse** combines the **low-cost, open, flexible storage of a data lake** with the **reliability and performance features of a data warehouse** by adding an **open table format** — **Delta Lake**, Apache Iceberg or Apache Hudi — over Parquet files. This provides **ACID transactions, schema enforcement and evolution, MERGE/upserts, time travel, and performance optimizations**, so BI, SQL analytics, data science and ML all use **one copy of data**. Platforms: Databricks, Microsoft Fabric (OneLake), Synapse.
 
 ## Simple Explanation
 
-Think about this example: Databricks Delta tables support analytics over ADLS. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A lakehouse is a lake with a well-run warehouse built on top: the same water, but with gates, records and quality control.
 
 ## Why It Matters
 
-Databricks Delta tables support analytics over ADLS. Understanding the mechanism helps explain why the system behaves this way: An open table format adds transactions, schema control and metadata over data files.
+Databricks and Microsoft Fabric are lakehouse platforms; Delta Lake is the default table format there. Interviewers ask about Delta features (transaction log, MERGE, OPTIMIZE, time travel) and the medallion architecture.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Databricks Delta tables support analytics over ADLS.
-2. **Understand the mechanism.** An open table format adds transactions, schema control and metadata over data files.
-3. **Check the result and limitations.** A lakehouse is an architecture, not just a folder named lakehouse.
+1. Data is stored as Parquet files in object storage.
+2. A **transaction log** (`_delta_log`) records every commit: files added/removed, schema, stats.
+3. Readers use the latest committed snapshot (snapshot isolation).
+4. Writers use optimistic concurrency; MERGE rewrites only affected files.
+5. Old versions remain readable (time travel) until vacuumed.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Data Lakehouse?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Lakehouse layers](images/courses/c01/lakehouse-layers.svg "Lakehouse layers")
 
-```mermaid
-flowchart LR
-  DB[("Database<br/>OLTP, current state")] --> DW[("Data warehouse<br/>structured, modeled, SQL")]
-  DB --> DL[("Data lake<br/>raw files, any format, cheap")]
-  DL --> LH[("Lakehouse<br/>lake files + ACID tables (Delta)")]
-  DW -.-> LH
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json, copy
+
+class MiniDelta:
+    """Toy model of a table with a transaction log (versions)."""
+    def __init__(self): self.log = [[]]
+    def current(self): return copy.deepcopy(self.log[-1])
+    def merge(self, updates, key="id"):
+        rows = {r[key]: r for r in self.current()}
+        for u in updates: rows[u[key]] = {**rows.get(u[key], {}), **u}
+        self.log.append(list(rows.values()))            # atomic new version
+    def version(self, v): return self.log[v]
+
+t = MiniDelta()
+t.merge([{"id": 1, "city": "Hyderabad"}, {"id": 2, "city": "Pune"}])
+t.merge([{"id": 2, "city": "Chennai"}, {"id": 3, "city": "Delhi"}])
+print("Current:", t.current())
+print("Time travel v1:", t.version(1))
+print("Versions in log:", len(t.log) - 1)
 ```
 
-## Real-World Example
+## Expected Output
 
-Databricks Delta tables support analytics over ADLS.
+```output
+Current: [{'id': 1, 'city': 'Hyderabad'}, {'id': 2, 'city': 'Chennai'}, {'id': 3, 'city': 'Delhi'}]
+Time travel v1: [{'id': 1, 'city': 'Hyderabad'}, {'id': 2, 'city': 'Pune'}]
+Versions in log: 2
+```
+
+A toy model only: real Delta Lake stores Parquet files plus JSON commit files and supports `MERGE INTO`, `DESCRIBE HISTORY` and `VERSION AS OF` in SQL.
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Data Lakehouse** | A data lakehouse combines lake storage flexibility with warehouse-style table management. |
-| **Important limitation or related concept** | A lakehouse is an architecture, not just a folder named lakehouse. |
+| Data lake | Data warehouse | Lakehouse |
+|---|---|---|
+| Files, no ACID | ACID, proprietary storage | ACID on open files |
+| Cheap, flexible | Fast BI, costly | Cheap + reliable + fast |
+| ML / raw data | BI | BI + ML on one copy |
 
 ## Common Mistakes
 
-- A lakehouse is an architecture, not just a folder named lakehouse.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Treating Delta folders as plain Parquet (reading files directly ignores the log).
+- Never running OPTIMIZE/VACUUM → small files and storage growth.
+- Vacuuming too aggressively and losing time travel needed for recovery.
 
 ## Interview Questions
 
-### Q: What is a Data Lakehouse?
+### Q: What is a data lakehouse?
 > level: Basic | type: Definition | exp: Fresher
 
-A data lakehouse combines lake storage flexibility with warehouse-style table management.
+An architecture that adds data warehouse features — ACID transactions, schema enforcement, performance — to data lake storage using open table formats like Delta Lake, serving BI and ML from one copy of data.
 
-### Q: How does this concept work internally?
+### Q: What does the Delta Lake transaction log do?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-An open table format adds transactions, schema control and metadata over data files.
+The `_delta_log` stores ordered JSON commits (with periodic Parquet checkpoints) describing files added/removed, schema and statistics. It provides atomic commits, snapshot isolation, time travel and concurrency control.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you perform an upsert in a lakehouse?
+> level: Intermediate | type: Coding | exp: 1–2 years
 
-A lakehouse is an architecture, not just a folder named lakehouse. For example, Databricks Delta tables support analytics over ADLS.
+Use `MERGE INTO target USING updates ON target.id = updates.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *` in Delta Lake (or the DeltaTable merge API in PySpark).
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: An open table format adds transactions, schema control and metadata over data files.
-3. Describe why this example is useful: Databricks Delta tables support analytics over ADLS.
+1. Add a delete operation to the toy table.
+2. Read about `OPTIMIZE` and `ZORDER` in Delta Lake docs.
 
 ## Summary
 
-- A data lakehouse combines lake storage flexibility with warehouse-style table management.
-- A lakehouse is an architecture, not just a folder named lakehouse.
+- Lakehouse = **lake storage + warehouse reliability**.
+- Delta/Iceberg: ACID, MERGE, time travel.
+- One copy for BI and ML.

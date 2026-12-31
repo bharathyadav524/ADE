@@ -1,118 +1,126 @@
 ---
 id: c01-t122
-title: What is SDLC?
-status: review
+title: "What is SDLC?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-sdlc
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, sdlc]
 objectives:
-- Define what is sdlc in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t121
-related:
-- c01-t123
+  - "Define SDLC and its phases."
+  - "Compare Waterfall and iterative models."
+  - "Map SDLC to a data project."
+prerequisites: [c01-t121]
+related: [c01-t123]
 glossary:
-- term: What is SDLC
-  definition: Software Development Life Cycle (SDLC) describes phases used to deliver and maintain software.
+  - term: "SDLC"
+    definition: "Software Development Life Cycle: the structured set of phases used to plan, build, test, deploy and maintain software."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is SDLC?**
 
 ## Technical Definition
 
-Software Development Life Cycle (SDLC) describes phases used to deliver and maintain software.
-
-## Detailed Explanation
-
-Teams plan, design, implement, test, release and improve the system.
-
-**Important distinction:** SDLC is a lifecycle model, not one mandatory project methodology.
+The **SDLC (Software Development Life Cycle)** is a **structured process** describing the phases software goes through: **planning/requirements, design, implementation, testing, deployment and maintenance**. Models define how these phases are arranged: **Waterfall** (sequential, once), **V-Model** (testing planned for each phase), **Iterative/Incremental**, **Spiral**, and **Agile** (short repeating cycles). DevOps extends it with continuous integration, delivery and operations.
 
 ## Simple Explanation
 
-Think about this example: A new application moves from requirements through deployment and support. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+SDLC is the recipe for making software: decide what to cook, plan the recipe, cook, taste, serve, and improve next time.
 
 ## Why It Matters
 
-A new application moves from requirements through deployment and support. Understanding the mechanism helps explain why the system behaves this way: Teams plan, design, implement, test, release and improve the system.
+Data platform projects follow an SDLC: requirements from business, design of sources/target model, building pipelines, testing data quality, deploying to production, and run/maintain with monitoring. Interviewers check if you understand where testing and deployment fit.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A new application moves from requirements through deployment and support.
-2. **Understand the mechanism.** Teams plan, design, implement, test, release and improve the system.
-3. **Check the result and limitations.** SDLC is a lifecycle model, not one mandatory project methodology.
+1. **Requirements** — functional and non-functional (performance, security).
+2. **Design** — architecture, data model, interfaces.
+3. **Implementation** — coding and reviews.
+4. **Testing** — unit, integration, system, user acceptance (UAT).
+5. **Deployment** — release to production.
+6. **Maintenance** — bug fixes, enhancements, monitoring.
 
 ## Visual Explanation
 
-Concept map for **What is SDLC?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![SDLC phases](images/courses/c01/sdlc-phases.svg "SDLC phases")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is SDLC?"])
-  T --> D["What it is<br/>Software Development Life Cycle<br/>(SDLC) describes phases used to<br/>deliver and maintain software."]
-  T --> W["Why it matters<br/>A new application moves from<br/>requirements through deployment<br/>and support."]
-  D --> E["Real example<br/>A new application moves from<br/>requirements through deployment<br/>and support."]
-  D --> M["Watch out<br/>SDLC is a lifecycle model, not one<br/>mandatory project methodology."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+phases = ["Requirements", "Design", "Build", "Test", "Deploy", "Maintain"]
+
+def waterfall(phases):
+    return " -> ".join(phases)
+
+def agile(phases, sprints=3):
+    return [f"Sprint {i}: " + " -> ".join(phases[1:5]) for i in range(1, sprints + 1)]
+
+print("Waterfall:", waterfall(phases))
+print("Agile (after initial requirements):")
+for s in agile(phases):
+    print("  ", s)
 ```
 
-## Real-World Example
+## Expected Output
 
-A new application moves from requirements through deployment and support.
+```output
+Waterfall: Requirements -> Design -> Build -> Test -> Deploy -> Maintain
+Agile (after initial requirements):
+   Sprint 1: Design -> Build -> Test -> Deploy
+   Sprint 2: Design -> Build -> Test -> Deploy
+   Sprint 3: Design -> Build -> Test -> Deploy
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Waterfall | Agile |
 |---|---|
-| **What is SDLC** | Software Development Life Cycle (SDLC) describes phases used to deliver and maintain software. |
-| **Important limitation or related concept** | SDLC is a lifecycle model, not one mandatory project methodology. |
+| Sequential phases, done once | Short repeated iterations |
+| Fixed requirements up front | Requirements evolve |
+| Working software late | Working increment every sprint |
+| Good for stable, regulated scope | Good for changing needs |
 
 ## Common Mistakes
 
-- SDLC is a lifecycle model, not one mandatory project methodology.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Skipping requirements and design for "speed".
+- Testing only at the end, when defects are expensive.
+- Treating deployment as the end — maintenance is often the longest phase.
 
 ## Interview Questions
 
 ### Q: What is SDLC?
 > level: Basic | type: Definition | exp: Fresher
 
-Software Development Life Cycle (SDLC) describes phases used to deliver and maintain software.
+The Software Development Life Cycle: a structured process with phases — requirements, design, implementation, testing, deployment and maintenance — for building software.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between Waterfall and Agile?
+> level: Basic | type: Comparison | exp: Fresher
 
-Teams plan, design, implement, test, release and improve the system.
+Waterfall runs phases sequentially once, with fixed requirements and late delivery. Agile delivers small working increments in short iterations, adapting to changing requirements with continuous feedback.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How does SDLC apply to building a data pipeline?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-SDLC is a lifecycle model, not one mandatory project methodology. For example, A new application moves from requirements through deployment and support.
+Requirements: sources, SLAs, rules. Design: architecture, model, error handling. Build: pipelines in Git. Test: unit tests, data-quality and reconciliation tests, UAT with business. Deploy: CI/CD to prod. Maintain: monitoring, alerts, fixes.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Teams plan, design, implement, test, release and improve the system.
-3. Describe why this example is useful: A new application moves from requirements through deployment and support.
+1. Write one functional and one non-functional requirement for a dashboard.
+2. Identify which SDLC model your team uses.
 
 ## Summary
 
-- Software Development Life Cycle (SDLC) describes phases used to deliver and maintain software.
-- SDLC is a lifecycle model, not one mandatory project methodology.
+- SDLC = **phases from idea to maintenance**.
+- Waterfall vs Agile models.
+- Test early; maintenance never ends.

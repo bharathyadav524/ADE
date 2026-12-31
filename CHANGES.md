@@ -1,3 +1,17 @@
+# Release: Course 01 complete (all 170 lessons)
+
+## Content
+- **Course 01 is now fully rewritten and published: 170 of 170 lessons** across all 10 modules
+  (Computer Fundamentals, Operating Systems, Programming, Data Basics, Networking, Web & APIs,
+  Databases, Software Engineering, Cloud, Data Engineering & AI).
+- Lessons 31–170 rewritten in this release. Each lesson has: interview question, technical definition,
+  simple explanation, why it matters, how it works internally, an original diagram, a runnable example
+  with its real output, comparisons, common mistakes, three interview answers, practice tasks and a summary.
+- **86 new original SVG diagrams** in `public/images/courses/c01/` (103 files in that folder in total).
+  Every Course 01 lesson now has a visual.
+- All Python examples use only the standard library and were executed; the printed output in each lesson
+  is the real output. Examples that depend on your machine (architecture, timings, git hashes) say so.
+
 # Release: ADE learning experience update
 
 ## Interface

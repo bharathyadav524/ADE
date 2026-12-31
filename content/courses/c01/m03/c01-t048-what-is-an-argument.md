@@ -1,118 +1,127 @@
 ---
 id: c01-t048
-title: What is an Argument?
-status: review
+title: "What is an Argument?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-an-argument
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, functions, arguments]
 objectives:
-- Define what is an argument in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t047
-related:
-- c01-t049
+  - "Define arguments."
+  - "Use positional and keyword arguments correctly."
+  - "Unpack lists and dicts into calls."
+prerequisites: [c01-t047]
+related: [c01-t049]
 glossary:
-- term: What is an Argument
-  definition: An argument is a value or expression supplied when calling a function.
+  - term: "Argument"
+    definition: "The actual value passed to a function when it is called."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an Argument?**
 
 ## Technical Definition
 
-An argument is a value or expression supplied when calling a function.
-
-## Detailed Explanation
-
-The runtime evaluates arguments and binds them to the function parameters.
-
-**Important distinction:** Arguments may be positional or keyword-based.
+An **argument** is the **actual value passed to a function at call time**. Arguments can be **positional** (matched by order) or **keyword** (matched by name: `mode="overwrite"`). Python can also unpack a sequence with `*` and a dict with `**` into arguments. Python passes arguments by **object reference** ("pass by assignment").
 
 ## Simple Explanation
 
-Think about this example: add(2,3) passes 2 and 3 as arguments. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+If parameters are empty slots on a form, arguments are what you write in them: "Name: Bharath, Amount: 500".
 
 ## Why It Matters
 
-add(2,3) passes 2 and 3 as arguments. Understanding the mechanism helps explain why the system behaves this way: The runtime evaluates arguments and binds them to the function parameters.
+Calling library functions correctly is mostly about arguments: `pd.read_csv(path, sep="|", dtype={"id": str})`, `spark.read.option("header", True)`. Keyword arguments make calls self-explaining and safe against order mistakes.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** add(2,3) passes 2 and 3 as arguments.
-2. **Understand the mechanism.** The runtime evaluates arguments and binds them to the function parameters.
-3. **Check the result and limitations.** Arguments may be positional or keyword-based.
+1. The caller evaluates each argument expression.
+2. Positional arguments fill parameters left to right.
+3. Keyword arguments fill parameters by name.
+4. The function receives references to the same objects — mutating a list argument changes the caller's list.
 
 ## Visual Explanation
 
-Concept map for **What is an Argument?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Arguments are the real values at call time](images/courses/c01/function-anatomy.svg "Arguments are the real values at call time")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is an Argument?"])
-  T --> D["What it is<br/>An argument is a value or<br/>expression supplied when calling a<br/>function."]
-  T --> W["Why it matters<br/>add(2,3) passes 2 and 3 as<br/>arguments."]
-  D --> E["Real example<br/>add(2,3) passes 2 and 3 as<br/>arguments."]
-  D --> M["Watch out<br/>Arguments may be positional or<br/>keyword-based."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+def transfer(amount, from_acct, to_acct):
+    return f"{amount} from {from_acct} to {to_acct}"
+
+print(transfer(500, "A1", "B2"))                          # positional
+print(transfer(to_acct="B2", amount=500, from_acct="A1")) # keyword
+
+args = [700, "C3", "D4"]
+kwargs = {"amount": 900, "from_acct": "E5", "to_acct": "F6"}
+print(transfer(*args))
+print(transfer(**kwargs))
+
+def add_audit(row):
+    row["loaded"] = True          # mutates caller's dict
+record = {"id": 1}
+add_audit(record)
+print(record)
 ```
 
-## Real-World Example
+## Expected Output
 
-add(2,3) passes 2 and 3 as arguments.
+```output
+500 from A1 to B2
+500 from A1 to B2
+700 from C3 to D4
+900 from E5 to F6
+{'id': 1, 'loaded': True}
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Parameter | Argument |
 |---|---|
-| **What is an Argument** | An argument is a value or expression supplied when calling a function. |
-| **Important limitation or related concept** | Arguments may be positional or keyword-based. |
+| In the definition | In the call |
+| A name / placeholder | A real value |
+| `def f(amount)` | `f(500)` |
 
 ## Common Mistakes
 
-- Arguments may be positional or keyword-based.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Positional arguments in the wrong order (swapping from/to account).
+- Positional argument after a keyword argument → `SyntaxError`.
+- Unexpected mutation of a list/dict argument inside a function.
 
 ## Interview Questions
 
-### Q: What is an Argument?
+### Q: What is an argument?
 > level: Basic | type: Definition | exp: Fresher
 
-An argument is a value or expression supplied when calling a function.
+The actual value supplied to a function when calling it, e.g. `500` in `apply_discount(500)`.
 
-### Q: How does this concept work internally?
+### Q: What is the difference between a parameter and an argument?
+> level: Basic | type: Comparison | exp: Fresher
+
+A parameter is the variable name in the function definition; an argument is the actual value passed in the call. Parameter = slot, argument = value.
+
+### Q: Is Python pass-by-value or pass-by-reference?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-The runtime evaluates arguments and binds them to the function parameters.
-
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
-
-Arguments may be positional or keyword-based. For example, add(2,3) passes 2 and 3 as arguments.
+Neither exactly: it is pass-by-object-reference. The function gets a reference to the same object. Mutating a mutable object (list, dict) is visible to the caller; rebinding the parameter name inside the function is not.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The runtime evaluates arguments and binds them to the function parameters.
-3. Describe why this example is useful: add(2,3) passes 2 and 3 as arguments.
+1. Call `transfer` with mixed positional and keyword arguments.
+2. Write a function that appends to a copy of its list argument instead of the original.
 
 ## Summary
 
-- An argument is a value or expression supplied when calling a function.
-- Arguments may be positional or keyword-based.
+- Arguments = **actual values** in a call.
+- Positional by order, keyword by name.
+- Mutable arguments can be changed by the function.

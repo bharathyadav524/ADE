@@ -1,118 +1,118 @@
 ---
 id: c01-t035
-title: What is Machine Code?
-status: review
+title: "What is Machine Code?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-machine-code
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, machine-code, cpu]
 objectives:
-- Define what is machine code in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t034
-related:
-- c01-t036
+  - "Define machine code and instruction sets."
+  - "Explain why machine code is CPU-specific."
+  - "Relate machine code to bytecode."
+prerequisites: [c01-t034]
+related: [c01-t036]
 glossary:
-- term: What is Machine Code
-  definition: Machine code is the encoded instruction set directly executed by a processor.
+  - term: "Machine code"
+    definition: "Binary instructions defined by a CPU's instruction set that the processor executes directly."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Machine Code?**
 
 ## Technical Definition
 
-Machine code is the encoded instruction set directly executed by a processor.
-
-## Detailed Explanation
-
-The CPU decodes opcodes and operands and performs register, memory or control operations.
-
-**Important distinction:** Machine code for one architecture may not run on another.
+**Machine code** is the set of binary instructions that a CPU executes directly. Each instruction is an **opcode** plus operands defined by the CPU's **instruction set architecture (ISA)**, such as x86-64 or ARM64. It is the final form of every program, whatever language it was written in.
 
 ## Simple Explanation
 
-Think about this example: An x86-64 executable contains CPU-specific instruction bytes. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The CPU only understands numbers. Machine code is the list of numbers meaning things like "load this", "add these", "jump there". Programmers almost never write it by hand; compilers produce it.
 
 ## Why It Matters
 
-An x86-64 executable contains CPU-specific instruction bytes. Understanding the mechanism helps explain why the system behaves this way: The CPU decodes opcodes and operands and performs register, memory or control operations.
+It explains real deployment problems: a binary built for x86 will not run on an ARM machine (for example some cloud VMs or Apple Silicon) without recompiling or emulation. Docker images and Python wheels are published per architecture for this reason.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An x86-64 executable contains CPU-specific instruction bytes.
-2. **Understand the mechanism.** The CPU decodes opcodes and operands and performs register, memory or control operations.
-3. **Check the result and limitations.** Machine code for one architecture may not run on another.
+1. A compiler (or JIT compiler) translates code into instructions from the CPU's ISA.
+2. Each instruction is encoded as bytes, e.g. an opcode for "add" followed by register numbers.
+3. The bytes are stored in an executable file (`.exe`, ELF) and loaded into RAM.
+4. The CPU fetches, decodes and executes them one by one.
 
 ## Visual Explanation
 
-Concept map for **What is Machine Code?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Machine code is the lowest level of every program](images/courses/c01/language-levels.svg "Machine code is the lowest level of every program")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is Machine Code?"])
-  T --> D["What it is<br/>Machine code is the encoded<br/>instruction set directly executed<br/>by a processor."]
-  T --> W["Why it matters<br/>An x86-64 executable contains<br/>CPU-specific instruction bytes."]
-  D --> E["Real example<br/>An x86-64 executable contains<br/>CPU-specific instruction bytes."]
-  D --> M["Watch out<br/>Machine code for one architecture<br/>may not run on another."]
+## Practical Implementation
+
+Python reports the machine's architecture and shows how an instruction is just bytes:
+
+```python
+import platform
+
+print("Architecture:", platform.machine())
+
+instruction = bytes([0x48, 0x01, 0xD8])      # x86-64: add rax, rbx
+print("Hex:   ", instruction.hex(" ").upper())
+print("Binary:", " ".join(f"{b:08b}" for b in instruction))
 ```
 
-## Real-World Example
+## Expected Output
 
-An x86-64 executable contains CPU-specific instruction bytes.
+```output
+Architecture: x86_64
+Hex:    48 01 D8
+Binary: 01001000 00000001 11011000
+```
+
+The architecture line depends on your computer (`x86_64`, `AMD64` or `arm64`). The three bytes are the real x86-64 encoding of `add rax, rbx`.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Machine code | Bytecode |
 |---|---|
-| **What is Machine Code** | Machine code is the encoded instruction set directly executed by a processor. |
-| **Important limitation or related concept** | Machine code for one architecture may not run on another. |
+| Runs directly on the CPU | Runs on a virtual machine (JVM, Python VM) |
+| CPU-specific | Portable across CPUs |
+| Output of C/C++/Go compilers | Output of `javac`, CPython |
 
 ## Common Mistakes
 
-- Machine code for one architecture may not run on another.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Saying Python compiles to machine code — CPython compiles to bytecode that its virtual machine interprets.
+- Shipping one binary to servers with different CPU architectures.
+- Confusing assembly (readable mnemonics like `add`) with machine code (the bytes).
 
 ## Interview Questions
 
-### Q: What is Machine Code?
+### Q: What is machine code?
 > level: Basic | type: Definition | exp: Fresher
 
-Machine code is the encoded instruction set directly executed by a processor.
+Binary instructions from a CPU's instruction set that the processor executes directly. Every program, in any language, is eventually executed as machine code.
 
-### Q: How does this concept work internally?
+### Q: Why does a program compiled for x86 not run on ARM?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-The CPU decodes opcodes and operands and performs register, memory or control operations.
+Each CPU family has a different instruction set and encoding. The bytes that mean "add" on x86 mean something else, or nothing, on ARM. The program must be recompiled for ARM or run through an emulator.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How is bytecode different from machine code?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Machine code for one architecture may not run on another. For example, An x86-64 executable contains CPU-specific instruction bytes.
+Bytecode is an intermediate instruction format for a virtual machine (JVM, Python VM), so the same file runs on any CPU that has the VM. Machine code is for one specific CPU and runs directly without a VM.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The CPU decodes opcodes and operands and performs register, memory or control operations.
-3. Describe why this example is useful: An x86-64 executable contains CPU-specific instruction bytes.
+1. Print your machine's architecture and look it up.
+2. Convert the byte `0xD8` to binary by hand and check with Python.
 
 ## Summary
 
-- Machine code is the encoded instruction set directly executed by a processor.
-- Machine code for one architecture may not run on another.
+- Machine code = **binary CPU instructions**.
+- It is **architecture-specific** (x86, ARM).
+- Bytecode is a portable layer above it.

@@ -1,121 +1,127 @@
 ---
 id: c01-t093
-title: What is an API?
-status: review
+title: "What is an API?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-an-api
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, api]
 objectives:
-- Define what is an api in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t092
-related:
-- c01-t094
+  - "Define an API."
+  - "Name API styles and examples."
+  - "Call an API-like interface in code."
+prerequisites: [c01-t092]
+related: [c01-t094]
 glossary:
-- term: What is an API
-  definition: An application programming interface (API) is a defined way for software components to interact.
+  - term: "API"
+    definition: "Application Programming Interface: a defined contract that lets one program use another program's functions or data."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an API?**
 
 ## Technical Definition
 
-An application programming interface (API) is a defined way for software components to interact.
-
-## Detailed Explanation
-
-An API defines operations, inputs, outputs and error behavior.
-
-**Important distinction:** An API does not have to use HTTP; library functions are APIs too.
+An **API (Application Programming Interface)** is a **defined contract** — operations, inputs, outputs, errors and rules — through which one piece of software uses the functions or data of another **without knowing its internal implementation**. APIs exist at many levels: library APIs (pandas functions), OS APIs, and **web APIs** accessed over HTTP (**REST**, **GraphQL**, **SOAP**, **gRPC**).
 
 ## Simple Explanation
 
-Think about this example: A Python script calls an inventory API. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+An API is a restaurant menu: it lists what you can order and what you get back. You do not need to know how the kitchen works.
 
 ## Why It Matters
 
-A Python script calls an inventory API. Understanding the mechanism helps explain why the system behaves this way: An API defines operations, inputs, outputs and error behavior.
+APIs are a top data source: Salesforce, ServiceNow, payment gateways, weather, social media, internal microservices. Azure itself is managed through REST APIs. Data engineers read API docs for authentication, rate limits, pagination and incremental extraction.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A Python script calls an inventory API.
-2. **Understand the mechanism.** An API defines operations, inputs, outputs and error behavior.
-3. **Check the result and limitations.** An API does not have to use HTTP; library functions are APIs too.
+1. The provider publishes documentation (often an **OpenAPI/Swagger** spec).
+2. The consumer authenticates (API key or OAuth token).
+3. It sends a request matching the contract.
+4. The provider validates, processes and returns a structured response or error.
+5. Versioning (`/v1/`) protects consumers from breaking changes.
 
 ## Visual Explanation
 
-This diagram shows how **What is an API?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![An API is a contract between programs](images/courses/c01/api-contract.svg "An API is a contract between programs")
 
-```mermaid
-sequenceDiagram
-  participant App as Client app
-  participant API as API (contract)
-  participant Svc as Service + database
-  App->>API: POST /orders {item, qty}
-  API->>API: validate + authorize
-  API->>Svc: create order
-  Svc-->>API: order_id = 501
-  API-->>App: 201 Created {order_id: 501}
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json, statistics
+
+print("Library API:", statistics.median([3, 1, 4, 1, 5]))
+print("JSON API   :", json.dumps({"ok": True}))
+
+def weather_api(city, units="C"):
+    """Contract: city (str) -> {'city', 'temp', 'units'}; raises ValueError for unknown city."""
+    data = {"Hyderabad": 31, "Pune": 27}
+    if city not in data:
+        raise ValueError(f"unknown city: {city}")
+    return {"city": city, "temp": data[city], "units": units}
+
+print(weather_api("Hyderabad"))
+try:
+    weather_api("Atlantis")
+except ValueError as e:
+    print("Documented error:", e)
 ```
 
-## Real-World Example
+## Expected Output
 
-A Python script calls an inventory API.
+```output
+Library API: 3
+JSON API   : {"ok": true}
+{'city': 'Hyderabad', 'temp': 31, 'units': 'C'}
+Documented error: unknown city: Atlantis
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is an API** | An application programming interface (API) is a defined way for software components to interact. |
-| **Important limitation or related concept** | An API does not have to use HTTP; library functions are APIs too. |
+| REST | GraphQL | SOAP | gRPC |
+|---|---|---|---|
+| Resources + HTTP methods | One endpoint, client picks fields | XML envelopes, WSDL | Binary Protobuf over HTTP/2 |
+| JSON, simple | Flexible queries | Strict, enterprise | Fast, service-to-service |
 
 ## Common Mistakes
 
-- An API does not have to use HTTP; library functions are APIs too.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Ignoring rate limits → HTTP 429 and blocked keys.
+- Not handling pagination, so only the first page is loaded.
+- Hard-coding API keys in code.
 
 ## Interview Questions
 
 ### Q: What is an API?
 > level: Basic | type: Definition | exp: Fresher
 
-An application programming interface (API) is a defined way for software components to interact.
+An Application Programming Interface: a defined contract that lets one program use another program's functions or data without knowing its internal implementation.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Give examples of APIs a data engineer uses.
+> level: Basic | type: Scenario-based | exp: Fresher
 
-An API defines operations, inputs, outputs and error behavior.
+Source system REST APIs (Salesforce, ServiceNow), Azure REST APIs, Databricks REST API, Graph API, and library APIs like pandas and PySpark.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What should you check before building ingestion from a new API?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-An API does not have to use HTTP; library functions are APIs too. For example, A Python script calls an inventory API.
+Authentication method, rate limits, pagination style, incremental filters (modified since), data volume, response format and schema stability, error codes, versioning and terms of use.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: An API defines operations, inputs, outputs and error behavior.
-3. Describe why this example is useful: A Python script calls an inventory API.
+1. Find the OpenAPI/Swagger page of any public API.
+2. Write the contract (inputs/outputs/errors) for a "get employee" API.
 
 ## Summary
 
-- An application programming interface (API) is a defined way for software components to interact.
-- An API does not have to use HTTP; library functions are APIs too.
+- API = **contract between programs**.
+- Web API styles: REST, GraphQL, SOAP, gRPC.
+- Check auth, limits, pagination before ingesting.

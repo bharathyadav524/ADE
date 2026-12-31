@@ -4,143 +4,131 @@ title: "What is a Large Language Model?"
 status: published
 sample: false
 difficulty: Beginner
-version: 1.0.0
-updated: 2026-12-09
-tags: [ai, llm, transformer, tokens, embeddings, inference, language-model]
+version: 2.0.0
+updated: 2026-12-31
+tags: [ai, llm, generative-ai]
 objectives:
-  - Define an LLM and distinguish training from inference.
-  - Follow a prompt through tokenization, embeddings, model layers and output.
-  - Explain the difference between an LLM and a RAG application.
-prerequisites: [c01-t166, c01-t167, c01-t168, c01-t169]
-related: [c01-t169, c01-t166]
+  - "Define a large language model."
+  - "Explain tokens, transformers, training and context window."
+  - "Know limitations and how to use LLMs safely."
+prerequisites: [c01-t169]
+related: [c01-t169]
 glossary:
-  - term: Token
-    definition: A unit of text represented by a tokenizer, often a word part or punctuation symbol.
-  - term: Embedding
-    definition: A numerical vector representing a token or other item for neural processing.
-  - term: Inference
-    definition: Using a trained model to generate predictions or outputs from new inputs.
+  - term: "Large language model"
+    definition: "A very large transformer-based neural network trained on huge text data to understand and generate language by predicting the next token."
 changelog:
   - version: 1.0.0
     date: 2026-12-09
-    note: Rewritten with detailed internal flow, architecture diagram and interview scenarios.
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
-**What is a Large Language Model (LLM), and how does it generate an answer?**
+**What is a Large Language Model?**
 
 ## Technical Definition
 
-A **large language model (LLM)** is a neural network trained on extensive text and other relevant data to model patterns in sequences of tokens. Many modern LLMs use a **Transformer** architecture. During inference, an LLM processes input tokens and predicts a probability distribution for the next token; a decoding strategy selects a token, appends it to the sequence, and repeats until a stopping condition is met.
+A **large language model (LLM)** is a **very large deep-learning model, based on the Transformer architecture, trained on massive amounts of text** to **predict the next token** in a sequence; from this objective it learns grammar, facts and reasoning patterns, enabling it to answer questions, summarize, translate and write code. Key concepts: **tokens** (word pieces), **parameters** (billions of learned weights), **context window** (how many tokens it can consider), **pre-training** then **fine-tuning/alignment** (e.g. instruction tuning, RLHF), **temperature** (randomness), and **embeddings**. Examples: GPT-4-class models, Claude, Llama, Mistral; accessed in Azure via Azure OpenAI / AI Foundry.
 
 ## Simple Explanation
 
-Imagine a learner who has studied many books and examples. When you ask a question, the learner uses learned patterns to continue the conversation. An LLM works differently from a person, but the simple idea is useful: it uses patterns learned during training to produce text one small piece at a time.
-
-An LLM does **not automatically search the internet**, open your company's SharePoint files or verify every claim. Those capabilities require connected tools or additional application components.
+An LLM is an extremely well-read autocomplete. It has read a huge library and, given your text, keeps predicting the most suitable next word piece — which turns into full answers.
 
 ## Why It Matters
 
-LLMs power chatbots, summarizers, code assistants, document extraction and AI agents. Understanding their internal flow helps you choose models, estimate cost, recognize hallucinations, design prompts and decide when a system needs retrieval or tools.
+LLMs are used to generate SQL, document pipelines, summarize logs, classify tickets and power chat over company data. Data engineers integrate LLM APIs into pipelines, manage token costs, and build grounding data so answers are accurate.
 
 ## How It Works Internally
 
-1. **Prompt arrives.** The application sends a sequence of messages, instructions and user text to the model interface.
-2. **Tokenization.** A tokenizer converts text into tokens and then token IDs. One token is not necessarily one word.
-3. **Embeddings.** The model maps token IDs into vectors that its neural layers can process; positional information represents token order.
-4. **Transformer processing.** Repeated layers combine information across the sequence using attention and feed-forward networks.
-5. **Output scores.** The model produces logits, numerical scores for candidate next tokens. A softmax function can convert these to probabilities.
-6. **Token selection.** Greedy decoding, sampling or another decoding strategy chooses a next token.
-7. **Repeat.** The selected token becomes part of the context for the next prediction. The process continues until an end token, stop condition or length limit.
-8. **Text output.** The generated token IDs are decoded into readable text and returned to the application.
-
-## Components
-
-| Component | Role |
-|---|---|
-| Tokenizer | Maps text to token IDs and back |
-| Embedding layer | Converts token IDs into numerical vectors |
-| Transformer blocks | Combine context using attention and neural transformations |
-| Output head | Produces scores over candidate next tokens |
-| Decoder | Chooses tokens according to generation settings |
-| Application | Supplies prompts, tools, retrieval and user interface |
+1. Text is split into **tokens** and converted to vectors (embeddings).
+2. **Transformer** layers use **self-attention** to weigh how every token relates to every other token in the context.
+3. The final layer outputs a probability for each possible next token.
+4. A token is chosen (influenced by temperature), appended, and the process repeats.
+5. Pre-training on huge corpora, then instruction tuning and alignment make it helpful and safer.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Large Language Model?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Next-token prediction loop](images/courses/c01/llm-next-token.svg "Next-token prediction loop")
 
-```mermaid
-flowchart LR
-  P["prompt"] --> M["foundation model<br/>learned from huge data"]
-  M --> T["text"]
-  M --> I["image"]
-  M --> C["code"]
-  M --> A["audio"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from collections import Counter, defaultdict
+
+corpus = ("data engineers build reliable pipelines . data engineers build data platforms . "
+          "data engineers monitor reliable pipelines .").split()
+
+next_counts = defaultdict(Counter)
+for a, b in zip(corpus, corpus[1:]):
+    next_counts[a][b] += 1                    # "training": learn which token follows which
+
+def generate(start, n=5):
+    out = [start]
+    for _ in range(n):
+        options = next_counts[out[-1]]
+        if not options: break
+        out.append(options.most_common(1)[0][0])   # greedy: highest probability
+    return " ".join(out)
+
+probs = {w: c / sum(next_counts["build"].values()) for w, c in next_counts["build"].items()}
+print("P(next | 'build'):", probs)
+print("Generated:", generate("data"))
 ```
 
-## Real-World Example
+## Expected Output
 
-You ask: **"Explain a SQL JOIN in simple English."** The application sends the prompt to the LLM. The model tokenizes the text, processes the context through its neural layers, and generates an explanation token by token. If the question instead asks for a confidential internal database schema, the LLM cannot reliably know that schema unless the application supplies it through retrieval or a tool.
+```output
+P(next | 'build'): {'reliable': 0.5, 'data': 0.5}
+Generated: data engineers build reliable pipelines .
+```
+
+A toy bigram model learns which word follows which and generates text one token at a time. Real LLMs use transformers with billions of parameters and look at the whole context window, not just the previous word.
 
 ## Comparisons
 
-| Technology | Main role | Important distinction |
-|---|---|---|
-| Traditional rule-based chatbot | Follows programmed rules | Does not generate from a trained language distribution |
-| LLM | Generates text from learned patterns | May produce plausible but incorrect claims |
-| RAG application | Retrieves documents and passes context to an LLM | Adds external knowledge without necessarily retraining the LLM |
-| AI agent | Uses a model plus tools and a control loop | Can perform actions and retrieve information when authorized |
+| Term | Meaning |
+|---|---|
+| Token | Piece of text (roughly ¾ of an English word on average) |
+| Parameters | Learned weights (billions) |
+| Context window | Max tokens of input + output considered |
+| Temperature | Higher = more random/creative output |
+| Fine-tuning | Further training on specific data/tasks |
+| Hallucination | Fluent but false output |
 
 ## Common Mistakes
 
-- **"An LLM is a database."** It stores learned parameters, not a reliable row-by-row copy of all training facts.
-- **"An LLM always tells the truth."** It predicts tokens and may hallucinate.
-- **"One token equals one word."** Tokenizers often split words into pieces.
-- **"The model searches the web automatically."** Retrieval requires an external tool or application integration.
-- **"More parameters always means better answers."** Data quality, training, architecture and evaluation also matter.
-
-## Troubleshooting
-
-If a chatbot gives an unsupported answer:
-
-1. Check the exact prompt and whether necessary information was provided.
-2. Determine whether the question requires current or private data.
-3. If so, connect a retrieval or tool workflow and verify its results.
-4. Evaluate the response against a trusted reference, not only how fluent it sounds.
-5. Log errors and measure accuracy, latency and cost across a test set.
+- Treating LLM output as facts without grounding or checks.
+- Putting secrets or personal data into prompts without approval.
+- Ignoring token limits and costs in pipelines.
 
 ## Interview Questions
 
-### Q: What is an LLM?
+### Q: What is a large language model?
 > level: Basic | type: Definition | exp: Fresher
 
-An LLM is a neural language model trained to model token sequences and generate or analyze text. Many modern LLMs use Transformer networks.
+A very large Transformer-based neural network trained on huge text corpora to predict the next token, which lets it understand and generate human-like language for many tasks.
 
-### Q: How does an LLM generate its next token?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is a token and a context window?
+> level: Basic | type: Conceptual | exp: Fresher
 
-It tokenizes the input, converts token IDs to vectors, processes them through neural layers, produces logits for possible next tokens, and selects a token using a decoding strategy.
+A token is a unit of text the model processes — a word or word piece. The context window is the maximum number of tokens (prompt plus response) the model can consider at once.
 
-### Q: Why can an LLM hallucinate even when the answer sounds confident?
-> level: Advanced | type: Troubleshooting | exp: 3–4 years
+### Q: Why do LLMs hallucinate and how do you reduce it?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-The generation objective predicts plausible token sequences, not guaranteed factual correctness. Missing evidence, ambiguous prompts and model limitations can lead to unsupported output. Grounding, tool verification and evaluation reduce but do not eliminate the risk.
-
-### Q: When would you use RAG instead of fine-tuning?
-> level: Advanced | type: Architecture | exp: 4+ years
-
-Use RAG when the system needs current, private or citable knowledge from external documents. Fine-tuning is more suitable for adapting behavior, output style or specialized task performance. They can also be combined.
+They generate statistically likely text, not verified facts, and may lack current or private knowledge. Reduce with RAG grounding on trusted data, clear instructions to answer only from context, lower temperature, citations, validation of structured outputs and human review for critical use.
 
 ## Practice
 
-1. Draw the flow from prompt to generated text without looking at the diagram.
-2. Explain what tokenization, embeddings, attention and decoding each do.
-3. Describe why a chatbot answering questions about an updated HR policy might need RAG.
+1. Generate starting from "engineers" and explain the output.
+2. Estimate tokens for a 1,500-word document (≈ 2,000 tokens).
 
 ## Summary
 
-- LLMs learn patterns in token sequences during training.
-- Inference repeatedly predicts and selects the next token.
-- Tokenization, embeddings, Transformer processing and decoding are distinct steps.
-- External retrieval or tools are needed for reliable access to private or current information.
+- LLM = **Transformer predicting next tokens at huge scale**.
+- Tokens, parameters, context window, temperature.
+- Ground, verify and protect data when using LLMs.

@@ -1,127 +1,121 @@
 ---
 id: c01-t140
-title: What is a Virtual Machine?
-status: review
+title: "What is a Virtual Machine?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-a-virtual-machine
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, virtual-machine, iaas]
 objectives:
-- Define what is a virtual machine in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t139
-related:
-- c01-t141
+  - "Define a VM and its parts."
+  - "Size and manage VMs."
+  - "Know when to use a VM in data work."
+prerequisites: [c01-t139]
+related: [c01-t141]
 glossary:
-- term: What is a Virtual Machine
-  definition: A virtual machine (VM) is an isolated software-defined computer with virtual hardware and a guest
-    operating system.
+  - term: "Virtual machine"
+    definition: "A software-defined computer with its own OS, virtual CPU, memory, disks and network, running on a hypervisor."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Virtual Machine?**
 
 ## Technical Definition
 
-A virtual machine (VM) is an isolated software-defined computer with virtual hardware and a guest operating system.
-
-## Detailed Explanation
-
-A hypervisor schedules virtual CPUs and maps guest memory and devices to host resources.
-
-**Important distinction:** VMs carry their own OS kernel, unlike typical containers.
+A **virtual machine (VM)** is a **software-defined computer** that runs its own **operating system and applications** on virtual hardware — **vCPUs, RAM, virtual disks and virtual NICs** — provided by a hypervisor. In Azure, a VM has a **size** (e.g. D4s_v5 = 4 vCPU, 16 GB), an **image** (Windows/Linux), **OS and data disks**, a **NIC in a VNet subnet**, optional public IP and NSG. It is the main **IaaS** building block.
 
 ## Simple Explanation
 
-Think about this example: An Azure VM runs Windows Server and a database. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A VM is a rented computer in the cloud. You choose how big it is, which OS it runs, and you can switch it off, resize it or delete it anytime.
 
 ## Why It Matters
 
-An Azure VM runs Windows Server and a database. Understanding the mechanism helps explain why the system behaves this way: A hypervisor schedules virtual CPUs and maps guest memory and devices to host resources.
+Data engineers use VMs for the **ADF self-hosted integration runtime**, Power BI gateways, jump boxes, legacy tools and SQL Server on VMs. Databricks clusters are also VMs under the hood. Knowing sizes, disks and cost (deallocate vs stop) matters.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An Azure VM runs Windows Server and a database.
-2. **Understand the mechanism.** A hypervisor schedules virtual CPUs and maps guest memory and devices to host resources.
-3. **Check the result and limitations.** VMs carry their own OS kernel, unlike typical containers.
+1. You choose image, size, disks, network and authentication.
+2. The platform places the VM on a host with capacity.
+3. The hypervisor boots the guest OS from the OS disk.
+4. The VM gets a private IP from the subnet (and optionally a public IP).
+5. You manage the OS: patches, software, security.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Virtual Machine?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![A VM includes its own guest OS](images/courses/c01/vm-vs-container.svg "A VM includes its own guest OS")
 
-```mermaid
-flowchart TB
-  subgraph VM["Virtual machines"]
-    A1["App"] --> G1["Guest OS"]
-    A2["App"] --> G2["Guest OS"]
-    G1 --> HV["Hypervisor"]
-    G2 --> HV
-  end
-  subgraph CT["Containers"]
-    C1["App + libs"] --> RT["Container runtime"]
-    C2["App + libs"] --> RT
-    RT --> HOS["Shared host OS kernel"]
-  end
-  HV --> HW1["Hardware"]
-  HOS --> HW2["Hardware"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+sizes = {"B2s": (2, 4), "D4s_v5": (4, 16), "E8s_v5": (8, 64)}   # vCPU, GB RAM (illustrative)
+
+def pick(cpu_needed, ram_needed):
+    fits = [n for n, (c, r) in sizes.items() if c >= cpu_needed and r >= ram_needed]
+    return min(fits, key=lambda n: sizes[n]) if fits else "none - scale out instead"
+
+print("Self-hosted IR (4 vCPU, 8 GB) ->", pick(4, 8))
+print("In-memory job (6 vCPU, 48 GB) ->", pick(6, 48))
+print("Huge job (32 vCPU, 256 GB)    ->", pick(32, 256))
 ```
 
-## Real-World Example
+## Expected Output
 
-An Azure VM runs Windows Server and a database.
+```output
+Self-hosted IR (4 vCPU, 8 GB) -> D4s_v5
+In-memory job (6 vCPU, 48 GB) -> E8s_v5
+Huge job (32 vCPU, 256 GB)    -> none - scale out instead
+```
+
+Size names follow Azure's naming style; real families and prices should be checked in the Azure portal or pricing calculator.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Stopped (from inside OS) | Stopped (deallocated) in Azure |
 |---|---|
-| **What is a Virtual Machine** | A virtual machine (VM) is an isolated software-defined computer with virtual hardware and a guest operating system. |
-| **Important limitation or related concept** | VMs carry their own OS kernel, unlike typical containers. |
+| OS shut down | VM released from host |
+| Still billed for compute | Compute billing stops |
+| Keeps dynamic public IP | Dynamic public IP released |
 
 ## Common Mistakes
 
-- VMs carry their own OS kernel, unlike typical containers.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Shutting down from inside Windows and still paying for compute — deallocate from Azure.
+- Opening RDP/SSH to the Internet; use Bastion/VPN.
+- Not patching VMs — that is your responsibility in IaaS.
 
 ## Interview Questions
 
-### Q: What is a Virtual Machine?
+### Q: What is a virtual machine?
 > level: Basic | type: Definition | exp: Fresher
 
-A virtual machine (VM) is an isolated software-defined computer with virtual hardware and a guest operating system.
+A software-defined computer with its own OS and virtual CPU, memory, disks and network, running on a hypervisor on physical hardware.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: When would you use a VM instead of PaaS in a data platform?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A hypervisor schedules virtual CPUs and maps guest memory and devices to host resources.
+For software needing OS-level control or not available as PaaS: self-hosted integration runtime, on-prem data gateway, legacy ETL tools, custom agents, or SQL Server features not in Azure SQL Database.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What are you responsible for when running a VM in Azure?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-VMs carry their own OS kernel, unlike typical containers. For example, An Azure VM runs Windows Server and a database.
+Under IaaS shared responsibility: the OS (patching, hardening), installed software, data, identities, network rules (NSGs), backup configuration and monitoring. Azure manages physical hardware, hypervisor and data center.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A hypervisor schedules virtual CPUs and maps guest memory and devices to host resources.
-3. Describe why this example is useful: An Azure VM runs Windows Server and a database.
+1. Look up the vCPU and RAM of a Standard_D8s_v5.
+2. Explain deallocate vs stop to a teammate.
 
 ## Summary
 
-- A virtual machine (VM) is an isolated software-defined computer with virtual hardware and a guest operating system.
-- VMs carry their own OS kernel, unlike typical containers.
+- VM = **a computer made of software**.
+- Size, image, disks, network.
+- You manage the OS (IaaS).

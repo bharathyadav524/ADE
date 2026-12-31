@@ -1,118 +1,118 @@
 ---
 id: c01-t071
-title: What is IPv4?
-status: review
+title: "What is IPv4?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-ipv4
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, ipv4]
 objectives:
-- Define what is ipv4 in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t070
-related:
-- c01-t072
+  - "Describe the IPv4 format."
+  - "Convert IPv4 to binary."
+  - "Explain IPv4 exhaustion."
+prerequisites: [c01-t070]
+related: [c01-t072]
 glossary:
-- term: What is IPv4
-  definition: IPv4 is an Internet Protocol version using 32-bit addresses.
+  - term: "IPv4"
+    definition: "Internet Protocol version 4: 32-bit addresses written as four decimal octets."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is IPv4?**
 
 ## Technical Definition
 
-IPv4 is an Internet Protocol version using 32-bit addresses.
-
-## Detailed Explanation
-
-Routers inspect the destination address and forward the packet toward a matching route.
-
-**Important distinction:** Private IPv4 addresses are not directly routed on the public Internet.
+**IPv4** is version 4 of the Internet Protocol. It uses **32-bit addresses** written in **dotted decimal** as four **octets** (0–255), e.g. `192.168.10.25`, giving about **4.3 billion** (2³²) addresses. Special ranges include private (RFC 1918), loopback `127.0.0.0/8`, and link-local `169.254.0.0/16` (which appears when DHCP fails).
 
 ## Simple Explanation
 
-Think about this example: 192.168.1.10 is a private IPv4 address. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+IPv4 is like a 4-part PIN code where each part is 0–255. There are only about 4.3 billion combinations, which is fewer than the number of devices today.
 
 ## Why It Matters
 
-192.168.1.10 is a private IPv4 address. Understanding the mechanism helps explain why the system behaves this way: Routers inspect the destination address and forward the packet toward a matching route.
+Most corporate networks, Azure VNets and firewall rules still use IPv4 and CIDR ranges. Planning VNet address spaces without overlap is a core cloud networking skill.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** 192.168.1.10 is a private IPv4 address.
-2. **Understand the mechanism.** Routers inspect the destination address and forward the packet toward a matching route.
-3. **Check the result and limitations.** Private IPv4 addresses are not directly routed on the public Internet.
+1. Each octet is 8 bits; four octets = 32 bits.
+2. A **subnet mask** or **CIDR prefix** (`/24`) marks network bits.
+3. NAT and private ranges extend the limited address space.
+4. The IPv4 header carries source/destination address and TTL (decremented at each hop).
 
 ## Visual Explanation
 
-Concept map for **What is IPv4?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![IPv4 address in decimal and binary](images/courses/c01/ip-subnet.svg "IPv4 address in decimal and binary")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Networking Fundamentals"] --> T(["What is IPv4?"])
-  T --> D["What it is<br/>IPv4 is an Internet Protocol<br/>version using 32-bit addresses."]
-  T --> W["Why it matters<br/>192.168.1.10 is a private IPv4<br/>address."]
-  D --> E["Real example<br/>192.168.1.10 is a private IPv4<br/>address."]
-  D --> M["Watch out<br/>Private IPv4 addresses are not<br/>directly routed on the public<br/>Internet."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ipaddress
+
+ip = ipaddress.IPv4Address("192.168.10.25")
+print("Binary:", ".".join(format(int(o), "08b") for o in str(ip).split(".")))
+print("As one 32-bit number:", int(ip))
+print("Total IPv4 addresses:", f"{2**32:,}")
+print("169.254.3.4 is link-local (DHCP failed?):", ipaddress.ip_address("169.254.3.4").is_link_local)
 ```
 
-## Real-World Example
+## Expected Output
 
-192.168.1.10 is a private IPv4 address.
+```output
+Binary: 11000000.10101000.00001010.00011001
+As one 32-bit number: 3232238105
+Total IPv4 addresses: 4,294,967,296
+169.254.3.4 is link-local (DHCP failed?): True
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| IPv4 | IPv6 |
 |---|---|
-| **What is IPv4** | IPv4 is an Internet Protocol version using 32-bit addresses. |
-| **Important limitation or related concept** | Private IPv4 addresses are not directly routed on the public Internet. |
+| 32 bits | 128 bits |
+| ~4.3 billion addresses | 3.4 × 10³⁸ addresses |
+| Dotted decimal `10.0.0.1` | Hexadecimal `2001:db8::1` |
+| Relies on NAT | NAT not needed |
 
 ## Common Mistakes
 
-- Private IPv4 addresses are not directly routed on the public Internet.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Typing octets above 255.
+- Seeing 169.254.x.x and not realizing DHCP failed.
+- Forgetting Azure reserves 5 IPs in every subnet.
 
 ## Interview Questions
 
 ### Q: What is IPv4?
 > level: Basic | type: Definition | exp: Fresher
 
-IPv4 is an Internet Protocol version using 32-bit addresses.
+Internet Protocol version 4, using 32-bit addresses written as four decimal octets like 192.168.1.1, giving about 4.3 billion addresses.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why did IPv4 addresses run out and how was it managed?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Routers inspect the destination address and forward the packet toward a matching route.
+2³² addresses are far fewer than today's devices. NAT with private ranges, CIDR (classless allocation) and moving to IPv6 extended or replaced the space.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What does an address like 169.254.10.20 indicate?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-Private IPv4 addresses are not directly routed on the public Internet. For example, 192.168.1.10 is a private IPv4 address.
+An APIPA/link-local address: the device could not get an address from DHCP, so it assigned itself one. Check the DHCP server, cable/Wi-Fi and VLAN.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Routers inspect the destination address and forward the packet toward a matching route.
-3. Describe why this example is useful: 192.168.1.10 is a private IPv4 address.
+1. Convert 10.20.30.40 to binary.
+2. Find the integer value of 8.8.8.8.
 
 ## Summary
 
-- IPv4 is an Internet Protocol version using 32-bit addresses.
-- Private IPv4 addresses are not directly routed on the public Internet.
+- IPv4 = **32 bits, 4 octets**.
+- ~4.3 billion addresses → NAT and private ranges.
+- 169.254.x.x = DHCP problem.

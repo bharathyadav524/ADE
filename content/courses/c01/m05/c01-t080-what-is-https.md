@@ -1,119 +1,126 @@
 ---
 id: c01-t080
-title: What is HTTPS?
-status: review
+title: "What is HTTPS?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-https
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, https, security]
 objectives:
-- Define what is https in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t079
-related:
-- c01-t081
+  - "Define HTTPS."
+  - "Explain what HTTPS protects and what it does not."
+  - "Inspect a TLS-protected URL safely."
+prerequisites: [c01-t079]
+related: [c01-t081]
 glossary:
-- term: What is HTTPS
-  definition: HTTPS is HTTP carried over a secure TLS connection.
+  - term: "HTTPS"
+    definition: "HTTP over TLS: HTTP traffic encrypted and authenticated with TLS, usually on port 443."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is HTTPS?**
 
 ## Technical Definition
 
-HTTPS is HTTP carried over a secure TLS connection.
-
-## Detailed Explanation
-
-TLS authenticates the server and encrypts HTTP data in transit.
-
-**Important distinction:** HTTPS does not guarantee that the website itself is trustworthy.
+**HTTPS** is **HTTP sent over an encrypted TLS connection**, normally on **port 443**. It provides **confidentiality** (data is encrypted), **integrity** (tampering is detected) and **server authentication** (a certificate proves the site is who it claims). Everything inside HTTP — path, headers, cookies, body — is encrypted; the destination IP and, usually, the server name (SNI) remain visible.
 
 ## Simple Explanation
 
-Think about this example: A browser displays a secure connection to a bank website. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+HTTP is a postcard anyone on the way can read. HTTPS puts the same letter into a locked box that only the real receiver can open, and the box has an ID card proving who the receiver is.
 
 ## Why It Matters
 
-A browser displays a secure connection to a bank website. Understanding the mechanism helps explain why the system behaves this way: TLS authenticates the server and encrypts HTTP data in transit.
+All API calls carrying tokens or data must use HTTPS. Azure services enforce it ("secure transfer required" on storage). Data engineers meet certificate problems: self-signed certificates on internal APIs, expired certificates, and corporate proxies that inspect TLS.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A browser displays a secure connection to a bank website.
-2. **Understand the mechanism.** TLS authenticates the server and encrypts HTTP data in transit.
-3. **Check the result and limitations.** HTTPS does not guarantee that the website itself is trustworthy.
+1. The client connects to port 443 and performs a TLS handshake.
+2. The server presents a certificate; the client checks its chain, validity dates and host name.
+3. Both sides derive a shared session key.
+4. HTTP requests and responses are encrypted with that key.
 
 ## Visual Explanation
 
-This diagram shows how **What is HTTPS?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![HTTPS = HTTP inside TLS](images/courses/c01/tls-handshake.svg "HTTPS = HTTP inside TLS")
 
-```mermaid
-sequenceDiagram
-  participant C as Client (browser / app)
-  participant S as Web server / API
-  C->>S: GET /api/orders/42 HTTP/1.1<br/>Headers: Host, Authorization
-  S->>S: Route, authenticate, run handler
-  S-->>C: 200 OK + JSON body
-  Note over C,S: HTTPS = same messages encrypted with TLS
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ssl
+from urllib.parse import urlparse
+
+ctx = ssl.create_default_context()
+print("Verifies certificates:", ctx.verify_mode == ssl.CERT_REQUIRED)
+print("Checks host name:", ctx.check_hostname)
+print("Minimum TLS version:", ctx.minimum_version.name)
+
+for url in ["http://api.example.com/data", "https://api.example.com/data"]:
+    u = urlparse(url)
+    port = u.port or (443 if u.scheme == "https" else 80)
+    print(url, "-> port", port, "| encrypted:", u.scheme == "https")
 ```
 
-## Real-World Example
+## Expected Output
 
-A browser displays a secure connection to a bank website.
+```output
+Verifies certificates: True
+Checks host name: True
+Minimum TLS version: TLSv1_2
+http://api.example.com/data -> port 80 | encrypted: False
+https://api.example.com/data -> port 443 | encrypted: True
+```
+
+Python's default context verifies certificates and host names. Never disable these checks (`verify=False`) in production code.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| HTTP | HTTPS |
 |---|---|
-| **What is HTTPS** | HTTPS is HTTP carried over a secure TLS connection. |
-| **Important limitation or related concept** | HTTPS does not guarantee that the website itself is trustworthy. |
+| Plain text | Encrypted with TLS |
+| Port 80 | Port 443 |
+| No server identity proof | Certificate authenticates server |
+| Data can be read/changed in transit | Confidentiality and integrity |
 
 ## Common Mistakes
 
-- HTTPS does not guarantee that the website itself is trustworthy.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using `verify=False` to "fix" certificate errors — it disables protection.
+- Thinking HTTPS means the website is trustworthy — it only proves the domain and encrypts traffic.
+- Mixed content: HTTPS pages loading HTTP scripts.
 
 ## Interview Questions
 
 ### Q: What is HTTPS?
 > level: Basic | type: Definition | exp: Fresher
 
-HTTPS is HTTP carried over a secure TLS connection.
+HTTP over TLS: HTTP traffic encrypted and authenticated with TLS, usually on port 443.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What does HTTPS protect and what can an observer still see?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-TLS authenticates the server and encrypts HTTP data in transit.
+It protects the contents — URL path, query, headers, cookies and body — from reading and tampering, and authenticates the server. An observer can still see the IP addresses, timing and size of traffic, and usually the host name via SNI and DNS.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: An API call fails with "certificate verify failed". How do you fix it properly?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-HTTPS does not guarantee that the website itself is trustworthy. For example, A browser displays a secure connection to a bank website.
+Find why: expired cert, wrong host name, self-signed or internal CA, or a corporate TLS-inspecting proxy. Fix by renewing the cert, using the right host name, or adding the internal/proxy CA to the trusted CA bundle (e.g., `REQUESTS_CA_BUNDLE`), not by disabling verification.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: TLS authenticates the server and encrypts HTTP data in transit.
-3. Describe why this example is useful: A browser displays a secure connection to a bank website.
+1. Click the padlock in your browser and read the certificate issuer and expiry.
+2. List three Azure services that enforce HTTPS.
 
 ## Summary
 
-- HTTPS is HTTP carried over a secure TLS connection.
-- HTTPS does not guarantee that the website itself is trustworthy.
+- HTTPS = **HTTP + TLS**, port 443.
+- Encryption, integrity, server authentication.
+- Never disable certificate verification.

@@ -1,118 +1,128 @@
 ---
 id: c01-t103
-title: What is Authorization?
-status: review
+title: "What is Authorization?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-authorization
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [security, authorization, rbac]
 objectives:
-- Define what is authorization in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t102
-related:
-- c01-t104
+  - "Define authorization."
+  - "Compare RBAC, ACLs and least privilege."
+  - "Implement a simple permission check."
+prerequisites: [c01-t102]
+related: [c01-t104]
 glossary:
-- term: What is Authorization
-  definition: Authorization determines which actions an authenticated identity is allowed to perform.
+  - term: "Authorization"
+    definition: "The process of deciding what an authenticated identity is allowed to access or do."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Authorization?**
 
 ## Technical Definition
 
-Authorization determines which actions an authenticated identity is allowed to perform.
-
-## Detailed Explanation
-
-The server checks roles, permissions or policy for each protected operation.
-
-**Important distinction:** Do not rely on hidden frontend buttons for authorization.
+**Authorization (AuthZ)** is the process of **deciding what an authenticated identity may do** — which resources it can read, write or manage. It happens **after authentication**. Models include **RBAC** (role-based access control: permissions grouped into roles assigned to users/groups), **ACLs** (access control lists on each object), and **ABAC** (attribute-based rules). The guiding principle is **least privilege**.
 
 ## Simple Explanation
 
-Think about this example: A reader can view a report but cannot delete it. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+After the guard checks your ID (authentication), your access card decides which floors and rooms you can enter (authorization).
 
 ## Why It Matters
 
-A reader can view a report but cannot delete it. Understanding the mechanism helps explain why the system behaves this way: The server checks roles, permissions or policy for each protected operation.
+Data access is controlled by authorization at many layers: Azure RBAC on subscriptions/storage, ADLS Gen2 POSIX ACLs on folders, SQL roles and GRANTs, Unity Catalog permissions in Databricks, row-level security in Power BI. A "403 Forbidden" or "permission denied" is an authorization problem.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A reader can view a report but cannot delete it.
-2. **Understand the mechanism.** The server checks roles, permissions or policy for each protected operation.
-3. **Check the result and limitations.** Do not rely on hidden frontend buttons for authorization.
+1. A request arrives with an authenticated identity (user, group, service principal).
+2. The system collects the identity's roles/group memberships.
+3. It evaluates policies or ACLs for the requested action on the resource.
+4. Deny rules and inheritance are applied (e.g. folder ACLs).
+5. Result: allow or deny (403); the decision is logged for audit.
 
 ## Visual Explanation
 
-This diagram shows how **What is Authorization?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Authorization answers "what can you do?"](images/courses/c01/authn-vs-authz.svg "Authorization answers "what can you do?"")
 
-```mermaid
-flowchart LR
-  U["User / app"] -->|"1 Who are you?"| AUTHN["Authentication<br/>password, MFA, token"]
-  AUTHN -->|"identity verified"| AUTHZ["Authorization<br/>roles, permissions, policies"]
-  AUTHZ -->|"allowed"| R["Resource"]
-  AUTHZ -->|"denied"| X["403 Forbidden"]
-  AUTHN -->|"failed"| Y["401 Unauthorized"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+ROLES = {
+    "reader":      {"read"},
+    "contributor": {"read", "write"},
+    "owner":       {"read", "write", "grant"},
+}
+ASSIGNMENTS = {"asha": "reader", "adf-identity": "contributor", "bharath": "owner"}
+
+def authorize(identity, action):
+    role = ASSIGNMENTS.get(identity)
+    if role is None:
+        return 401, "unknown identity"
+    return (200, f"{action} allowed ({role})") if action in ROLES[role] else (403, f"{action} denied ({role})")
+
+for who, act in [("asha", "read"), ("asha", "write"), ("adf-identity", "write"), ("bharath", "grant"), ("eve", "read")]:
+    print(who, act, "->", *authorize(who, act))
 ```
 
-## Real-World Example
+## Expected Output
 
-A reader can view a report but cannot delete it.
+```output
+asha read -> 200 read allowed (reader)
+asha write -> 403 write denied (reader)
+adf-identity write -> 200 write allowed (contributor)
+bharath grant -> 200 grant allowed (owner)
+eve read -> 401 unknown identity
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Authentication | Authorization |
 |---|---|
-| **What is Authorization** | Authorization determines which actions an authenticated identity is allowed to perform. |
-| **Important limitation or related concept** | Do not rely on hidden frontend buttons for authorization. |
+| Who are you? | What can you do? |
+| Credentials, MFA, tokens | Roles, ACLs, policies |
+| First | Second |
+| Failure → 401 | Failure → 403 |
 
 ## Common Mistakes
 
-- Do not rely on hidden frontend buttons for authorization.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Granting Owner/Contributor "to make it work" — violates least privilege.
+- Assigning permissions to individual users instead of groups.
+- Confusing Azure control-plane roles (Contributor) with data-plane roles (Storage Blob Data Reader).
 
 ## Interview Questions
 
-### Q: What is Authorization?
+### Q: What is authorization?
 > level: Basic | type: Definition | exp: Fresher
 
-Authorization determines which actions an authenticated identity is allowed to perform.
+Deciding what an authenticated identity is allowed to access or do, using roles, ACLs or policies.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between authentication and authorization?
+> level: Basic | type: Comparison | exp: Fresher
 
-The server checks roles, permissions or policy for each protected operation.
+Authentication verifies identity (who you are); authorization determines permissions (what you can do). Authentication comes first; failures are 401 vs 403 respectively.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: A user has Contributor on a storage account but cannot read blobs with Entra ID auth. Why?
+> level: Advanced | type: Troubleshooting | exp: 3–4 years
 
-Do not rely on hidden frontend buttons for authorization. For example, A reader can view a report but cannot delete it.
+Contributor is a control-plane role (manage the resource). Reading data with Entra ID requires a data-plane role such as Storage Blob Data Reader, or appropriate ADLS ACLs. Assign the data role at the right scope.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The server checks roles, permissions or policy for each protected operation.
-3. Describe why this example is useful: A reader can view a report but cannot delete it.
+1. Add a "delete" action that only owners can perform.
+2. List the roles you have in one Azure resource group.
 
 ## Summary
 
-- Authorization determines which actions an authenticated identity is allowed to perform.
-- Do not rely on hidden frontend buttons for authorization.
+- AuthZ = **what you are allowed to do**.
+- RBAC, ACLs, least privilege.
+- Control plane vs data plane in Azure.

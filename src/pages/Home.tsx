@@ -61,7 +61,7 @@ export default function Home() {
     <div className="page home">
       <section className="hero">
         <div className="hero-text">
-          <p className="eyebrow">ADE · AI + Data Engineering lessons</p>
+          <p className="eyebrow">ADE · AI + Data Engineering lessons by Bharath</p>
           <h1>
             Learn how it <em>really</em> works —<br /> from the first bit to production AI.
           </h1>

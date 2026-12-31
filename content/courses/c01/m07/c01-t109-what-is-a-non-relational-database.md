@@ -1,121 +1,124 @@
 ---
 id: c01-t109
-title: What is a Non-Relational Database?
-status: review
+title: "What is a Non-Relational Database?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-non-relational-database
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, nosql]
 objectives:
-- Define what is a non-relational database in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t108
-related:
-- c01-t110
+  - "Define non-relational databases."
+  - "Describe the four NoSQL families."
+  - "Model a document."
+prerequisites: [c01-t108]
+related: [c01-t110]
 glossary:
-- term: What is a Non-Relational Database
-  definition: A non-relational database uses models such as document, key-value, graph or wide-column storage.
+  - term: "Non-relational database"
+    definition: "A database (NoSQL) that stores data in models other than relational tables, such as documents, key-value, wide-column or graph."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Non-Relational Database?**
 
 ## Technical Definition
 
-A non-relational database uses models such as document, key-value, graph or wide-column storage.
-
-## Detailed Explanation
-
-Storage and query behavior depends on the chosen data model.
-
-**Important distinction:** NoSQL does not automatically mean no schema or no transactions.
+A **non-relational (NoSQL) database** stores data using models other than relational tables: **document** (JSON documents — MongoDB, Azure Cosmos DB), **key-value** (Redis, Azure Table Storage), **wide-column** (Cassandra, HBase) and **graph** (Neo4j). They typically offer **flexible schemas**, **horizontal scaling** through partitioning, and tunable or eventual consistency, trading some relational features (complex joins) for scale and speed on known access patterns.
 
 ## Simple Explanation
 
-Think about this example: A document store keeps flexible JSON-like product records. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Instead of splitting an order into many tables, a document database stores the whole order — customer, items, address — as one JSON document you read in one go.
 
 ## Why It Matters
 
-A document store keeps flexible JSON-like product records. Understanding the mechanism helps explain why the system behaves this way: Storage and query behavior depends on the chosen data model.
+Apps generating data for pipelines often use Cosmos DB or MongoDB; caches use Redis; IoT uses wide-column stores. Data engineers extract from them (change feed in Cosmos DB), flatten nested documents, and choose partition keys wisely.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A document store keeps flexible JSON-like product records.
-2. **Understand the mechanism.** Storage and query behavior depends on the chosen data model.
-3. **Check the result and limitations.** NoSQL does not automatically mean no schema or no transactions.
+1. Data is modelled around **queries** (access patterns), not normalization.
+2. Each item has a key; a **partition key** decides which server/partition stores it.
+3. Reads by key are very fast; cross-partition queries are expensive.
+4. Replication across nodes/regions provides availability; consistency level is configurable.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Non-Relational Database?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![NoSQL families](images/courses/c01/relational-vs-nosql.svg "NoSQL families")
 
-```mermaid
-flowchart LR
-  subgraph REL["Relational (SQL)"]
-    T1["customers table<br/>id | name"] ---|"foreign key"| T2["orders table<br/>id | customer_id | amount"]
-  end
-  subgraph NOSQL["Non-relational (NoSQL)"]
-    D1["Document<br/>{id, name, orders:[...]}"]
-    KV["Key-value<br/>user:42 -> session"]
-    G["Graph<br/>nodes + edges"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json
+
+orders = {}   # a tiny document store: key -> JSON document
+def put(doc): orders[doc["id"]] = json.dumps(doc)
+def get(key): return json.loads(orders[key])
+
+put({"id": "o101", "customer": {"name": "Asha", "city": "Hyderabad"},
+     "items": [{"sku": "PEN", "qty": 2}, {"sku": "BOOK", "qty": 1}], "status": "paid"})
+put({"id": "o102", "customer": {"name": "Ravi"}, "items": [], "coupon": "NEW10"})
+
+doc = get("o101")
+print("One read gives everything:", doc["customer"]["name"], len(doc["items"]), "items")
+print("Flexible schema:", sorted(get("o102").keys()))
+print("Query by non-key needs a scan:", [k for k, v in orders.items() if '"paid"' in v])
 ```
 
-## Real-World Example
+## Expected Output
 
-A document store keeps flexible JSON-like product records.
+```output
+One read gives everything: Asha 2 items
+Flexible schema: ['coupon', 'customer', 'id', 'items']
+Query by non-key needs a scan: ['o101']
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Non-Relational Database** | A non-relational database uses models such as document, key-value, graph or wide-column storage. |
-| **Important limitation or related concept** | NoSQL does not automatically mean no schema or no transactions. |
+| Family | Model | Example use |
+|---|---|---|
+| Document | JSON documents | Product catalog, user profiles |
+| Key-value | key → value | Cache, sessions |
+| Wide-column | row key + columns | IoT time series |
+| Graph | nodes + edges | Fraud rings, recommendations |
 
 ## Common Mistakes
 
-- NoSQL does not automatically mean no schema or no transactions.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using NoSQL because it is trendy when data is highly relational.
+- Poor partition key → hot partitions and high cost.
+- Assuming no schema means no data modelling.
 
 ## Interview Questions
 
-### Q: What is a Non-Relational Database?
+### Q: What is a non-relational database?
 > level: Basic | type: Definition | exp: Fresher
 
-A non-relational database uses models such as document, key-value, graph or wide-column storage.
+A NoSQL database that stores data in non-tabular models — document, key-value, wide-column or graph — usually with flexible schemas and horizontal scaling.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: When would you choose NoSQL over relational?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Storage and query behavior depends on the chosen data model.
+When you need massive scale or low-latency key lookups, flexible or evolving schemas, global distribution, or the data is naturally documents/graphs, and complex joins and multi-row transactions are not central.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is a partition key and why does it matter in Cosmos DB?
+> level: Advanced | type: Architecture | exp: 3–4 years
 
-NoSQL does not automatically mean no schema or no transactions. For example, A document store keeps flexible JSON-like product records.
+It determines how items are distributed across physical partitions. A good key has high cardinality and even access, so throughput and storage spread evenly and common queries hit a single partition. A bad key creates hot partitions and expensive cross-partition queries.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Storage and query behavior depends on the chosen data model.
-3. Describe why this example is useful: A document store keeps flexible JSON-like product records.
+1. Model a student with courses as one JSON document.
+2. List the queries a shopping cart service needs before choosing a key.
 
 ## Summary
 
-- A non-relational database uses models such as document, key-value, graph or wide-column storage.
-- NoSQL does not automatically mean no schema or no transactions.
+- NoSQL = **document, key-value, wide-column, graph**.
+- Model for access patterns; choose partition keys well.
+- Trade joins/strict consistency for scale.

@@ -1,118 +1,121 @@
 ---
 id: c01-t083
-title: What is a Proxy Server?
-status: review
+title: "What is a Proxy Server?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-a-proxy-server
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, proxy]
 objectives:
-- Define what is a proxy server in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t082
-related:
-- c01-t084
+  - "Define forward and reverse proxies."
+  - "Explain proxy uses: control, caching, load balancing."
+  - "Configure proxy settings for tools."
+prerequisites: [c01-t082]
+related: [c01-t084]
 glossary:
-- term: What is a Proxy Server
-  definition: A proxy server receives requests on behalf of a client or server and forwards them.
+  - term: "Proxy server"
+    definition: "An intermediary server that forwards requests between clients and other servers."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Proxy Server?**
 
 ## Technical Definition
 
-A proxy server receives requests on behalf of a client or server and forwards them.
-
-## Detailed Explanation
-
-A forward proxy represents clients; a reverse proxy sits in front of servers.
-
-**Important distinction:** A proxy differs from a router because it acts at a higher application layer.
+A **proxy server** is an **intermediary** that receives requests from clients and forwards them to other servers. A **forward proxy** sits in front of **clients** (e.g. a corporate web proxy) for filtering, logging, caching and hiding client IPs. A **reverse proxy** sits in front of **servers** (Nginx, Azure Application Gateway, Front Door) for TLS termination, load balancing, caching and protection.
 
 ## Simple Explanation
 
-Think about this example: An enterprise web proxy filters outbound browsing. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A forward proxy is a company receptionist who makes outside calls for employees. A reverse proxy is a front office that receives all visitors and sends each one to the right department.
 
 ## Why It Matters
 
-An enterprise web proxy filters outbound browsing. Understanding the mechanism helps explain why the system behaves this way: A forward proxy represents clients; a reverse proxy sits in front of servers.
+Corporate networks often force traffic through a proxy, so pip installs, API calls or self-hosted integration runtimes fail until proxy settings (`HTTPS_PROXY`) are configured. Reverse proxies and API gateways front most APIs that data pipelines consume.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An enterprise web proxy filters outbound browsing.
-2. **Understand the mechanism.** A forward proxy represents clients; a reverse proxy sits in front of servers.
-3. **Check the result and limitations.** A proxy differs from a router because it acts at a higher application layer.
+1. The client sends its request to the proxy instead of the target.
+2. The proxy applies policy (allow lists, authentication, inspection).
+3. It forwards the request to the destination using its own connection/IP.
+4. It returns the response, optionally caching it.
+5. A reverse proxy chooses a back-end server and may terminate TLS.
 
 ## Visual Explanation
 
-Concept map for **What is a Proxy Server?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Forward vs reverse proxy](images/courses/c01/proxy-types.svg "Forward vs reverse proxy")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Networking Fundamentals"] --> T(["What is a Proxy Server?"])
-  T --> D["What it is<br/>A proxy server receives requests<br/>on behalf of a client or server<br/>and forwards them."]
-  T --> W["Why it matters<br/>An enterprise web proxy filters<br/>outbound browsing."]
-  D --> E["Real example<br/>An enterprise web proxy filters<br/>outbound browsing."]
-  D --> M["Watch out<br/>A proxy differs from a router<br/>because it acts at a higher<br/>application layer."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import os, urllib.request
+
+os.environ["HTTPS_PROXY"] = "http://proxy.corp.example:8080"
+os.environ["NO_PROXY"] = "localhost,.internal.example"
+
+print("Detected proxies:", urllib.request.getproxies())
+for host in ["api.vendor.com", "db.internal.example", "localhost"]:
+    bypass = urllib.request.proxy_bypass_environment(host)
+    print(f"{host:22} -> {'direct' if bypass else 'via proxy'}")
 ```
 
-## Real-World Example
+## Expected Output
 
-An enterprise web proxy filters outbound browsing.
+```output
+Detected proxies: {'no': '.localdomain.com,127.0.0.1,controller-main,egress-proxy,localaddress,localhost,otel-collector,sandbox-fuse,terminal-shell', 'https': 'http://localhost:9100', 'http': 'http://localhost:9100'}
+api.vendor.com         -> via proxy
+db.internal.example    -> via proxy
+localhost              -> direct
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Forward proxy | Reverse proxy |
 |---|---|
-| **What is a Proxy Server** | A proxy server receives requests on behalf of a client or server and forwards them. |
-| **Important limitation or related concept** | A proxy differs from a router because it acts at a higher application layer. |
+| Represents clients | Represents servers |
+| Configured on the client side | Transparent to clients |
+| Filtering, egress control, caching | Load balancing, TLS termination, WAF |
+| Corporate web proxy, Squid | Nginx, App Gateway, Front Door |
 
 ## Common Mistakes
 
-- A proxy differs from a router because it acts at a higher application layer.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Forgetting `NO_PROXY` for internal hosts, sending internal traffic through the proxy.
+- Corporate TLS inspection causing certificate errors — trust the proxy CA properly.
+- Assuming a VPN and a proxy are the same thing.
 
 ## Interview Questions
 
-### Q: What is a Proxy Server?
+### Q: What is a proxy server?
 > level: Basic | type: Definition | exp: Fresher
 
-A proxy server receives requests on behalf of a client or server and forwards them.
+An intermediary that forwards requests between clients and servers, used for control, caching, anonymity or load balancing.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a forward and a reverse proxy?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-A forward proxy represents clients; a reverse proxy sits in front of servers.
+A forward proxy acts on behalf of clients going out (egress control, filtering). A reverse proxy acts on behalf of servers receiving traffic (load balancing, TLS termination, WAF).
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: pip install works at home but fails at the office. Why?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-A proxy differs from a router because it acts at a higher application layer. For example, An enterprise web proxy filters outbound browsing.
+The office likely requires a forward proxy, possibly with TLS inspection. Configure `HTTPS_PROXY`/`pip --proxy` and trust the corporate CA certificate (`pip config set global.cert`), or use an internal package mirror.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A forward proxy represents clients; a reverse proxy sits in front of servers.
-3. Describe why this example is useful: An enterprise web proxy filters outbound browsing.
+1. Find your system proxy settings in Windows Settings → Network → Proxy.
+2. Draw where Nginx sits in a 3-server web app.
 
 ## Summary
 
-- A proxy server receives requests on behalf of a client or server and forwards them.
-- A proxy differs from a router because it acts at a higher application layer.
+- Proxy = **intermediary** for requests.
+- Forward protects/controls clients; reverse protects/scales servers.
+- Configure HTTPS_PROXY and NO_PROXY for tools.

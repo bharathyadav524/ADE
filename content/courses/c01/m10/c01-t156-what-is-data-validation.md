@@ -1,117 +1,137 @@
 ---
 id: c01-t156
-title: What is Data Validation?
-status: review
+title: "What is Data Validation?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-data-validation
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, data-quality, validation]
 objectives:
-- Define what is data validation in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t155
-related:
-- c01-t157
+  - "Define data validation and rule types."
+  - "Implement rule checks with quarantine."
+  - "Know data-quality tools."
+prerequisites: [c01-t155]
+related: [c01-t157]
 glossary:
-- term: What is Data Validation
-  definition: Data validation checks whether data meets expected rules and contracts.
+  - term: "Data validation"
+    definition: "Checking that data meets defined rules for completeness, validity, uniqueness, consistency and timeliness."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Data Validation?**
 
 ## Technical Definition
 
-Data validation checks whether data meets expected rules and contracts.
-
-## Detailed Explanation
-
-Assertions check schema, types, ranges, completeness and relationships.
-
-**Important distinction:** Validation detects problems; cleaning decides how to handle them.
+**Data validation** is **checking data against defined rules** before it is used or published. Rule types cover data-quality dimensions: **completeness** (not null), **validity** (type, format, range, allowed values), **uniqueness** (keys), **consistency/referential integrity** (foreign keys exist, totals match), **accuracy** (matches source) and **timeliness** (fresh enough). Failing records are **rejected or quarantined**, and severe failures stop the pipeline. Tools: Great Expectations, Delta Live Tables expectations, dbt tests, Soda.
 
 ## Simple Explanation
 
-Think about this example: A pipeline verifies order_id is unique and amount is nonnegative. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Validation is the quality inspector at the factory gate: every item is checked against a checklist, and faulty items are put aside with a note.
 
 ## Why It Matters
 
-A pipeline verifies order_id is unique and amount is nonnegative. Understanding the mechanism helps explain why the system behaves this way: Assertions check schema, types, ranges, completeness and relationships.
+Validation protects downstream users from bad data and catches upstream changes early. Interviewers ask "how do you ensure data quality?" — the answer is automated validation rules with quarantine, alerting and metrics.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A pipeline verifies order_id is unique and amount is nonnegative.
-2. **Understand the mechanism.** Assertions check schema, types, ranges, completeness and relationships.
-3. **Check the result and limitations.** Validation detects problems; cleaning decides how to handle them.
+1. Define rules with owners and severity (warn vs fail).
+2. Run row-level checks (not null, format, range).
+3. Run dataset-level checks (row count vs source, uniqueness, totals).
+4. Route failures to a quarantine table with the reason.
+5. Publish metrics and alert; stop the pipeline on critical failures.
 
 ## Visual Explanation
 
-This diagram shows how **What is Data Validation?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Validation splits good and bad rows](images/courses/c01/cleaning-validation.svg "Validation splits good and bad rows")
 
-```mermaid
-flowchart LR
-  SRC[("source: 10,000 rows<br/>sum 5.2M")] --> CMP{"match?"}
-  TGT[("target: 10,000 rows<br/>sum 5.2M")] --> CMP
-  CMP -->|"yes"| OK["publish"]
-  CMP -->|"no"| AL["alert + block downstream"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import re
+
+rows = [
+    {"id": 1, "email": "asha@ade.in", "amount": 500,  "city": "Hyderabad"},
+    {"id": 2, "email": "ravi@",       "amount": 300,  "city": "Pune"},
+    {"id": 3, "email": "kiran@ade.in", "amount": -50, "city": "Chennai"},
+    {"id": 3, "email": "dup@ade.in",  "amount": 100,  "city": None},
+]
+rules = {
+    "email_format":  lambda r: bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]+", r["email"])),
+    "amount_positive": lambda r: r["amount"] > 0,
+    "city_not_null": lambda r: r["city"] is not None,
+}
+seen, valid, quarantine = set(), [], []
+for r in rows:
+    failed = [name for name, check in rules.items() if not check(r)]
+    if r["id"] in seen: failed.append("duplicate_id")
+    seen.add(r["id"])
+    (quarantine if failed else valid).append((r["id"], failed))
+print("Valid:", [v[0] for v in valid])
+for rid, reasons in quarantine:
+    print("Quarantine id", rid, "->", reasons)
+print(f"Pass rate: {len(valid) / len(rows):.0%}")
 ```
 
-## Real-World Example
+## Expected Output
 
-A pipeline verifies order_id is unique and amount is nonnegative.
+```output
+Valid: [1]
+Quarantine id 2 -> ['email_format']
+Quarantine id 3 -> ['amount_positive']
+Quarantine id 3 -> ['city_not_null', 'duplicate_id']
+Pass rate: 25%
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Dimension | Example rule |
 |---|---|
-| **What is Data Validation** | Data validation checks whether data meets expected rules and contracts. |
-| **Important limitation or related concept** | Validation detects problems; cleaning decides how to handle them. |
+| Completeness | `customer_id IS NOT NULL` |
+| Validity | email matches pattern; amount > 0 |
+| Uniqueness | one row per `order_id` |
+| Consistency | every `customer_id` exists in customers |
+| Timeliness | data loaded before 7 AM |
 
 ## Common Mistakes
 
-- Validation detects problems; cleaning decides how to handle them.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Validating only schema, not content.
+- Failing the whole load for one bad row when quarantine would do (or the reverse for critical issues).
+- No trend metrics — slow quality decline goes unnoticed.
 
 ## Interview Questions
 
-### Q: What is Data Validation?
+### Q: What is data validation?
 > level: Basic | type: Definition | exp: Fresher
 
-Data validation checks whether data meets expected rules and contracts.
+Checking data against defined rules — completeness, validity, uniqueness, consistency, timeliness — and handling records that fail.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you ensure data quality in a pipeline?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Assertions check schema, types, ranges, completeness and relationships.
+Define rules with business owners; implement automated checks at ingestion and transformation (Great Expectations, DLT expectations, dbt tests); quarantine bad rows with reasons; reconcile counts/totals with sources; publish quality metrics and alert on thresholds.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between data validation and data cleaning?
+> level: Basic | type: Comparison | exp: Fresher
 
-Validation detects problems; cleaning decides how to handle them. For example, A pipeline verifies order_id is unique and amount is nonnegative.
+Cleaning changes data to fix or standardize it; validation checks data against rules and decides whether it passes, warns, or is quarantined.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Assertions check schema, types, ranges, completeness and relationships.
-3. Describe why this example is useful: A pipeline verifies order_id is unique and amount is nonnegative.
+1. Add a rule that city must be in an allowed list.
+2. Calculate pass rate per rule instead of overall.
 
 ## Summary
 
-- Data validation checks whether data meets expected rules and contracts.
-- Validation detects problems; cleaning decides how to handle them.
+- Validation = **check data against rules**.
+- Quality dimensions guide the rules.
+- Quarantine + metrics + alerts.

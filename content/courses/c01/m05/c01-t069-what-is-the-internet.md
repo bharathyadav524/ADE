@@ -1,118 +1,119 @@
 ---
 id: c01-t069
-title: What is the Internet?
-status: review
+title: "What is the Internet?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-the-internet
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, internet]
 objectives:
-- Define what is the internet in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t068
-related:
-- c01-t070
+  - "Define the Internet."
+  - "Explain ISPs, routing and TCP/IP."
+  - "Separate the Internet from the Web."
+prerequisites: [c01-t068]
+related: [c01-t070]
 glossary:
-- term: What is the Internet
-  definition: The Internet is a global network of independently operated networks using IP.
+  - term: "Internet"
+    definition: "A global network of interconnected networks that exchange data using the TCP/IP protocol suite."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is the Internet?**
 
 ## Technical Definition
 
-The Internet is a global network of independently operated networks using IP.
-
-## Detailed Explanation
-
-Routers forward IP packets across networks using routing information.
-
-**Important distinction:** The Internet is infrastructure; the Web is one service that uses it.
+The **Internet** is a **global network of networks**: millions of private, public, academic, business and government networks interconnected through **Internet Service Providers (ISPs)** and exchanging data using the **TCP/IP** protocol suite. No single organization owns it; routing between networks (autonomous systems) is coordinated with **BGP**.
 
 ## Simple Explanation
 
-Think about this example: A user in Hyderabad accesses a website hosted in another region. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The Internet is the world's highway system made of many companies' roads joined together. The Web (websites) is just one type of traffic on those roads; email, video calls and APIs are others.
 
 ## Why It Matters
 
-A user in Hyderabad accesses a website hosted in another region. Understanding the mechanism helps explain why the system behaves this way: Routers forward IP packets across networks using routing information.
+Cloud services, SaaS sources and APIs are reached over the Internet. Understanding routing, public IPs, DNS and TLS lets you troubleshoot why a pipeline in Azure cannot reach a vendor API, or why traffic should use private endpoints instead.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A user in Hyderabad accesses a website hosted in another region.
-2. **Understand the mechanism.** Routers forward IP packets across networks using routing information.
-3. **Check the result and limitations.** The Internet is infrastructure; the Web is one service that uses it.
+1. Your device sends packets to your router, then to your ISP.
+2. ISPs connect to each other at exchange points and through transit providers.
+3. Routers forward packets hop by hop using routing tables learned via BGP.
+4. Each packet may take a different path; TCP reassembles them in order.
+5. DNS translates names to IP addresses so you never need to remember IPs.
 
 ## Visual Explanation
 
-Concept map for **What is the Internet?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The Internet connects all networks](images/courses/c01/lan-wan-internet.svg "The Internet connects all networks")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Networking Fundamentals"] --> T(["What is the Internet?"])
-  T --> D["What it is<br/>The Internet is a global network<br/>of independently operated networks<br/>using IP."]
-  T --> W["Why it matters<br/>A user in Hyderabad accesses a<br/>website hosted in another region."]
-  D --> E["Real example<br/>A user in Hyderabad accesses a<br/>website hosted in another region."]
-  D --> M["Watch out<br/>The Internet is infrastructure,<br/>the Web is one service that uses<br/>it."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from urllib.parse import urlparse
+
+url = "https://learn.example.com:443/courses/ade?lesson=69#top"
+u = urlparse(url)
+print("Protocol:", u.scheme)
+print("Host (needs DNS):", u.hostname)
+print("Port:", u.port)
+print("Path:", u.path, "| Query:", u.query, "| Fragment:", u.fragment)
 ```
 
-## Real-World Example
+## Expected Output
 
-A user in Hyderabad accesses a website hosted in another region.
+```output
+Protocol: https
+Host (needs DNS): learn.example.com
+Port: 443
+Path: /courses/ade | Query: lesson=69 | Fragment: top
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Internet | World Wide Web |
 |---|---|
-| **What is the Internet** | The Internet is a global network of independently operated networks using IP. |
-| **Important limitation or related concept** | The Internet is infrastructure; the Web is one service that uses it. |
+| The global network infrastructure | A service running on the Internet |
+| TCP/IP, routers, ISPs | Websites, HTTP(S), browsers |
+| Also carries email, VoIP, APIs, SSH | Only web pages and resources |
 
 ## Common Mistakes
 
-- The Internet is infrastructure; the Web is one service that uses it.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using "Internet" and "Web" interchangeably.
+- Sending sensitive data over the Internet without TLS.
+- Exposing databases to the public Internet instead of private endpoints.
 
 ## Interview Questions
 
 ### Q: What is the Internet?
 > level: Basic | type: Definition | exp: Fresher
 
-The Internet is a global network of independently operated networks using IP.
+A global network of interconnected networks that communicate using the TCP/IP protocol suite through ISPs.
 
-### Q: How does this concept work internally?
+### Q: What is the difference between the Internet and the Web?
+> level: Basic | type: Comparison | exp: Fresher
+
+The Internet is the global network infrastructure. The Web is a service on it consisting of web pages accessed with HTTP(S) through browsers.
+
+### Q: What happens to packets between your laptop and a website?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-Routers forward IP packets across networks using routing information.
-
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
-
-The Internet is infrastructure; the Web is one service that uses it. For example, A user in Hyderabad accesses a website hosted in another region.
+They go to your router, your ISP and then hop across routers of other networks chosen by routing tables (BGP between providers) until they reach the destination network. Packets can take different paths; TCP reassembles them.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Routers forward IP packets across networks using routing information.
-3. Describe why this example is useful: A user in Hyderabad accesses a website hosted in another region.
+1. Run `tracert` / `traceroute` to a website and count hops.
+2. Parse three URLs and print their host and path.
 
 ## Summary
 
-- The Internet is a global network of independently operated networks using IP.
-- The Internet is infrastructure; the Web is one service that uses it.
+- Internet = **network of networks** using TCP/IP.
+- ISPs and BGP route traffic globally.
+- The Web is just one service on it.

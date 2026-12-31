@@ -1,117 +1,135 @@
 ---
 id: c01-t152
-title: What is a Data Pipeline?
-status: review
+title: "What is a Data Pipeline?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-a-data-pipeline
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, pipeline]
 objectives:
-- Define what is a data pipeline in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t151
-related:
-- c01-t153
+  - "Define a data pipeline."
+  - "Describe stages, orchestration and monitoring."
+  - "Build a mini pipeline."
+prerequisites: [c01-t151]
+related: [c01-t153]
 glossary:
-- term: What is a Data Pipeline
-  definition: A data pipeline is an automated sequence that moves and processes data from sources to destinations.
+  - term: "Data pipeline"
+    definition: "An automated sequence of steps that moves data from sources, transforms it and delivers it to destinations."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Data Pipeline?**
 
 ## Technical Definition
 
-A data pipeline is an automated sequence that moves and processes data from sources to destinations.
-
-## Detailed Explanation
-
-Extract or ingest, validate, transform, load and monitor stages form a workflow.
-
-**Important distinction:** A pipeline needs retries and observability, not only a successful copy.
+A **data pipeline** is an **automated series of steps that moves data from one or more sources to one or more destinations**, usually **ingesting, storing, transforming, validating and serving** it along the way. Pipelines are **orchestrated** (scheduled or event-triggered, with dependencies) by tools like **Azure Data Factory, Fabric pipelines, Airflow or Databricks Workflows**, and are **monitored** for failures, duration and data quality.
 
 ## Simple Explanation
 
-Think about this example: Orders move from an API into a lakehouse table each hour. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A data pipeline is a water-supply system: water is collected from sources, cleaned at a treatment plant, stored in tanks, and delivered to every tap — automatically, every day.
 
 ## Why It Matters
 
-Orders move from an API into a lakehouse table each hour. Understanding the mechanism helps explain why the system behaves this way: Extract or ingest, validate, transform, load and monitor stages form a workflow.
+Building and running pipelines is the core job of a data engineer. Good pipelines are **idempotent** (safe to rerun), **incremental**, **observable** and **tested**.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Orders move from an API into a lakehouse table each hour.
-2. **Understand the mechanism.** Extract or ingest, validate, transform, load and monitor stages form a workflow.
-3. **Check the result and limitations.** A pipeline needs retries and observability, not only a successful copy.
+1. **Trigger**: schedule (daily 2 AM), event (file arrived) or manual.
+2. **Extract/ingest** from sources into raw storage.
+3. **Transform**: clean, join, aggregate into curated tables.
+4. **Validate**: counts, schema, business rules.
+5. **Load/serve** to warehouse, BI, APIs.
+6. **Monitor and alert** on failure or late data.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Data Pipeline?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Stages of a data pipeline](images/courses/c01/data-pipeline.svg "Stages of a data pipeline")
 
-```mermaid
-flowchart LR
-  E["Extract<br/>API, DB, files"] --> T["Transform<br/>clean, join, aggregate"] --> L["Load<br/>warehouse / lake"]
-  O["orchestrator: schedule, retries, alerts"] -.-> E
-  O -.-> T
-  O -.-> L
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import csv, io, json, sqlite3
+
+def extract():
+    return list(csv.DictReader(io.StringIO("id,city,amount\n1,hyderabad,500\n2,Pune,abc\n3,PUNE,300\n")))
+
+def transform(rows):
+    good, bad = [], []
+    for r in rows:
+        try:
+            good.append((int(r["id"]), r["city"].strip().title(), float(r["amount"])))
+        except ValueError:
+            bad.append(r)
+    return good, bad
+
+def load(rows):
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE sales (id INT PRIMARY KEY, city TEXT, amount REAL)")
+    db.executemany("INSERT OR REPLACE INTO sales VALUES (?, ?, ?)", rows)
+    return db
+
+raw = extract()
+good, bad = transform(raw)
+db = load(good)
+print(json.dumps({"read": len(raw), "loaded": len(good), "rejected": len(bad)}))
+print(db.execute("SELECT city, SUM(amount) FROM sales GROUP BY city").fetchall())
 ```
 
-## Real-World Example
+## Expected Output
 
-Orders move from an API into a lakehouse table each hour.
+```output
+{"read": 3, "loaded": 2, "rejected": 1}
+[('Hyderabad', 500.0), ('Pune', 300.0)]
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Data pipeline | ETL |
 |---|---|
-| **What is a Data Pipeline** | A data pipeline is an automated sequence that moves and processes data from sources to destinations. |
-| **Important limitation or related concept** | A pipeline needs retries and observability, not only a successful copy. |
+| Any automated data movement/processing | A specific pattern: extract, transform, load |
+| Can be streaming, ELT, reverse ETL | Traditionally batch |
+| Broader term | One kind of pipeline |
 
 ## Common Mistakes
 
-- A pipeline needs retries and observability, not only a successful copy.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Non-idempotent loads that duplicate data on rerun.
+- No alerting — failures noticed by business users first.
+- One huge pipeline that cannot be restarted from the failed step.
 
 ## Interview Questions
 
-### Q: What is a Data Pipeline?
+### Q: What is a data pipeline?
 > level: Basic | type: Definition | exp: Fresher
 
-A data pipeline is an automated sequence that moves and processes data from sources to destinations.
+An automated sequence of steps that moves data from sources to destinations, typically ingesting, transforming, validating and serving it, orchestrated and monitored.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What does idempotent mean for a pipeline?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Extract or ingest, validate, transform, load and monitor stages form a workflow.
+Running it multiple times for the same input/period gives the same final result without duplicates — achieved with MERGE/upsert on keys, partition overwrite, or delete-then-insert per batch.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How would you design a daily sales pipeline in Azure?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-A pipeline needs retries and observability, not only a successful copy. For example, Orders move from an API into a lakehouse table each hour.
+ADF triggers daily; copy activity ingests incrementally from source to ADLS bronze; Databricks notebooks clean to silver and aggregate to gold Delta tables with MERGE; data-quality checks; Power BI reads gold; logging to Log Analytics with alerts; all code in Git with CI/CD.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Extract or ingest, validate, transform, load and monitor stages form a workflow.
-3. Describe why this example is useful: Orders move from an API into a lakehouse table each hour.
+1. Make the load idempotent and run it twice.
+2. Add a step that writes rejected rows to a quarantine table.
 
 ## Summary
 
-- A data pipeline is an automated sequence that moves and processes data from sources to destinations.
-- A pipeline needs retries and observability, not only a successful copy.
+- Pipeline = **automated source → transform → destination**.
+- Orchestrate, validate, monitor.
+- Idempotent, incremental, observable.

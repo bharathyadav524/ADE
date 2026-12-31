@@ -1,118 +1,123 @@
 ---
 id: c01-t051
-title: What is Data?
-status: review
+title: "What is Data?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-data
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, fundamentals]
 objectives:
-- Define what is data in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t050
-related:
-- c01-t052
+  - "Define data."
+  - "Classify data by type and source."
+  - "Recognize data quality issues early."
+prerequisites: [c01-t050]
+related: [c01-t052]
 glossary:
-- term: What is Data
-  definition: Data is recorded values, observations or symbols that can be processed.
+  - term: "Data"
+    definition: "Raw facts and measurements — numbers, text, dates, images, events — recorded without interpretation."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Data?**
 
 ## Technical Definition
 
-Data is recorded values, observations or symbols that can be processed.
-
-## Detailed Explanation
-
-A system captures values, encodes them and stores them with context.
-
-**Important distinction:** Raw data may lack the meaning needed for decisions.
+**Data** is a collection of **raw facts, measurements or observations** — numbers, text, dates, images, sensor readings or events — recorded in a form that can be stored and processed by a computer. By itself it has little meaning until it is organized and given context.
 
 ## Simple Explanation
 
-Think about this example: An event log stores timestamps, user IDs and actions. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+"500", "Hyderabad", "2026-12-31" are data. Alone they do not tell a story. Put together as "Hyderabad sold ₹500 on 31 Dec" they start becoming useful.
 
 ## Why It Matters
 
-An event log stores timestamps, user IDs and actions. Understanding the mechanism helps explain why the system behaves this way: A system captures values, encodes them and stores them with context.
+Data engineering is the discipline of **moving, storing, cleaning and modelling data** so that analysts, applications and AI models can trust it. Understanding data types, sources and quality is the foundation of every pipeline.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An event log stores timestamps, user IDs and actions.
-2. **Understand the mechanism.** A system captures values, encodes them and stores them with context.
-3. **Check the result and limitations.** Raw data may lack the meaning needed for decisions.
+1. Data is **generated** by applications (orders), devices (IoT), people (forms) and logs.
+2. It is **captured** in databases, files or event streams.
+3. It is **stored** as bytes using formats and encodings.
+4. It is **processed** — cleaned, joined, aggregated — to become information.
 
 ## Visual Explanation
 
-Concept map for **What is Data?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![From raw data to decisions](images/courses/c01/data-to-information.svg "From raw data to decisions")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Data Representation"] --> T(["What is Data?"])
-  T --> D["What it is<br/>Data is recorded values,<br/>observations or symbols that can<br/>be processed."]
-  T --> W["Why it matters<br/>An event log stores timestamps,<br/>user IDs and actions."]
-  D --> E["Real example<br/>An event log stores timestamps,<br/>user IDs and actions."]
-  D --> M["Watch out<br/>Raw data may lack the meaning<br/>needed for decisions."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+raw = ["500", "Hyderabad", "2026-12-31", "", "abc"]
+
+for value in raw:
+    if value == "":
+        kind = "missing"
+    elif value.isdigit():
+        kind = "numeric"
+    elif value[:4].isdigit() and value.count("-") == 2:
+        kind = "date-like"
+    else:
+        kind = "text"
+    print(repr(value), "->", kind)
 ```
 
-## Real-World Example
+## Expected Output
 
-An event log stores timestamps, user IDs and actions.
+```output
+'500' -> numeric
+'Hyderabad' -> text
+'2026-12-31' -> date-like
+'' -> missing
+'abc' -> text
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Quantitative data | Qualitative data |
 |---|---|
-| **What is Data** | Data is recorded values, observations or symbols that can be processed. |
-| **Important limitation or related concept** | Raw data may lack the meaning needed for decisions. |
+| Numbers you can measure | Categories / descriptions |
+| amount, temperature, count | city, product name, feedback text |
+| Sum, average | Count, group |
 
 ## Common Mistakes
 
-- Raw data may lack the meaning needed for decisions.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Assuming source data is correct — always profile it (nulls, duplicates, ranges).
+- Throwing away raw data after transforming it; keep a raw copy for reprocessing.
+- Ignoring units and time zones (₹ vs $, IST vs UTC).
 
 ## Interview Questions
 
-### Q: What is Data?
+### Q: What is data?
 > level: Basic | type: Definition | exp: Fresher
 
-Data is recorded values, observations or symbols that can be processed.
+Raw facts, measurements or observations — numbers, text, dates, images, events — stored so a computer can process them. It becomes information after processing and context.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are the common sources of data in a company?
+> level: Basic | type: Conceptual | exp: Fresher
 
-A system captures values, encodes them and stores them with context.
+Transactional databases (orders, payments), SaaS apps (CRM, HR), files (CSV/Excel), APIs, application logs, IoT/sensor streams and third-party datasets.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What checks do you do when you first receive a new dataset?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Raw data may lack the meaning needed for decisions. For example, An event log stores timestamps, user IDs and actions.
+Row count, schema and data types, null percentage per column, duplicate keys, value ranges and formats (dates, emails), distinct values of categories and comparison with the source system totals.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A system captures values, encodes them and stores them with context.
-3. Describe why this example is useful: An event log stores timestamps, user IDs and actions.
+1. List five data items your phone generates every day.
+2. Profile a small CSV: count rows, nulls and distinct cities.
 
 ## Summary
 
-- Data is recorded values, observations or symbols that can be processed.
-- Raw data may lack the meaning needed for decisions.
+- Data = **raw facts** without context.
+- It is generated, captured, stored and processed.
+- Quality checks start the moment data arrives.

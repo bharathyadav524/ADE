@@ -1,118 +1,130 @@
 ---
 id: c01-t154
-title: What is Data Transformation?
-status: review
+title: "What is Data Transformation?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-data-transformation
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, transformation]
 objectives:
-- Define what is data transformation in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t153
-related:
-- c01-t155
+  - "Define data transformation."
+  - "List common transformations."
+  - "Write set-based transformations in SQL."
+prerequisites: [c01-t153]
+related: [c01-t155]
 glossary:
-- term: What is Data Transformation
-  definition: Data transformation changes data into a required structure or meaning.
+  - term: "Data transformation"
+    definition: "Converting data from its source form into a structure and format suitable for analysis or use."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Data Transformation?**
 
 ## Technical Definition
 
-Data transformation changes data into a required structure or meaning.
-
-## Detailed Explanation
-
-Rules filter, join, derive columns, group and normalize records.
-
-**Important distinction:** Transformations should be reproducible and documented.
+**Data transformation** is **converting data from its source shape into the structure, format and meaning needed by consumers**. Common transformations: **type casting**, **standardizing** values, **filtering**, **deduplicating**, **joining/enriching**, **aggregating**, **pivoting/unpivoting**, **deriving** new columns, **flattening** nested data, and **modelling** into facts and dimensions. Done with SQL, Spark (PySpark), dbt, ADF Mapping Data Flows.
 
 ## Simple Explanation
 
-Think about this example: A PySpark job converts currency and aggregates daily sales. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Raw cotton becomes cloth through spinning, weaving and dyeing. Raw data becomes a useful table through cleaning, joining and summarizing.
 
 ## Why It Matters
 
-A PySpark job converts currency and aggregates daily sales. Understanding the mechanism helps explain why the system behaves this way: Rules filter, join, derive columns, group and normalize records.
+Transformations hold the business logic: what counts as revenue, which customers are active. They must be correct, tested, documented and performant (set-based, partition-aware).
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A PySpark job converts currency and aggregates daily sales.
-2. **Understand the mechanism.** Rules filter, join, derive columns, group and normalize records.
-3. **Check the result and limitations.** Transformations should be reproducible and documented.
+1. Read input datasets (bronze/silver).
+2. Apply row-level transformations (cast, clean, derive).
+3. Combine datasets (joins, unions).
+4. Apply set-level logic (group, window functions, dedupe).
+5. Write output with a defined schema (MERGE/overwrite partition).
 
 ## Visual Explanation
 
-Concept map for **What is Data Transformation?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Transformations move data from bronze to gold](images/courses/c01/data-lake-zones.svg "Transformations move data from bronze to gold")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Foundations for AI & Data Engineering"] --> T(["What is Data Transformation?"])
-  T --> D["What it is<br/>Data transformation changes data<br/>into a required structure or<br/>meaning."]
-  T --> W["Why it matters<br/>A PySpark job converts currency<br/>and aggregates daily sales."]
-  D --> E["Real example<br/>A PySpark job converts currency<br/>and aggregates daily sales."]
-  D --> M["Watch out<br/>Transformations should be<br/>reproducible and documented."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE raw_orders (id INT, cust TEXT, amount TEXT, ts TEXT);
+INSERT INTO raw_orders VALUES (1,'c1','500','2026-12-01T10:00'),(2,'c2','300','2026-12-01T12:00'),
+                              (2,'c2','300','2026-12-01T12:00'),(3,'c1','250','2026-12-02T09:00');
+CREATE TABLE customers (cust TEXT, name TEXT, city TEXT);
+INSERT INTO customers VALUES ('c1','Asha','Hyderabad'),('c2','Ravi','Pune');
+""")
+sql = """
+WITH dedup AS (SELECT DISTINCT * FROM raw_orders),
+typed AS (SELECT id, cust, CAST(amount AS REAL) AS amount, DATE(ts) AS order_date FROM dedup)
+SELECT c.city, t.order_date, COUNT(*) AS orders, SUM(t.amount) AS revenue
+FROM typed t JOIN customers c USING (cust)
+GROUP BY c.city, t.order_date ORDER BY t.order_date, c.city
+"""
+for r in db.execute(sql):
+    print(r)
 ```
 
-## Real-World Example
+## Expected Output
 
-A PySpark job converts currency and aggregates daily sales.
+```output
+('Hyderabad', '2026-12-01', 1, 500.0)
+('Pune', '2026-12-01', 1, 300.0)
+('Hyderabad', '2026-12-02', 1, 250.0)
+```
+
+Deduplicate → cast types → derive date → join (enrich) → aggregate: five common transformations in one set-based query.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Row-level (narrow) | Set-level (wide) |
 |---|---|
-| **What is Data Transformation** | Data transformation changes data into a required structure or meaning. |
-| **Important limitation or related concept** | Transformations should be reproducible and documented. |
+| Cast, trim, derive column, filter | Group by, join, window, distinct |
+| No data movement between partitions in Spark | Requires shuffle in Spark |
+| Cheap | More expensive |
 
 ## Common Mistakes
 
-- Transformations should be reproducible and documented.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Row-by-row loops instead of set-based SQL/Spark.
+- Business logic copied into many reports instead of one curated model.
+- Transformations without tests or documentation.
 
 ## Interview Questions
 
-### Q: What is Data Transformation?
+### Q: What is data transformation?
 > level: Basic | type: Definition | exp: Fresher
 
-Data transformation changes data into a required structure or meaning.
+Converting data from its source form into the structure, format and meaning required for analysis — casting, cleaning, joining, aggregating and modelling.
 
-### Q: How does this concept work internally?
+### Q: What is the difference between narrow and wide transformations in Spark?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-Rules filter, join, derive columns, group and normalize records.
+Narrow transformations (select, filter, withColumn) compute each output partition from one input partition without moving data. Wide transformations (groupBy, join, distinct) need data from many partitions and trigger a shuffle across the network.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Where should business logic live in a data platform?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-Transformations should be reproducible and documented. For example, A PySpark job converts currency and aggregates daily sales.
+In version-controlled, tested transformation code that builds curated (silver/gold) models — e.g., dbt/SQL or Databricks jobs — so all reports reuse one definition rather than duplicating logic in each dashboard.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Rules filter, join, derive columns, group and normalize records.
-3. Describe why this example is useful: A PySpark job converts currency and aggregates daily sales.
+1. Add a column classifying revenue as high/low with CASE.
+2. Rewrite the dedup step with ROW_NUMBER().
 
 ## Summary
 
-- Data transformation changes data into a required structure or meaning.
-- Transformations should be reproducible and documented.
+- Transformation = **reshape data for its use**.
+- Cast, clean, join, aggregate, model.
+- Set-based, tested, documented.

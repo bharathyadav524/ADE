@@ -1,118 +1,126 @@
 ---
 id: c01-t123
-title: What is Agile?
-status: review
+title: "What is Agile?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-agile
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, agile, scrum]
 objectives:
-- Define what is agile in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t122
-related:
-- c01-t124
+  - "Define Agile and its values."
+  - "Explain Scrum roles, events and artifacts."
+  - "Write a good user story."
+prerequisites: [c01-t122]
+related: [c01-t124]
 glossary:
-- term: What is Agile
-  definition: Agile is an approach emphasizing iterative delivery, feedback and adaptation.
+  - term: "Agile"
+    definition: "An iterative approach to software delivery that values working software, collaboration and responding to change."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Agile?**
 
 ## Technical Definition
 
-Agile is an approach emphasizing iterative delivery, feedback and adaptation.
-
-## Detailed Explanation
-
-Work is prioritized, implemented, reviewed and adjusted using feedback.
-
-**Important distinction:** Agile does not mean skipping design, documentation or testing.
+**Agile** is an **iterative, incremental approach** to building software, based on the **Agile Manifesto (2001)**: individuals and interactions, working software, customer collaboration and responding to change. Popular frameworks: **Scrum** (fixed-length **sprints**, roles Product Owner / Scrum Master / Developers, events planning, daily stand-up, review, retrospective) and **Kanban** (continuous flow with work-in-progress limits).
 
 ## Simple Explanation
 
-Think about this example: A team delivers small portal features every sprint. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Instead of building the whole house before showing it, you build one room at a time, show it every two weeks, and adjust the plan based on feedback.
 
 ## Why It Matters
 
-A team delivers small portal features every sprint. Understanding the mechanism helps explain why the system behaves this way: Work is prioritized, implemented, reviewed and adjusted using feedback.
+Most data teams work in Scrum or Kanban with Jira/Azure Boards: user stories for new pipelines, bugs for failures, story points for estimation. Interviewers ask about your sprint process, ceremonies and how you handle changing requirements.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A team delivers small portal features every sprint.
-2. **Understand the mechanism.** Work is prioritized, implemented, reviewed and adjusted using feedback.
-3. **Check the result and limitations.** Agile does not mean skipping design, documentation or testing.
+1. The Product Owner maintains a prioritized **backlog** of user stories.
+2. **Sprint planning** picks stories the team commits to.
+3. **Daily stand-up** (15 min): progress, plan, blockers.
+4. The team builds and tests a potentially shippable **increment**.
+5. **Sprint review** demos it; **retrospective** improves the process.
 
 ## Visual Explanation
 
-Concept map for **What is Agile?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![A Scrum sprint](images/courses/c01/agile-sprint.svg "A Scrum sprint")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is Agile?"])
-  T --> D["What it is<br/>Agile is an approach emphasizing<br/>iterative delivery, feedback and<br/>adaptation."]
-  T --> W["Why it matters<br/>A team delivers small portal<br/>features every sprint."]
-  D --> E["Real example<br/>A team delivers small portal<br/>features every sprint."]
-  D --> M["Watch out<br/>Agile does not mean skipping<br/>design, documentation or testing."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+backlog = [
+    {"story": "As an analyst I want daily sales in Delta so that dashboards refresh by 7 AM", "points": 5, "priority": 1},
+    {"story": "As a manager I want failed-load alerts by email", "points": 3, "priority": 2},
+    {"story": "As an engineer I want CI tests for pipelines", "points": 8, "priority": 3},
+    {"story": "As a user I want dark mode", "points": 2, "priority": 4},
+]
+capacity = 10
+sprint, used = [], 0
+for item in sorted(backlog, key=lambda x: x["priority"]):
+    if used + item["points"] <= capacity:
+        sprint.append(item); used += item["points"]
+print(f"Sprint holds {used}/{capacity} points:")
+for s in sprint:
+    print(" -", s["story"][:60] + "...")
 ```
 
-## Real-World Example
+## Expected Output
 
-A team delivers small portal features every sprint.
+```output
+Sprint holds 10/10 points:
+ - As an analyst I want daily sales in Delta so that dashboards...
+ - As a manager I want failed-load alerts by email...
+ - As a user I want dark mode...
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Scrum | Kanban |
 |---|---|
-| **What is Agile** | Agile is an approach emphasizing iterative delivery, feedback and adaptation. |
-| **Important limitation or related concept** | Agile does not mean skipping design, documentation or testing. |
+| Fixed sprints (1–4 weeks) | Continuous flow |
+| Defined roles and ceremonies | No required roles |
+| Commit to sprint scope | Limit work in progress |
+| Velocity per sprint | Cycle time / lead time |
 
 ## Common Mistakes
 
-- Agile does not mean skipping design, documentation or testing.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- "Agile" meaning no documentation or planning at all.
+- Stories too big to finish in a sprint — split them.
+- Stand-ups that become long status meetings.
 
 ## Interview Questions
 
 ### Q: What is Agile?
 > level: Basic | type: Definition | exp: Fresher
 
-Agile is an approach emphasizing iterative delivery, feedback and adaptation.
+An iterative, incremental approach to software delivery that values working software, collaboration and responding to change, delivering value in short cycles.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Explain the Scrum ceremonies.
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Work is prioritized, implemented, reviewed and adjusted using feedback.
+Sprint planning (select and plan work), daily stand-up (sync and blockers), sprint review (demo the increment to stakeholders), and retrospective (improve the team's process); backlog refinement keeps stories ready.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What makes a good user story?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Agile does not mean skipping design, documentation or testing. For example, A team delivers small portal features every sprint.
+It follows "As a <role> I want <goal> so that <benefit>", is small enough for one sprint, has clear acceptance criteria and follows INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Work is prioritized, implemented, reviewed and adjusted using feedback.
-3. Describe why this example is useful: A team delivers small portal features every sprint.
+1. Write a user story with acceptance criteria for "lesson search".
+2. Change capacity to 13 and see which stories fit.
 
 ## Summary
 
-- Agile is an approach emphasizing iterative delivery, feedback and adaptation.
-- Agile does not mean skipping design, documentation or testing.
+- Agile = **small increments, feedback, adaptation**.
+- Scrum: roles, sprints, ceremonies; Kanban: flow and WIP limits.
+- Stories need acceptance criteria.

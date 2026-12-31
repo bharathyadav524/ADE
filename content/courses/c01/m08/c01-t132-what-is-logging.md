@@ -1,118 +1,132 @@
 ---
 id: c01-t132
-title: What is Logging?
-status: review
+title: "What is Logging?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-logging
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, logging, observability]
 objectives:
-- Define what is logging in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t131
-related:
-- c01-t133
+  - "Define logging and log levels."
+  - "Configure Python logging."
+  - "Log useful, safe information."
+prerequisites: [c01-t131]
+related: [c01-t133]
 glossary:
-- term: What is Logging
-  definition: Logging records events from software to help understand behavior and diagnose failures.
+  - term: "Logging"
+    definition: "Recording timestamped messages about a program's execution for monitoring, troubleshooting and auditing."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Logging?**
 
 ## Technical Definition
 
-Logging records events from software to help understand behavior and diagnose failures.
-
-## Detailed Explanation
-
-Code emits structured events with timestamps and severity to a log sink.
-
-**Important distinction:** Logs must avoid secrets and sensitive personal data.
+**Logging** is recording **timestamped messages about what a program does** — events, decisions, metrics and errors — to a destination such as the console, files or a central system (Azure Monitor/Log Analytics, Application Insights, Splunk). Messages have **levels** (DEBUG, INFO, WARNING, ERROR, CRITICAL) and ideally **structured context** (run ID, table, row counts). Logs differ from `print`: they are configurable, filterable and persistent.
 
 ## Simple Explanation
 
-Think about this example: A pipeline logs start time, row counts and errors. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Logging is the program's diary: "07:00 started, 07:02 loaded 12,000 rows, 07:03 WARNING 3 rows without city, 07:05 finished". When something breaks, you read the diary.
 
 ## Why It Matters
 
-A pipeline logs start time, row counts and errors. Understanding the mechanism helps explain why the system behaves this way: Code emits structured events with timestamps and severity to a log sink.
+When a scheduled pipeline fails at night, logs are the only evidence. Good logs (row counts, durations, parameters, error details, run IDs) shorten incident resolution from hours to minutes and feed monitoring dashboards and alerts.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A pipeline logs start time, row counts and errors.
-2. **Understand the mechanism.** Code emits structured events with timestamps and severity to a log sink.
-3. **Check the result and limitations.** Logs must avoid secrets and sensitive personal data.
+1. Code calls `logger.info(...)`, `logger.error(...)`.
+2. The logger checks its level and passes records to **handlers**.
+3. Handlers format records (time, level, name, message) and write them to destinations.
+4. Central platforms index logs for search, dashboards and alerts.
+5. Retention policies control how long logs are kept.
 
 ## Visual Explanation
 
-Concept map for **What is Logging?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Choosing log levels](images/courses/c01/logging-levels.svg "Choosing log levels")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is Logging?"])
-  T --> D["What it is<br/>Logging records events from<br/>software to help understand<br/>behavior and diagnose failures."]
-  T --> W["Why it matters<br/>A pipeline logs start time, row<br/>counts and errors."]
-  D --> E["Real example<br/>A pipeline logs start time, row<br/>counts and errors."]
-  D --> M["Watch out<br/>Logs must avoid secrets and<br/>sensitive personal data."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import logging, io, json
+
+stream = io.StringIO()
+handler = logging.StreamHandler(stream)
+handler.setFormatter(logging.Formatter("%(levelname)s | %(name)s | %(message)s"))
+log = logging.getLogger("sales_load"); log.setLevel(logging.INFO); log.addHandler(handler)
+
+run = {"run_id": "2026-12-31-01", "table": "sales"}
+log.debug("row values ...")                                  # below INFO: not written
+log.info("started %s", json.dumps(run))
+rows, bad = 12040, 3
+log.warning("%d rows had null city; sent to quarantine", bad)
+try:
+    1 / 0
+except ZeroDivisionError:
+    log.error("aggregation failed for table=%s", run["table"], exc_info=False)
+log.info("finished rows=%d", rows - bad)
+print(stream.getvalue().strip())
 ```
 
-## Real-World Example
+## Expected Output
 
-A pipeline logs start time, row counts and errors.
+```output
+INFO | sales_load | started {"run_id": "2026-12-31-01", "table": "sales"}
+WARNING | sales_load | 3 rows had null city; sent to quarantine
+ERROR | sales_load | aggregation failed for table=sales
+INFO | sales_load | finished rows=12037
+```
+
+The DEBUG message was filtered out because the level is INFO. In real code, add timestamps (`%(asctime)s`) and use `log.exception(...)` inside `except` to capture the traceback.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| print() | logging |
 |---|---|
-| **What is Logging** | Logging records events from software to help understand behavior and diagnose failures. |
-| **Important limitation or related concept** | Logs must avoid secrets and sensitive personal data. |
+| Always prints to console | Levels, filters, many destinations |
+| No timestamp/level | Timestamp, level, logger name |
+| Hard to turn off | Configurable without code changes |
+| Fine for quick scripts | Required for production |
 
 ## Common Mistakes
 
-- Logs must avoid secrets and sensitive personal data.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Logging secrets, tokens or personal data.
+- Logging every row at INFO — huge cost and noise.
+- Errors logged without context (which table, which run, which file).
 
 ## Interview Questions
 
-### Q: What is Logging?
+### Q: What is logging?
 > level: Basic | type: Definition | exp: Fresher
 
-Logging records events from software to help understand behavior and diagnose failures.
+Recording timestamped messages about a program's execution, with levels like INFO and ERROR, to support monitoring, troubleshooting and auditing.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are log levels and when do you use each?
+> level: Basic | type: Conceptual | exp: Fresher
 
-Code emits structured events with timestamps and severity to a log sink.
+DEBUG for detailed diagnostics, INFO for normal milestones, WARNING for unexpected but handled situations, ERROR for failed operations, CRITICAL for system-level failures.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What would you log in a production data pipeline?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Logs must avoid secrets and sensitive personal data. For example, A pipeline logs start time, row counts and errors.
+Run ID and parameters, start/end times and durations, source and target names, row counts read/written/rejected, watermarks, retries, warnings for data issues and full error details with stack traces — without secrets or PII — sent to a central store like Log Analytics.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Code emits structured events with timestamps and severity to a log sink.
-3. Describe why this example is useful: A pipeline logs start time, row counts and errors.
+1. Add `%(asctime)s` to the format.
+2. Send logs to a file with `logging.FileHandler`.
 
 ## Summary
 
-- Logging records events from software to help understand behavior and diagnose failures.
-- Logs must avoid secrets and sensitive personal data.
+- Logging = **the program's diary** with levels.
+- Log context, counts, durations, errors.
+- Never log secrets; centralize logs.

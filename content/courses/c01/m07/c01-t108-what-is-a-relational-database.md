@@ -1,121 +1,131 @@
 ---
 id: c01-t108
-title: What is a Relational Database?
-status: review
+title: "What is a Relational Database?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-relational-database
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, relational, rdbms]
 objectives:
-- Define what is a relational database in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t107
-related:
-- c01-t109
+  - "Define a relational database."
+  - "Explain relations, keys and joins."
+  - "Write a join."
+prerequisites: [c01-t107]
+related: [c01-t109]
 glossary:
-- term: What is a Relational Database
-  definition: A relational database stores data in tables with defined relationships and SQL-based querying.
+  - term: "Relational database"
+    definition: "A database that stores data in related tables of rows and columns, linked by keys and queried with SQL."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Relational Database?**
 
 ## Technical Definition
 
-A relational database stores data in tables with defined relationships and SQL-based querying.
-
-## Detailed Explanation
-
-Keys and constraints preserve relationships; joins combine matching rows.
-
-**Important distinction:** Relational does not mean every relationship is physically stored as a pointer.
+A **relational database** stores data in **tables (relations)** made of **rows** and **columns**, with a defined **schema**. Tables are linked through **primary and foreign keys**, and data is queried with **SQL**, combining tables with **joins**. It enforces integrity constraints and supports **ACID transactions**. It is based on E. F. Codd's relational model.
 
 ## Simple Explanation
 
-Think about this example: Customers and Orders tables are linked by customer_id. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Instead of writing the customer's full address on every order, you keep customers in one table and orders in another, linked by customer ID. Join them when you need both.
 
 ## Why It Matters
 
-Customers and Orders tables are linked by customer_id. Understanding the mechanism helps explain why the system behaves this way: Keys and constraints preserve relationships; joins combine matching rows.
+Most business systems of record (ERP, banking, CRM back ends) are relational, and data warehouses use relational star schemas. SQL joins and keys are the most tested interview topic for data engineers.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Customers and Orders tables are linked by customer_id.
-2. **Understand the mechanism.** Keys and constraints preserve relationships; joins combine matching rows.
-3. **Check the result and limitations.** Relational does not mean every relationship is physically stored as a pointer.
+1. Design entities as tables (customers, orders).
+2. Give each table a primary key.
+3. Link related tables with foreign keys.
+4. **Normalize** to avoid duplicated data.
+5. Use joins to combine rows that share key values.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Relational Database?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Related tables linked by keys](images/courses/c01/tables-keys.svg "Related tables linked by keys")
 
-```mermaid
-flowchart LR
-  subgraph REL["Relational (SQL)"]
-    T1["customers table<br/>id | name"] ---|"foreign key"| T2["orders table<br/>id | customer_id | amount"]
-  end
-  subgraph NOSQL["Non-relational (NoSQL)"]
-    D1["Document<br/>{id, name, orders:[...]}"]
-    KV["Key-value<br/>user:42 -> session"]
-    G["Graph<br/>nodes + edges"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(customer_id),
+                     amount REAL CHECK (amount > 0), order_date TEXT);
+INSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Pune'),(3,'Kiran','Chennai');
+INSERT INTO orders VALUES (101,1,500,'2026-12-01'),(102,1,250,'2026-12-03'),(103,2,300,'2026-12-03');
+""")
+
+sql = """
+SELECT c.name, COUNT(o.order_id) AS orders, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+GROUP BY c.name ORDER BY total DESC
+"""
+for row in db.execute(sql):
+    print(row)
 ```
 
-## Real-World Example
+## Expected Output
 
-Customers and Orders tables are linked by customer_id.
+```output
+('Asha', 2, 750.0)
+('Ravi', 1, 300.0)
+('Kiran', 0, 0)
+```
+
+The `LEFT JOIN` keeps Kiran even though Kiran has no orders — a classic interview detail.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Relational | Non-relational |
 |---|---|
-| **What is a Relational Database** | A relational database stores data in tables with defined relationships and SQL-based querying. |
-| **Important limitation or related concept** | Relational does not mean every relationship is physically stored as a pointer. |
+| Fixed schema, tables | Flexible models |
+| Joins across tables | Data often embedded/denormalized |
+| Strong consistency (ACID) | Often eventual consistency, scale-out |
+| SQL Server, PostgreSQL | Cosmos DB, MongoDB, Cassandra |
 
 ## Common Mistakes
 
-- Relational does not mean every relationship is physically stored as a pointer.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- INNER JOIN when you needed LEFT JOIN (rows silently disappear).
+- Joining on non-unique keys → duplicated rows and inflated totals.
+- Storing lists in one column instead of a child table.
 
 ## Interview Questions
 
-### Q: What is a Relational Database?
+### Q: What is a relational database?
 > level: Basic | type: Definition | exp: Fresher
 
-A relational database stores data in tables with defined relationships and SQL-based querying.
+A database that organizes data into related tables of rows and columns with a schema, linked by keys and queried with SQL, supporting constraints and ACID transactions.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is normalization?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Keys and constraints preserve relationships; joins combine matching rows.
+Organizing tables to reduce redundancy and update anomalies by splitting data into related tables (1NF, 2NF, 3NF) so each fact is stored once.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why might a join return more rows than expected?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-Relational does not mean every relationship is physically stored as a pointer. For example, Customers and Orders tables are linked by customer_id.
+The join key is not unique on one side (one-to-many or many-to-many), so each match multiplies rows. Check key uniqueness and aggregate or deduplicate before joining.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Keys and constraints preserve relationships; joins combine matching rows.
-3. Describe why this example is useful: Customers and Orders tables are linked by customer_id.
+1. Change the query to an INNER JOIN and compare.
+2. Find customers with no orders using `WHERE o.order_id IS NULL`.
 
 ## Summary
 
-- A relational database stores data in tables with defined relationships and SQL-based querying.
-- Relational does not mean every relationship is physically stored as a pointer.
+- Relational = **tables + keys + SQL + ACID**.
+- Normalize and join on keys.
+- Watch join types and key uniqueness.

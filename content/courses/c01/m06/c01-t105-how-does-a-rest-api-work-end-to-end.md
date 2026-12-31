@@ -1,122 +1,159 @@
 ---
 id: c01-t105
-title: How Does a REST API Work End to End?
-status: review
+title: "How Does a REST API Work End to End?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- how-does-a-rest-api-work-end-to-end
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, api, rest, integration]
 objectives:
-- Define how does a rest api work end to end in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t104
-related:
-- c01-t106
+  - "Trace a REST call from client to database and back."
+  - "Implement a mini REST service and client."
+  - "Troubleshoot each stage."
+prerequisites: [c01-t104]
+related: [c01-t106]
 glossary:
-- term: How Does a REST API Work End to End
-  definition: A REST API works by routing an HTTP request, validating credentials and input, executing logic and
-    returning a response.
+  - term: "End-to-end API flow"
+    definition: "The complete path of an API call: client, network, gateway, authentication, logic, data store and response handling."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **How Does a REST API Work End to End?**
 
 ## Technical Definition
 
-A REST API works by routing an HTTP request, validating credentials and input, executing logic and returning a response.
-
-## Detailed Explanation
-
-The client sends POST JSON; the server authenticates, validates, writes to a database and returns 201 with the new resource.
-
-**Important distinction:** Each request must carry sufficient context; REST statelessness does not forbid database state.
+A REST API works end to end as follows: the **client** builds a request (method, endpoint, headers with token, body) → the request travels via **DNS, TCP and TLS** → an **API gateway / load balancer** applies routing, rate limits and security → the **API handler** authenticates and authorizes the caller and validates input → **business logic** runs and queries the **database** → the server builds a **response** (status, headers, JSON) → the client checks the status, parses the body and handles **pagination, retries and errors**.
 
 ## Simple Explanation
 
-Think about this example: A ticket portal creates a new service request. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Ordering food on an app: you choose items (request), the app sends it to the restaurant (network), the restaurant checks your payment (auth), cooks (logic + stock), and you get a delivery status and the food (response).
 
 ## Why It Matters
 
-A ticket portal creates a new service request. Understanding the mechanism helps explain why the system behaves this way: The client sends POST JSON; the server authenticates, validates, writes to a database and returns 201 with the new resource.
+This is how ingestion from SaaS and internal APIs works. Understanding every stage lets you build robust extractors (auth, paging, incremental filters, retries) and explain failures precisely in interviews.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A ticket portal creates a new service request.
-2. **Understand the mechanism.** The client sends POST JSON; the server authenticates, validates, writes to a database and returns 201 with the new resource.
-3. **Check the result and limitations.** Each request must carry sufficient context; REST statelessness does not forbid database state.
+1. Client obtains a token and builds the request.
+2. Network: DNS → TCP → TLS to the API host.
+3. Gateway: route, throttle (429), WAF.
+4. Handler: authenticate (401), authorize (403), validate (400/422).
+5. Logic and database query; errors here → 500.
+6. Response with status, JSON and pagination info.
+7. Client loops through pages and writes data to storage.
 
 ## Visual Explanation
 
-This diagram shows how **How Does a REST API Work End to End?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![A REST call end to end](images/courses/c01/rest-end-to-end.svg "A REST call end to end")
 
-```mermaid
-sequenceDiagram
-  participant App as Client app
-  participant API as API (contract)
-  participant Svc as Service + database
-  App->>API: POST /orders {item, qty}
-  API->>API: validate + authorize
-  API->>Svc: create order
-  Svc-->>API: order_id = 501
-  API-->>App: 201 Created {order_id: 501}
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import http.server, threading, json, urllib.request, urllib.error
+from urllib.parse import urlparse, parse_qs
+
+ORDERS = [{"id": i, "amount": i * 100} for i in range(1, 8)]
+TOKEN = "secret-token"
+
+class Api(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.headers.get("Authorization") != f"Bearer {TOKEN}":
+            return self.reply(401, {"error": "invalid token"})
+        q = parse_qs(urlparse(self.path).query)
+        page, size = int(q.get("page", [1])[0]), 3
+        items = ORDERS[(page - 1) * size: page * size]
+        nxt = page + 1 if page * size < len(ORDERS) else None
+        self.reply(200, {"items": items, "next_page": nxt})
+    def reply(self, code, body):
+        data = json.dumps(body).encode()
+        self.send_response(code); self.send_header("Content-Type", "application/json"); self.end_headers()
+        self.wfile.write(data)
+    def log_message(self, *a): pass
+
+srv = http.server.HTTPServer(("127.0.0.1", 0), Api)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{srv.server_address[1]}/v1/orders"
+
+def call(url, token):
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(req) as r:
+        return json.load(r)
+
+try:
+    call(base, "wrong")
+except urllib.error.HTTPError as e:
+    print("Bad token ->", e.code)
+
+page, total = 1, []
+while page:
+    body = call(f"{base}?page={page}", TOKEN)
+    total += body["items"]; print("page", page, "->", [o["id"] for o in body["items"]])
+    page = body["next_page"]
+print("Loaded", len(total), "orders, sum =", sum(o["amount"] for o in total))
+srv.shutdown()
 ```
 
-## Real-World Example
+## Expected Output
 
-A ticket portal creates a new service request.
+```output
+Bad token -> 401
+page 1 -> [1, 2, 3]
+page 2 -> [4, 5, 6]
+page 3 -> [7]
+Loaded 7 orders, sum = 2800
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **How Does a REST API Work End to End** | A REST API works by routing an HTTP request, validating credentials and input, executing logic and returning a response. |
-| **Important limitation or related concept** | Each request must carry sufficient context; REST statelessness does not forbid database state. |
+| Stage | Failure signal | Fix |
+|---|---|---|
+| DNS / network | Name not resolved, timeout | DNS, firewall, private endpoint |
+| TLS | Certificate error | Trust chain, host name |
+| Gateway | 429, 502, 504 | Backoff, check back end |
+| Auth | 401 / 403 | Refresh token / grant role |
+| Validation | 400 / 422 | Fix request |
+| Server | 500 | Provider logs, retry |
 
 ## Common Mistakes
 
-- Each request must carry sufficient context; REST statelessness does not forbid database state.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Loading only page 1 and missing data.
+- No retry/backoff — one transient error fails the whole load.
+- Not storing a watermark, so every run re-extracts everything.
 
 ## Interview Questions
 
-### Q: How Does a REST API Work End to End?
-> level: Basic | type: Definition | exp: Fresher
+### Q: How does a REST API work end to end?
+> level: Intermediate | type: Internal working | exp: Fresher
 
-A REST API works by routing an HTTP request, validating credentials and input, executing logic and returning a response.
+The client sends an HTTP request with method, URL, headers and token; it goes through DNS, TCP, TLS and a gateway; the server authenticates, authorizes and validates, runs logic and database queries, and returns a status code with JSON; the client checks the status, parses and handles pagination and errors.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you design a reliable API extraction pipeline?
+> level: Advanced | type: Architecture | exp: 3–4 years
 
-The client sends POST JSON; the server authenticates, validates, writes to a database and returns 201 with the new resource.
+Use managed identity/Key Vault for auth with token caching, incremental filters (modified since watermark), pagination loops, retries with exponential backoff for 429/5xx, rate-limit awareness, schema validation, raw JSON landing in the lake, idempotent writes, logging of request IDs and alerting.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What pagination styles do APIs use?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Each request must carry sufficient context; REST statelessness does not forbid database state. For example, A ticket portal creates a new service request.
+Page number/size (`?page=2`), offset/limit, cursor/continuation token (`next` token or link in the body or `Link` header), and time-based windows. Cursor-based is most reliable for changing data.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The client sends POST JSON; the server authenticates, validates, writes to a database and returns 201 with the new resource.
-3. Describe why this example is useful: A ticket portal creates a new service request.
+1. Change page size to 2 and verify the total stays the same.
+2. Add a retry when the server returns 503.
 
 ## Summary
 
-- A REST API works by routing an HTTP request, validating credentials and input, executing logic and returning a response.
-- Each request must carry sufficient context; REST statelessness does not forbid database state.
+- Client → network → gateway → auth → logic → DB → response.
+- Each stage has its own error signals.
+- Production extraction = auth + paging + retries + incremental.

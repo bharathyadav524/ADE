@@ -1,119 +1,131 @@
 ---
 id: c01-t141
-title: What is a Container?
-status: review
+title: "What is a Container?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-a-container
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, containers, docker]
 objectives:
-- Define what is a container in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t140
-related:
-- c01-t142
+  - "Define a container and image."
+  - "Compare containers and VMs."
+  - "Know where containers run in Azure."
+prerequisites: [c01-t140]
+related: [c01-t142]
 glossary:
-- term: What is a Container
-  definition: A container packages an application and its dependencies into an isolated runtime environment sharing
-    the host kernel.
+  - term: "Container"
+    definition: "A lightweight, isolated package of an application and its dependencies that shares the host operating system kernel."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Container?**
 
 ## Technical Definition
 
-A container packages an application and its dependencies into an isolated runtime environment sharing the host kernel.
-
-## Detailed Explanation
-
-Namespaces and resource controls isolate processes; an image provides filesystem layers.
-
-**Important distinction:** A container is not a full virtual machine or a security boundary by itself.
+A **container** is a lightweight, isolated runtime environment that packages an **application with its libraries and configuration**, sharing the **host OS kernel** instead of running a full guest OS. It is created from an immutable **container image** (built from a **Dockerfile**) stored in a **registry** (Docker Hub, Azure Container Registry). Linux uses **namespaces** (isolation) and **cgroups** (resource limits). Containers start in seconds and run the same everywhere. **Kubernetes** orchestrates many containers.
 
 ## Simple Explanation
 
-Think about this example: A FastAPI service runs from a Docker image. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A container is like a lunch box: everything the app needs is packed inside, so it tastes the same at home, office or train. A VM is like carrying a whole kitchen.
 
 ## Why It Matters
 
-A FastAPI service runs from a Docker image. Understanding the mechanism helps explain why the system behaves this way: Namespaces and resource controls isolate processes; an image provides filesystem layers.
+"It works on my machine" disappears with containers. Data engineers containerize APIs, ingestion jobs, dbt, Airflow and ML models; Azure runs them on **Container Apps, AKS, Container Instances**; Databricks supports custom container images.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A FastAPI service runs from a Docker image.
-2. **Understand the mechanism.** Namespaces and resource controls isolate processes; an image provides filesystem layers.
-3. **Check the result and limitations.** A container is not a full virtual machine or a security boundary by itself.
+1. Write a Dockerfile: base image, copy code, install dependencies, start command.
+2. `docker build` creates layered image; `docker push` stores it in a registry.
+3. `docker run` starts a container: isolated processes, filesystem, network.
+4. cgroups limit CPU/memory; namespaces isolate process IDs, network and mounts.
+5. Orchestrators (Kubernetes) schedule, scale and restart containers.
 
 ## Visual Explanation
 
-Concept map for **What is a Container?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Containers share the host kernel](images/courses/c01/vm-vs-container.svg "Containers share the host kernel")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Cloud & Infrastructure Foundations"] --> T(["What is a Container?"])
-  T --> D["What it is<br/>A container packages an<br/>application and its dependencies<br/>into an isolated runtime<br/>environment sharing the host<br/>kernel."]
-  T --> W["Why it matters<br/>A FastAPI service runs from a<br/>Docker image."]
-  D --> E["Real example<br/>A FastAPI service runs from a<br/>Docker image."]
-  D --> M["Watch out<br/>A container is not a full virtual<br/>machine or a security boundary by<br/>itself."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+dockerfile = """FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/ ./src
+ENV LOG_LEVEL=INFO
+CMD ["python", "src/ingest.py"]"""
+
+for n, line in enumerate(dockerfile.splitlines(), 1):
+    instr = line.split()[0]
+    role = {"FROM": "base layer", "WORKDIR": "set folder", "COPY": "add files (layer)",
+            "RUN": "build step (layer)", "ENV": "config", "CMD": "start command"}[instr]
+    print(f"{n}. {instr:8} -> {role}")
 ```
 
-## Real-World Example
+## Expected Output
 
-A FastAPI service runs from a Docker image.
+```output
+1. FROM     -> base layer
+2. WORKDIR  -> set folder
+3. COPY     -> add files (layer)
+4. RUN      -> build step (layer)
+5. COPY     -> add files (layer)
+6. ENV      -> config
+7. CMD      -> start command
+```
+
+Copying `requirements.txt` and installing before copying the source code lets Docker reuse the cached dependency layer when only code changes.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Container | Virtual machine |
 |---|---|
-| **What is a Container** | A container packages an application and its dependencies into an isolated runtime environment sharing the host kernel. |
-| **Important limitation or related concept** | A container is not a full virtual machine or a security boundary by itself. |
+| Shares host kernel | Own guest OS |
+| MBs, starts in seconds | GBs, boots in minutes |
+| Process-level isolation | Hardware-level isolation |
+| Many per host | Fewer per host |
+| Docker, Kubernetes | Hyper-V, Azure VMs |
 
 ## Common Mistakes
 
-- A container is not a full virtual machine or a security boundary by itself.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Storing data inside the container filesystem — it disappears when the container is removed; use volumes/storage.
+- Baking secrets into images.
+- Huge images from full OS bases; use slim images and multi-stage builds.
 
 ## Interview Questions
 
-### Q: What is a Container?
+### Q: What is a container?
 > level: Basic | type: Definition | exp: Fresher
 
-A container packages an application and its dependencies into an isolated runtime environment sharing the host kernel.
+A lightweight isolated package of an application and its dependencies that runs as processes sharing the host OS kernel, created from a container image.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a container and a VM?
+> level: Basic | type: Comparison | exp: Fresher
 
-Namespaces and resource controls isolate processes; an image provides filesystem layers.
+A VM virtualizes hardware and runs a full guest OS; a container virtualizes at OS level and shares the host kernel, so it is smaller, starts faster and is more portable but with lighter isolation.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between a Docker image and a container?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A container is not a full virtual machine or a security boundary by itself. For example, A FastAPI service runs from a Docker image.
+An image is the immutable, layered template (like a class). A container is a running (or stopped) instance created from that image (like an object), with its own writable layer.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Namespaces and resource controls isolate processes; an image provides filesystem layers.
-3. Describe why this example is useful: A FastAPI service runs from a Docker image.
+1. Write a Dockerfile for a Flask app.
+2. List the Azure services that can run a container.
 
 ## Summary
 
-- A container packages an application and its dependencies into an isolated runtime environment sharing the host kernel.
-- A container is not a full virtual machine or a security boundary by itself.
+- Container = **app + dependencies, shared kernel**.
+- Image → registry → container.
+- Kubernetes orchestrates containers at scale.

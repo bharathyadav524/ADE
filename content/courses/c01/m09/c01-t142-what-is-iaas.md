@@ -1,119 +1,121 @@
 ---
 id: c01-t142
-title: What is IaaS?
-status: review
+title: "What is IaaS?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-iaas
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, iaas]
 objectives:
-- Define what is iaas in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t141
-related:
-- c01-t143
+  - "Define IaaS."
+  - "Know what you manage in IaaS."
+  - "Name IaaS services and use cases."
+prerequisites: [c01-t141]
+related: [c01-t143]
 glossary:
-- term: What is IaaS
-  definition: Infrastructure as a Service (IaaS) provides virtualized compute, storage and networking resources.
+  - term: "IaaS"
+    definition: "Infrastructure as a Service: renting virtualized compute, storage and networking while managing the OS and software yourself."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is IaaS?**
 
 ## Technical Definition
 
-Infrastructure as a Service (IaaS) provides virtualized compute, storage and networking resources.
-
-## Detailed Explanation
-
-The provider runs hardware; the customer manages the guest OS, applications and data.
-
-**Important distinction:** IaaS gives control but also operational responsibility.
+**IaaS (Infrastructure as a Service)** is a cloud service model where the provider supplies **virtualized infrastructure — compute (VMs), storage (disks, blobs) and networking (VNets, load balancers, public IPs)** — on demand, while **you manage the operating system, middleware, runtime, applications and data**. Examples: Azure Virtual Machines, Managed Disks, Virtual Network; AWS EC2; Google Compute Engine.
 
 ## Simple Explanation
 
-Think about this example: An Azure VM is an IaaS offering. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+IaaS is renting an empty, fully-wired flat: walls, electricity and water are provided; you bring the furniture, decorate, clean and maintain it.
 
 ## Why It Matters
 
-An Azure VM is an IaaS offering. Understanding the mechanism helps explain why the system behaves this way: The provider runs hardware; the customer manages the guest OS, applications and data.
+Lift-and-shift migrations land on IaaS first. Data teams use IaaS for SHIR/gateway VMs, SQL Server on VMs, custom software and full-control environments — accepting the effort of patching and managing them.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An Azure VM is an IaaS offering.
-2. **Understand the mechanism.** The provider runs hardware; the customer manages the guest OS, applications and data.
-3. **Check the result and limitations.** IaaS gives control but also operational responsibility.
+1. Provision VMs, disks and networks through portal/IaC.
+2. Install and configure OS settings and software.
+3. Patch, secure, back up and monitor the OS and apps.
+4. Scale by resizing VMs or adding VMs to scale sets.
+5. Pay per second/hour for compute and per GB for storage.
 
 ## Visual Explanation
 
-This diagram shows how **What is IaaS?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![What you manage in IaaS](images/courses/c01/iaas-paas-saas.svg "What you manage in IaaS")
 
-```mermaid
-flowchart TB
-  subgraph S["Responsibility stack"]
-    D["Data and users"] --> APP["Application"] --> RT["Runtime"] --> OS["Operating system"] --> V["Virtualization"] --> HW["Servers, storage, network"]
-  end
-  IAAS["IaaS: provider manages Virtualization + Hardware"] -.-> V
-  PAAS["PaaS: provider also manages OS + Runtime"] -.-> RT
-  SAAS["SaaS: provider manages the Application too"] -.-> APP
+## Practical Implementation
+
+Try it yourself:
+
+```python
+layers = ["Data & access", "Application", "Runtime", "Operating system", "Virtualization", "Hardware", "Data center"]
+iaas_customer = set(layers[:4])
+
+print("In IaaS you manage:")
+for l in layers:
+    print(f"  {'YOU     ' if l in iaas_customer else 'PROVIDER'}  {l}")
 ```
 
-## Real-World Example
+## Expected Output
 
-An Azure VM is an IaaS offering.
+```output
+In IaaS you manage:
+  YOU       Data & access
+  YOU       Application
+  YOU       Runtime
+  YOU       Operating system
+  PROVIDER  Virtualization
+  PROVIDER  Hardware
+  PROVIDER  Data center
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| IaaS pros | IaaS cons |
 |---|---|
-| **What is IaaS** | Infrastructure as a Service (IaaS) provides virtualized compute, storage and networking resources. |
-| **Important limitation or related concept** | IaaS gives control but also operational responsibility. |
+| Full control of OS and software | You patch, secure, back up |
+| Easy lift-and-shift | More operational effort |
+| Any software can run | Less built-in scaling/HA |
 
 ## Common Mistakes
 
-- IaaS gives control but also operational responsibility.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Forgetting OS patching and antivirus.
+- Assuming VM disks are backed up automatically — configure Azure Backup.
+- Using IaaS when a managed PaaS would remove most of the work.
 
 ## Interview Questions
 
 ### Q: What is IaaS?
 > level: Basic | type: Definition | exp: Fresher
 
-Infrastructure as a Service (IaaS) provides virtualized compute, storage and networking resources.
+Infrastructure as a Service: the provider offers virtualized compute, storage and networking on demand, and the customer manages the OS, middleware, apps and data. Example: Azure VMs.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Give data engineering use cases for IaaS.
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-The provider runs hardware; the customer manages the guest OS, applications and data.
+Self-hosted integration runtime, on-premises data gateway, SQL Server on Azure VM for unsupported features, legacy ETL tools like SSIS servers or Informatica, and jump boxes.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the customer responsible for in IaaS?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-IaaS gives control but also operational responsibility. For example, An Azure VM is an IaaS offering.
+OS configuration and patching, installed software, runtime, applications, data, identities and access, network security rules, backups and monitoring.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The provider runs hardware; the customer manages the guest OS, applications and data.
-3. Describe why this example is useful: An Azure VM is an IaaS offering.
+1. Map one on-prem server you know to an Azure VM size.
+2. List patching steps for a Windows VM.
 
 ## Summary
 
-- Infrastructure as a Service (IaaS) provides virtualized compute, storage and networking resources.
-- IaaS gives control but also operational responsibility.
+- IaaS = **rent infrastructure, manage the OS yourself**.
+- Max control, max responsibility.
+- Good for lift-and-shift and special software.

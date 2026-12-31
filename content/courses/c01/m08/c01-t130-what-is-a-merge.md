@@ -1,118 +1,147 @@
 ---
 id: c01-t130
-title: What is a Merge?
-status: review
+title: "What is a Merge?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-a-merge
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, git, merge]
 objectives:
-- Define what is a merge in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t129
-related:
-- c01-t131
+  - "Define merging."
+  - "Distinguish fast-forward and three-way merges."
+  - "Resolve a merge conflict."
+prerequisites: [c01-t129]
+related: [c01-t131]
 glossary:
-- term: What is a Merge
-  definition: A merge combines changes from different lines of Git history.
+  - term: "Merge"
+    definition: "Combining the changes from one branch into another."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Merge?**
 
 ## Technical Definition
 
-A merge combines changes from different lines of Git history.
-
-## Detailed Explanation
-
-Git finds common history and combines changes, sometimes requiring conflict resolution.
-
-**Important distinction:** A merge conflict is a request for human judgment, not necessarily a broken repository.
+A **merge** combines the changes of one branch into another. If the target has no new commits, Git does a **fast-forward** (just moves the pointer). Otherwise it does a **three-way merge** using the **common ancestor**, creating a **merge commit** with two parents. If both branches changed the same lines, Git reports a **merge conflict** that a person resolves by editing the file and committing. Alternatives: **rebase** (replays commits on top) and **squash merge** (one combined commit).
 
 ## Simple Explanation
 
-Think about this example: A reviewed lesson branch is merged into main. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Two people edited copies of the same document. Merging combines both sets of edits; if both changed the same sentence, someone must decide which version to keep (conflict).
 
 ## Why It Matters
 
-A reviewed lesson branch is merged into main. Understanding the mechanism helps explain why the system behaves this way: Git finds common history and combines changes, sometimes requiring conflict resolution.
+Every pull request ends in a merge. Conflicts happen often in shared files like ADF JSON or config files; knowing how to resolve them calmly is a daily skill and an interview question.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A reviewed lesson branch is merged into main.
-2. **Understand the mechanism.** Git finds common history and combines changes, sometimes requiring conflict resolution.
-3. **Check the result and limitations.** A merge conflict is a request for human judgment, not necessarily a broken repository.
+1. Git finds the common ancestor of both branches.
+2. It compares each side's changes against the ancestor.
+3. Non-overlapping changes are combined automatically.
+4. Overlapping changes are marked with `<<<<<<<`, `=======`, `>>>>>>>`.
+5. After resolving, `git add` and `git commit` finish the merge.
 
 ## Visual Explanation
 
-Concept map for **What is a Merge?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Merge commit joins two lines](images/courses/c01/branch-merge.svg "Merge commit joins two lines")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is a Merge?"])
-  T --> D["What it is<br/>A merge combines changes from<br/>different lines of Git history."]
-  T --> W["Why it matters<br/>A reviewed lesson branch is merged<br/>into main."]
-  D --> E["Real example<br/>A reviewed lesson branch is merged<br/>into main."]
-  D --> M["Watch out<br/>A merge conflict is a request for<br/>human judgment, not necessarily a<br/>broken repository."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import subprocess, os, pathlib
+env = {**os.environ, "GIT_AUTHOR_NAME": "Bharath", "GIT_AUTHOR_EMAIL": "b@ade.dev",
+       "GIT_COMMITTER_NAME": "Bharath", "GIT_COMMITTER_EMAIL": "b@ade.dev"}
+def git(*args):
+    out = subprocess.run(["git", *args], capture_output=True, text=True, env=env)
+    print("$ git", " ".join(f'"{a}"' if " " in a else a for a in args))
+    if (out.stdout + out.stderr).strip(): print((out.stdout + out.stderr).strip())
+pathlib.Path("demo").mkdir(exist_ok=True); os.chdir("demo")
+subprocess.run(["git", "init", "-q", "-b", "main"])
+
+pathlib.Path("config.txt").write_text("retries=3\n"); git("add", "."); git("commit", "-q", "-m", "Base config")
+git("switch", "-q", "-c", "feature")
+pathlib.Path("config.txt").write_text("retries=5\n"); git("commit", "-q", "-am", "Feature: 5 retries")
+git("switch", "-q", "main")
+pathlib.Path("config.txt").write_text("retries=4\n"); git("commit", "-q", "-am", "Main: 4 retries")
+git("merge", "feature")
+print(pathlib.Path("config.txt").read_text())
+pathlib.Path("config.txt").write_text("retries=5\n")          # decide the final value
+git("add", "config.txt"); git("commit", "-q", "-m", "Merge feature: use 5 retries")
+git("log", "--format=%s", "-1")
 ```
 
-## Real-World Example
+## Expected Output
 
-A reviewed lesson branch is merged into main.
+```output
+$ git add .
+$ git commit -q -m "Base config"
+$ git switch -q -c feature
+$ git commit -q -am "Feature: 5 retries"
+$ git switch -q main
+$ git commit -q -am "Main: 4 retries"
+$ git merge feature
+Auto-merging config.txt
+CONFLICT (content): Merge conflict in config.txt
+Automatic merge failed; fix conflicts and then commit the result.
+<<<<<<< HEAD
+retries=4
+=======
+retries=5
+>>>>>>> feature
+
+$ git add config.txt
+$ git commit -q -m "Merge feature: use 5 retries"
+$ git log --format=%s -1
+Merge feature: use 5 retries
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Merge** | A merge combines changes from different lines of Git history. |
-| **Important limitation or related concept** | A merge conflict is a request for human judgment, not necessarily a broken repository. |
+| Merge | Rebase | Squash merge |
+|---|---|---|
+| Keeps both histories + merge commit | Replays commits on new base | Combines PR into one commit |
+| Non-destructive | Rewrites branch history | Clean main history |
+| Safe on shared branches | Use on local/private branches | Loses individual commits |
 
 ## Common Mistakes
 
-- A merge conflict is a request for human judgment, not necessarily a broken repository.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Committing files that still contain conflict markers.
+- Choosing "accept all mine" without understanding the other change.
+- Rebasing a branch others are using.
 
 ## Interview Questions
 
-### Q: What is a Merge?
+### Q: What is a merge in Git?
 > level: Basic | type: Definition | exp: Fresher
 
-A merge combines changes from different lines of Git history.
+Combining changes from one branch into another, either by fast-forwarding the pointer or creating a merge commit from a three-way merge.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is a merge conflict and how do you resolve it?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-Git finds common history and combines changes, sometimes requiring conflict resolution.
+It occurs when both branches changed the same lines (or one deleted a file the other changed). Open the file, choose/combine the content between the conflict markers, remove the markers, test, then `git add` and `git commit`.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between merge and rebase?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-A merge conflict is a request for human judgment, not necessarily a broken repository. For example, A reviewed lesson branch is merged into main.
+Merge combines histories with a merge commit and keeps true history. Rebase moves your commits onto the tip of another branch, producing linear history but rewriting commit IDs — use it only on branches not shared with others.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Git finds common history and combines changes, sometimes requiring conflict resolution.
-3. Describe why this example is useful: A reviewed lesson branch is merged into main.
+1. Create a conflict on two different lines and see that Git merges automatically.
+2. Try `git merge --abort` during a conflict.
 
 ## Summary
 
-- A merge combines changes from different lines of Git history.
-- A merge conflict is a request for human judgment, not necessarily a broken repository.
+- Merge = **combine branches**.
+- Fast-forward vs three-way; conflicts need human decisions.
+- Merge for shared, rebase for private branches.

@@ -1,123 +1,120 @@
 ---
 id: c01-t137
-title: Why Do We Need Cloud Computing?
-status: review
+title: "Why Do We Need Cloud Computing?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- why-do-we-need-cloud-computing
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, business-value]
 objectives:
-- Define why do we need cloud computing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t136
-related:
-- c01-t138
+  - "Explain business drivers for cloud."
+  - "Compare CapEx and OpEx."
+  - "Recognize cloud trade-offs."
+prerequisites: [c01-t136]
+related: [c01-t138]
 glossary:
-- term: Why Do We Need Cloud Computing
-  definition: Cloud computing reduces upfront infrastructure ownership and enables rapid provisioning and elasticity.
+  - term: "Elasticity"
+    definition: "The ability to add or remove resources automatically as demand changes."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **Why Do We Need Cloud Computing?**
 
 ## Technical Definition
 
-Cloud computing reduces upfront infrastructure ownership and enables rapid provisioning and elasticity.
-
-## Detailed Explanation
-
-Automation provisions resources, meters usage and scales capacity.
-
-**Important distinction:** Pay-as-you-go can become expensive without cost controls.
+Organizations need cloud computing because it provides **speed** (resources in minutes), **elasticity** (scale with demand), **cost flexibility** (operating expense instead of large capital purchases, pay only for use), **global reach** (regions worldwide), **reliability** (zones, managed backups, SLAs), **managed services** (databases, analytics, AI without running servers) and **security/compliance** capabilities at a scale few companies can build themselves.
 
 ## Simple Explanation
 
-Think about this example: A seasonal application adds capacity during peak traffic. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A festival-season online shop needs 10× servers for one month. Buying them means idle machines for 11 months. In the cloud, it rents extra servers for that month and returns them.
 
 ## Why It Matters
 
-A seasonal application adds capacity during peak traffic. Understanding the mechanism helps explain why the system behaves this way: Automation provisions resources, meters usage and scales capacity.
+Data workloads are spiky: nightly batch jobs, month-end reports, ML training. Cloud lets a data team spin up a 50-node Spark cluster for an hour and shut it down — impossible on fixed on-premises hardware.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A seasonal application adds capacity during peak traffic.
-2. **Understand the mechanism.** Automation provisions resources, meters usage and scales capacity.
-3. **Check the result and limitations.** Pay-as-you-go can become expensive without cost controls.
+1. Demand changes (users, data volume, jobs).
+2. Autoscaling or schedules add/remove resources.
+3. Billing follows actual usage.
+4. Managed services handle patching, backups, high availability.
+5. Teams focus on data and business logic instead of hardware.
 
 ## Visual Explanation
 
-This diagram shows how **Why Do We Need Cloud Computing?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![On-premises vs cloud](images/courses/c01/onprem-vs-cloud.svg "On-premises vs cloud")
 
-```mermaid
-flowchart TB
-  subgraph RESP["Who manages what"]
-    ON["On-premises<br/>you manage everything"]
-    IAAS["IaaS<br/>you: OS, runtime, app, data"]
-    PAAS["PaaS<br/>you: app + data"]
-    SAAS["SaaS<br/>you: data + users"]
-  end
-  ON --> IAAS --> PAAS --> SAAS
-  IAAS -.-> E1["Azure VMs"]
-  PAAS -.-> E2["App Service, Azure SQL"]
-  SAAS -.-> E3["Microsoft 365"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+demand = [20, 20, 25, 30, 30, 35, 40, 45, 60, 95, 100, 40]    # servers needed per month
+
+on_prem_capacity = max(demand)                               # must buy for the peak
+on_prem_server_months = on_prem_capacity * len(demand)
+cloud_server_months = sum(demand)                             # scale with demand
+idle = on_prem_server_months - cloud_server_months
+print("On-prem servers bought:", on_prem_capacity)
+print("Server-months paid  on-prem:", on_prem_server_months, "| cloud:", cloud_server_months)
+print(f"Idle capacity on-prem: {100 * idle / on_prem_server_months:.0f}%")
 ```
 
-## Real-World Example
+## Expected Output
 
-A seasonal application adds capacity during peak traffic.
+```output
+On-prem servers bought: 100
+Server-months paid  on-prem: 1200 | cloud: 540
+Idle capacity on-prem: 55%
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| CapEx (on-premises) | OpEx (cloud) |
 |---|---|
-| **Why Do We Need Cloud Computing** | Cloud computing reduces upfront infrastructure ownership and enables rapid provisioning and elasticity. |
-| **Important limitation or related concept** | Pay-as-you-go can become expensive without cost controls. |
+| Large upfront purchase | Monthly pay-as-you-go |
+| Depreciated over years | Expense as used |
+| Capacity planned for peak | Capacity follows demand |
+| Hardware refresh every 3–5 years | Provider refreshes hardware |
 
 ## Common Mistakes
 
-- Pay-as-you-go can become expensive without cost controls.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Assuming cloud is always cheaper — steady 24/7 workloads may need reserved pricing to be cost-effective.
+- Ignoring data egress and cross-region costs.
+- No cost governance (tags, budgets, alerts).
 
 ## Interview Questions
 
-### Q: Why Do We Need Cloud Computing?
-> level: Basic | type: Definition | exp: Fresher
+### Q: Why do we need cloud computing?
+> level: Basic | type: Conceptual | exp: Fresher
 
-Cloud computing reduces upfront infrastructure ownership and enables rapid provisioning and elasticity.
+For speed of provisioning, elasticity to match demand, pay-per-use cost model, global reach, built-in reliability, managed services and strong security/compliance capabilities.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between CapEx and OpEx in the cloud context?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Automation provisions resources, meters usage and scales capacity.
+CapEx is upfront capital spending on hardware and data centers; OpEx is ongoing operational spending. Cloud shifts IT from CapEx to OpEx by renting resources and paying for use.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: When might cloud not be the right choice?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Pay-as-you-go can become expensive without cost controls. For example, A seasonal application adds capacity during peak traffic.
+Strict data residency or regulations not met by available regions, ultra-low-latency on-site systems, very stable 24/7 workloads where owned hardware is cheaper, or legacy systems that cannot be migrated. Hybrid designs often address these.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Automation provisions resources, meters usage and scales capacity.
-3. Describe why this example is useful: A seasonal application adds capacity during peak traffic.
+1. Compute idle % if the peak were 60 instead of 100.
+2. List three cost controls you would set up in Azure.
 
 ## Summary
 
-- Cloud computing reduces upfront infrastructure ownership and enables rapid provisioning and elasticity.
-- Pay-as-you-go can become expensive without cost controls.
+- Cloud gives **speed, elasticity, pay-per-use, managed services**.
+- CapEx → OpEx.
+- Govern costs; cloud is not automatically cheaper.

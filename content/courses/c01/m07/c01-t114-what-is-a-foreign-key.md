@@ -1,118 +1,135 @@
 ---
 id: c01-t114
-title: What is a Foreign Key?
-status: review
+title: "What is a Foreign Key?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-foreign-key
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, foreign-key]
 objectives:
-- Define what is a foreign key in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t113
-related:
-- c01-t115
+  - "Define a foreign key."
+  - "Explain referential integrity and ON DELETE actions."
+  - "Find orphan records."
+prerequisites: [c01-t113]
+related: [c01-t115]
 glossary:
-- term: What is a Foreign Key
-  definition: A foreign key is a constraint linking values in one table to candidate key values in another.
+  - term: "Foreign key"
+    definition: "A column whose values must match a primary (or unique) key in another table, enforcing a relationship."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Foreign Key?**
 
 ## Technical Definition
 
-A foreign key is a constraint linking values in one table to candidate key values in another.
-
-## Detailed Explanation
-
-The DBMS checks referential integrity when relevant rows change.
-
-**Important distinction:** A foreign key is not automatically an index in every DBMS.
+A **foreign key (FK)** is a column (or set of columns) in one table that **references the primary key (or a unique key) of another table**, creating a relationship and enforcing **referential integrity**: you cannot insert an FK value that does not exist in the parent, and you cannot delete a parent row still referenced — unless an action like **ON DELETE CASCADE** or **SET NULL** is defined.
 
 ## Simple Explanation
 
-Think about this example: Orders.customer_id references Customers.customer_id. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+An order slip has a customer number. The foreign key rule says that number must belong to a real customer in the customer register.
 
 ## Why It Matters
 
-Orders.customer_id references Customers.customer_id. Understanding the mechanism helps explain why the system behaves this way: The DBMS checks referential integrity when relevant rows change.
+FKs prevent **orphan records** (orders for non-existent customers). In warehouses, fact tables hold FKs to dimensions; they are often not enforced for load speed, so pipelines must check for orphans and use an "Unknown" dimension member.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Orders.customer_id references Customers.customer_id.
-2. **Understand the mechanism.** The DBMS checks referential integrity when relevant rows change.
-3. **Check the result and limitations.** A foreign key is not automatically an index in every DBMS.
+1. Declare `REFERENCES parent(key)`.
+2. On insert/update of the child, the DBMS checks the parent key exists.
+3. On delete/update of the parent, it applies the defined action (restrict, cascade, set null).
+4. An index on the FK column speeds up these checks and joins.
 
 ## Visual Explanation
 
-Concept map for **What is a Foreign Key?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Foreign key points to the parent's primary key](images/courses/c01/tables-keys.svg "Foreign key points to the parent's primary key")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is a Foreign Key?"])
-  T --> D["What it is<br/>A foreign key is a constraint<br/>linking values in one table to<br/>candidate key values in another."]
-  T --> W["Why it matters<br/>Orders.customer_id references<br/>Customers.customer_id."]
-  D --> E["Real example<br/>Orders.customer_id references<br/>Customers.customer_id."]
-  D --> M["Watch out<br/>A foreign key is not automatically<br/>an index in every DBMS."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")
+db.executescript("""
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(customer_id),
+                     amount REAL CHECK (amount > 0), order_date TEXT);
+INSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Pune'),(3,'Kiran','Chennai');
+INSERT INTO orders VALUES (101,1,500,'2026-12-01'),(102,1,250,'2026-12-03'),(103,2,300,'2026-12-03');
+""")
+
+try:
+    db.execute("INSERT INTO orders VALUES (200, 99, 100, '2026-12-09')")
+except sqlite3.IntegrityError as e:
+    print("Blocked orphan order:", e)
+try:
+    db.execute("DELETE FROM customers WHERE customer_id = 1")
+except sqlite3.IntegrityError as e:
+    print("Blocked parent delete:", e)
+
+db.execute("CREATE TABLE stg_orders (order_id INT, customer_id INT)")
+db.executemany("INSERT INTO stg_orders VALUES (?, ?)", [(301, 2), (302, 77)])
+print("Orphans in staging:", db.execute("""
+    SELECT s.order_id, s.customer_id FROM stg_orders s
+    LEFT JOIN customers c ON c.customer_id = s.customer_id WHERE c.customer_id IS NULL""").fetchall())
 ```
 
-## Real-World Example
+## Expected Output
 
-Orders.customer_id references Customers.customer_id.
+```output
+Blocked orphan order: FOREIGN KEY constraint failed
+Blocked parent delete: FOREIGN KEY constraint failed
+Orphans in staging: [(302, 77)]
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| ON DELETE action | Effect on child rows |
 |---|---|
-| **What is a Foreign Key** | A foreign key is a constraint linking values in one table to candidate key values in another. |
-| **Important limitation or related concept** | A foreign key is not automatically an index in every DBMS. |
+| NO ACTION / RESTRICT | Parent delete is blocked |
+| CASCADE | Child rows deleted too |
+| SET NULL | Child FK set to NULL |
+| SET DEFAULT | Child FK set to default |
 
 ## Common Mistakes
 
-- A foreign key is not automatically an index in every DBMS.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using CASCADE carelessly and deleting large amounts of history.
+- No index on FK columns → slow joins and deletes.
+- Loading facts before dimensions, creating orphans.
 
 ## Interview Questions
 
-### Q: What is a Foreign Key?
+### Q: What is a foreign key?
 > level: Basic | type: Definition | exp: Fresher
 
-A foreign key is a constraint linking values in one table to candidate key values in another.
+A column in one table that references the primary key of another table, enforcing that related values exist (referential integrity).
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is referential integrity?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-The DBMS checks referential integrity when relevant rows change.
+The guarantee that relationships between tables stay valid: every foreign key value matches an existing parent key, so there are no orphan records.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you handle facts that reference missing dimension members in a warehouse?
+> level: Advanced | type: Scenario-based | exp: 3–4 years
 
-A foreign key is not automatically an index in every DBMS. For example, Orders.customer_id references Customers.customer_id.
+Map them to an "Unknown" (-1) member or create inferred/late-arriving dimension rows, log them, and update when the real dimension data arrives. Load dimensions before facts to minimize this.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The DBMS checks referential integrity when relevant rows change.
-3. Describe why this example is useful: Orders.customer_id references Customers.customer_id.
+1. Add `ON DELETE CASCADE` and test deleting a customer.
+2. Write the orphan check for your own two tables.
 
 ## Summary
 
-- A foreign key is a constraint linking values in one table to candidate key values in another.
-- A foreign key is not automatically an index in every DBMS.
+- FK = **link to a parent key**.
+- Enforces referential integrity; prevents orphans.
+- Index FKs; check orphans in pipelines.

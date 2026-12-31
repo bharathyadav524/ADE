@@ -1,118 +1,126 @@
 ---
 id: c01-t106
-title: What is a Database?
-status: review
+title: "What is a Database?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-database
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, fundamentals]
 objectives:
-- Define what is a database in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t105
-related:
-- c01-t107
+  - "Define a database."
+  - "Explain why databases beat files for shared data."
+  - "Run basic database operations."
+prerequisites: [c01-t105]
+related: [c01-t107]
 glossary:
-- term: What is a Database
-  definition: A database is an organized collection of data managed for reliable storage, retrieval and updates.
+  - term: "Database"
+    definition: "An organized, persistent collection of data managed by software so it can be stored, queried and updated safely."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Database?**
 
 ## Technical Definition
 
-A database is an organized collection of data managed for reliable storage, retrieval and updates.
-
-## Detailed Explanation
-
-A database engine persists records and supports queries, indexing and access control.
-
-**Important distinction:** A spreadsheet is not necessarily a database management system.
+A **database** is an **organized, persistent collection of data**, stored electronically and managed by a **database management system (DBMS)** so that many users and applications can **store, query, update and protect** it efficiently and consistently. Databases can be relational (tables + SQL) or non-relational (documents, key-value, graphs).
 
 ## Simple Explanation
 
-Think about this example: An IT system stores users, tickets and devices. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A database is a digital register that many people can read and update at the same time without tearing pages or overwriting each other's entries, and that can quickly answer questions like "all orders from Pune".
 
 ## Why It Matters
 
-An IT system stores users, tickets and devices. Understanding the mechanism helps explain why the system behaves this way: A database engine persists records and supports queries, indexing and access control.
+Databases are the main source and destination of data pipelines: OLTP systems (Azure SQL, PostgreSQL) generate data; warehouses (Synapse, Databricks SQL) serve analytics. Understanding them is fundamental for SQL interviews and pipeline design.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An IT system stores users, tickets and devices.
-2. **Understand the mechanism.** A database engine persists records and supports queries, indexing and access control.
-3. **Check the result and limitations.** A spreadsheet is not necessarily a database management system.
+1. Data is stored in files on disk in pages, managed by the DBMS.
+2. Applications send queries (SQL) over a connection.
+3. The DBMS checks permissions, plans the query, reads pages via memory cache and indexes.
+4. Changes are written to a transaction log first for safety.
+5. Results are returned to the client.
 
 ## Visual Explanation
 
-Concept map for **What is a Database?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![A database is managed by a DBMS](images/courses/c01/dbms-architecture.svg "A database is managed by a DBMS")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is a Database?"])
-  T --> D["What it is<br/>A database is an organized<br/>collection of data managed for<br/>reliable storage, retrieval and<br/>updates."]
-  T --> W["Why it matters<br/>An IT system stores users, tickets<br/>and devices."]
-  D --> E["Real example<br/>An IT system stores users, tickets<br/>and devices."]
-  D --> M["Watch out<br/>A spreadsheet is not necessarily a<br/>database management system."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(customer_id),
+                     amount REAL CHECK (amount > 0), order_date TEXT);
+INSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Pune'),(3,'Kiran','Chennai');
+INSERT INTO orders VALUES (101,1,500,'2026-12-01'),(102,1,250,'2026-12-03'),(103,2,300,'2026-12-03');
+""")
+
+print(db.execute("SELECT COUNT(*) FROM customers").fetchone()[0], "customers")
+db.execute("UPDATE customers SET city = 'Bengaluru' WHERE customer_id = 3")
+for row in db.execute("SELECT name, city FROM customers ORDER BY customer_id"):
+    print(row)
 ```
 
-## Real-World Example
+## Expected Output
 
-An IT system stores users, tickets and devices.
+```output
+3 customers
+('Asha', 'Hyderabad')
+('Ravi', 'Pune')
+('Kiran', 'Bengaluru')
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Files (CSV/Excel) | Database |
 |---|---|
-| **What is a Database** | A database is an organized collection of data managed for reliable storage, retrieval and updates. |
-| **Important limitation or related concept** | A spreadsheet is not necessarily a database management system. |
+| One user edits safely at a time | Many concurrent users |
+| No enforced types/rules | Types, constraints, keys |
+| Scan whole file to search | Indexes for fast lookup |
+| Manual backup | Backup, recovery, transactions |
 
 ## Common Mistakes
 
-- A spreadsheet is not necessarily a database management system.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using Excel/CSV as a shared "database" for operational data.
+- No backups or untested restores.
+- Giving every app admin rights on the database.
 
 ## Interview Questions
 
-### Q: What is a Database?
+### Q: What is a database?
 > level: Basic | type: Definition | exp: Fresher
 
-A database is an organized collection of data managed for reliable storage, retrieval and updates.
+An organized, persistent collection of data managed by a DBMS so it can be stored, queried, updated and protected efficiently by many users.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why use a database instead of files?
+> level: Basic | type: Comparison | exp: Fresher
 
-A database engine persists records and supports queries, indexing and access control.
+Databases provide concurrent access, data types and constraints, indexes for fast queries, transactions for consistency, security, and backup/recovery, which files do not.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between OLTP and OLAP databases?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-A spreadsheet is not necessarily a database management system. For example, An IT system stores users, tickets and devices.
+OLTP systems handle many small, fast transactions (insert order, update stock) with normalized schemas. OLAP systems handle large analytical queries over history with denormalized/columnar storage, like data warehouses.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A database engine persists records and supports queries, indexing and access control.
-3. Describe why this example is useful: An IT system stores users, tickets and devices.
+1. Insert a new customer and count again.
+2. Name the database behind one application you use at work.
 
 ## Summary
 
-- A database is an organized collection of data managed for reliable storage, retrieval and updates.
-- A spreadsheet is not necessarily a database management system.
+- Database = **organized persistent data managed by a DBMS**.
+- Concurrency, rules, speed, safety.
+- OLTP vs OLAP.

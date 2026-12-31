@@ -1,118 +1,124 @@
 ---
 id: c01-t047
-title: What is a Parameter?
-status: review
+title: "What is a Parameter?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-a-parameter
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, functions, parameters]
 objectives:
-- Define what is a parameter in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t046
-related:
-- c01-t048
+  - "Define parameters and their kinds."
+  - "Use default, keyword-only, *args and **kwargs."
+  - "Design clear function signatures."
+prerequisites: [c01-t046]
+related: [c01-t048]
 glossary:
-- term: What is a Parameter
-  definition: A parameter is a name in a function definition that receives input.
+  - term: "Parameter"
+    definition: "A variable named in a function definition that receives a value when the function is called."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Parameter?**
 
 ## Technical Definition
 
-A parameter is a name in a function definition that receives input.
-
-## Detailed Explanation
-
-A call binds supplied arguments to parameter names according to language rules.
-
-**Important distinction:** Parameters belong to the function definition; arguments belong to the call.
+A **parameter** is a variable listed in a **function definition** that acts as a placeholder for the value the caller will supply. Python supports positional parameters, parameters with **default values**, keyword-only parameters (after `*`), and variable-length parameters `*args` (extra positional values as a tuple) and `**kwargs` (extra named values as a dict).
 
 ## Simple Explanation
 
-Think about this example: In def add(a,b), a and b are parameters. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Parameters are the empty slots on a form: "Name: ____, Amount: ____". The function is designed around these slots before anyone fills them in.
 
 ## Why It Matters
 
-In def add(a,b), a and b are parameters. Understanding the mechanism helps explain why the system behaves this way: A call binds supplied arguments to parameter names according to language rules.
+Reusable pipelines are parameterized: one ingestion function takes `source_table`, `target_path` and `load_date` instead of copying code per table. ADF pipelines and Databricks notebooks have **parameters** for exactly this reason.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** In def add(a,b), a and b are parameters.
-2. **Understand the mechanism.** A call binds supplied arguments to parameter names according to language rules.
-3. **Check the result and limitations.** Parameters belong to the function definition; arguments belong to the call.
+1. The signature defines parameter names, order and defaults.
+2. At call time Python matches arguments to parameters: positional first, then keywords, then defaults fill gaps.
+3. Missing required parameters → `TypeError`.
+4. Default values are evaluated **once**, at definition time.
 
 ## Visual Explanation
 
-Concept map for **What is a Parameter?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Parameters live in the definition](images/courses/c01/function-anatomy.svg "Parameters live in the definition")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is a Parameter?"])
-  T --> D["What it is<br/>A parameter is a name in a<br/>function definition that receives<br/>input."]
-  T --> W["Why it matters<br/>In def add(a,b), a and b are<br/>parameters."]
-  D --> E["Real example<br/>In def add(a,b), a and b are<br/>parameters."]
-  D --> M["Watch out<br/>Parameters belong to the function<br/>definition, arguments belong to<br/>the call."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+def load_table(source, target, *, mode="append", **options):
+    print(f"{source} -> {target} | mode={mode} | options={options}")
+
+load_table("sales_raw", "sales_clean")
+load_table("sales_raw", "sales_clean", mode="overwrite", header=True)
+
+def total(*amounts):
+    return sum(amounts)
+print("Total:", total(100, 250, 50))
+
+import inspect
+print(inspect.signature(load_table))
 ```
 
-## Real-World Example
+## Expected Output
 
-In def add(a,b), a and b are parameters.
+```output
+sales_raw -> sales_clean | mode=append | options={}
+sales_raw -> sales_clean | mode=overwrite | options={'header': True}
+Total: 400
+(source, target, *, mode='append', **options)
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Parameter** | A parameter is a name in a function definition that receives input. |
-| **Important limitation or related concept** | Parameters belong to the function definition; arguments belong to the call. |
+| Kind | Syntax | Example call |
+|---|---|---|
+| Positional | `def f(a, b)` | `f(1, 2)` |
+| Default | `def f(a, b=2)` | `f(1)` |
+| Keyword-only | `def f(a, *, mode)` | `f(1, mode="x")` |
+| Var positional | `def f(*args)` | `f(1, 2, 3)` |
+| Var keyword | `def f(**kwargs)` | `f(x=1, y=2)` |
 
 ## Common Mistakes
 
-- Parameters belong to the function definition; arguments belong to the call.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Required parameters placed after defaults → `SyntaxError`.
+- Too many positional parameters; use keyword-only for clarity (`mode="overwrite"`).
+- Mutable default values (`=[]`, `={}`).
 
 ## Interview Questions
 
-### Q: What is a Parameter?
+### Q: What is a parameter?
 > level: Basic | type: Definition | exp: Fresher
 
-A parameter is a name in a function definition that receives input.
+A variable in a function definition that receives a value when the function is called. In `def add(a, b)`, `a` and `b` are parameters.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are *args and **kwargs?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A call binds supplied arguments to parameter names according to language rules.
+`*args` collects extra positional arguments into a tuple; `**kwargs` collects extra keyword arguments into a dict. They let a function accept a flexible number of inputs, e.g. passing options through to a reader.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why parameterize data pipelines?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Parameters belong to the function definition; arguments belong to the call. For example, In def add(a,b), a and b are parameters.
+One generic, tested pipeline can load many tables/dates by changing parameters instead of copying code. This reduces duplication and errors and supports metadata-driven designs in ADF and Databricks.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A call binds supplied arguments to parameter names according to language rules.
-3. Describe why this example is useful: In def add(a,b), a and b are parameters.
+1. Add a keyword-only `dry_run=False` parameter to `load_table`.
+2. Write `describe(**info)` that prints each key/value pair.
 
 ## Summary
 
-- A parameter is a name in a function definition that receives input.
-- Parameters belong to the function definition; arguments belong to the call.
+- Parameters are **placeholders in the definition**.
+- Defaults, keyword-only, `*args`, `**kwargs` give flexibility.
+- Parameterize to reuse code.

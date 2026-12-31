@@ -1,119 +1,128 @@
 ---
 id: c01-t079
-title: What is HTTP?
-status: review
+title: "What is HTTP?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-http
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, http, web]
 objectives:
-- Define what is http in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t078
-related:
-- c01-t080
+  - "Define HTTP and its message structure."
+  - "Explain statelessness and HTTP versions."
+  - "Make an HTTP request in code."
+prerequisites: [c01-t078]
+related: [c01-t080]
 glossary:
-- term: What is HTTP
-  definition: Hypertext Transfer Protocol (HTTP) defines requests and responses for web resources and APIs.
+  - term: "HTTP"
+    definition: "HyperText Transfer Protocol: the application-layer request–response protocol used by the Web and REST APIs."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is HTTP?**
 
 ## Technical Definition
 
-Hypertext Transfer Protocol (HTTP) defines requests and responses for web resources and APIs.
-
-## Detailed Explanation
-
-A client sends method, target, headers and optional body; a server returns status, headers and body.
-
-**Important distinction:** HTTP describes application messages, not the underlying network connection.
+**HTTP (HyperText Transfer Protocol)** is an **application-layer, request–response protocol** for transferring web content and API data. A client sends a **request** (method, URL path, headers, optional body); a server returns a **response** (status code, headers, optional body). HTTP is **stateless** — each request is independent; state is added with cookies or tokens. Versions: HTTP/1.1 (text, TCP), HTTP/2 (binary, multiplexed, TCP), HTTP/3 (QUIC over UDP). Default port **80**.
 
 ## Simple Explanation
 
-Think about this example: A browser sends GET /products to a server. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+HTTP is the conversation format between browser and server: "GET me this page" → "200 OK, here it is". Every request is a fresh conversation; the server does not remember you unless you show a cookie or token.
 
 ## Why It Matters
 
-A browser sends GET /products to a server. Understanding the mechanism helps explain why the system behaves this way: A client sends method, target, headers and optional body; a server returns status, headers and body.
+REST APIs, webhooks, ADF Web/REST activities, Databricks REST API, Azure Resource Manager — all HTTP. Data engineers read status codes, set headers, handle pagination and retries for HTTP-based sources daily.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A browser sends GET /products to a server.
-2. **Understand the mechanism.** A client sends method, target, headers and optional body; a server returns status, headers and body.
-3. **Check the result and limitations.** HTTP describes application messages, not the underlying network connection.
+1. The client opens a TCP (or QUIC) connection to the server.
+2. It sends a request: `GET /path HTTP/1.1`, headers such as `Host`, `Accept`, `Authorization`.
+3. The server routes the request to a handler that builds a response.
+4. The response returns a status line, headers (`Content-Type`) and body.
+5. The connection may be kept alive for more requests.
 
 ## Visual Explanation
 
-This diagram shows how **What is HTTP?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Structure of HTTP messages](images/courses/c01/http-request-response.svg "Structure of HTTP messages")
 
-```mermaid
-sequenceDiagram
-  participant C as Client (browser / app)
-  participant S as Web server / API
-  C->>S: GET /api/orders/42 HTTP/1.1<br/>Headers: Host, Authorization
-  S->>S: Route, authenticate, run handler
-  S-->>C: 200 OK + JSON body
-  Note over C,S: HTTPS = same messages encrypted with TLS
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import http.server, threading, http.client, json
+
+class Api(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = json.dumps({"path": self.path, "orders": 2}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers(); self.wfile.write(body)
+    def log_message(self, *a): pass
+
+srv = http.server.HTTPServer(("127.0.0.1", 0), Api)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+conn = http.client.HTTPConnection(*srv.server_address)
+conn.request("GET", "/orders?city=HYD", headers={"Accept": "application/json"})
+r = conn.getresponse()
+print(r.status, r.reason, "|", r.getheader("Content-Type"))
+print(json.loads(r.read()))
+srv.shutdown()
 ```
 
-## Real-World Example
+## Expected Output
 
-A browser sends GET /products to a server.
+```output
+200 OK | application/json
+{'path': '/orders?city=HYD', 'orders': 2}
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is HTTP** | Hypertext Transfer Protocol (HTTP) defines requests and responses for web resources and APIs. |
-| **Important limitation or related concept** | HTTP describes application messages, not the underlying network connection. |
+| HTTP/1.1 | HTTP/2 | HTTP/3 |
+|---|---|---|
+| Text protocol | Binary frames | Binary frames |
+| One request at a time per connection | Many streams multiplexed | Many streams, no head-of-line blocking |
+| TCP | TCP | QUIC (UDP) |
 
 ## Common Mistakes
 
-- HTTP describes application messages, not the underlying network connection.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Sending credentials over plain HTTP (port 80) — always HTTPS.
+- Assuming the server remembers previous requests (HTTP is stateless).
+- Ignoring `Content-Type` and parsing an HTML error page as JSON.
 
 ## Interview Questions
 
 ### Q: What is HTTP?
 > level: Basic | type: Definition | exp: Fresher
 
-Hypertext Transfer Protocol (HTTP) defines requests and responses for web resources and APIs.
+An application-layer request–response protocol used to transfer web pages and API data between clients and servers.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What does it mean that HTTP is stateless?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A client sends method, target, headers and optional body; a server returns status, headers and body.
+Each request is independent; the server keeps no memory of earlier requests by default. Sessions are maintained with cookies, tokens or server-side session stores referenced by an ID.
 
-### Q: What important distinction should an engineer remember?
+### Q: What improvements did HTTP/2 and HTTP/3 bring?
 > level: Advanced | type: Comparison | exp: 3–4 years
 
-HTTP describes application messages, not the underlying network connection. For example, A browser sends GET /products to a server.
+HTTP/2 uses binary framing, header compression and multiplexing many requests over one TCP connection. HTTP/3 runs over QUIC (UDP), avoiding TCP head-of-line blocking and enabling faster connection setup.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A client sends method, target, headers and optional body; a server returns status, headers and body.
-3. Describe why this example is useful: A browser sends GET /products to a server.
+1. Open browser DevTools → Network and inspect one request's headers.
+2. Add a `do_POST` handler to the example server.
 
 ## Summary
 
-- Hypertext Transfer Protocol (HTTP) defines requests and responses for web resources and APIs.
-- HTTP describes application messages, not the underlying network connection.
+- HTTP = **request → response**, stateless.
+- Message = start line, headers, body.
+- Foundation of the Web and REST APIs.

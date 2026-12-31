@@ -1,120 +1,124 @@
 ---
 id: c01-t073
-title: What is a Subnet?
-status: review
+title: "What is a Subnet?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-a-subnet
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, subnet, cidr]
 objectives:
-- Define what is a subnet in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t072
-related:
-- c01-t074
+  - "Define subnets and CIDR."
+  - "Calculate hosts and ranges."
+  - "Plan subnets for a cloud VNet."
+prerequisites: [c01-t072]
+related: [c01-t074]
 glossary:
-- term: What is a Subnet
-  definition: A subnet is a logical portion of an IP network defined by a prefix length.
+  - term: "Subnet"
+    definition: "A logical subdivision of an IP network defined by a prefix such as /24."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Subnet?**
 
 ## Technical Definition
 
-A subnet is a logical portion of an IP network defined by a prefix length.
-
-## Detailed Explanation
-
-A subnet mask or prefix identifies the network bits used for route matching.
-
-**Important distinction:** Two hosts in different subnets typically need a router to communicate.
+A **subnet** is a smaller logical network carved from a larger IP network. It is defined by a **network address** and a **prefix length** in **CIDR** notation (e.g. `10.0.1.0/24`) or a **subnet mask** (`255.255.255.0`). The prefix says how many bits are the network part; the rest identify hosts. A /24 has 256 addresses (254 usable in traditional networks; **251** in Azure, which reserves 5).
 
 ## Simple Explanation
 
-Think about this example: 10.0.1.0/24 contains addresses in one IPv4 prefix. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A city (network) is split into colonies (subnets). Every house in a colony shares the colony name; the colony size depends on how many bits you give to houses.
 
 ## Why It Matters
 
-10.0.1.0/24 contains addresses in one IPv4 prefix. Understanding the mechanism helps explain why the system behaves this way: A subnet mask or prefix identifies the network bits used for route matching.
+In Azure you create a **VNet** (e.g. 10.0.0.0/16) and split it into subnets: one for VMs, one for Databricks (which needs two dedicated subnets), one for private endpoints. Too-small subnets block scaling; overlapping ranges block peering and VPNs.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** 10.0.1.0/24 contains addresses in one IPv4 prefix.
-2. **Understand the mechanism.** A subnet mask or prefix identifies the network bits used for route matching.
-3. **Check the result and limitations.** Two hosts in different subnets typically need a router to communicate.
+1. Write the prefix: /24 = 24 network bits, 8 host bits.
+2. Addresses = 2^(32 − prefix).
+3. First address = network ID, last = broadcast (traditionally not usable).
+4. Hosts compare destination with their mask to decide local vs gateway.
+5. Bigger prefix number = smaller subnet.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Subnet?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Network bits vs host bits](images/courses/c01/ip-subnet.svg "Network bits vs host bits")
 
-```mermaid
-flowchart TB
-  NET["VNet / LAN 10.0.0.0/16<br/>65,536 addresses"] --> S1["Subnet A 10.0.1.0/24<br/>256 addresses"]
-  NET --> S2["Subnet B 10.0.2.0/24"]
-  S1 --> H1["Host 10.0.1.4"]
-  S1 --> H2["Host 10.0.1.5"]
-  S2 --> H3["Host 10.0.2.10"]
-  RT["Router / route table"] --- S1
-  RT --- S2
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ipaddress
+
+vnet = ipaddress.ip_network("10.0.0.0/16")
+print("VNet size:", f"{vnet.num_addresses:,}")
+for i, sub in enumerate(vnet.subnets(new_prefix=24)):
+    if i == 3: break
+    hosts = list(sub.hosts())
+    print(sub, "| mask", sub.netmask, "| usable", hosts[0], "-", hosts[-1], "| Azure usable:", sub.num_addresses - 5)
+
+a = ipaddress.ip_network("10.0.0.0/16"); b = ipaddress.ip_network("10.0.128.0/20")
+print("Overlap?", a.overlaps(b))
 ```
 
-## Real-World Example
+## Expected Output
 
-10.0.1.0/24 contains addresses in one IPv4 prefix.
+```output
+VNet size: 65,536
+10.0.0.0/24 | mask 255.255.255.0 | usable 10.0.0.1 - 10.0.0.254 | Azure usable: 251
+10.0.1.0/24 | mask 255.255.255.0 | usable 10.0.1.1 - 10.0.1.254 | Azure usable: 251
+10.0.2.0/24 | mask 255.255.255.0 | usable 10.0.2.1 - 10.0.2.254 | Azure usable: 251
+Overlap? True
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Subnet** | A subnet is a logical portion of an IP network defined by a prefix length. |
-| **Important limitation or related concept** | Two hosts in different subnets typically need a router to communicate. |
+| CIDR | Mask | Addresses |
+|---|---|---|
+| /16 | 255.255.0.0 | 65,536 |
+| /24 | 255.255.255.0 | 256 |
+| /26 | 255.255.255.192 | 64 |
+| /28 | 255.255.255.240 | 16 |
 
 ## Common Mistakes
 
-- Two hosts in different subnets typically need a router to communicate.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Making subnets too small for future scaling (Databricks/AKS need many IPs).
+- Overlapping VNet ranges with on-premises networks.
+- Forgetting reserved addresses in capacity planning.
 
 ## Interview Questions
 
-### Q: What is a Subnet?
+### Q: What is a subnet?
 > level: Basic | type: Definition | exp: Fresher
 
-A subnet is a logical portion of an IP network defined by a prefix length.
+A smaller logical network created by dividing a larger IP network, defined by a network address and prefix like 10.0.1.0/24.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How many usable hosts are in a /26?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A subnet mask or prefix identifies the network bits used for route matching.
+2^(32−26) = 64 addresses; minus network and broadcast = 62 usable in traditional networks (59 in Azure, which reserves 5).
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How would you plan address space for an Azure data platform?
+> level: Advanced | type: Architecture | exp: 3–4 years
 
-Two hosts in different subnets typically need a router to communicate. For example, 10.0.1.0/24 contains addresses in one IPv4 prefix.
+Choose a non-overlapping VNet range (e.g., /16) agreed with network teams, then create purpose-specific subnets: Databricks host and container subnets sized for max nodes, a private endpoint subnet, an integration runtime/VM subnet, and spare space for growth. Apply NSGs per subnet.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A subnet mask or prefix identifies the network bits used for route matching.
-3. Describe why this example is useful: 10.0.1.0/24 contains addresses in one IPv4 prefix.
+1. Split 192.168.0.0/24 into four /26 subnets.
+2. Check whether 10.1.0.0/16 overlaps 10.0.0.0/8.
 
 ## Summary
 
-- A subnet is a logical portion of an IP network defined by a prefix length.
-- Two hosts in different subnets typically need a router to communicate.
+- Subnet = **network split by prefix**.
+- Addresses = 2^(32 − prefix).
+- Plan sizes and avoid overlaps.

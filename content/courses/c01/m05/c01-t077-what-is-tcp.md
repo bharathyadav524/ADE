@@ -1,121 +1,128 @@
 ---
 id: c01-t077
-title: What is TCP?
-status: review
+title: "What is TCP?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-tcp
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, tcp]
 objectives:
-- Define what is tcp in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t076
-related:
-- c01-t078
+  - "Define TCP and its guarantees."
+  - "Explain the three-way handshake."
+  - "Interpret common TCP errors."
+prerequisites: [c01-t076]
+related: [c01-t078]
 glossary:
-- term: What is TCP
-  definition: Transmission Control Protocol (TCP) provides an ordered reliable byte stream between endpoints.
+  - term: "TCP"
+    definition: "Transmission Control Protocol: a connection-oriented protocol providing reliable, ordered delivery."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is TCP?**
 
 ## Technical Definition
 
-Transmission Control Protocol (TCP) provides an ordered reliable byte stream between endpoints.
-
-## Detailed Explanation
-
-TCP establishes a connection, numbers bytes, acknowledges receipt and retransmits lost segments.
-
-**Important distinction:** TCP does not encrypt data by itself.
+**TCP (Transmission Control Protocol)** is a **connection-oriented** transport protocol that provides **reliable, ordered, error-checked** delivery of a byte stream. It establishes a connection with a **three-way handshake (SYN, SYN-ACK, ACK)**, numbers bytes with **sequence numbers**, uses **acknowledgements and retransmission** for lost data, and applies **flow control** and **congestion control**. HTTP/1.1, HTTP/2, SQL, SSH and SMTP run on TCP.
 
 ## Simple Explanation
 
-Think about this example: A browser uses TCP to fetch a webpage over HTTP/1.1. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+TCP is registered post with tracking: a connection is set up first, every packet is numbered and acknowledged, and anything lost is sent again.
 
 ## Why It Matters
 
-A browser uses TCP to fetch a webpage over HTTP/1.1. Understanding the mechanism helps explain why the system behaves this way: TCP establishes a connection, numbers bytes, acknowledges receipt and retransmits lost segments.
+Database connections, API calls and file copies use TCP. Errors such as **connection refused** (nothing listening), **connection timed out** (blocked or unreachable) and **connection reset** (closed abruptly) each point to different root causes.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A browser uses TCP to fetch a webpage over HTTP/1.1.
-2. **Understand the mechanism.** TCP establishes a connection, numbers bytes, acknowledges receipt and retransmits lost segments.
-3. **Check the result and limitations.** TCP does not encrypt data by itself.
+1. Client sends **SYN**; server replies **SYN-ACK**; client sends **ACK** — connection open.
+2. Data is split into segments with sequence numbers.
+3. The receiver acknowledges received bytes; missing ones are retransmitted.
+4. A window limits how much unacknowledged data is in flight (flow control).
+5. Connection closes with **FIN/ACK** (or abruptly with **RST**).
 
 ## Visual Explanation
 
-This diagram shows how **What is TCP?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![TCP handshake and reliable delivery](images/courses/c01/tcp-handshake.svg "TCP handshake and reliable delivery")
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant S as Server
-  C->>S: SYN
-  S-->>C: SYN-ACK
-  C->>S: ACK (connection open)
-  C->>S: Data segments
-  S-->>C: ACK
-  C->>S: FIN (close)
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import socket
+
+s = socket.socket()
+s.bind(("127.0.0.1", 0)); free_port = s.getsockname()[1]; s.close()
+
+try:
+    socket.create_connection(("127.0.0.1", free_port), timeout=2)
+except ConnectionRefusedError:
+    print("Connection refused: host reachable, nothing listening on that port")
+
+server = socket.socket(); server.bind(("127.0.0.1", 0)); server.listen()
+c = socket.create_connection(server.getsockname())
+conn, _ = server.accept()
+c.sendall(b"ordered "); c.sendall(b"bytes")
+c.close()
+data = b""
+while chunk := conn.recv(1024):
+    data += chunk
+print("Received in order:", data.decode())
 ```
 
-## Real-World Example
+## Expected Output
 
-A browser uses TCP to fetch a webpage over HTTP/1.1.
+```output
+Connection refused: host reachable, nothing listening on that port
+Received in order: ordered bytes
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Error | Usual meaning |
 |---|---|
-| **What is TCP** | Transmission Control Protocol (TCP) provides an ordered reliable byte stream between endpoints. |
-| **Important limitation or related concept** | TCP does not encrypt data by itself. |
+| Connection refused | Host reached, no service on the port (or actively rejected) |
+| Connection timed out | Packets dropped: firewall, wrong IP/route, host down |
+| Connection reset | Other side closed abruptly (crash, idle timeout, proxy) |
 
 ## Common Mistakes
 
-- TCP does not encrypt data by itself.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Treating "refused" and "timed out" the same — they point to different layers.
+- Opening a new connection per request instead of reusing (pooling) — handshakes add latency.
+- Ignoring idle timeouts on load balancers that reset long-running connections.
 
 ## Interview Questions
 
 ### Q: What is TCP?
 > level: Basic | type: Definition | exp: Fresher
 
-Transmission Control Protocol (TCP) provides an ordered reliable byte stream between endpoints.
+A connection-oriented transport protocol that provides reliable, ordered, error-checked delivery using a handshake, sequence numbers, acknowledgements and retransmission.
 
-### Q: How does this concept work internally?
+### Q: Explain the TCP three-way handshake.
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-TCP establishes a connection, numbers bytes, acknowledges receipt and retransmits lost segments.
+The client sends SYN with its initial sequence number, the server responds with SYN-ACK acknowledging it and sending its own sequence number, and the client replies ACK. Both sides now have agreed sequence numbers and the connection is established.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between "connection refused" and "connection timed out"?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-TCP does not encrypt data by itself. For example, A browser uses TCP to fetch a webpage over HTTP/1.1.
+Refused means a reply (RST) came back: the host is reachable but nothing listens or it rejects you. Timed out means no reply: a firewall dropped the packets, the route is wrong or the host is down.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: TCP establishes a connection, numbers bytes, acknowledges receipt and retransmits lost segments.
-3. Describe why this example is useful: A browser uses TCP to fetch a webpage over HTTP/1.1.
+1. Run `netstat -an | findstr ESTABLISHED` and identify TCP connections.
+2. Explain why database connection pooling improves performance.
 
 ## Summary
 
-- Transmission Control Protocol (TCP) provides an ordered reliable byte stream between endpoints.
-- TCP does not encrypt data by itself.
+- TCP = **reliable, ordered, connection-based**.
+- SYN → SYN-ACK → ACK.
+- Know refused vs timed out vs reset.

@@ -1,119 +1,126 @@
 ---
 id: c01-t160
-title: What is Stream Processing?
-status: review
+title: "What is Stream Processing?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-stream-processing
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, stream-processing]
 objectives:
-- Define what is stream processing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t159
-related:
-- c01-t161
+  - "Define stream processing."
+  - "Explain windows, event time and delivery guarantees."
+  - "Simulate a tumbling window."
+prerequisites: [c01-t159]
+related: [c01-t161]
 glossary:
-- term: What is Stream Processing
-  definition: Stream processing continuously handles arriving events with low latency.
+  - term: "Stream processing"
+    definition: "Continuously processing unbounded data as events arrive, with low latency."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Stream Processing?**
 
 ## Technical Definition
 
-Stream processing continuously handles arriving events with low latency.
-
-## Detailed Explanation
-
-A streaming engine consumes events, maintains state and emits results using checkpoints.
-
-**Important distinction:** Exactly-once outcomes depend on source, processing and sink guarantees.
+**Stream processing** is the **continuous processing of unbounded data** — events such as clicks, payments, sensor readings — **as they arrive**, with latency from milliseconds to seconds. Events flow through a **broker** (Kafka, Azure Event Hubs) to a processor (Spark Structured Streaming, Azure Stream Analytics, Flink). Key concepts: **event time vs processing time**, **windows** (tumbling, sliding, session), **watermarks** for late data, **state**, **checkpoints** and **delivery guarantees** (at-most-once, at-least-once, exactly-once).
 
 ## Simple Explanation
 
-Think about this example: A system detects suspicious transactions as events arrive. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Batch is reading yesterday's newspaper; streaming is watching live cricket scores update ball by ball.
 
 ## Why It Matters
 
-A system detects suspicious transactions as events arrive. Understanding the mechanism helps explain why the system behaves this way: A streaming engine consumes events, maintains state and emits results using checkpoints.
+Fraud detection, live dashboards, IoT monitoring and real-time recommendations need streaming. Data engineers build Event Hubs + Databricks/Stream Analytics pipelines and must handle late and duplicate events.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A system detects suspicious transactions as events arrive.
-2. **Understand the mechanism.** A streaming engine consumes events, maintains state and emits results using checkpoints.
-3. **Check the result and limitations.** Exactly-once outcomes depend on source, processing and sink guarantees.
+1. Producers publish events to a topic/event hub partitioned by key.
+2. The stream processor reads continuously, tracking offsets in **checkpoints**.
+3. Events are grouped into **windows** by event time.
+4. **Watermarks** decide how long to wait for late events.
+5. Results are written to sinks (Delta tables, dashboards) incrementally.
 
 ## Visual Explanation
 
-This diagram shows how **What is Stream Processing?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Stream processes events continuously](images/courses/c01/batch-vs-stream.svg "Stream processes events continuously")
 
-```mermaid
-flowchart LR
-  subgraph B["Batch"]
-    F[("files for the day")] --> J["job at 02:00"] --> R1["report ready next morning"]
-  end
-  subgraph S["Streaming"]
-    E["events continuously"] --> P["stream processor"] --> R2["dashboard updated in seconds"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from collections import defaultdict
+
+events = [("10:00:05", "upi", 200), ("10:00:40", "card", 900), ("10:01:10", "upi", 150),
+          ("10:01:55", "upi", 300), ("10:00:50", "card", 100),     # late event for 10:00 window
+          ("10:02:20", "card", 50)]
+
+windows = defaultdict(int)
+for ts, method, amount in events:                 # arrive one by one
+    window_start = ts[:5]                         # 1-minute tumbling window by EVENT time
+    windows[(window_start, method)] += amount
+
+for (w, m), total in sorted(windows.items()):
+    print(f"window {w}-{w[:3]}{int(w[3:]) + 1:02d}  {m:5} total={total}")
 ```
 
-## Real-World Example
+## Expected Output
 
-A system detects suspicious transactions as events arrive.
+```output
+window 10:00-10:01  card  total=1000
+window 10:00-10:01  upi   total=200
+window 10:01-10:02  upi   total=450
+window 10:02-10:03  card  total=50
+```
+
+The late event (10:00:50) still landed in the 10:00 window because grouping used event time, not arrival time. Real engines use a watermark to decide how late is too late.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Window | Description |
 |---|---|
-| **What is Stream Processing** | Stream processing continuously handles arriving events with low latency. |
-| **Important limitation or related concept** | Exactly-once outcomes depend on source, processing and sink guarantees. |
+| Tumbling | Fixed, non-overlapping (every 1 min) |
+| Sliding/hopping | Fixed size, overlapping (5 min every 1 min) |
+| Session | Grouped by activity with an inactivity gap |
 
 ## Common Mistakes
 
-- Exactly-once outcomes depend on source, processing and sink guarantees.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using processing time when business needs event time.
+- No checkpointing → data loss or duplicates after restart.
+- Assuming exactly-once end to end without idempotent sinks.
 
 ## Interview Questions
 
-### Q: What is Stream Processing?
+### Q: What is stream processing?
 > level: Basic | type: Definition | exp: Fresher
 
-Stream processing continuously handles arriving events with low latency.
+Continuously processing unbounded event data as it arrives with low latency, using brokers like Kafka/Event Hubs and engines like Spark Structured Streaming.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between event time and processing time?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A streaming engine consumes events, maintains state and emits results using checkpoints.
+Event time is when the event actually happened (in the data). Processing time is when the system processes it. Network delays make them differ, so correct aggregations use event time with watermarks.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What are at-least-once and exactly-once delivery?
+> level: Advanced | type: Internal working | exp: 3–4 years
 
-Exactly-once outcomes depend on source, processing and sink guarantees. For example, A system detects suspicious transactions as events arrive.
+At-least-once may deliver duplicates after failures but never loses events; exactly-once ensures each event affects results once, achieved with checkpoints/offsets plus idempotent or transactional sinks (e.g., Delta Lake with Structured Streaming).
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A streaming engine consumes events, maintains state and emits results using checkpoints.
-3. Describe why this example is useful: A system detects suspicious transactions as events arrive.
+1. Change to 2-minute windows.
+2. Add a rule that ignores events more than 60 seconds late.
 
 ## Summary
 
-- Stream processing continuously handles arriving events with low latency.
-- Exactly-once outcomes depend on source, processing and sink guarantees.
+- Streaming = **unbounded events, continuous, low latency**.
+- Windows, event time, watermarks, checkpoints.
+- Kafka/Event Hubs + Structured Streaming.

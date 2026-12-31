@@ -1,119 +1,123 @@
 ---
 id: c01-t081
-title: What is SSL/TLS?
-status: review
+title: "What is SSL/TLS?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-ssl-tls
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, tls, security]
 objectives:
-- Define what is ssl/tls in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t080
-related:
-- c01-t082
+  - "Define SSL/TLS and certificates."
+  - "Explain the TLS handshake."
+  - "Understand certificate chains and CAs."
+prerequisites: [c01-t080]
+related: [c01-t082]
 glossary:
-- term: What is SSL/TLS
-  definition: TLS is a protocol that provides encryption, integrity and authentication for network connections;
-    SSL is its obsolete predecessor.
+  - term: "TLS"
+    definition: "Transport Layer Security: the cryptographic protocol (successor to SSL) that secures data in transit."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is SSL/TLS?**
 
 ## Technical Definition
 
-TLS is a protocol that provides encryption, integrity and authentication for network connections; SSL is its obsolete predecessor.
-
-## Detailed Explanation
-
-A handshake negotiates keys and verifies identity before protected application data flows.
-
-**Important distinction:** Do not enable obsolete SSL versions for modern applications.
+**TLS (Transport Layer Security)** is the cryptographic protocol that secures communication over a network; **SSL** is its obsolete predecessor, though the name "SSL" is still used informally. TLS uses **asymmetric cryptography** and **X.509 certificates** issued by **Certificate Authorities (CAs)** to authenticate the server and agree on a key, then **symmetric encryption** (e.g. AES-GCM) for fast bulk data. Current versions are **TLS 1.2 and 1.3**; SSL 2/3 and TLS 1.0/1.1 are deprecated.
 
 ## Simple Explanation
 
-Think about this example: An API client verifies the server certificate before sending a token. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+TLS is a secret handshake: the server shows an ID card signed by a trusted authority, both sides secretly agree on a key that nobody listening can learn, then they talk in code.
 
 ## Why It Matters
 
-An API client verifies the server certificate before sending a token. Understanding the mechanism helps explain why the system behaves this way: A handshake negotiates keys and verifies identity before protected application data flows.
+TLS secures HTTPS, database connections (`Encrypt=True` in SQL connection strings), Kafka, SMTP and more. Data engineers manage certificates in Key Vault, configure minimum TLS versions on storage accounts and troubleshoot handshake failures.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An API client verifies the server certificate before sending a token.
-2. **Understand the mechanism.** A handshake negotiates keys and verifies identity before protected application data flows.
-3. **Check the result and limitations.** Do not enable obsolete SSL versions for modern applications.
+1. **ClientHello** — supported versions and cipher suites.
+2. **ServerHello + certificate** — the server's public key signed by a CA.
+3. The client validates the **chain**: server cert → intermediate CA → trusted root CA, plus dates and host name.
+4. **Key exchange** (ECDHE) creates a shared secret; TLS 1.3 completes this in one round trip.
+5. Both sides switch to symmetric encryption with the session keys.
 
 ## Visual Explanation
 
-Concept map for **What is SSL/TLS?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![TLS handshake](images/courses/c01/tls-handshake.svg "TLS handshake")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Networking Fundamentals"] --> T(["What is SSL/TLS?"])
-  T --> D["What it is<br/>TLS is a protocol that provides<br/>encryption, integrity and<br/>authentication for network<br/>connections, SSL is its obsolete<br/>..."]
-  T --> W["Why it matters<br/>An API client verifies the server<br/>certificate before sending a<br/>token."]
-  D --> E["Real example<br/>An API client verifies the server<br/>certificate before sending a<br/>token."]
-  D --> M["Watch out<br/>Do not enable obsolete SSL<br/>versions for modern applications."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ssl, hashlib, hmac
+
+ctx = ssl.create_default_context()
+print("Trusted root CAs loaded:", ctx.cert_store_stats()["x509_ca"] > 0)
+print("Allowed versions:", ctx.minimum_version.name, "and newer")
+
+key = b"session-key-agreed-in-handshake"
+msg = b"amount=500"
+tag = hmac.new(key, msg, hashlib.sha256).hexdigest()[:16]
+tampered = hmac.new(key, b"amount=900", hashlib.sha256).hexdigest()[:16]
+print("Integrity tag:", tag, "| tampered matches:", tag == tampered)
 ```
 
-## Real-World Example
+## Expected Output
 
-An API client verifies the server certificate before sending a token.
+```output
+Trusted root CAs loaded: True
+Allowed versions: TLSv1_2 and newer
+Integrity tag: fea84de442f2256b | tampered matches: False
+```
+
+The HMAC part shows the integrity idea TLS uses: with the shared key, any change to the message produces a different tag and is detected. (Whether CA certificates are found depends on the system trust store.)
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| SSL | TLS |
 |---|---|
-| **What is SSL/TLS** | TLS is a protocol that provides encryption, integrity and authentication for network connections; SSL is its obsolete predecessor. |
-| **Important limitation or related concept** | Do not enable obsolete SSL versions for modern applications. |
+| Original Netscape protocol | Standardized successor |
+| SSL 2.0/3.0 — insecure, disabled | TLS 1.2 / 1.3 — current |
+| Name still used for "SSL certificates" | Certificates are the same X.509 type |
 
 ## Common Mistakes
 
-- Do not enable obsolete SSL versions for modern applications.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Letting certificates expire — set alerts or use auto-renewal (Key Vault, Let's Encrypt).
+- Missing intermediate certificate on the server, so some clients fail.
+- Allowing TLS 1.0/1.1 for "compatibility".
 
 ## Interview Questions
 
 ### Q: What is SSL/TLS?
 > level: Basic | type: Definition | exp: Fresher
 
-TLS is a protocol that provides encryption, integrity and authentication for network connections; SSL is its obsolete predecessor.
+Cryptographic protocols that secure data in transit with encryption, integrity and authentication. TLS is the modern successor to SSL; TLS 1.2/1.3 are used today.
 
-### Q: How does this concept work internally?
+### Q: Explain the TLS handshake.
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-A handshake negotiates keys and verifies identity before protected application data flows.
+The client sends supported versions and ciphers; the server replies with its choice and certificate; the client validates the certificate chain and host name; both perform a key exchange (ECDHE) to derive session keys; then encrypted application data flows using symmetric encryption.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why does TLS use both asymmetric and symmetric cryptography?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Do not enable obsolete SSL versions for modern applications. For example, An API client verifies the server certificate before sending a token.
+Asymmetric crypto (public/private keys) solves authentication and secure key agreement but is slow. Symmetric crypto (AES) is fast for bulk data. TLS uses asymmetric during the handshake and symmetric for the session.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A handshake negotiates keys and verifies identity before protected application data flows.
-3. Describe why this example is useful: An API client verifies the server certificate before sending a token.
+1. Check which TLS version your browser used for a website (DevTools → Security).
+2. Find the minimum TLS setting on an Azure storage account.
 
 ## Summary
 
-- TLS is a protocol that provides encryption, integrity and authentication for network connections; SSL is its obsolete predecessor.
-- Do not enable obsolete SSL versions for modern applications.
+- TLS (formerly SSL) = **encryption + integrity + authentication**.
+- Certificates signed by CAs prove identity.
+- Use TLS 1.2+; watch expiry dates.

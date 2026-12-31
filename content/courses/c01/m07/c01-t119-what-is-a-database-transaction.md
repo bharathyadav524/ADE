@@ -1,115 +1,132 @@
 ---
 id: c01-t119
-title: What is a Database Transaction?
-status: review
+title: "What is a Database Transaction?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-database-transaction
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, transaction, acid]
 objectives:
-- Define what is a database transaction in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t118
-related:
-- c01-t120
+  - "Define a transaction and ACID."
+  - "Use commit and rollback."
+  - "Know isolation problems and levels."
+prerequisites: [c01-t118]
+related: [c01-t120]
 glossary:
-- term: What is a Database Transaction
-  definition: A database transaction groups operations into a logical unit with atomicity and consistency guarantees.
+  - term: "Transaction"
+    definition: "A unit of work of one or more operations that the database executes completely or not at all."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Database Transaction?**
 
 ## Technical Definition
 
-A database transaction groups operations into a logical unit with atomicity and consistency guarantees.
-
-## Detailed Explanation
-
-BEGIN starts work; COMMIT makes it durable; ROLLBACK discards uncommitted changes.
-
-**Important distinction:** ACID guarantees vary by isolation level and storage engine.
+A **database transaction** is a **logical unit of work** containing one or more operations that must **all succeed or all fail together**. Transactions guarantee **ACID**: **Atomicity** (all or nothing), **Consistency** (rules and constraints remain valid), **Isolation** (concurrent transactions do not see each other's partial work, per the isolation level), **Durability** (committed changes survive crashes, via the transaction log). Controlled with `BEGIN`, `COMMIT`, `ROLLBACK`.
 
 ## Simple Explanation
 
-Think about this example: A bank transfer debits one account and credits another together. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Transferring ₹500: debit Asha and credit Ravi. If the system crashes after the debit, the transaction rolls back so the money is not lost in between.
 
 ## Why It Matters
 
-A bank transfer debits one account and credits another together. Understanding the mechanism helps explain why the system behaves this way: BEGIN starts work; COMMIT makes it durable; ROLLBACK discards uncommitted changes.
+Pipelines rely on transactions to avoid half-loaded tables: load into staging and swap, or use MERGE inside a transaction. **Delta Lake** brings ACID transactions to data lakes, which is a core reason lakehouses exist.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A bank transfer debits one account and credits another together.
-2. **Understand the mechanism.** BEGIN starts work; COMMIT makes it durable; ROLLBACK discards uncommitted changes.
-3. **Check the result and limitations.** ACID guarantees vary by isolation level and storage engine.
+1. `BEGIN` starts the transaction.
+2. Each change is written to the **transaction log** before data pages (write-ahead logging).
+3. Locks or row versions isolate the changes from other sessions.
+4. `COMMIT` makes changes permanent and visible; `ROLLBACK` undoes them using the log.
+5. After a crash, recovery replays committed and undoes uncommitted work.
 
 ## Visual Explanation
 
-```mermaid
-flowchart TB
-  A[BEGIN] --> B[Debit account] --> C[Credit account]
-  C --> D{All operations valid?}
-  D -- Yes --> E[COMMIT]
-  D -- No --> F[ROLLBACK]
+![Commit or rollback](images/courses/c01/transaction-acid.svg "Commit or rollback")
+
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE accounts (name TEXT PRIMARY KEY, balance INT CHECK (balance >= 0))")
+db.executemany("INSERT INTO accounts VALUES (?, ?)", [("Asha", 1000), ("Ravi", 200)])
+db.commit()
+
+def transfer(src, dst, amount):
+    try:
+        with db:                                   # BEGIN ... COMMIT or ROLLBACK
+            db.execute("UPDATE accounts SET balance = balance + ? WHERE name = ?", (amount, dst))
+            db.execute("UPDATE accounts SET balance = balance - ? WHERE name = ?", (amount, src))
+        print(f"Transfer {amount}: committed")
+    except sqlite3.IntegrityError:
+        print(f"Transfer {amount}: rolled back (would go negative)")
+
+transfer("Asha", "Ravi", 500)
+transfer("Asha", "Ravi", 900)
+print(db.execute("SELECT * FROM accounts ORDER BY name").fetchall())
 ```
 
-## Real-World Example
+## Expected Output
 
-A bank transfer debits one account and credits another together.
+```output
+Transfer 500: committed
+Transfer 900: rolled back (would go negative)
+[('Asha', 500), ('Ravi', 700)]
+```
+
+In the failed transfer, Ravi's credit had already run, but the rollback undid it — atomicity in action. Total money stays 1,200.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Isolation level | Prevents |
 |---|---|
-| **What is a Database Transaction** | A database transaction groups operations into a logical unit with atomicity and consistency guarantees. |
-| **Important limitation or related concept** | ACID guarantees vary by isolation level and storage engine. |
+| Read Uncommitted | Nothing (dirty reads possible) |
+| Read Committed (default in SQL Server) | Dirty reads |
+| Repeatable Read | + non-repeatable reads |
+| Serializable | + phantom reads |
+| Snapshot | Readers see a consistent version without blocking writers |
 
 ## Common Mistakes
 
-- ACID guarantees vary by isolation level and storage engine.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Long transactions holding locks and blocking others.
+- Using `NOLOCK` / read uncommitted for reports and reading half-loaded data.
+- Auto-commit per row in bulk loads (very slow) — batch inside transactions.
 
 ## Interview Questions
 
-### Q: What is a Database Transaction?
+### Q: What is a database transaction?
 > level: Basic | type: Definition | exp: Fresher
 
-A database transaction groups operations into a logical unit with atomicity and consistency guarantees.
+A logical unit of work of one or more operations that either all complete (commit) or all are undone (rollback), preserving data integrity.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Explain ACID properties.
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-BEGIN starts work; COMMIT makes it durable; ROLLBACK discards uncommitted changes.
+Atomicity: all or nothing. Consistency: data moves from one valid state to another respecting constraints. Isolation: concurrent transactions don't interfere. Durability: committed changes survive failures thanks to the log.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How does Delta Lake provide ACID on a data lake?
+> level: Advanced | type: Internal working | exp: 3–4 years
 
-ACID guarantees vary by isolation level and storage engine. For example, A bank transfer debits one account and credits another together.
+Every write creates new Parquet files and an atomic commit entry in the `_delta_log` transaction log. Readers use the latest committed log version (snapshot isolation), and optimistic concurrency control detects conflicting writes, so partial writes are never visible.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: BEGIN starts work; COMMIT makes it durable; ROLLBACK discards uncommitted changes.
-3. Describe why this example is useful: A bank transfer debits one account and credits another together.
+1. Make the transfer fail when the destination does not exist.
+2. Explain a dirty read with an example.
 
 ## Summary
 
-- A database transaction groups operations into a logical unit with atomicity and consistency guarantees.
-- ACID guarantees vary by isolation level and storage engine.
+- Transaction = **all or nothing unit**.
+- ACID via log, locks/versions.
+- Delta Lake brings ACID to lakes.

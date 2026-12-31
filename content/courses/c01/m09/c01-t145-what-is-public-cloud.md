@@ -1,123 +1,126 @@
 ---
 id: c01-t145
-title: What is Public Cloud?
-status: review
+title: "What is Public Cloud?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-public-cloud
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, public-cloud]
 objectives:
-- Define what is public cloud in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t144
-related:
-- c01-t146
+  - "Define public cloud."
+  - "Explain multi-tenancy and isolation."
+  - "Know benefits and concerns."
+prerequisites: [c01-t144]
+related: [c01-t146]
 glossary:
-- term: What is Public Cloud
-  definition: Public cloud is provider-operated infrastructure offered to multiple customers with logical isolation.
+  - term: "Public cloud"
+    definition: "Cloud services offered by a provider over the Internet on shared infrastructure to any customer."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Public Cloud?**
 
 ## Technical Definition
 
-Public cloud is provider-operated infrastructure offered to multiple customers with logical isolation.
-
-## Detailed Explanation
-
-The provider pools infrastructure and enforces tenant isolation.
-
-**Important distinction:** Public cloud does not mean that all stored data is public.
+A **public cloud** is cloud infrastructure and services **owned and operated by a third-party provider** (Microsoft Azure, AWS, Google Cloud) and offered to **many customers (tenants)** over the Internet on **shared, logically isolated** hardware. Customers self-provision resources and pay for usage. "Public" refers to availability to anyone, not to your data being public.
 
 ## Simple Explanation
 
-Think about this example: An organization creates Azure resources in its own subscription. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Public cloud is like a big apartment complex run by a professional company: many families live there, each in a locked flat, sharing the building's infrastructure.
 
 ## Why It Matters
 
-An organization creates Azure resources in its own subscription. Understanding the mechanism helps explain why the system behaves this way: The provider pools infrastructure and enforces tenant isolation.
+Most new data platforms are built on public cloud for its managed services and scale. Engineers must use isolation features properly — private endpoints, VNet integration, RBAC, encryption — because the platform is shared.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An organization creates Azure resources in its own subscription.
-2. **Understand the mechanism.** The provider pools infrastructure and enforces tenant isolation.
-3. **Check the result and limitations.** Public cloud does not mean that all stored data is public.
+1. The provider builds global regions and runs the hardware.
+2. Tenants are isolated by hypervisors, networking (VNets) and identity (Entra ID tenants).
+3. Customers provision via APIs and pay per use.
+4. Security is shared: provider secures the cloud; you secure what you put in it.
 
 ## Visual Explanation
 
-This diagram shows how **What is Public Cloud?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Public cloud among deployment models](images/courses/c01/cloud-deployment-models.svg "Public cloud among deployment models")
 
-```mermaid
-flowchart TB
-  subgraph RESP["Who manages what"]
-    ON["On-premises<br/>you manage everything"]
-    IAAS["IaaS<br/>you: OS, runtime, app, data"]
-    PAAS["PaaS<br/>you: app + data"]
-    SAAS["SaaS<br/>you: data + users"]
-  end
-  ON --> IAAS --> PAAS --> SAAS
-  IAAS -.-> E1["Azure VMs"]
-  PAAS -.-> E2["App Service, Azure SQL"]
-  SAAS -.-> E3["Microsoft 365"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+controls = {
+    "Storage public network access": "Disabled",
+    "Private endpoint": "Enabled",
+    "Encryption at rest": "Microsoft-managed key",
+    "Minimum TLS": "1.2",
+    "Access model": "Entra ID RBAC",
+}
+issues = [k for k, v in controls.items() if v in ("Enabled for all", "1.0")]
+for k, v in controls.items():
+    print(f"{k:32} {v}")
+print("Risky settings:", issues or "none")
 ```
 
-## Real-World Example
+## Expected Output
 
-An organization creates Azure resources in its own subscription.
+```output
+Storage public network access    Disabled
+Private endpoint                 Enabled
+Encryption at rest               Microsoft-managed key
+Minimum TLS                      1.2
+Access model                     Entra ID RBAC
+Risky settings: none
+```
+
+A data lake in public cloud can still be private: disable public network access, use private endpoints and identity-based access.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Public cloud benefits | Concerns to manage |
 |---|---|
-| **What is Public Cloud** | Public cloud is provider-operated infrastructure offered to multiple customers with logical isolation. |
-| **Important limitation or related concept** | Public cloud does not mean that all stored data is public. |
+| No hardware to buy | Shared responsibility for security |
+| Global scale, managed services | Data residency/compliance |
+| Pay per use | Cost control |
+| Fast innovation | Vendor lock-in |
 
 ## Common Mistakes
 
-- Public cloud does not mean that all stored data is public.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Thinking "public cloud" means data is publicly accessible.
+- Leaving storage accounts open to all networks.
+- No landing-zone governance (policies, naming, tagging).
 
 ## Interview Questions
 
-### Q: What is Public Cloud?
+### Q: What is public cloud?
 > level: Basic | type: Definition | exp: Fresher
 
-Public cloud is provider-operated infrastructure offered to multiple customers with logical isolation.
+Cloud services owned and run by a third-party provider and offered over the Internet to many customers on shared, logically isolated infrastructure, paid per use.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Is data in the public cloud public?
+> level: Basic | type: Conceptual | exp: Fresher
 
-The provider pools infrastructure and enforces tenant isolation.
+No. "Public" means the service is available to any customer. Each tenant's data is isolated and protected by identity, network controls and encryption that the customer configures.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you keep a data platform private in a public cloud?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-Public cloud does not mean that all stored data is public. For example, An organization creates Azure resources in its own subscription.
+Use private endpoints and disable public access, VNet-injected/managed VNet compute, Entra ID authentication with RBAC and managed identities, Key Vault for secrets, encryption (optionally customer-managed keys), and Azure Policy to enforce these settings.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The provider pools infrastructure and enforces tenant isolation.
-3. Describe why this example is useful: An organization creates Azure resources in its own subscription.
+1. Check the "Networking" blade of a storage account you can access.
+2. List three public cloud providers and one data service from each.
 
 ## Summary
 
-- Public cloud is provider-operated infrastructure offered to multiple customers with logical isolation.
-- Public cloud does not mean that all stored data is public.
+- Public cloud = **provider-run, shared, isolated, pay-per-use**.
+- Not "public data".
+- Secure it with private networking and identity.

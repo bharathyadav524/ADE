@@ -1,118 +1,132 @@
 ---
 id: c01-t110
-title: What is a Table?
-status: review
+title: "What is a Table?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-table
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, table]
 objectives:
-- Define what is a table in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t109
-related:
-- c01-t111
+  - "Define a table."
+  - "Create a table with types and constraints."
+  - "Know table types in warehouses."
+prerequisites: [c01-t109]
+related: [c01-t111]
 glossary:
-- term: What is a Table
-  definition: A table is a named relation of rows sharing a set of columns.
+  - term: "Table"
+    definition: "A database object that stores data in rows and columns under a defined structure."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Table?**
 
 ## Technical Definition
 
-A table is a named relation of rows sharing a set of columns.
-
-## Detailed Explanation
-
-The DBMS stores rows in pages and uses metadata for column types and constraints.
-
-**Important distinction:** Physical row order is not guaranteed without ORDER BY.
+A **table** is a database object that stores data about **one entity** (customers, orders) in **rows** (records) and **columns** (attributes), with a defined structure: column names, **data types**, and **constraints** such as PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT and FOREIGN KEY. It is created with `CREATE TABLE` and changed with `ALTER TABLE`.
 
 ## Simple Explanation
 
-Think about this example: A Tickets table contains ticket_id, title and status. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A table is a ruled sheet for one subject: one row per item, one column per piece of information, with rules about what can be written in each column.
 
 ## Why It Matters
 
-A Tickets table contains ticket_id, title and status. Understanding the mechanism helps explain why the system behaves this way: The DBMS stores rows in pages and uses metadata for column types and constraints.
+Pipelines create staging, fact and dimension tables; Delta Lake tables in Databricks; external tables over lake files. Choosing correct types and constraints is the first line of data quality.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A Tickets table contains ticket_id, title and status.
-2. **Understand the mechanism.** The DBMS stores rows in pages and uses metadata for column types and constraints.
-3. **Check the result and limitations.** Physical row order is not guaranteed without ORDER BY.
+1. `CREATE TABLE` stores the definition in the system catalog.
+2. Rows inserted are checked against types and constraints.
+3. Data is stored in pages (row store) or column segments (columnstore).
+4. Indexes and statistics are built on top to speed up queries.
 
 ## Visual Explanation
 
-Concept map for **What is a Table?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Rows and columns of a table](images/courses/c01/tables-keys.svg "Rows and columns of a table")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is a Table?"])
-  T --> D["What it is<br/>A table is a named relation of<br/>rows sharing a set of columns."]
-  T --> W["Why it matters<br/>A Tickets table contains<br/>ticket_id, title and status."]
-  D --> E["Real example<br/>A Tickets table contains<br/>ticket_id, title and status."]
-  D --> M["Watch out<br/>Physical row order is not<br/>guaranteed without ORDER BY."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("""
+CREATE TABLE products (
+    product_id INTEGER PRIMARY KEY,
+    sku        TEXT NOT NULL UNIQUE,
+    price      REAL NOT NULL CHECK (price >= 0),
+    active     INTEGER DEFAULT 1
+)""")
+db.execute("INSERT INTO products (sku, price) VALUES ('PEN', 10)")
+for bad in ["INSERT INTO products (sku, price) VALUES ('PEN', 12)",
+            "INSERT INTO products (sku, price) VALUES ('INK', -5)",
+            "INSERT INTO products (price) VALUES (5)"]:
+    try:
+        db.execute(bad)
+    except sqlite3.IntegrityError as e:
+        print("Rejected:", e)
+print(db.execute("SELECT * FROM products").fetchall())
+print([c[1] + " " + c[2] for c in db.execute("PRAGMA table_info(products)")])
 ```
 
-## Real-World Example
+## Expected Output
 
-A Tickets table contains ticket_id, title and status.
+```output
+Rejected: UNIQUE constraint failed: products.sku
+Rejected: CHECK constraint failed: price >= 0
+Rejected: NOT NULL constraint failed: products.sku
+[(1, 'PEN', 10.0, 1)]
+['product_id INTEGER', 'sku TEXT', 'price REAL', 'active INTEGER']
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Table type | Purpose |
 |---|---|
-| **What is a Table** | A table is a named relation of rows sharing a set of columns. |
-| **Important limitation or related concept** | Physical row order is not guaranteed without ORDER BY. |
+| Staging | Raw copy for loading |
+| Fact | Measurable events (sales) |
+| Dimension | Descriptive attributes (customer, product) |
+| Temporary | Session-scoped intermediate results |
+| External | Points to files in a data lake |
 
 ## Common Mistakes
 
-- Physical row order is not guaranteed without ORDER BY.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- All columns `VARCHAR(MAX)`/text "to be safe" — loses validation and performance.
+- No primary key.
+- Changing table structure in production without migration scripts.
 
 ## Interview Questions
 
-### Q: What is a Table?
+### Q: What is a table in a database?
 > level: Basic | type: Definition | exp: Fresher
 
-A table is a named relation of rows sharing a set of columns.
+A database object storing data about one entity in rows and columns with defined data types and constraints.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What constraints can you define on a table?
+> level: Basic | type: Conceptual | exp: Fresher
 
-The DBMS stores rows in pages and uses metadata for column types and constraints.
+PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK and DEFAULT.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between a fact and a dimension table?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Physical row order is not guaranteed without ORDER BY. For example, A Tickets table contains ticket_id, title and status.
+A fact table stores measurable business events (quantity, amount) with foreign keys to dimensions. A dimension table stores descriptive attributes (customer name, product category) used to filter and group facts.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The DBMS stores rows in pages and uses metadata for column types and constraints.
-3. Describe why this example is useful: A Tickets table contains ticket_id, title and status.
+1. Add an `ALTER TABLE` to add a `category` column.
+2. Design a `students` table with sensible constraints.
 
 ## Summary
 
-- A table is a named relation of rows sharing a set of columns.
-- Physical row order is not guaranteed without ORDER BY.
+- Table = **rows × columns with rules**.
+- Types + constraints = data quality.
+- Staging, fact, dimension, external tables.

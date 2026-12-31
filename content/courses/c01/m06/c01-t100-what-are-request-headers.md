@@ -1,118 +1,129 @@
 ---
 id: c01-t100
-title: What are Request Headers?
-status: review
+title: "What are Request Headers?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-are-request-headers
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, headers]
 objectives:
-- Define what are request headers in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t099
-related:
-- c01-t101
+  - "Define request headers."
+  - "Know the most important headers."
+  - "Set headers in code."
+prerequisites: [c01-t099]
+related: [c01-t101]
 glossary:
-- term: What are Request Headers
-  definition: Request headers carry metadata about a request.
+  - term: "Request header"
+    definition: "A key–value pair sent with an HTTP request that provides metadata such as authentication, format or client information."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What are Request Headers?**
 
 ## Technical Definition
 
-Request headers carry metadata about a request.
-
-## Detailed Explanation
-
-The server parses headers to determine content format, authentication and caching behavior.
-
-**Important distinction:** Sensitive headers should not be logged indiscriminately.
+**Request headers** are **key–value pairs** sent after the request line that provide **metadata** about the request and the client. Important ones: `Host`, `Authorization` (credentials/token), `Content-Type` (format of the body), `Accept` (format wanted back), `User-Agent`, `Accept-Encoding` (gzip), `If-None-Match` (conditional requests), `Cookie`, and custom headers such as `X-Request-Id` or `Ocp-Apim-Subscription-Key`. Header names are case-insensitive.
 
 ## Simple Explanation
 
-Think about this example: Authorization: Bearer token conveys credentials; Content-Type describes a JSON body. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Headers are the envelope details: who is sending, what language they speak, what format is inside — while the body is the letter.
 
 ## Why It Matters
 
-Authorization: Bearer token conveys credentials; Content-Type describes a JSON body. Understanding the mechanism helps explain why the system behaves this way: The server parses headers to determine content format, authentication and caching behavior.
+Most API authentication happens in headers (bearer tokens, API keys). Many APIs also require version headers or subscription keys. In ADF REST datasets you set "additional headers"; in Python you pass `headers={...}`.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Authorization: Bearer token conveys credentials; Content-Type describes a JSON body.
-2. **Understand the mechanism.** The server parses headers to determine content format, authentication and caching behavior.
-3. **Check the result and limitations.** Sensitive headers should not be logged indiscriminately.
+1. Client builds headers alongside the request.
+2. Proxies and gateways may read or add headers (`X-Forwarded-For`).
+3. The server uses them for authentication, content negotiation, caching and logging.
+4. Headers are sent before the body; large or many headers can exceed server limits.
 
 ## Visual Explanation
 
-Concept map for **What are Request Headers?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Headers carry request metadata](images/courses/c01/http-request-response.svg "Headers carry request metadata")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Web & API Fundamentals"] --> T(["What are Request Headers?"])
-  T --> D["What it is<br/>Request headers carry metadata<br/>about a request."]
-  T --> W["Why it matters<br/>Authorization: Bearer token<br/>conveys credentials, Content-Type<br/>describes a JSON body."]
-  D --> E["Real example<br/>Authorization: Bearer token<br/>conveys credentials, Content-Type<br/>describes a JSON body."]
-  D --> M["Watch out<br/>Sensitive headers should not be<br/>logged indiscriminately."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import urllib.request
+
+req = urllib.request.Request("https://api.vendor.example/v2/items")
+req.add_header("Authorization", "Bearer eyJhbGciOi...")
+req.add_header("Accept", "application/json")
+req.add_header("Accept-Encoding", "gzip")
+req.add_header("X-Request-Id", "run-2026-12-31-0001")
+req.add_header("User-Agent", "ade-ingestion/1.0")
+
+for name, value in sorted(req.header_items()):
+    shown = value[:12] + "..." if name == "Authorization" else value
+    print(f"{name}: {shown}")
+print("Case-insensitive lookup:", req.get_header("X-request-id"))
 ```
 
-## Real-World Example
+## Expected Output
 
-Authorization: Bearer token conveys credentials; Content-Type describes a JSON body.
+```output
+Accept: application/json
+Accept-encoding: gzip
+Authorization: Bearer eyJhb...
+User-agent: ade-ingestion/1.0
+X-request-id: run-2026-12-31-0001
+Case-insensitive lookup: run-2026-12-31-0001
+```
+
+Note the token is masked when printed — never log full credentials. (urllib normalizes header name capitalization.)
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What are Request Headers** | Request headers carry metadata about a request. |
-| **Important limitation or related concept** | Sensitive headers should not be logged indiscriminately. |
+| Header | Direction | Example |
+|---|---|---|
+| `Authorization` | Request | `Bearer eyJ...` |
+| `Content-Type` | Both | `application/json` |
+| `Accept` | Request | `application/json` |
+| `Set-Cookie` | Response | `session=abc; Secure; HttpOnly` |
+| `Retry-After` | Response | `30` |
 
 ## Common Mistakes
 
-- Sensitive headers should not be logged indiscriminately.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Logging Authorization headers in plain text.
+- Forgetting required API version or subscription-key headers.
+- Wrong `Accept`, receiving XML instead of JSON.
 
 ## Interview Questions
 
-### Q: What are Request Headers?
+### Q: What are request headers?
 > level: Basic | type: Definition | exp: Fresher
 
-Request headers carry metadata about a request.
+Key–value metadata sent with an HTTP request, such as Authorization, Content-Type, Accept and User-Agent.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between Content-Type and Accept?
+> level: Basic | type: Comparison | exp: Fresher
 
-The server parses headers to determine content format, authentication and caching behavior.
+Content-Type describes the format of the body being sent. Accept tells the server which response format the client wants.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why add a correlation/request ID header?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Sensitive headers should not be logged indiscriminately. For example, Authorization: Bearer token conveys credentials; Content-Type describes a JSON body.
+It lets you trace one request across client logs, gateways and server logs, making troubleshooting of distributed failures much faster. Many Azure APIs return `x-ms-request-id` for the same purpose.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The server parses headers to determine content format, authentication and caching behavior.
-3. Describe why this example is useful: Authorization: Bearer token conveys credentials; Content-Type describes a JSON body.
+1. Inspect request headers in DevTools for this portal.
+2. Add an `If-None-Match` header and explain 304 responses.
 
 ## Summary
 
-- Request headers carry metadata about a request.
-- Sensitive headers should not be logged indiscriminately.
+- Headers = **request metadata**.
+- Auth, Content-Type, Accept are essential.
+- Mask secrets in logs.

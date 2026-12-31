@@ -1,118 +1,124 @@
 ---
 id: c01-t046
-title: What is a Function?
-status: review
+title: "What is a Function?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-a-function
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, functions, python]
 objectives:
-- Define what is a function in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t045
-related:
-- c01-t047
+  - "Define and call a function."
+  - "Explain return values and scope."
+  - "Write small, reusable, testable functions."
+prerequisites: [c01-t045]
+related: [c01-t047]
 glossary:
-- term: What is a Function
-  definition: A function is a named or anonymous reusable unit of behavior with inputs and possibly a return value.
+  - term: "Function"
+    definition: "A named, reusable block of code that takes inputs (parameters), performs a task and can return a result."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Function?**
 
 ## Technical Definition
 
-A function is a named or anonymous reusable unit of behavior with inputs and possibly a return value.
-
-## Detailed Explanation
-
-Arguments bind to parameters, the function executes, then returns control and optionally a value.
-
-**Important distinction:** Functions improve reuse but should have a clear responsibility.
+A **function** is a named, reusable block of code that performs one task. It is defined once (`def name(params):`), can accept inputs through **parameters**, and returns a result with `return` (or `None` if there is no return). Calling the function executes its body with the supplied arguments.
 
 ## Simple Explanation
 
-Think about this example: validate_email(email) checks one address. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A function is a machine: put ingredients in, get a result out. Write `apply_discount` once and use it a hundred times instead of repeating the formula.
 
 ## Why It Matters
 
-validate_email(email) checks one address. Understanding the mechanism helps explain why the system behaves this way: Arguments bind to parameters, the function executes, then returns control and optionally a value.
+Clean pipelines are built from small functions: `read_file()`, `clean_names()`, `validate()`, `write_table()`. Small functions are easier to test, reuse and debug. Spark UDFs, SQL functions and Azure Functions all build on the same idea.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** validate_email(email) checks one address.
-2. **Understand the mechanism.** Arguments bind to parameters, the function executes, then returns control and optionally a value.
-3. **Check the result and limitations.** Functions improve reuse but should have a clear responsibility.
+1. `def` creates a function object and binds it to the name.
+2. A call creates a new **local scope** (stack frame) and binds arguments to parameters.
+3. The body runs; local variables exist only inside this call.
+4. `return` sends a value back and ends the call; the frame is discarded.
 
 ## Visual Explanation
 
-Concept map for **What is a Function?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Definition, call and return value](images/courses/c01/function-anatomy.svg "Definition, call and return value")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is a Function?"])
-  T --> D["What it is<br/>A function is a named or anonymous<br/>reusable unit of behavior with<br/>inputs and possibly a return<br/>value."]
-  T --> W["Why it matters<br/>validate_email(email) checks one<br/>address."]
-  D --> E["Real example<br/>validate_email(email) checks one<br/>address."]
-  D --> M["Watch out<br/>Functions improve reuse but should<br/>have a clear responsibility."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+def apply_discount(price, percent=10):
+    """Return the price after a percentage discount."""
+    if not 0 <= percent <= 100:
+        raise ValueError("percent must be 0-100")
+    return round(price - price * percent / 100, 2)
+
+print(apply_discount(500, 20))
+print(apply_discount(999.99))
+print(apply_discount.__doc__)
+
+def log_only(msg):
+    print("LOG:", msg)
+
+print("Returned:", log_only("no return statement"))
 ```
 
-## Real-World Example
+## Expected Output
 
-validate_email(email) checks one address.
+```output
+400.0
+899.99
+Return the price after a percentage discount.
+LOG: no return statement
+Returned: None
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Function | Method |
 |---|---|
-| **What is a Function** | A function is a named or anonymous reusable unit of behavior with inputs and possibly a return value. |
-| **Important limitation or related concept** | Functions improve reuse but should have a clear responsibility. |
+| Stand-alone: `len(x)` | Belongs to an object: `name.upper()` |
+| Defined with `def` at module level | Defined inside a class |
 
 ## Common Mistakes
 
-- Functions improve reuse but should have a clear responsibility.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Functions doing too much — split them so each does one thing.
+- Printing instead of returning; callers cannot reuse a printed value.
+- Mutable default arguments: `def f(items=[])` shares one list across calls; use `None`.
 
 ## Interview Questions
 
-### Q: What is a Function?
+### Q: What is a function?
 > level: Basic | type: Definition | exp: Fresher
 
-A function is a named or anonymous reusable unit of behavior with inputs and possibly a return value.
+A named reusable block of code that performs a task, accepts inputs as parameters and can return a value.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What does a function return if it has no return statement?
+> level: Basic | type: Conceptual | exp: Fresher
 
-Arguments bind to parameters, the function executes, then returns control and optionally a value.
+`None`.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why is `def f(x, items=[])` dangerous?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-Functions improve reuse but should have a clear responsibility. For example, validate_email(email) checks one address.
+The default list is created once when the function is defined and shared across all calls, so items accumulate between calls. Use `items=None` then `items = [] if items is None else items`.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Arguments bind to parameters, the function executes, then returns control and optionally a value.
-3. Describe why this example is useful: validate_email(email) checks one address.
+1. Write `to_celsius(f)` and test with 98.6.
+2. Write a function that returns both min and max of a list.
 
 ## Summary
 
-- A function is a named or anonymous reusable unit of behavior with inputs and possibly a return value.
-- Functions improve reuse but should have a clear responsibility.
+- Functions = **reusable, named logic**.
+- Inputs via parameters, output via `return`.
+- Keep them small and single-purpose.

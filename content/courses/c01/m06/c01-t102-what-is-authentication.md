@@ -1,118 +1,127 @@
 ---
 id: c01-t102
-title: What is Authentication?
-status: review
+title: "What is Authentication?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-authentication
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [security, authentication]
 objectives:
-- Define what is authentication in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t101
-related:
-- c01-t103
+  - "Define authentication and factors."
+  - "Explain password hashing and MFA."
+  - "Know Azure identity options."
+prerequisites: [c01-t101]
+related: [c01-t103]
 glossary:
-- term: What is Authentication
-  definition: Authentication verifies the identity of a user or service.
+  - term: "Authentication"
+    definition: "The process of verifying the identity of a user, service or device."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Authentication?**
 
 ## Technical Definition
 
-Authentication verifies the identity of a user or service.
-
-## Detailed Explanation
-
-A trusted identity provider issues evidence such as a session or token after verification.
-
-**Important distinction:** Authentication answers who you are, not what you can access.
+**Authentication (AuthN)** is the process of **verifying who someone or something is** — a user, application or device — before granting access. It uses **factors**: something you **know** (password), **have** (phone, hardware key, certificate) or **are** (biometrics). **MFA** combines two or more. Services authenticate with **keys, certificates, client secrets, or managed identities**. Standards: OAuth 2.0 / **OpenID Connect**, SAML, Kerberos.
 
 ## Simple Explanation
 
-Think about this example: A user signs in with a password and MFA. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Authentication is showing your ID card at the office gate. The guard checks that you really are Bharath — not yet what rooms you may enter.
 
 ## Why It Matters
 
-A user signs in with a password and MFA. Understanding the mechanism helps explain why the system behaves this way: A trusted identity provider issues evidence such as a session or token after verification.
+Every connection in a data platform authenticates: ADF to SQL, Databricks to ADLS, Power BI to the warehouse. Preferring **managed identities** and **service principals with Key Vault** over passwords in code is a key security interview topic.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A user signs in with a password and MFA.
-2. **Understand the mechanism.** A trusted identity provider issues evidence such as a session or token after verification.
-3. **Check the result and limitations.** Authentication answers who you are, not what you can access.
+1. The user/service presents credentials.
+2. The identity provider (e.g. Microsoft Entra ID) verifies them — passwords are compared as **salted hashes**, never stored in plain text.
+3. If MFA is required, a second factor is checked.
+4. A **token** or session is issued that proves the identity for a limited time.
+5. Subsequent requests present the token instead of the password.
 
 ## Visual Explanation
 
-This diagram shows how **What is Authentication?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Authentication answers "who are you?"](images/courses/c01/authn-vs-authz.svg "Authentication answers "who are you?"")
 
-```mermaid
-flowchart LR
-  U["User / app"] -->|"1 Who are you?"| AUTHN["Authentication<br/>password, MFA, token"]
-  AUTHN -->|"identity verified"| AUTHZ["Authorization<br/>roles, permissions, policies"]
-  AUTHZ -->|"allowed"| R["Resource"]
-  AUTHZ -->|"denied"| X["403 Forbidden"]
-  AUTHN -->|"failed"| Y["401 Unauthorized"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import hashlib, hmac, os
+
+def hash_password(password, salt=None):
+    salt = salt or os.urandom(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 200_000)
+    return salt, digest
+
+salt, stored = hash_password("S3cure!Pass")          # what the database keeps
+
+def login(attempt):
+    _, digest = hash_password(attempt, salt)
+    return hmac.compare_digest(digest, stored)
+
+print("Stored hash length:", len(stored), "bytes (no plain password stored)")
+print("Correct password :", login("S3cure!Pass"))
+print("Wrong password   :", login("s3cure!pass"))
 ```
 
-## Real-World Example
+## Expected Output
 
-A user signs in with a password and MFA.
+```output
+Stored hash length: 32 bytes (no plain password stored)
+Correct password : True
+Wrong password   : False
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Authentication** | Authentication verifies the identity of a user or service. |
-| **Important limitation or related concept** | Authentication answers who you are, not what you can access. |
+| Method | Used by | Note |
+|---|---|---|
+| Password + MFA | People | MFA blocks most account takeovers |
+| Client secret | Apps (service principal) | Store in Key Vault, rotate |
+| Certificate | Apps | Stronger than secrets |
+| Managed identity | Azure resources | No secret to manage |
 
 ## Common Mistakes
 
-- Authentication answers who you are, not what you can access.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Storing passwords in plain text or with fast hashes (MD5/SHA-1 without salt).
+- Hard-coding client secrets in notebooks or Git.
+- Sharing one admin account among a team.
 
 ## Interview Questions
 
-### Q: What is Authentication?
+### Q: What is authentication?
 > level: Basic | type: Definition | exp: Fresher
 
-Authentication verifies the identity of a user or service.
+Verifying the identity of a user, service or device using credentials such as passwords, certificates, tokens or biometrics.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is MFA and why is it important?
+> level: Basic | type: Conceptual | exp: Fresher
 
-A trusted identity provider issues evidence such as a session or token after verification.
+Multi-factor authentication requires two or more factor types (know, have, are). A stolen password alone is not enough, which blocks most account compromises.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How should an ADF pipeline authenticate to Azure SQL and ADLS?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Authentication answers who you are, not what you can access. For example, A user signs in with a password and MFA.
+Prefer the factory's system-assigned managed identity: grant it database user/roles and storage RBAC (e.g., Storage Blob Data Contributor). If not possible, use a service principal with its secret in Key Vault. Avoid SQL passwords in linked services.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A trusted identity provider issues evidence such as a session or token after verification.
-3. Describe why this example is useful: A user signs in with a password and MFA.
+1. Enable MFA on one of your personal accounts.
+2. Explain why the same password with different salts gives different hashes.
 
 ## Summary
 
-- Authentication verifies the identity of a user or service.
-- Authentication answers who you are, not what you can access.
+- AuthN = **prove who you are**.
+- Hash + salt passwords; use MFA.
+- Managed identity > secrets in code.

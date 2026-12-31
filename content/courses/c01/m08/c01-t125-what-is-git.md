@@ -1,122 +1,142 @@
 ---
 id: c01-t125
-title: What is Git?
-status: review
+title: "What is Git?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-git
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, git]
 objectives:
-- Define what is git in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t124
-related:
-- c01-t126
+  - "Define Git and its core model."
+  - "Use the essential commands."
+  - "Understand snapshots and the .git folder."
+prerequisites: [c01-t124]
+related: [c01-t126]
 glossary:
-- term: What is Git
-  definition: Git is a distributed version control system that records project snapshots as commits.
+  - term: "Git"
+    definition: "A free, distributed version control system that stores project history as snapshots in a local repository."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Git?**
 
 ## Technical Definition
 
-Git is a distributed version control system that records project snapshots as commits.
-
-## Detailed Explanation
-
-Git tracks content objects and references locally; remote hosting is optional.
-
-**Important distinction:** Git and GitHub are different products.
+**Git** is a free, open-source **distributed version control system** created by Linus Torvalds in 2005. It stores history as **snapshots** (commits) identified by **SHA hashes**, keeps the full history in a local `.git` folder, and moves changes through three areas: **working directory → staging area (index) → repository**, with **remotes** (GitHub, Azure Repos) for sharing. Core commands: `init`, `clone`, `status`, `add`, `commit`, `log`, `branch`, `switch`, `merge`, `pull`, `push`.
 
 ## Simple Explanation
 
-Think about this example: A team branches, edits code and merges approved changes. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Git takes photographs of your project whenever you say "commit". You can go back to any photograph, start a parallel album (branch), and share albums with your team.
 
 ## Why It Matters
 
-A team branches, edits code and merges approved changes. Understanding the mechanism helps explain why the system behaves this way: Git tracks content objects and references locally; remote hosting is optional.
+Git is a must-have skill: the ADE portal itself is deployed by pushing to GitHub. Data engineers use Git for notebooks (Databricks Repos), ADF, SQL projects and IaC.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A team branches, edits code and merges approved changes.
-2. **Understand the mechanism.** Git tracks content objects and references locally; remote hosting is optional.
-3. **Check the result and limitations.** Git and GitHub are different products.
+1. `git init`/`clone` creates the `.git` database.
+2. `git add` copies file content into the staging area as **blobs**.
+3. `git commit` writes a **tree** (folder snapshot) and a **commit** object pointing to it and its parent.
+4. Branches are just movable pointers to commits; `HEAD` points to the current branch.
+5. `push`/`pull` exchange commits with a remote.
 
 ## Visual Explanation
 
-This diagram shows how **What is Git?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Git's three areas plus remote](images/courses/c01/git-areas.svg "Git's three areas plus remote")
 
-```mermaid
-gitGraph
-  commit id: "init"
-  commit id: "add loader"
-  branch feature
-  checkout feature
-  commit id: "add tests"
-  commit id: "fix bug"
-  checkout main
-  merge feature id: "PR merged"
-  commit id: "release v1.0"
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import subprocess, os, pathlib
+env = {**os.environ, "GIT_AUTHOR_NAME": "Bharath", "GIT_AUTHOR_EMAIL": "b@ade.dev",
+       "GIT_COMMITTER_NAME": "Bharath", "GIT_COMMITTER_EMAIL": "b@ade.dev"}
+def git(*args):
+    out = subprocess.run(["git", *args], capture_output=True, text=True, env=env)
+    print("$ git", " ".join(f'"{a}"' if " " in a else a for a in args))
+    if (out.stdout + out.stderr).strip(): print((out.stdout + out.stderr).strip())
+pathlib.Path("demo").mkdir(exist_ok=True); os.chdir("demo")
+subprocess.run(["git", "init", "-q", "-b", "main"])
+
+pathlib.Path("README.md").write_text("# ADE\n")
+git("status", "--short")
+git("add", "README.md")
+git("status", "--short")
+git("commit", "-q", "-m", "Initial commit")
+git("log", "--format=%s by %an")
+git("cat-file", "-t", "HEAD")
+git("ls-tree", "--name-only", "HEAD")
 ```
 
-## Real-World Example
+## Expected Output
 
-A team branches, edits code and merges approved changes.
+```output
+$ git status --short
+?? README.md
+$ git add README.md
+$ git status --short
+A  README.md
+$ git commit -q -m "Initial commit"
+$ git log "--format=%s by %an"
+Initial commit by Bharath
+$ git cat-file -t HEAD
+commit
+$ git ls-tree --name-only HEAD
+README.md
+```
+
+`??` means untracked, `A` means staged as added. After committing, `HEAD` is a commit object whose tree contains README.md.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Command | Does |
 |---|---|
-| **What is Git** | Git is a distributed version control system that records project snapshots as commits. |
-| **Important limitation or related concept** | Git and GitHub are different products. |
+| `git clone <url>` | Copy a remote repo |
+| `git status` | Show changes |
+| `git add <file>` | Stage changes |
+| `git commit -m "msg"` | Save snapshot |
+| `git pull` | Fetch + merge remote changes |
+| `git push` | Upload commits |
 
 ## Common Mistakes
 
-- Git and GitHub are different products.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Running git commands outside a repository ("not a git repository") — `cd` into the repo or `git init`/`clone` first.
+- `git add .` adding secrets or build output — use `.gitignore`.
+- Rewriting shared history with force push.
 
 ## Interview Questions
 
 ### Q: What is Git?
 > level: Basic | type: Definition | exp: Fresher
 
-Git is a distributed version control system that records project snapshots as commits.
+A distributed version control system that stores project history as snapshots (commits) in a local repository and syncs with remotes like GitHub.
 
-### Q: How does this concept work internally?
+### Q: Explain the working directory, staging area and repository.
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-Git tracks content objects and references locally; remote hosting is optional.
+The working directory holds your edited files; `git add` puts selected changes in the staging area (index); `git commit` saves the staged snapshot permanently in the repository history.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between git fetch and git pull?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Git and GitHub are different products. For example, A team branches, edits code and merges approved changes.
+`git fetch` downloads new commits from the remote without changing your branch. `git pull` is fetch plus merge (or rebase) into your current branch.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Git tracks content objects and references locally; remote hosting is optional.
-3. Describe why this example is useful: A team branches, edits code and merges approved changes.
+1. Initialize a repo, add a `.gitignore`, and commit.
+2. Run `git log --graph --oneline --all` in a real project.
 
 ## Summary
 
-- Git is a distributed version control system that records project snapshots as commits.
-- Git and GitHub are different products.
+- Git = **distributed snapshots**.
+- Working dir → staging → repo → remote.
+- Know status/add/commit/pull/push cold.

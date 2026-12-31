@@ -1,118 +1,117 @@
 ---
 id: c01-t034
-title: What is Source Code?
-status: review
+title: "What is Source Code?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-source-code
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, source-code, version-control]
 objectives:
-- Define what is source code in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t033
-related:
-- c01-t035
+  - "Define source code."
+  - "Explain how source code is stored, shared and reviewed."
+  - "Distinguish source code from compiled output."
+prerequisites: [c01-t033]
+related: [c01-t035]
 glossary:
-- term: What is Source Code
-  definition: Source code is human-readable text describing a program in a programming language.
+  - term: "Source code"
+    definition: "Human-readable program text written in a programming language and saved in plain-text files."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Source Code?**
 
 ## Technical Definition
 
-Source code is human-readable text describing a program in a programming language.
-
-## Detailed Explanation
-
-Tools tokenize, parse and check the code before execution or translation.
-
-**Important distinction:** Source code differs from compiled binaries and runtime data.
+**Source code** is the human-readable set of instructions written by programmers in a programming language and saved as plain-text files (for example `etl.py`, `query.sql`, `App.java`). It is the input to a compiler or interpreter and is usually stored in a version-control system such as Git.
 
 ## Simple Explanation
 
-Think about this example: A .py file contains statements a developer can edit. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Source code is the recipe you write. The cooked dish is the running program. Anyone with the recipe can read it, change it and cook it again.
 
 ## Why It Matters
 
-A .py file contains statements a developer can edit. Understanding the mechanism helps explain why the system behaves this way: Tools tokenize, parse and check the code before execution or translation.
+In data teams, pipeline code, SQL models and infrastructure definitions are all source code. Keeping them in Git allows code review, history, rollback and CI/CD deployment. "Code is the source of truth" — not the copy someone edited directly in production.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A .py file contains statements a developer can edit.
-2. **Understand the mechanism.** Tools tokenize, parse and check the code before execution or translation.
-3. **Check the result and limitations.** Source code differs from compiled binaries and runtime data.
+1. A developer writes source code in an editor (VS Code) and saves it as a text file with a UTF-8 encoding.
+2. The file is committed to a Git repository with a message explaining the change.
+3. Reviewers read the source in a pull request.
+4. A build or run step passes the source to a compiler or interpreter.
+5. The resulting binary/bytecode runs; the source remains the editable original.
 
 ## Visual Explanation
 
-Concept map for **What is Source Code?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Source code from editor to production](images/courses/c01/source-code-lifecycle.svg "Source code from editor to production")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is Source Code?"])
-  T --> D["What it is<br/>Source code is human-readable text<br/>describing a program in a<br/>programming language."]
-  T --> W["Why it matters<br/>A .py file contains statements a<br/>developer can edit."]
-  D --> E["Real example<br/>A .py file contains statements a<br/>developer can edit."]
-  D --> M["Watch out<br/>Source code differs from compiled<br/>binaries and runtime data."]
+## Practical Implementation
+
+Source code is just text. A program can even read its own source file:
+
+```python
+from pathlib import Path
+
+Path("hello.py").write_text('name = "Bharath"\nprint("Hello", name)\n', encoding="utf-8")
+
+src = Path("hello.py").read_text(encoding="utf-8")
+print("Lines of source:", len(src.splitlines()))
+exec(compile(src, "hello.py", "exec"))   # translate and run the text
 ```
 
-## Real-World Example
+## Expected Output
 
-A .py file contains statements a developer can edit.
+```output
+Lines of source: 2
+Hello Bharath
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Source code | Compiled / object code |
 |---|---|
-| **What is Source Code** | Source code is human-readable text describing a program in a programming language. |
-| **Important limitation or related concept** | Source code differs from compiled binaries and runtime data. |
+| Human-readable text | Binary or bytecode |
+| Edited by developers | Generated by tools |
+| Stored in Git | Usually not committed (build output) |
+| `.py`, `.java`, `.sql` | `.exe`, `.class`, `.pyc` |
 
 ## Common Mistakes
 
-- Source code differs from compiled binaries and runtime data.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Committing generated files (`__pycache__`, `.class`, `dist/`) instead of ignoring them with `.gitignore`.
+- Hard-coding passwords or keys in source code — they end up in Git history.
+- Editing code directly on a server so production no longer matches the repository.
 
 ## Interview Questions
 
-### Q: What is Source Code?
+### Q: What is source code?
 > level: Basic | type: Definition | exp: Fresher
 
-Source code is human-readable text describing a program in a programming language.
+Human-readable instructions written in a programming language and saved in text files. Compilers or interpreters translate it into something the machine can execute.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why should secrets never be in source code?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Tools tokenize, parse and check the code before execution or translation.
+Source code is shared, reviewed and stored in Git history forever. A committed password can leak to anyone with repo access, even after deletion. Use environment variables or a secret store such as Azure Key Vault.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between open-source and closed-source software?
+> level: Basic | type: Comparison | exp: Fresher
 
-Source code differs from compiled binaries and runtime data. For example, A .py file contains statements a developer can edit.
+Open-source code is publicly available under a licence that lets others read, modify and share it (Linux, Spark). Closed-source code is private to its owner; users get only the compiled program.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Tools tokenize, parse and check the code before execution or translation.
-3. Describe why this example is useful: A .py file contains statements a developer can edit.
+1. Create a `.gitignore` that excludes `__pycache__/` and `.env`.
+2. Open any `.py` file in a text editor and confirm it is plain text.
 
 ## Summary
 
-- Source code is human-readable text describing a program in a programming language.
-- Source code differs from compiled binaries and runtime data.
+- Source code = **human-readable text** that defines a program.
+- Keep it in **Git**, never with secrets.
+- Compiled output is generated from it and is not the original.

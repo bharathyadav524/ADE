@@ -1,118 +1,125 @@
 ---
 id: c01-t065
-title: What is XML?
-status: review
+title: "What is XML?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-xml
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, file-formats, xml]
 objectives:
-- Define what is xml in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t064
-related:
-- c01-t066
+  - "Define XML and its structure."
+  - "Parse XML with namespaces."
+  - "Compare XML with JSON."
+prerequisites: [c01-t064]
+related: [c01-t066]
 glossary:
-- term: What is XML
-  definition: XML is a markup format representing hierarchical data using elements and attributes.
+  - term: "XML"
+    definition: "eXtensible Markup Language: a text format that stores data in nested tags with optional attributes."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is XML?**
 
 ## Technical Definition
 
-XML is a markup format representing hierarchical data using elements and attributes.
-
-## Detailed Explanation
-
-A parser builds or streams a tree of elements, attributes and text.
-
-**Important distinction:** XML differs from HTML: XML describes structured data while HTML describes web documents.
+**XML (eXtensible Markup Language)** is a text format that represents data as a tree of **elements** enclosed in start and end **tags** (`<city>Hyderabad</city>`), with optional **attributes** (`<order id="1">`). It must be **well-formed** (one root, properly nested and closed tags) and can be **validated** against a schema (XSD). It supports namespaces to avoid name clashes.
 
 ## Simple Explanation
 
-Think about this example: A configuration file contains nested service settings. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+XML is like JSON with labels written as opening and closing tags. More text, but very strict and able to carry rules about what is allowed.
 
 ## Why It Matters
 
-A configuration file contains nested service settings. Understanding the mechanism helps explain why the system behaves this way: A parser builds or streams a tree of elements, attributes and text.
+Banking, insurance, healthcare (HL7), government and SOAP web services still use XML. Data engineers parse XML feeds into tables in ADF, Spark (spark-xml / native XML reader) or Python.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A configuration file contains nested service settings.
-2. **Understand the mechanism.** A parser builds or streams a tree of elements, attributes and text.
-3. **Check the result and limitations.** XML differs from HTML: XML describes structured data while HTML describes web documents.
+1. A parser reads the text and checks it is well-formed.
+2. It builds a tree (DOM) or streams events (SAX/iterparse) for large files.
+3. Elements are found by tag/path (XPath-like).
+4. Optional XSD validation checks types and required elements.
 
 ## Visual Explanation
 
-Concept map for **What is XML?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![XML uses nested tags and attributes](images/courses/c01/csv-json-xml.svg "XML uses nested tags and attributes")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Data Representation"] --> T(["What is XML?"])
-  T --> D["What it is<br/>XML is a markup format<br/>representing hierarchical data<br/>using elements and attributes."]
-  T --> W["Why it matters<br/>A configuration file contains<br/>nested service settings."]
-  D --> E["Real example<br/>A configuration file contains<br/>nested service settings."]
-  D --> M["Watch out<br/>XML differs from HTML: XML<br/>describes structured data while<br/>HTML describes web documents."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import xml.etree.ElementTree as ET
+
+xml = """<orders>
+  <order id="1"><city>Hyderabad</city><amount>500</amount></order>
+  <order id="2"><city>Pune</city><amount>300</amount></order>
+</orders>"""
+
+root = ET.fromstring(xml)
+for o in root.findall("order"):
+    print(o.get("id"), o.findtext("city"), int(o.findtext("amount")))
+
+try:
+    ET.fromstring("<order><city>Hyd</order>")
+except ET.ParseError as e:
+    print("Not well-formed:", e)
 ```
 
-## Real-World Example
+## Expected Output
 
-A configuration file contains nested service settings.
+```output
+1 Hyderabad 500
+2 Pune 300
+Not well-formed: mismatched tag: line 1, column 18
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| XML | JSON |
 |---|---|
-| **What is XML** | XML is a markup format representing hierarchical data using elements and attributes. |
-| **Important limitation or related concept** | XML differs from HTML: XML describes structured data while HTML describes web documents. |
+| Tags + attributes | Keys + values |
+| Verbose | Compact |
+| XSD validation, namespaces | JSON Schema (optional) |
+| SOAP, enterprise, documents | REST APIs, modern apps |
 
 ## Common Mistakes
 
-- XML differs from HTML: XML describes structured data while HTML describes web documents.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Parsing huge XML files fully into memory — use streaming (`iterparse`).
+- Ignoring namespaces, so `findall` returns nothing.
+- Parsing untrusted XML with unsafe parsers (XXE attacks) — use hardened libraries like defusedxml.
 
 ## Interview Questions
 
 ### Q: What is XML?
 > level: Basic | type: Definition | exp: Fresher
 
-XML is a markup format representing hierarchical data using elements and attributes.
+A markup format that stores data as nested elements in tags with optional attributes, must be well-formed, and can be validated with XSD.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between well-formed and valid XML?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-A parser builds or streams a tree of elements, attributes and text.
+Well-formed means it follows XML syntax rules: one root, properly nested and closed tags. Valid means it is well-formed and also matches a schema (XSD/DTD) defining allowed elements and types.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How would you load a large XML feed into a table?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-XML differs from HTML: XML describes structured data while HTML describes web documents. For example, A configuration file contains nested service settings.
+Stream-parse it (iterparse or Spark XML reader with a rowTag), extract the repeating element into rows, handle namespaces, flatten nested elements, cast types, and write to Parquet/Delta. Validate counts against the source.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A parser builds or streams a tree of elements, attributes and text.
-3. Describe why this example is useful: A configuration file contains nested service settings.
+1. Add a `<status>` element and print it.
+2. Parse an XML with a namespace using a namespace map.
 
 ## Summary
 
-- XML is a markup format representing hierarchical data using elements and attributes.
-- XML differs from HTML: XML describes structured data while HTML describes web documents.
+- XML = **tags, attributes, tree**.
+- Well-formed vs valid (XSD).
+- Still common in enterprise integrations; stream big files.

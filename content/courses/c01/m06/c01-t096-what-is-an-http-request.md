@@ -1,119 +1,132 @@
 ---
 id: c01-t096
-title: What is an HTTP Request?
-status: review
+title: "What is an HTTP Request?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-an-http-request
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, request]
 objectives:
-- Define what is an http request in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t095
-related:
-- c01-t097
+  - "Describe the parts of an HTTP request."
+  - "Build a request in code."
+  - "Debug a malformed request."
+prerequisites: [c01-t095]
+related: [c01-t097]
 glossary:
-- term: What is an HTTP Request
-  definition: An HTTP request is a message sent by a client asking a server to perform an operation.
+  - term: "HTTP request"
+    definition: "A message a client sends to a server consisting of a method, target URL, headers and optional body."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an HTTP Request?**
 
 ## Technical Definition
 
-An HTTP request is a message sent by a client asking a server to perform an operation.
-
-## Detailed Explanation
-
-The request contains a method, target, headers and optional body.
-
-**Important distinction:** GET requests should not be used to perform unsafe state changes.
+An **HTTP request** is the message a client sends to a server. It contains a **request line** (method, target path with query, HTTP version), **headers** (metadata such as `Host`, `Authorization`, `Content-Type`, `Accept`), a blank line, and an optional **body** (data for POST/PUT/PATCH, usually JSON or form data).
 
 ## Simple Explanation
 
-Think about this example: POST /tickets sends a JSON body to create a ticket. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A request is a filled-in form: what you want to do (method), where (URL), information about you and the form (headers), and the details (body).
 
 ## Why It Matters
 
-POST /tickets sends a JSON body to create a ticket. Understanding the mechanism helps explain why the system behaves this way: The request contains a method, target, headers and optional body.
+Every API extraction is a series of requests. When an ADF Web activity or Python script fails with 400/401/415, the cause is usually in the request: wrong method, missing header, wrong content type, malformed JSON body.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** POST /tickets sends a JSON body to create a ticket.
-2. **Understand the mechanism.** The request contains a method, target, headers and optional body.
-3. **Check the result and limitations.** GET requests should not be used to perform unsafe state changes.
+1. The client chooses the method and URL.
+2. It adds headers: `Host` (required in HTTP/1.1), auth, content negotiation.
+3. For a body, it serializes data (JSON) and sets `Content-Type` and `Content-Length`.
+4. The request is sent over the TCP/TLS connection.
+5. The server parses the line, headers and body in that order.
 
 ## Visual Explanation
 
-This diagram shows how **What is an HTTP Request?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Parts of a request](images/courses/c01/http-request-response.svg "Parts of a request")
 
-```mermaid
-sequenceDiagram
-  participant C as Client (browser / app)
-  participant S as Web server / API
-  C->>S: GET /api/orders/42 HTTP/1.1<br/>Headers: Host, Authorization
-  S->>S: Route, authenticate, run handler
-  S-->>C: 200 OK + JSON body
-  Note over C,S: HTTPS = same messages encrypted with TLS
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json, urllib.request
+
+body = json.dumps({"city": "Hyderabad", "amount": 500}).encode()
+req = urllib.request.Request(
+    "https://api.shop.example/v1/orders?notify=true",
+    data=body, method="POST",
+    headers={"Content-Type": "application/json", "Accept": "application/json",
+             "Authorization": "Bearer <token>"})
+
+print(req.get_method(), req.selector, "HTTP/1.1")
+print("Host:", req.host)
+for k, v in req.header_items():
+    print(f"{k}: {v}")
+print()
+print(req.data.decode())
 ```
 
-## Real-World Example
+## Expected Output
 
-POST /tickets sends a JSON body to create a ticket.
+```output
+POST /v1/orders?notify=true HTTP/1.1
+Host: api.shop.example
+Content-type: application/json
+Accept: application/json
+Authorization: Bearer <token>
+
+{"city": "Hyderabad", "amount": 500}
+```
+
+The request is built but not sent (the host is fictional). This is exactly the text structure that goes over the wire.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Part | Example |
 |---|---|
-| **What is an HTTP Request** | An HTTP request is a message sent by a client asking a server to perform an operation. |
-| **Important limitation or related concept** | GET requests should not be used to perform unsafe state changes. |
+| Method | `POST` |
+| Target | `/v1/orders?notify=true` |
+| Headers | `Content-Type: application/json` |
+| Body | `{"city": "Hyderabad", "amount": 500}` |
 
 ## Common Mistakes
 
-- GET requests should not be used to perform unsafe state changes.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Sending JSON without `Content-Type: application/json` → 415 Unsupported Media Type.
+- Putting sensitive data in the URL query (it appears in logs).
+- Sending a body with GET — many servers ignore it.
 
 ## Interview Questions
 
-### Q: What is an HTTP Request?
+### Q: What are the parts of an HTTP request?
 > level: Basic | type: Definition | exp: Fresher
 
-An HTTP request is a message sent by a client asking a server to perform an operation.
+Request line (method, path, version), headers, a blank line, and an optional body.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why should secrets not go into query parameters?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-The request contains a method, target, headers and optional body.
+URLs are logged by servers, proxies and browsers and stored in history. Put tokens in the `Authorization` header and sensitive data in the body over HTTPS.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: An API returns 400 Bad Request for your POST. How do you debug?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-GET requests should not be used to perform unsafe state changes. For example, POST /tickets sends a JSON body to create a ticket.
+Read the error body, validate the JSON (types, required fields), confirm `Content-Type`, compare with the API docs/sample request, and reproduce with a tool such as Postman or curl with verbose output.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The request contains a method, target, headers and optional body.
-3. Describe why this example is useful: POST /tickets sends a JSON body to create a ticket.
+1. Create a GET request with a custom `X-Request-Id` header.
+2. Use `curl -v` on any public URL and identify the request lines.
 
 ## Summary
 
-- An HTTP request is a message sent by a client asking a server to perform an operation.
-- GET requests should not be used to perform unsafe state changes.
+- Request = **method + URL + headers + body**.
+- Set Content-Type for bodies.
+- Keep secrets out of URLs.

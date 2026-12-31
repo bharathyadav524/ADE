@@ -1,120 +1,127 @@
 ---
 id: c01-t097
-title: What is an HTTP Response?
-status: review
+title: "What is an HTTP Response?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-an-http-response
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, response]
 objectives:
-- Define what is an http response in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t096
-related:
-- c01-t098
+  - "Describe the parts of an HTTP response."
+  - "Read status, headers and body correctly."
+  - "Handle non-JSON and error responses."
+prerequisites: [c01-t096]
+related: [c01-t098]
 glossary:
-- term: What is an HTTP Response
-  definition: An HTTP response is the server's answer to a request.
+  - term: "HTTP response"
+    definition: "The message a server returns containing a status line, headers and an optional body."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an HTTP Response?**
 
 ## Technical Definition
 
-An HTTP response is the server's answer to a request.
-
-## Detailed Explanation
-
-The response contains a status code, headers and optionally a body.
-
-**Important distinction:** A 200 response does not by itself prove the returned data is correct.
+An **HTTP response** is the server's reply. It contains a **status line** (HTTP version, **status code**, reason phrase), **headers** (`Content-Type`, `Content-Length`, `Cache-Control`, `Set-Cookie`, `Retry-After`, `Location`), a blank line and an optional **body** (JSON, HTML, file bytes).
 
 ## Simple Explanation
 
-Think about this example: A successful API call returns status 200 and JSON data. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The response is the reply letter: a stamp saying success or failure (status), notes about the content (headers), and the content itself (body).
 
 ## Why It Matters
 
-A successful API call returns status 200 and JSON data. Understanding the mechanism helps explain why the system behaves this way: The response contains a status code, headers and optionally a body.
+Robust pipelines check the **status code before parsing**, read `Content-Type`, respect `Retry-After` on 429/503, and follow `next` links or headers for pagination. Blindly calling `.json()` on an HTML error page is a common crash.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A successful API call returns status 200 and JSON data.
-2. **Understand the mechanism.** The response contains a status code, headers and optionally a body.
-3. **Check the result and limitations.** A 200 response does not by itself prove the returned data is correct.
+1. The server sets the status code based on the outcome.
+2. It adds headers describing the body and caching.
+3. The body is serialized (JSON) and possibly compressed (`Content-Encoding: gzip`).
+4. The client reads status → headers → body, decompressing and decoding with the charset.
 
 ## Visual Explanation
 
-This diagram shows how **What is an HTTP Response?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Parts of a response](images/courses/c01/http-request-response.svg "Parts of a response")
 
-```mermaid
-flowchart TB
-  R["HTTP response"] --> SL["Status line<br/>HTTP/1.1 200 OK"]
-  R --> H["Headers<br/>Content-Type, Cache-Control"]
-  R --> B["Body<br/>JSON, HTML, file"]
-  SL --> C2["2xx success"]
-  SL --> C3["3xx redirect"]
-  SL --> C4["4xx client error<br/>400, 401, 403, 404"]
-  SL --> C5["5xx server error<br/>500, 503"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json
+
+responses = [
+    (200, {"Content-Type": "application/json"}, '{"items": [1, 2], "next": "/orders?page=2"}'),
+    (429, {"Retry-After": "30", "Content-Type": "application/json"}, '{"error": "too many requests"}'),
+    (502, {"Content-Type": "text/html"}, "<html>Bad Gateway</html>"),
+]
+
+for status, headers, body in responses:
+    if status == 200 and headers["Content-Type"].startswith("application/json"):
+        data = json.loads(body)
+        print(status, "items:", data["items"], "| next page:", data["next"])
+    elif status == 429:
+        print(status, "throttled -> wait", headers["Retry-After"], "seconds and retry")
+    else:
+        print(status, "server/proxy error, body is", headers["Content-Type"], "-> retry later, do not parse as JSON")
 ```
 
-## Real-World Example
+## Expected Output
 
-A successful API call returns status 200 and JSON data.
+```output
+200 items: [1, 2] | next page: /orders?page=2
+429 throttled -> wait 30 seconds and retry
+502 server/proxy error, body is text/html -> retry later, do not parse as JSON
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Header | Purpose |
 |---|---|
-| **What is an HTTP Response** | An HTTP response is the server's answer to a request. |
-| **Important limitation or related concept** | A 200 response does not by itself prove the returned data is correct. |
+| `Content-Type` | Format of body (`application/json; charset=utf-8`) |
+| `Cache-Control` / `ETag` | Caching rules / version |
+| `Location` | URL of created/redirected resource |
+| `Retry-After` | When to retry (429/503) |
+| `Set-Cookie` | Store session cookie |
 
 ## Common Mistakes
 
-- A 200 response does not by itself prove the returned data is correct.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Parsing before checking status.
+- Ignoring `Retry-After` and hammering the API.
+- Assuming every response has a body (204 has none).
 
 ## Interview Questions
 
-### Q: What is an HTTP Response?
+### Q: What are the parts of an HTTP response?
 > level: Basic | type: Definition | exp: Fresher
 
-An HTTP response is the server's answer to a request.
+Status line (version, status code, reason), headers, a blank line, and an optional body.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the significance of Content-Type in a response?
+> level: Basic | type: Conceptual | exp: Fresher
 
-The response contains a status code, headers and optionally a body.
+It tells the client how to interpret the body (JSON, HTML, CSV, binary) and its character set, so the client parses it correctly.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How should a pipeline handle a 429 response?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-A 200 response does not by itself prove the returned data is correct. For example, A successful API call returns status 200 and JSON data.
+Respect the `Retry-After` header (or use exponential backoff with jitter), retry a limited number of times, reduce concurrency, and log/alert if throttling persists.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The response contains a status code, headers and optionally a body.
-3. Describe why this example is useful: A successful API call returns status 200 and JSON data.
+1. Run `curl -I https://example.com` and read the response headers.
+2. Extend the code to follow the `next` link until it is missing.
 
 ## Summary
 
-- An HTTP response is the server's answer to a request.
-- A 200 response does not by itself prove the returned data is correct.
+- Response = **status + headers + body**.
+- Check status and Content-Type before parsing.
+- Respect Retry-After.

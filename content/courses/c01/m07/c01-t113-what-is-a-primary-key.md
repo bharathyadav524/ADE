@@ -1,118 +1,124 @@
 ---
 id: c01-t113
-title: What is a Primary Key?
-status: review
+title: "What is a Primary Key?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-a-primary-key
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, primary-key]
 objectives:
-- Define what is a primary key in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t112
-related:
-- c01-t114
+  - "Define a primary key."
+  - "Compare natural and surrogate keys."
+  - "Enforce uniqueness."
+prerequisites: [c01-t112]
+related: [c01-t114]
 glossary:
-- term: What is a Primary Key
-  definition: A primary key is a column or set of columns that uniquely identifies each table row.
+  - term: "Primary key"
+    definition: "A column or set of columns whose values uniquely identify each row and cannot be NULL."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Primary Key?**
 
 ## Technical Definition
 
-A primary key is a column or set of columns that uniquely identifies each table row.
-
-## Detailed Explanation
-
-The DBMS enforces uniqueness and non-null key values.
-
-**Important distinction:** A primary key can be composite, not only one integer column.
+A **primary key (PK)** is a column or combination of columns (**composite key**) whose values **uniquely identify each row** in a table. It must be **unique** and **NOT NULL**, and a table has only **one** primary key. Most databases automatically create a **unique index** on it (in SQL Server, clustered by default). Keys can be **natural** (business values like PAN or email) or **surrogate** (system-generated like an identity number or GUID).
 
 ## Simple Explanation
 
-Think about this example: ticket_id uniquely identifies a ticket. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The primary key is a roll number: no two students share it and every student has one, so you can always point to exactly one record.
 
 ## Why It Matters
 
-ticket_id uniquely identifies a ticket. Understanding the mechanism helps explain why the system behaves this way: The DBMS enforces uniqueness and non-null key values.
+Primary keys make deduplication, updates (MERGE/upserts), joins and incremental loads possible. In warehouses, dimensions use **surrogate keys** to handle history (SCD Type 2). Interviewers ask "how do you de-duplicate without a key?" to test this.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** ticket_id uniquely identifies a ticket.
-2. **Understand the mechanism.** The DBMS enforces uniqueness and non-null key values.
-3. **Check the result and limitations.** A primary key can be composite, not only one integer column.
+1. Declare `PRIMARY KEY` in `CREATE TABLE`.
+2. The DBMS builds a unique index on the key column(s).
+3. Every insert/update checks uniqueness and non-null.
+4. Foreign keys in other tables reference it.
 
 ## Visual Explanation
 
-Concept map for **What is a Primary Key?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The primary key identifies each row](images/courses/c01/tables-keys.svg "The primary key identifies each row")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is a Primary Key?"])
-  T --> D["What it is<br/>A primary key is a column or set<br/>of columns that uniquely<br/>identifies each table row."]
-  T --> W["Why it matters<br/>ticket_id uniquely identifies a<br/>ticket."]
-  D --> E["Real example<br/>ticket_id uniquely identifies a<br/>ticket."]
-  D --> M["Watch out<br/>A primary key can be composite,<br/>not only one integer column."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE employees (emp_id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT)")
+db.execute("CREATE TABLE enrolments (student_id INT, course_id TEXT, PRIMARY KEY (student_id, course_id))")
+
+db.execute("INSERT INTO employees (email, name) VALUES ('asha@ade.in', 'Asha')")      # surrogate id generated
+db.execute("INSERT INTO employees (email, name) VALUES ('ravi@ade.in', 'Ravi')")
+print(db.execute("SELECT * FROM employees").fetchall())
+
+db.execute("INSERT INTO enrolments VALUES (1, 'C01')")
+db.execute("INSERT INTO enrolments VALUES (1, 'C02')")
+try:
+    db.execute("INSERT INTO enrolments VALUES (1, 'C01')")
+except sqlite3.IntegrityError as e:
+    print("Composite key blocked duplicate:", e)
 ```
 
-## Real-World Example
+## Expected Output
 
-ticket_id uniquely identifies a ticket.
+```output
+[(1, 'asha@ade.in', 'Asha'), (2, 'ravi@ade.in', 'Ravi')]
+Composite key blocked duplicate: UNIQUE constraint failed: enrolments.student_id, enrolments.course_id
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Natural key | Surrogate key |
 |---|---|
-| **What is a Primary Key** | A primary key is a column or set of columns that uniquely identifies each table row. |
-| **Important limitation or related concept** | A primary key can be composite, not only one integer column. |
+| Real business value (email, PAN) | System-generated (1, 2, 3 / GUID) |
+| Has meaning | No business meaning |
+| Can change (email updated) | Never changes |
+| Can be long | Compact, fast joins |
 
 ## Common Mistakes
 
-- A primary key can be composite, not only one integer column.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using a value that can change or be reused (phone number) as the PK.
+- No primary key on staging/target tables, making MERGE impossible.
+- Confusing PRIMARY KEY with UNIQUE (UNIQUE allows NULL in many DBMSs and you can have many).
 
 ## Interview Questions
 
-### Q: What is a Primary Key?
+### Q: What is a primary key?
 > level: Basic | type: Definition | exp: Fresher
 
-A primary key is a column or set of columns that uniquely identifies each table row.
+A column or set of columns that uniquely identifies each row; values must be unique and not null, and a table has only one.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a primary key and a unique key?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The DBMS enforces uniqueness and non-null key values.
+Both enforce uniqueness. A table has one primary key, which cannot be NULL; it can have many unique constraints, which may allow NULLs depending on the DBMS. The PK is the main identifier referenced by foreign keys.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why do data warehouses use surrogate keys in dimensions?
+> level: Intermediate | type: Architecture | exp: 1–2 years
 
-A primary key can be composite, not only one integer column. For example, ticket_id uniquely identifies a ticket.
+They are stable and compact, insulate the warehouse from source key changes, allow combining multiple sources, and support SCD Type 2 history where the same business key has multiple versions.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The DBMS enforces uniqueness and non-null key values.
-3. Describe why this example is useful: ticket_id uniquely identifies a ticket.
+1. Design a composite key for a timetable (class, day, period).
+2. Find duplicate emails in a table without constraints.
 
 ## Summary
 
-- A primary key is a column or set of columns that uniquely identifies each table row.
-- A primary key can be composite, not only one integer column.
+- PK = **unique + not null identifier**.
+- Natural vs surrogate; composite keys.
+- Enables joins, MERGE and dedup.

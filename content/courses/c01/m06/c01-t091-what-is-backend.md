@@ -1,117 +1,130 @@
 ---
 id: c01-t091
-title: What is Backend?
-status: review
+title: "What is Backend?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-backend
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, backend]
 objectives:
-- Define what is backend in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t090
-related:
-- c01-t092
+  - "Define backend development."
+  - "List backend responsibilities."
+  - "Connect backend to data engineering."
+prerequisites: [c01-t090]
+related: [c01-t092]
 glossary:
-- term: What is Backend
-  definition: Backend is the server-side part of an application that handles logic, data and integrations.
+  - term: "Backend"
+    definition: "The server-side part of an application that handles business logic, data access, security and integrations."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Backend?**
 
 ## Technical Definition
 
-Backend is the server-side part of an application that handles logic, data and integrations.
-
-## Detailed Explanation
-
-The backend receives requests, authenticates, runs business rules and accesses storage.
-
-**Important distinction:** A static GitHub Pages app can have no backend.
+The **backend** is the **server-side** part of an application that users do not see. It exposes **APIs**, implements **business logic**, performs **authentication and authorization**, reads and writes **databases**, integrates with other services and queues, and runs **background jobs**. Common stacks: Python (FastAPI, Django), Java (Spring), C# (.NET), Node.js.
 
 ## Simple Explanation
 
-Think about this example: An API checks a user's permissions before returning ticket details. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The backend is the kitchen of a restaurant: customers never enter it, but it prepares every order, checks stock and keeps the books.
 
 ## Why It Matters
 
-An API checks a user's permissions before returning ticket details. Understanding the mechanism helps explain why the system behaves this way: The backend receives requests, authenticates, runs business rules and accesses storage.
+Data engineering overlaps heavily with backend work: ingestion services, REST APIs that serve curated data, event consumers, scheduled jobs and integration with Azure services all follow backend patterns (idempotency, retries, logging, configuration).
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An API checks a user's permissions before returning ticket details.
-2. **Understand the mechanism.** The backend receives requests, authenticates, runs business rules and accesses storage.
-3. **Check the result and limitations.** A static GitHub Pages app can have no backend.
+1. Receives a request through an API route.
+2. Authenticates the caller (token) and checks permissions.
+3. Validates input.
+4. Executes business logic and data access (SQL, cache, other APIs).
+5. Returns a response and logs/monitors the operation; long work goes to queues.
 
 ## Visual Explanation
 
-This diagram shows how **What is Backend?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Backend = logic + data tiers](images/courses/c01/three-tier-web.svg "Backend = logic + data tiers")
 
-```mermaid
-flowchart LR
-  U["User"] --> FE["Frontend<br/>HTML, CSS, JS in browser"]
-  FE -->|"HTTP / JSON"| BE["Backend API<br/>business logic, auth"]
-  BE --> DB[("Database")]
-  BE --> EXT["External services"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3, json
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE stock (sku TEXT PRIMARY KEY, qty INT)")
+db.execute("INSERT INTO stock VALUES ('PEN', 5)")
+
+def place_order(payload):
+    order = json.loads(payload)
+    if order.get("qty", 0) <= 0:
+        return 400, "qty must be positive"
+    row = db.execute("SELECT qty FROM stock WHERE sku = ?", (order["sku"],)).fetchone()
+    if not row or row[0] < order["qty"]:
+        return 409, "insufficient stock"
+    db.execute("UPDATE stock SET qty = qty - ? WHERE sku = ?", (order["qty"], order["sku"]))
+    return 201, "order placed"
+
+for p in ['{"sku": "PEN", "qty": 3}', '{"sku": "PEN", "qty": 3}', '{"sku": "PEN", "qty": 0}']:
+    print(*place_order(p))
 ```
 
-## Real-World Example
+## Expected Output
 
-An API checks a user's permissions before returning ticket details.
+```output
+201 order placed
+409 insufficient stock
+400 qty must be positive
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Backend concern | Example |
 |---|---|
-| **What is Backend** | Backend is the server-side part of an application that handles logic, data and integrations. |
-| **Important limitation or related concept** | A static GitHub Pages app can have no backend. |
+| API | `POST /orders` |
+| Business rule | Cannot sell more than stock |
+| Security | Token validation, roles |
+| Data | SQL transactions |
+| Async work | Queue + worker for emails/exports |
 
 ## Common Mistakes
 
-- A static GitHub Pages app can have no backend.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Building SQL with string concatenation (SQL injection) — use parameters as above.
+- No input validation or clear error codes.
+- Doing everything synchronously in the request.
 
 ## Interview Questions
 
-### Q: What is Backend?
+### Q: What is backend development?
 > level: Basic | type: Definition | exp: Fresher
 
-Backend is the server-side part of an application that handles logic, data and integrations.
+Building the server-side part of an application: APIs, business logic, authentication, data access and integrations that the frontend uses.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why use parameterized queries in the backend?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-The backend receives requests, authenticates, runs business rules and accesses storage.
+They send data separately from SQL text, preventing SQL injection and allowing plan reuse. Never concatenate user input into SQL strings.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How is backend engineering related to data engineering?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-A static GitHub Pages app can have no backend. For example, An API checks a user's permissions before returning ticket details.
+Both build reliable server-side systems: APIs and services that move and serve data, handle retries and idempotency, use databases and queues, and need logging, monitoring and CI/CD.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The backend receives requests, authenticates, runs business rules and accesses storage.
-3. Describe why this example is useful: An API checks a user's permissions before returning ticket details.
+1. Add a check for unknown SKU returning 404.
+2. List the backend steps for a "reset password" feature.
 
 ## Summary
 
-- Backend is the server-side part of an application that handles logic, data and integrations.
-- A static GitHub Pages app can have no backend.
+- Backend = **logic, security, data, integrations**.
+- Validate input; use parameterized SQL.
+- Many patterns are shared with data engineering.

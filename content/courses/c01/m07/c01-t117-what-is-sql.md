@@ -1,119 +1,134 @@
 ---
 id: c01-t117
-title: What is SQL?
-status: review
+title: "What is SQL?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- what-is-sql
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, sql]
 objectives:
-- Define what is sql in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t116
-related:
-- c01-t118
+  - "Define SQL and its sub-languages."
+  - "Write DDL, DML and DQL statements."
+  - "Use window functions at a basic level."
+prerequisites: [c01-t116]
+related: [c01-t118]
 glossary:
-- term: What is SQL
-  definition: Structured Query Language (SQL) is the standard language for relational data definition, querying
-    and manipulation.
+  - term: "SQL"
+    definition: "Structured Query Language: the standard declarative language for defining, querying and managing relational data."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is SQL?**
 
 ## Technical Definition
 
-Structured Query Language (SQL) is the standard language for relational data definition, querying and manipulation.
-
-## Detailed Explanation
-
-The SQL engine parses syntax, creates a plan and executes relational operations.
-
-**Important distinction:** SQL dialects differ between database products.
+**SQL (Structured Query Language)** is the **standard declarative language** for working with relational databases. Its sub-languages: **DDL** (CREATE, ALTER, DROP — structure), **DML** (INSERT, UPDATE, DELETE, MERGE — data changes), **DQL** (SELECT — queries), **DCL** (GRANT, REVOKE — permissions) and **TCL** (BEGIN/COMMIT/ROLLBACK — transactions). Vendors add dialects: **T-SQL** (SQL Server), **PL/pgSQL** (PostgreSQL), **Spark SQL**.
 
 ## Simple Explanation
 
-Think about this example: SELECT * FROM Tickets WHERE status = 'Open' reads open tickets. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+SQL is the common language every relational database understands: you describe the data you want, and the database finds it.
 
 ## Why It Matters
 
-SELECT * FROM Tickets WHERE status = 'Open' reads open tickets. Understanding the mechanism helps explain why the system behaves this way: The SQL engine parses syntax, creates a plan and executes relational operations.
+SQL is the most important skill for data engineers: transformations in Databricks/Synapse, dbt models, validation checks and interviews (joins, GROUP BY, window functions, CTEs, MERGE).
 
 ## How It Works Internally
 
-1. **Identify the system or input.** SELECT * FROM Tickets WHERE status = 'Open' reads open tickets.
-2. **Understand the mechanism.** The SQL engine parses syntax, creates a plan and executes relational operations.
-3. **Check the result and limitations.** SQL dialects differ between database products.
+1. You write a SQL statement.
+2. The DBMS parses, optimizes and executes it.
+3. DDL changes the catalog; DML changes rows inside transactions; DQL returns result sets.
+4. Window functions compute values across related rows without collapsing them.
 
 ## Visual Explanation
 
-Concept map for **What is SQL?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![SQL sub-languages](images/courses/c01/sql-sublanguages.svg "SQL sub-languages")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["What is SQL?"])
-  T --> D["What it is<br/>Structured Query Language (SQL) is<br/>the standard language for<br/>relational data definition,<br/>querying and manipulation."]
-  T --> W["Why it matters<br/>SELECT * FROM Tickets WHERE status<br/>= 'Open' reads open tickets."]
-  D --> E["Real example<br/>SELECT * FROM Tickets WHERE status<br/>= 'Open' reads open tickets."]
-  D --> M["Watch out<br/>SQL dialects differ between<br/>database products."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT);
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(customer_id),
+                     amount REAL CHECK (amount > 0), order_date TEXT);
+INSERT INTO customers VALUES (1,'Asha','Hyderabad'),(2,'Ravi','Pune'),(3,'Kiran','Chennai');
+INSERT INTO orders VALUES (101,1,500,'2026-12-01'),(102,1,250,'2026-12-03'),(103,2,300,'2026-12-03');
+""")
+
+db.execute("CREATE TABLE audit (id INTEGER PRIMARY KEY, note TEXT)")                 # DDL
+db.execute("INSERT INTO audit (note) VALUES ('loaded orders')")                       # DML
+sql = """
+WITH ranked AS (
+  SELECT order_id, customer_id, amount,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY amount DESC) AS rn,
+         SUM(amount)  OVER (PARTITION BY customer_id) AS customer_total
+  FROM orders)
+SELECT * FROM ranked WHERE rn = 1 ORDER BY customer_id
+"""                                                                                   # DQL
+for row in db.execute(sql):
+    print(row)
 ```
 
-## Real-World Example
+## Expected Output
 
-SELECT * FROM Tickets WHERE status = 'Open' reads open tickets.
+```output
+(101, 1, 500.0, 1, 750.0)
+(103, 2, 300.0, 1, 300.0)
+```
+
+The CTE with `ROW_NUMBER()` finds each customer's biggest order while `SUM() OVER` shows their total on the same row — the most common window-function interview pattern.
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is SQL** | Structured Query Language (SQL) is the standard language for relational data definition, querying and manipulation. |
-| **Important limitation or related concept** | SQL dialects differ between database products. |
+| Sub-language | Commands | Purpose |
+|---|---|---|
+| DDL | CREATE, ALTER, DROP, TRUNCATE | Structure |
+| DML | INSERT, UPDATE, DELETE, MERGE | Change data |
+| DQL | SELECT | Read data |
+| DCL | GRANT, REVOKE | Permissions |
+| TCL | COMMIT, ROLLBACK | Transactions |
 
 ## Common Mistakes
 
-- SQL dialects differ between database products.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Forgetting dialect differences (TOP vs LIMIT, ISNULL vs COALESCE).
+- Using DISTINCT to hide join duplication bugs.
+- Writing row-by-row cursors instead of set-based SQL.
 
 ## Interview Questions
 
 ### Q: What is SQL?
 > level: Basic | type: Definition | exp: Fresher
 
-Structured Query Language (SQL) is the standard language for relational data definition, querying and manipulation.
+Structured Query Language, the standard declarative language to define, query and manipulate data in relational databases.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between DELETE, TRUNCATE and DROP?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-The SQL engine parses syntax, creates a plan and executes relational operations.
+DELETE removes selected rows (WHERE), fully logged, can be rolled back. TRUNCATE removes all rows quickly with minimal logging and resets identity, keeping the table. DROP removes the table structure and data entirely.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you get the latest record per key?
+> level: Intermediate | type: Coding | exp: 1–2 years
 
-SQL dialects differ between database products. For example, SELECT * FROM Tickets WHERE status = 'Open' reads open tickets.
+Use `ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC)` in a CTE and filter `rn = 1`. This is the standard deduplication pattern in SQL and Spark.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The SQL engine parses syntax, creates a plan and executes relational operations.
-3. Describe why this example is useful: SELECT * FROM Tickets WHERE status = 'Open' reads open tickets.
+1. Write a query returning the second-highest order amount.
+2. Use `RANK()` and compare with `ROW_NUMBER()` on ties.
 
 ## Summary
 
-- Structured Query Language (SQL) is the standard language for relational data definition, querying and manipulation.
-- SQL dialects differ between database products.
+- SQL = **standard relational language**.
+- DDL, DML, DQL, DCL, TCL.
+- Master joins, GROUP BY, CTEs and window functions.

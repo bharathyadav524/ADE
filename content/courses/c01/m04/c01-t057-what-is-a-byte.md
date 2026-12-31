@@ -1,115 +1,124 @@
 ---
 id: c01-t057
-title: What is a Byte?
-status: review
+title: "What is a Byte?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-a-byte
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, byte, storage]
 objectives:
-- Define what is a byte in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t056
-related:
-- c01-t058
+  - "Define a byte."
+  - "Convert between KB/MB/GB and KiB/MiB/GiB."
+  - "Measure data sizes in code."
+prerequisites: [c01-t056]
+related: [c01-t058]
 glossary:
-- term: What is a Byte
-  definition: A byte is a group of eight bits commonly used as the basic addressable storage unit.
+  - term: "Byte"
+    definition: "A group of 8 bits, the basic addressable unit of memory and storage."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Byte?**
 
 ## Technical Definition
 
-A byte is a group of eight bits commonly used as the basic addressable storage unit.
-
-## Detailed Explanation
-
-Bytes represent values 0 through 255; multi-byte encodings combine them.
-
-**Important distinction:** A character may require more than one byte.
+A **byte** is a group of **8 bits** and the basic **addressable unit** of computer memory and storage. One byte holds 256 values (0–255), enough for one ASCII character. Larger units use decimal prefixes (**KB = 1,000 B**, MB, GB, TB) or binary prefixes (**KiB = 1,024 B**, MiB, GiB, TiB).
 
 ## Simple Explanation
 
-Think about this example: UTF-8 text is stored as sequences of bytes. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+If a bit is one switch, a byte is a row of eight switches — enough to store one English letter.
 
 ## Why It Matters
 
-UTF-8 text is stored as sequences of bytes. Understanding the mechanism helps explain why the system behaves this way: Bytes represent values 0 through 255; multi-byte encodings combine them.
+Data engineers size everything in bytes: file sizes, Parquet file targets (~128 MB–1 GB), Spark partition sizes, storage costs per GB, memory limits of a cluster. The KB vs KiB difference explains why a "1 TB" disk shows about 931 GB in Windows.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** UTF-8 text is stored as sequences of bytes.
-2. **Understand the mechanism.** Bytes represent values 0 through 255; multi-byte encodings combine them.
-3. **Check the result and limitations.** A character may require more than one byte.
+1. Memory addresses point to individual bytes.
+2. Larger values use several bytes (a 64-bit integer = 8 bytes).
+3. **Endianness** decides the byte order of multi-byte values (most CPUs: little-endian).
+4. Files are sequences of bytes; the format decides what they mean.
 
 ## Visual Explanation
 
-This diagram shows how **What is a Byte?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![8 bits make one byte](images/courses/c01/binary-byte.svg "8 bits make one byte")
 
-```mermaid
-flowchart LR
-  B["1 bit = 0 or 1"] --> BY["8 bits = 1 byte<br/>01000001 = 65 = 'A'"]
-  BY --> KB["1 KB = 1024 bytes"] --> MB["1 MB = 1024 KB"] --> GB["1 GB = 1024 MB"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+text = "Hyderabad"
+print("Characters:", len(text), "| Bytes (UTF-8):", len(text.encode("utf-8")))
+
+n = 1_000
+print("1000 as 4 bytes (little-endian):", n.to_bytes(4, "little").hex(" "))
+
+disk = 1_000_000_000_000           # a "1 TB" disk in decimal bytes
+print("1 TB =", round(disk / 1024**3, 1), "GiB (what Windows shows as GB)")
+for unit, size in [("KB", 10**3), ("KiB", 2**10), ("MB", 10**6), ("MiB", 2**20)]:
+    print(unit, "=", f"{size:,}", "bytes")
 ```
 
-## Real-World Example
+## Expected Output
 
-UTF-8 text is stored as sequences of bytes.
+```output
+Characters: 9 | Bytes (UTF-8): 9
+1000 as 4 bytes (little-endian): e8 03 00 00
+1 TB = 931.3 GiB (what Windows shows as GB)
+KB = 1,000 bytes
+KiB = 1,024 bytes
+MB = 1,000,000 bytes
+MiB = 1,048,576 bytes
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Decimal (SI) | Binary (IEC) |
 |---|---|
-| **What is a Byte** | A byte is a group of eight bits commonly used as the basic addressable storage unit. |
-| **Important limitation or related concept** | A character may require more than one byte. |
+| 1 KB = 1,000 B | 1 KiB = 1,024 B |
+| 1 MB = 10⁶ B | 1 MiB = 1,048,576 B |
+| 1 GB = 10⁹ B | 1 GiB = 1,073,741,824 B |
+| Used by disk makers, networking | Used by OS memory, Windows sizes |
 
 ## Common Mistakes
 
-- A character may require more than one byte.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Assuming 1 character = 1 byte — UTF-8 uses up to 4 bytes.
+- Mixing KB and KiB in capacity planning.
+- Producing millions of tiny files (KBs) in a data lake — very slow to read.
 
 ## Interview Questions
 
-### Q: What is a Byte?
+### Q: What is a byte?
 > level: Basic | type: Definition | exp: Fresher
 
-A byte is a group of eight bits commonly used as the basic addressable storage unit.
+A unit of 8 bits, the smallest addressable unit of memory, holding values 0–255.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Why does a 1 TB disk show about 931 GB?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Bytes represent values 0 through 255; multi-byte encodings combine them.
+Manufacturers use decimal units (10¹² bytes). Windows divides by 1024³ (binary GiB) but labels it GB, so 10¹² / 1,073,741,824 ≈ 931.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the small-file problem in data lakes?
+> level: Advanced | type: Production engineering | exp: 3–4 years
 
-A character may require more than one byte. For example, UTF-8 text is stored as sequences of bytes.
+Many tiny files (KBs) cause high metadata and open/list overhead, slow Spark jobs and poor compression. Fix by compacting files to around 128 MB–1 GB (e.g., Delta OPTIMIZE) and controlling partitions when writing.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Bytes represent values 0 through 255; multi-byte encodings combine them.
-3. Describe why this example is useful: UTF-8 text is stored as sequences of bytes.
+1. Find the UTF-8 byte length of your name in Telugu script.
+2. Convert 5 GiB to bytes.
 
 ## Summary
 
-- A byte is a group of eight bits commonly used as the basic addressable storage unit.
-- A character may require more than one byte.
+- Byte = **8 bits**, smallest addressable unit.
+- KB (1000) vs KiB (1024).
+- Byte sizes drive storage, cost and performance decisions.

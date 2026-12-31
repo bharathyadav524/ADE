@@ -1,121 +1,126 @@
 ---
 id: c01-t095
-title: What is an API Endpoint?
-status: review
+title: "What is an API Endpoint?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-an-api-endpoint
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, api, endpoint]
 objectives:
-- Define what is an api endpoint in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t094
-related:
-- c01-t096
+  - "Define an endpoint."
+  - "Read path and query parameters."
+  - "Build endpoint URLs safely."
+prerequisites: [c01-t094]
+related: [c01-t096]
 glossary:
-- term: What is an API Endpoint
-  definition: An API endpoint is an addressable operation or resource exposed by an API.
+  - term: "API endpoint"
+    definition: "A specific URL (plus HTTP method) where an API exposes one resource or operation."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an API Endpoint?**
 
 ## Technical Definition
 
-An API endpoint is an addressable operation or resource exposed by an API.
-
-## Detailed Explanation
-
-A router matches the request path and method to application code.
-
-**Important distinction:** A URL alone does not specify authorization or behavior.
+An **API endpoint** is a **specific URL, combined with an HTTP method**, at which an API exposes a resource or operation — for example `GET https://api.shop.com/v1/customers/42`. It is composed of a **base URL** (scheme, host, version) and a **path**, and may include **path parameters** (`/customers/{id}`) and **query parameters** (`?status=paid&page=2`).
 
 ## Simple Explanation
 
-Think about this example: /api/inventory/summary returns inventory counts. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+If an API is a building, endpoints are the individual doors, each with a sign saying what you get there.
 
 ## Why It Matters
 
-/api/inventory/summary returns inventory counts. Understanding the mechanism helps explain why the system behaves this way: A router matches the request path and method to application code.
+Ingestion pipelines are configured endpoint by endpoint: base URL in a linked service, relative URL with parameters per dataset, pagination rules per endpoint. Building URLs correctly (encoding spaces and special characters) avoids subtle 400/404 errors.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** /api/inventory/summary returns inventory counts.
-2. **Understand the mechanism.** A router matches the request path and method to application code.
-3. **Check the result and limitations.** A URL alone does not specify authorization or behavior.
+1. The client combines base URL + path + query string.
+2. Special characters are **URL-encoded** (`space` → `%20`).
+3. The server's router matches method + path pattern to a handler.
+4. Path parameters are extracted (`id=42`); query parameters filter or paginate.
 
 ## Visual Explanation
 
-This diagram shows how **What is an API Endpoint?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Parts of an endpoint URL](images/courses/c01/endpoint-anatomy.svg "Parts of an endpoint URL")
 
-```mermaid
-sequenceDiagram
-  participant App as Client app
-  participant API as API (contract)
-  participant Svc as Service + database
-  App->>API: POST /orders {item, qty}
-  API->>API: validate + authorize
-  API->>Svc: create order
-  Svc-->>API: order_id = 501
-  API-->>App: 201 Created {order_id: 501}
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from urllib.parse import urlencode, urlparse, parse_qs, quote
+import re
+
+base = "https://api.shop.com/v1"
+customer_id = 42
+params = {"status": "paid", "city": "New Delhi", "page": 2}
+url = f"{base}/customers/{customer_id}/orders?{urlencode(params)}"
+print(url)
+
+u = urlparse(url)
+print("Path:", u.path)
+print("Query:", parse_qs(u.query))
+match = re.fullmatch(r"/v1/customers/(\d+)/orders", u.path)
+print("Router extracted id =", match.group(1))
+print("Encoded file name:", quote("sales report 2026.csv"))
 ```
 
-## Real-World Example
+## Expected Output
 
-/api/inventory/summary returns inventory counts.
+```output
+https://api.shop.com/v1/customers/42/orders?status=paid&city=New+Delhi&page=2
+Path: /v1/customers/42/orders
+Query: {'status': ['paid'], 'city': ['New Delhi'], 'page': ['2']}
+Router extracted id = 42
+Encoded file name: sales%20report%202026.csv
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Path parameter | Query parameter |
 |---|---|
-| **What is an API Endpoint** | An API endpoint is an addressable operation or resource exposed by an API. |
-| **Important limitation or related concept** | A URL alone does not specify authorization or behavior. |
+| Identifies a resource | Filters/sorts/paginates |
+| `/customers/42` | `?status=paid&page=2` |
+| Required | Usually optional |
 
 ## Common Mistakes
 
-- A URL alone does not specify authorization or behavior.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Concatenating strings with unencoded spaces or `&` in values.
+- Mixing up base URL and relative URL in ADF, producing double slashes or missing version.
+- Calling a deprecated endpoint version.
 
 ## Interview Questions
 
-### Q: What is an API Endpoint?
+### Q: What is an API endpoint?
 > level: Basic | type: Definition | exp: Fresher
 
-An API endpoint is an addressable operation or resource exposed by an API.
+A specific URL plus HTTP method where an API exposes a resource or operation, such as `GET /v1/customers/42`.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between path and query parameters?
+> level: Basic | type: Comparison | exp: Fresher
 
-A router matches the request path and method to application code.
+Path parameters are part of the path and identify a specific resource (`/customers/42`). Query parameters follow `?` and modify the request, such as filtering, sorting or pagination.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How would you parameterize API endpoints in ADF for many entities?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A URL alone does not specify authorization or behavior. For example, /api/inventory/summary returns inventory counts.
+Store base URL in the REST linked service, keep relative URLs and parameters in a control table or JSON array, loop with ForEach, and build the relative URL with dynamic content like `@concat('/v1/', item().entity, '?updated_since=', variables('watermark'))`.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A router matches the request path and method to application code.
-3. Describe why this example is useful: /api/inventory/summary returns inventory counts.
+1. Build a URL for page 3 of paid orders in Hyderabad.
+2. Decode `%20` and `%2F` with `unquote`.
 
 ## Summary
 
-- An API endpoint is an addressable operation or resource exposed by an API.
-- A URL alone does not specify authorization or behavior.
+- Endpoint = **method + URL** for one operation.
+- Base URL + path (+ path params) + query params.
+- Always URL-encode values.

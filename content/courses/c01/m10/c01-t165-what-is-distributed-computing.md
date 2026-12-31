@@ -1,118 +1,128 @@
 ---
 id: c01-t165
-title: What is Distributed Computing?
-status: review
+title: "What is Distributed Computing?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-distributed-computing
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, distributed-computing, spark]
 objectives:
-- Define what is distributed computing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t164
-related:
-- c01-t166
+  - "Define distributed computing."
+  - "Explain partitioning, parallelism and shuffle."
+  - "Simulate map-reduce."
+prerequisites: [c01-t164]
+related: [c01-t166]
 glossary:
-- term: What is Distributed Computing
-  definition: Distributed computing coordinates multiple machines to solve a problem.
+  - term: "Distributed computing"
+    definition: "Using multiple networked computers that coordinate to solve one problem as a single system."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Distributed Computing?**
 
 ## Technical Definition
 
-Distributed computing coordinates multiple machines to solve a problem.
-
-## Detailed Explanation
-
-A coordinator assigns tasks, workers execute them and results are combined.
-
-**Important distinction:** Network communication and failures create complexity absent on one machine.
+**Distributed computing** is using **multiple networked computers (nodes) that coordinate to solve a single problem**, appearing to users as one system. Work and data are **partitioned** across nodes, processed **in parallel**, and results are **combined**. A **coordinator/driver** plans tasks and **workers/executors** run them. Key challenges: network cost (**shuffles**), **fault tolerance**, **data skew** and consistency (CAP theorem). Examples: Apache Spark, Hadoop, Kafka, distributed databases.
 
 ## Simple Explanation
 
-Think about this example: Spark executors process partitions on different nodes. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+To count votes for a whole state, each district counts its own ballots at the same time, then sends totals to the state office, which adds them up.
 
 ## Why It Matters
 
-Spark executors process partitions on different nodes. Understanding the mechanism helps explain why the system behaves this way: A coordinator assigns tasks, workers execute them and results are combined.
+Spark on Databricks is distributed computing: a driver splits a job into stages and tasks over partitions on worker nodes. Understanding partitions, shuffles and skew is essential to tune Spark jobs and answer interview questions.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Spark executors process partitions on different nodes.
-2. **Understand the mechanism.** A coordinator assigns tasks, workers execute them and results are combined.
-3. **Check the result and limitations.** Network communication and failures create complexity absent on one machine.
+1. Input data is split into **partitions**.
+2. The driver builds a plan (DAG) and sends **tasks** to workers.
+3. Each worker processes its partitions in parallel (map).
+4. Data with the same key is exchanged between nodes (**shuffle**).
+5. Partial results are reduced and combined; failed tasks are retried on other nodes.
 
 ## Visual Explanation
 
-Concept map for **What is Distributed Computing?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Driver and workers](images/courses/c01/distributed-computing.svg "Driver and workers")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Foundations for AI & Data Engineering"] --> T(["What is Distributed<br/>Computing?"])
-  T --> D["What it is<br/>Distributed computing coordinates<br/>multiple machines to solve a<br/>problem."]
-  T --> W["Why it matters<br/>Spark executors process partitions<br/>on different nodes."]
-  D --> E["Real example<br/>Spark executors process partitions<br/>on different nodes."]
-  D --> M["Watch out<br/>Network communication and failures<br/>create complexity absent on one<br/>machine."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+from collections import Counter
+
+text = ("data pipeline data lake spark data spark lakehouse pipeline data " * 2000).split()
+partitions = [text[i::4] for i in range(4)]                 # split work into 4 partitions
+
+def map_count(words):                                        # runs in parallel on "workers"
+    return Counter(words)
+
+if __name__ == "__main__":
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        partials = list(pool.map(map_count, partitions))
+    total = sum(partials, Counter())                        # reduce / combine
+    print("Partitions:", len(partitions), "| words per partition:", [len(p) for p in partitions])
+    print("Top words:", total.most_common(3))
 ```
 
-## Real-World Example
+## Expected Output
 
-Spark executors process partitions on different nodes.
+```output
+Partitions: 4 | words per partition: [5000, 5000, 5000, 5000]
+Top words: [('data', 8000), ('spark', 4000), ('pipeline', 4000)]
+```
+
+Four processes counted their own partitions in parallel, then the partial counts were combined — the map-reduce idea behind Spark's `groupBy().count()`.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Concept | Meaning in Spark |
 |---|---|
-| **What is Distributed Computing** | Distributed computing coordinates multiple machines to solve a problem. |
-| **Important limitation or related concept** | Network communication and failures create complexity absent on one machine. |
+| Partition | Chunk of data processed by one task |
+| Task | Unit of work on one partition |
+| Stage | Group of tasks without a shuffle |
+| Shuffle | Redistributing data by key across nodes |
+| Skew | One partition much larger than others |
 
 ## Common Mistakes
 
-- Network communication and failures create complexity absent on one machine.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Collecting big data to the driver (`collect()`), causing out-of-memory.
+- Too few or too many partitions.
+- Ignoring skew — one slow task delays the whole stage.
 
 ## Interview Questions
 
-### Q: What is Distributed Computing?
+### Q: What is distributed computing?
 > level: Basic | type: Definition | exp: Fresher
 
-Distributed computing coordinates multiple machines to solve a problem.
+Multiple networked computers coordinating to solve one problem as a single system, by partitioning data and work, processing in parallel and combining results.
 
-### Q: How does this concept work internally?
+### Q: What is a shuffle and why is it expensive?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-A coordinator assigns tasks, workers execute them and results are combined.
+A shuffle redistributes data across nodes so records with the same key end up together (for joins, groupBy). It involves disk writes, network transfer and serialization, so it is often the slowest part of a Spark job.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you handle data skew in Spark?
+> level: Advanced | type: Troubleshooting | exp: 3–4 years
 
-Network communication and failures create complexity absent on one machine. For example, Spark executors process partitions on different nodes.
+Detect via uneven task durations in the Spark UI. Fix with Adaptive Query Execution skew join handling, salting hot keys, broadcasting the small side of a join, filtering nulls/hot keys separately, or repartitioning on a better key.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A coordinator assigns tasks, workers execute them and results are combined.
-3. Describe why this example is useful: Spark executors process partitions on different nodes.
+1. Change to 8 partitions and compare sizes.
+2. Open the Spark UI of a job and find its stages.
 
 ## Summary
 
-- Distributed computing coordinates multiple machines to solve a problem.
-- Network communication and failures create complexity absent on one machine.
+- Distributed = **split, process in parallel, combine**.
+- Driver plans, workers execute.
+- Minimize shuffles; watch skew.

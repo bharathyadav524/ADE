@@ -1,115 +1,122 @@
 ---
 id: c01-t054
-title: What is Semi-Structured Data?
-status: review
+title: "What is Semi-Structured Data?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-semi-structured-data
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, semi-structured, json]
 objectives:
-- Define what is semi-structured data in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t053
-related:
-- c01-t055
+  - "Define semi-structured data."
+  - "Read nested JSON and flatten it."
+  - "Explain schema-on-read."
+prerequisites: [c01-t053]
+related: [c01-t055]
 glossary:
-- term: What is Semi-Structured Data
-  definition: Semi-structured data has organization such as keys or tags without a rigid relational table schema.
+  - term: "Semi-structured data"
+    definition: "Data that has structure through tags or keys but no fixed table schema; records may differ and nest."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Semi-Structured Data?**
 
 ## Technical Definition
 
-Semi-structured data has organization such as keys or tags without a rigid relational table schema.
-
-## Detailed Explanation
-
-Parsers identify fields and hierarchy; schemas may be optional or evolve.
-
-**Important distinction:** Semi-structured is not completely unorganized.
+**Semi-structured data** has some organization — **keys, tags or markers** that describe the data — but does **not** follow a rigid table schema. Records can have different fields and nested objects or arrays. Examples: JSON, XML, YAML, Avro, log lines with key=value pairs, NoSQL documents.
 
 ## Simple Explanation
 
-Think about this example: JSON API responses contain nested objects and arrays. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+It is like customer profiles where one person has two phone numbers and another has none, but every value is still labelled ("phone", "email"), so you can find it.
 
 ## Why It Matters
 
-JSON API responses contain nested objects and arrays. Understanding the mechanism helps explain why the system behaves this way: Parsers identify fields and hierarchy; schemas may be optional or evolve.
+APIs return JSON, event streams carry JSON/Avro, and configuration is YAML. Data engineers must **parse, flatten and type** semi-structured data before it is useful for analytics. Spark, Synapse and Snowflake have JSON functions for this.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** JSON API responses contain nested objects and arrays.
-2. **Understand the mechanism.** Parsers identify fields and hierarchy; schemas may be optional or evolve.
-3. **Check the result and limitations.** Semi-structured is not completely unorganized.
+1. Each record carries its own field names (**self-describing**).
+2. Fields can be optional, nested objects or arrays.
+3. A schema is applied when reading (**schema-on-read**), not when writing.
+4. Flattening turns nested paths (`customer.address.city`) into columns; arrays are exploded into rows.
 
 ## Visual Explanation
 
-This diagram shows how **What is Semi-Structured Data?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Semi-structured data has keys but no fixed table](images/courses/c01/data-structure-types.svg "Semi-structured data has keys but no fixed table")
 
-```mermaid
-flowchart LR
-  S["Structured<br/>tables with fixed columns<br/>SQL rows, CSV"] --- SS["Semi-structured<br/>self-describing<br/>JSON, XML, Parquet"]
-  SS --- U["Unstructured<br/>no fixed model<br/>PDF, images, audio, email"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json
+
+payload = """[
+ {"id": 1, "customer": {"name": "Asha", "city": "Hyderabad"}, "items": ["pen", "book"]},
+ {"id": 2, "customer": {"name": "Ravi"}, "items": []}
+]"""
+
+for order in json.loads(payload):
+    city = order["customer"].get("city", "UNKNOWN")
+    for item in order["items"] or [None]:
+        print(order["id"], order["customer"]["name"], city, item)
 ```
 
-## Real-World Example
+## Expected Output
 
-JSON API responses contain nested objects and arrays.
+```output
+1 Asha Hyderabad pen
+1 Asha Hyderabad book
+2 Ravi UNKNOWN None
+```
+
+Order 2 has no city and no items, yet it parsed fine — the reader had to handle missing keys (`get`) and empty arrays.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Schema-on-write | Schema-on-read |
 |---|---|
-| **What is Semi-Structured Data** | Semi-structured data has organization such as keys or tags without a rigid relational table schema. |
-| **Important limitation or related concept** | Semi-structured is not completely unorganized. |
+| Schema enforced when storing | Schema applied when reading |
+| Relational database | Data lake with JSON files |
+| Bad data rejected early | Bad data found later |
 
 ## Common Mistakes
 
-- Semi-structured is not completely unorganized.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using `order["city"]` without handling missing keys → `KeyError`.
+- Exploding arrays and accidentally dropping records with empty arrays (use outer explode).
+- Letting schema inference pick types from a sample; types can change across files.
 
 ## Interview Questions
 
-### Q: What is Semi-Structured Data?
+### Q: What is semi-structured data?
 > level: Basic | type: Definition | exp: Fresher
 
-Semi-structured data has organization such as keys or tags without a rigid relational table schema.
+Data with organizing keys or tags but no fixed table schema, where records may differ and contain nested objects or arrays — e.g., JSON, XML, Avro.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is schema-on-read?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Parsers identify fields and hierarchy; schemas may be optional or evolve.
+Data is stored as-is and a schema is applied when it is read or queried. It allows flexible ingestion into data lakes but pushes validation to read time.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you flatten nested JSON in Spark?
+> level: Intermediate | type: Coding | exp: 1–2 years
 
-Semi-structured is not completely unorganized. For example, JSON API responses contain nested objects and arrays.
+Read JSON into a DataFrame, select nested fields with dot notation (`col("customer.city")`), and use `explode` (or `explode_outer` to keep empty arrays) to turn arrays into rows. Define an explicit schema for stability.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Parsers identify fields and hierarchy; schemas may be optional or evolve.
-3. Describe why this example is useful: JSON API responses contain nested objects and arrays.
+1. Add an `address.pin` field to one record and print it safely.
+2. Count how many orders have no items.
 
 ## Summary
 
-- Semi-structured data has organization such as keys or tags without a rigid relational table schema.
-- Semi-structured is not completely unorganized.
+- Semi-structured = **keys/tags, flexible, nested**.
+- Schema-on-read; must be parsed and flattened.
+- JSON from APIs is the most common example.

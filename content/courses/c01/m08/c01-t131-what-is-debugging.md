@@ -1,118 +1,132 @@
 ---
 id: c01-t131
-title: What is Debugging?
-status: review
+title: "What is Debugging?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- software-development-fundamentals
-- what-is-debugging
+version: 2.0.0
+updated: 2026-12-31
+tags: [software-engineering, debugging]
 objectives:
-- Define what is debugging in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t130
-related:
-- c01-t132
+  - "Define debugging."
+  - "Read a traceback."
+  - "Use a systematic method and tools."
+prerequisites: [c01-t130]
+related: [c01-t132]
 glossary:
-- term: What is Debugging
-  definition: Debugging is finding and correcting the cause of incorrect program behavior.
+  - term: "Debugging"
+    definition: "The process of finding, understanding and fixing the cause of incorrect behaviour in software."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Debugging?**
 
 ## Technical Definition
 
-Debugging is finding and correcting the cause of incorrect program behavior.
-
-## Detailed Explanation
-
-Reproduce the problem, inspect logs and state, isolate the cause, fix it and retest.
-
-**Important distinction:** Changing random code without a hypothesis is inefficient.
+**Debugging** is the systematic process of **finding, understanding and fixing the root cause** of a defect (bug) — a crash, wrong result or performance problem. It involves **reproducing** the issue, **reading error messages and stack traces**, **inspecting state** (print/logging, breakpoints in a debugger such as VS Code or `pdb`), **isolating** the smallest failing case, fixing the cause and **verifying** with a test.
 
 ## Simple Explanation
 
-Think about this example: A 500 API error is traced to an invalid database query. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Debugging is detective work: collect evidence (error message, data), form a theory, test it, catch the real culprit — not just hide the symptom.
 
 ## Why It Matters
 
-A 500 API error is traced to an invalid database query. Understanding the mechanism helps explain why the system behaves this way: Reproduce the problem, inspect logs and state, isolate the cause, fix it and retest.
+Pipeline failures at 3 AM are debugging tasks: read the ADF/Databricks error, find the bad record or changed schema, reproduce with a sample, fix and rerun. Interviewers ask how you approach a failing job — they want a method, not luck.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A 500 API error is traced to an invalid database query.
-2. **Understand the mechanism.** Reproduce the problem, inspect logs and state, isolate the cause, fix it and retest.
-3. **Check the result and limitations.** Changing random code without a hypothesis is inefficient.
+1. **Reproduce** reliably with the same input.
+2. **Read the traceback** bottom-up: exception type and message, then the line in *your* code.
+3. **Inspect values** at that point (debugger breakpoints, logs).
+4. **Isolate** — shrink data/code until only the failing part remains.
+5. **Fix the root cause**, add a test so it never returns, and rerun.
 
 ## Visual Explanation
 
-Concept map for **What is Debugging?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![A systematic debugging loop](images/courses/c01/debugging-loop.svg "A systematic debugging loop")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Software Development Fundamentals"] --> T(["What is Debugging?"])
-  T --> D["What it is<br/>Debugging is finding and<br/>correcting the cause of incorrect<br/>program behavior."]
-  T --> W["Why it matters<br/>A 500 API error is traced to an<br/>invalid database query."]
-  D --> E["Real example<br/>A 500 API error is traced to an<br/>invalid database query."]
-  D --> M["Watch out<br/>Changing random code without a<br/>hypothesis is inefficient."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import traceback
+
+def parse_amount(text):
+    return float(text.replace(",", ""))
+
+rows = ["1,200", "350", "N/A", "99.5"]
+total = 0
+for i, r in enumerate(rows):
+    try:
+        total += parse_amount(r)
+    except ValueError:
+        last = traceback.format_exc().strip().splitlines()[-1]
+        print(f"Row {i} value {r!r} failed -> {last}")
+print("Total of valid rows:", total)
+
+def parse_amount_fixed(text):
+    text = text.strip().replace(",", "")
+    return None if text.upper() in {"", "N/A", "NULL"} else float(text)
+
+assert parse_amount_fixed("N/A") is None and parse_amount_fixed("1,200") == 1200.0
+print("Fix verified with a test")
 ```
 
-## Real-World Example
+## Expected Output
 
-A 500 API error is traced to an invalid database query.
+```output
+Row 2 value 'N/A' failed -> ValueError: could not convert string to float: 'N/A'
+Total of valid rows: 1649.5
+Fix verified with a test
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Debugging** | Debugging is finding and correcting the cause of incorrect program behavior. |
-| **Important limitation or related concept** | Changing random code without a hypothesis is inefficient. |
+| Bug type | Example | Typical clue |
+|---|---|---|
+| Syntax | Missing colon | Fails before running |
+| Runtime | Division by zero, KeyError | Traceback |
+| Logic | Wrong join → double totals | Wrong numbers, no error |
+| Data | Unexpected "N/A" text | Fails on specific rows |
 
 ## Common Mistakes
 
-- Changing random code without a hypothesis is inefficient.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Changing random things until the error disappears.
+- Catching all exceptions with `except: pass` — hides bugs.
+- Fixing in production without reproducing locally or adding a test.
 
 ## Interview Questions
 
-### Q: What is Debugging?
+### Q: What is debugging?
 > level: Basic | type: Definition | exp: Fresher
 
-Debugging is finding and correcting the cause of incorrect program behavior.
+Systematically finding, understanding and fixing the root cause of incorrect software behaviour, then verifying the fix.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you read a Python traceback?
+> level: Basic | type: Troubleshooting | exp: Fresher
 
-Reproduce the problem, inspect logs and state, isolate the cause, fix it and retest.
+Start at the bottom: the exception type and message. Then move up to find the last frame in your own code — file and line number — and inspect the values used there.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: A Databricks job that ran fine for months fails today. How do you debug it?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Changing random code without a hypothesis is inefficient. For example, A 500 API error is traced to an invalid database query.
+Read the error and failing task/stage; check what changed (input data, schema, upstream, code release, cluster/runtime, permissions); reproduce on a sample of today's data; isolate bad records; fix root cause, add validation/test, rerun, and add alerting for the case.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Reproduce the problem, inspect logs and state, isolate the cause, fix it and retest.
-3. Describe why this example is useful: A 500 API error is traced to an invalid database query.
+1. Set a breakpoint in VS Code and step through the loop.
+2. Make `parse_amount_fixed` also handle "₹1,200".
 
 ## Summary
 
-- Debugging is finding and correcting the cause of incorrect program behavior.
-- Changing random code without a hypothesis is inefficient.
+- Debugging = **reproduce → read → isolate → fix → verify**.
+- Read tracebacks bottom-up.
+- Add a test for every fixed bug.

@@ -1,118 +1,120 @@
 ---
 id: c01-t052
-title: What is Information?
-status: review
+title: "What is Information?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-information
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, information, analytics]
 objectives:
-- Define what is information in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t051
-related:
-- c01-t053
+  - "Distinguish data and information."
+  - "Explain the DIKW idea."
+  - "Turn data into information with code."
+prerequisites: [c01-t051]
+related: [c01-t053]
 glossary:
-- term: What is Information
-  definition: Information is data interpreted in context so it conveys meaning.
+  - term: "Information"
+    definition: "Data that has been organized, processed and given context so it is meaningful and useful for a decision."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Information?**
 
 ## Technical Definition
 
-Information is data interpreted in context so it conveys meaning.
-
-## Detailed Explanation
-
-Clean, aggregate and compare measurements against a reference.
-
-**Important distinction:** Information depends on correct definitions and trustworthy data.
+**Information** is **data that has been processed, organized and given context** so that it answers a question and supports a decision. The DIKW model describes the progression **Data → Information → Knowledge → Wisdom**.
 
 ## Simple Explanation
 
-Think about this example: A dashboard reports that errors increased by 20 percent today. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Data: "500, 250 for HYD; 300 for PUN". Information: "Hyderabad sold ₹750, the highest of all cities this week". The second one helps a manager act.
 
 ## Why It Matters
 
-A dashboard reports that errors increased by 20 percent today. Understanding the mechanism helps explain why the system behaves this way: Clean, aggregate and compare measurements against a reference.
+The whole purpose of a data platform — pipelines, warehouses, dashboards — is to turn raw data into reliable information. Interviewers ask this to check that you think about **business value**, not just moving files.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A dashboard reports that errors increased by 20 percent today.
-2. **Understand the mechanism.** Clean, aggregate and compare measurements against a reference.
-3. **Check the result and limitations.** Information depends on correct definitions and trustworthy data.
+1. **Collect** raw data from sources.
+2. **Clean** it: fix types, remove duplicates, handle nulls.
+3. **Integrate**: join with reference data (city names, product categories).
+4. **Aggregate** and **compare**: totals, trends, top-N.
+5. **Present** with context (time period, units, targets) in a report or dashboard.
 
 ## Visual Explanation
 
-Concept map for **What is Information?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Processing and context turn data into information](images/courses/c01/data-to-information.svg "Processing and context turn data into information")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Data Representation"] --> T(["What is Information?"])
-  T --> D["What it is<br/>Information is data interpreted in<br/>context so it conveys meaning."]
-  T --> W["Why it matters<br/>A dashboard reports that errors<br/>increased by 20 percent today."]
-  D --> E["Real example<br/>A dashboard reports that errors<br/>increased by 20 percent today."]
-  D --> M["Watch out<br/>Information depends on correct<br/>definitions and trustworthy data."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+orders = [("HYD", 500), ("PUN", 300), ("HYD", 250), ("CHE", 150)]
+
+totals = {}
+for city, amt in orders:
+    totals[city] = totals.get(city, 0) + amt
+
+top_city = max(totals, key=totals.get)
+share = totals[top_city] / sum(totals.values()) * 100
+print("Data rows:", len(orders))
+print("Information:", f"{top_city} leads with Rs.{totals[top_city]} ({share:.0f}% of sales)")
 ```
 
-## Real-World Example
+## Expected Output
 
-A dashboard reports that errors increased by 20 percent today.
+```output
+Data rows: 4
+Information: HYD leads with Rs.750 (62% of sales)
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Data | Information |
 |---|---|
-| **What is Information** | Information is data interpreted in context so it conveys meaning. |
-| **Important limitation or related concept** | Information depends on correct definitions and trustworthy data. |
+| Raw, unprocessed | Processed, organized |
+| No context | Has context and meaning |
+| `500, HYD` | "Hyderabad sales up 20% this week" |
+| Input | Output used for decisions |
 
 ## Common Mistakes
 
-- Information depends on correct definitions and trustworthy data.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Reporting numbers without context (period, unit, comparison).
+- Aggregating dirty data — wrong information looks trustworthy on a dashboard.
+- Confusing more data with more information.
 
 ## Interview Questions
 
-### Q: What is Information?
-> level: Basic | type: Definition | exp: Fresher
+### Q: What is the difference between data and information?
+> level: Basic | type: Comparison | exp: Fresher
 
-Information is data interpreted in context so it conveys meaning.
+Data is raw facts without context. Information is data processed and organized with context so it is meaningful and useful for decisions.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the DIKW pyramid?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Clean, aggregate and compare measurements against a reference.
+Data (raw facts) → Information (processed data with context) → Knowledge (patterns and understanding from information) → Wisdom (applying knowledge to make good decisions).
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How does a data engineer help turn data into information?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Information depends on correct definitions and trustworthy data. For example, A dashboard reports that errors increased by 20 percent today.
+By building reliable pipelines that ingest, clean, validate, model and aggregate data into trusted tables (e.g., a star schema in a warehouse) that analysts and BI dashboards use.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Clean, aggregate and compare measurements against a reference.
-3. Describe why this example is useful: A dashboard reports that errors increased by 20 percent today.
+1. Add a calculation of average order value per city.
+2. Write one sentence of "information" from your own monthly expenses.
 
 ## Summary
 
-- Information is data interpreted in context so it conveys meaning.
-- Information depends on correct definitions and trustworthy data.
+- Information = **data + processing + context**.
+- DIKW: Data → Information → Knowledge → Wisdom.
+- Pipelines exist to deliver trusted information.

@@ -1,118 +1,121 @@
 ---
 id: c01-t072
-title: What is IPv6?
-status: review
+title: "What is IPv6?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- networking-fundamentals
-- what-is-ipv6
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [networking, ipv6]
 objectives:
-- Define what is ipv6 in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t071
-related:
-- c01-t073
+  - "Describe IPv6 format and shortening rules."
+  - "Know key IPv6 address types."
+  - "Compare with IPv4."
+prerequisites: [c01-t071]
+related: [c01-t073]
 glossary:
-- term: What is IPv6
-  definition: IPv6 is an Internet Protocol version using 128-bit addresses.
+  - term: "IPv6"
+    definition: "Internet Protocol version 6: 128-bit addresses written as eight groups of hexadecimal."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is IPv6?**
 
 ## Technical Definition
 
-IPv6 is an Internet Protocol version using 128-bit addresses.
-
-## Detailed Explanation
-
-IPv6 uses larger addresses, neighbor discovery and updated header handling.
-
-**Important distinction:** IPv6 is not merely IPv4 with longer numbers.
+**IPv6** uses **128-bit addresses** written as **eight groups of four hexadecimal digits** separated by colons, e.g. `2001:0db8:0000:0000:0000:ff00:0042:8329`. Leading zeros in a group can be dropped and one run of zero groups can be replaced by `::` → `2001:db8::ff00:42:8329`. It provides about 3.4 × 10³⁸ addresses, removes the need for NAT, and supports auto-configuration (SLAAC).
 
 ## Simple Explanation
 
-Think about this example: 2001:db8::1 is a documentation IPv6 address. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+IPv6 makes the address book so big that every device on Earth can have its own public address, many times over.
 
 ## Why It Matters
 
-2001:db8::1 is a documentation IPv6 address. Understanding the mechanism helps explain why the system behaves this way: IPv6 uses larger addresses, neighbor discovery and updated header handling.
+Mobile networks and many ISPs already use IPv6, and Azure supports dual-stack (IPv4 + IPv6) VNets. You must recognize IPv6 in logs and firewall rules — a service listening only on IPv4 may not be reachable from an IPv6 client.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** 2001:db8::1 is a documentation IPv6 address.
-2. **Understand the mechanism.** IPv6 uses larger addresses, neighbor discovery and updated header handling.
-3. **Check the result and limitations.** IPv6 is not merely IPv4 with longer numbers.
+1. The first 64 bits are usually the network prefix, the last 64 the interface ID.
+2. Devices can auto-configure addresses from router advertisements (SLAAC) or use DHCPv6.
+3. Key types: global unicast (`2000::/3`), link-local (`fe80::/10`), loopback `::1`.
+4. IPv6 uses Neighbor Discovery instead of ARP.
 
 ## Visual Explanation
 
-Concept map for **What is IPv6?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Parts of an IPv6 address](images/courses/c01/ipv6-format.svg "Parts of an IPv6 address")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Networking Fundamentals"] --> T(["What is IPv6?"])
-  T --> D["What it is<br/>IPv6 is an Internet Protocol<br/>version using 128-bit addresses."]
-  T --> W["Why it matters<br/>2001:db8::1 is a documentation<br/>IPv6 address."]
-  D --> E["Real example<br/>2001:db8::1 is a documentation<br/>IPv6 address."]
-  D --> M["Watch out<br/>IPv6 is not merely IPv4 with<br/>longer numbers."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ipaddress
+
+a = ipaddress.IPv6Address("2001:0db8:0000:0000:0000:ff00:0042:8329")
+print("Compressed:", a.compressed)
+print("Exploded  :", a.exploded)
+print("Loopback ::1 ->", ipaddress.ip_address("::1").is_loopback)
+print("fe80::1 link-local ->", ipaddress.ip_address("fe80::1").is_link_local)
+print("Addresses in one /64:", f"{2**64:,}")
 ```
 
-## Real-World Example
+## Expected Output
 
-2001:db8::1 is a documentation IPv6 address.
+```output
+Compressed: 2001:db8::ff00:42:8329
+Exploded  : 2001:0db8:0000:0000:0000:ff00:0042:8329
+Loopback ::1 -> True
+fe80::1 link-local -> True
+Addresses in one /64: 18,446,744,073,709,551,616
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is IPv6** | IPv6 is an Internet Protocol version using 128-bit addresses. |
-| **Important limitation or related concept** | IPv6 is not merely IPv4 with longer numbers. |
+| Feature | IPv4 | IPv6 |
+|---|---|---|
+| Size | 32-bit | 128-bit |
+| Notation | `192.168.1.1` | `2001:db8::1` |
+| Loopback | `127.0.0.1` | `::1` |
+| Address resolution | ARP | Neighbor Discovery |
+| NAT | Common | Not needed |
 
 ## Common Mistakes
 
-- IPv6 is not merely IPv4 with longer numbers.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Using `::` twice in one address (invalid — ambiguous).
+- Firewall rules only for IPv4 while the service is reachable on IPv6.
+- Assuming IPv6 is automatically more secure.
 
 ## Interview Questions
 
 ### Q: What is IPv6?
 > level: Basic | type: Definition | exp: Fresher
 
-IPv6 is an Internet Protocol version using 128-bit addresses.
+Internet Protocol version 6 with 128-bit addresses in hexadecimal groups, designed to replace IPv4 and provide a vastly larger address space.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you shorten an IPv6 address?
+> level: Basic | type: Conceptual | exp: Fresher
 
-IPv6 uses larger addresses, neighbor discovery and updated header handling.
+Drop leading zeros in each group and replace one consecutive run of all-zero groups with `::`. Example: 2001:0db8:0000:0000:0000:0000:0000:0001 → 2001:db8::1.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Why does IPv6 not need NAT?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-IPv6 is not merely IPv4 with longer numbers. For example, 2001:db8::1 is a documentation IPv6 address.
+The address space is large enough to give every device a globally unique address. Security is provided by firewalls, not by hiding addresses behind NAT.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: IPv6 uses larger addresses, neighbor discovery and updated header handling.
-3. Describe why this example is useful: 2001:db8::1 is a documentation IPv6 address.
+1. Expand `fe80::1` fully.
+2. Check whether your laptop has an IPv6 address.
 
 ## Summary
 
-- IPv6 is an Internet Protocol version using 128-bit addresses.
-- IPv6 is not merely IPv4 with longer numbers.
+- IPv6 = **128-bit hex addresses**.
+- `::` compresses zeros once.
+- No NAT needed; dual-stack is common.

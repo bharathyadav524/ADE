@@ -1,118 +1,123 @@
 ---
 id: c01-t087
-title: What is a Web Application?
-status: review
+title: "What is a Web Application?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-a-web-application
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, web-application]
 objectives:
-- Define what is a web application in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t086
-related:
-- c01-t088
+  - "Define a web application."
+  - "Describe its tiers."
+  - "Compare SPA and server-rendered apps."
+prerequisites: [c01-t086]
+related: [c01-t088]
 glossary:
-- term: What is a Web Application
-  definition: A web application is software accessed through a browser that supports interactive workflows.
+  - term: "Web application"
+    definition: "Software accessed through a browser that runs logic on the client and server and works with data per user."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Web Application?**
 
 ## Technical Definition
 
-A web application is software accessed through a browser that supports interactive workflows.
-
-## Detailed Explanation
-
-Frontend code handles interaction and calls backend services that validate and persist data.
-
-**Important distinction:** Not every website requires a database or login.
+A **web application** is software that users access through a **browser** and that performs **interactive tasks** — login, forms, searches, dashboards, transactions — by running **frontend code** in the browser and **backend code** on servers that use **databases** and APIs. Common architectures: **server-rendered** (HTML built on the server) and **Single-Page Applications (SPAs)** (React/Angular calling JSON APIs).
 
 ## Simple Explanation
 
-Think about this example: An employee submits a service request in a portal. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A website shows you information; a web application lets you do things — transfer money, book tickets, submit leave, run a pipeline.
 
 ## Why It Matters
 
-An employee submits a service request in a portal. Understanding the mechanism helps explain why the system behaves this way: Frontend code handles interaction and calls backend services that validate and persist data.
+Data engineers build and support web apps around data: admin portals, data-quality dashboards, self-service ingestion forms, and the Azure portal/Databricks UI they use daily. Most such apps are SPAs calling REST APIs backed by databases.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An employee submits a service request in a portal.
-2. **Understand the mechanism.** Frontend code handles interaction and calls backend services that validate and persist data.
-3. **Check the result and limitations.** Not every website requires a database or login.
+1. The browser loads the frontend (HTML/CSS/JS bundle).
+2. User actions trigger API requests to the backend.
+3. The backend authenticates the user, applies business rules and reads/writes the database.
+4. It returns JSON (SPA) or HTML (server-rendered).
+5. The frontend updates the page.
 
 ## Visual Explanation
 
-Concept map for **What is a Web Application?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Typical web application tiers](images/courses/c01/three-tier-web.svg "Typical web application tiers")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Web & API Fundamentals"] --> T(["What is a Web Application?"])
-  T --> D["What it is<br/>A web application is software<br/>accessed through a browser that<br/>supports interactive workflows."]
-  T --> W["Why it matters<br/>An employee submits a service<br/>request in a portal."]
-  D --> E["Real example<br/>An employee submits a service<br/>request in a portal."]
-  D --> M["Watch out<br/>Not every website requires a<br/>database or login."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+users = {"asha": {"role": "analyst"}, "ravi": {"role": "admin"}}
+orders = [{"id": 1, "owner": "asha", "amount": 500}, {"id": 2, "owner": "ravi", "amount": 900}]
+
+def api_get_orders(user):
+    if user not in users:
+        return 401, {"error": "login required"}
+    data = orders if users[user]["role"] == "admin" else [o for o in orders if o["owner"] == user]
+    return 200, data
+
+for u in ["asha", "ravi", "guest"]:
+    print(u, "->", *api_get_orders(u))
 ```
 
-## Real-World Example
+## Expected Output
 
-An employee submits a service request in a portal.
+```output
+asha -> 200 [{'id': 1, 'owner': 'asha', 'amount': 500}]
+ravi -> 200 [{'id': 1, 'owner': 'asha', 'amount': 500}, {'id': 2, 'owner': 'ravi', 'amount': 900}]
+guest -> 401 {'error': 'login required'}
+```
+
+The same backend endpoint returns different data per user — the defining feature of a web application compared to a static site.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Server-rendered app | Single-Page App (SPA) |
 |---|---|
-| **What is a Web Application** | A web application is software accessed through a browser that supports interactive workflows. |
-| **Important limitation or related concept** | Not every website requires a database or login. |
+| Server returns full HTML pages | Browser loads JS once, then calls JSON APIs |
+| Simpler SEO and first load | Smooth, app-like experience |
+| Django, ASP.NET MVC | React, Angular, Vue |
 
 ## Common Mistakes
 
-- Not every website requires a database or login.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Trusting validation done only in the browser — always validate on the server.
+- Letting the frontend call the database directly.
+- Building heavy reports in the app instead of a proper analytical store.
 
 ## Interview Questions
 
-### Q: What is a Web Application?
+### Q: What is a web application?
 > level: Basic | type: Definition | exp: Fresher
 
-A web application is software accessed through a browser that supports interactive workflows.
+Interactive software accessed through a browser, combining frontend code, backend logic and a database to let users perform tasks.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a website and a web application?
+> level: Basic | type: Comparison | exp: Fresher
 
-Frontend code handles interaction and calls backend services that validate and persist data.
+A website mainly delivers content to read and is often static. A web application is interactive, user-specific and runs server-side logic with data, like online banking.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is a Single-Page Application?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Not every website requires a database or login. For example, An employee submits a service request in a portal.
+A web app that loads one HTML page and a JavaScript bundle, then updates the view dynamically by calling APIs instead of loading new pages from the server. Examples: Gmail, Azure portal.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Frontend code handles interaction and calls backend services that validate and persist data.
-3. Describe why this example is useful: An employee submits a service request in a portal.
+1. List three web apps you use daily and their main backend tasks.
+2. Open DevTools on a SPA and watch the JSON API calls.
 
 ## Summary
 
-- A web application is software accessed through a browser that supports interactive workflows.
-- Not every website requires a database or login.
+- Web app = **interactive software in the browser**.
+- Frontend + backend + database.
+- Validate on the server; SPAs call JSON APIs.

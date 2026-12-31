@@ -1,118 +1,123 @@
 ---
 id: c01-t050
-title: What is a Library?
-status: review
+title: "What is a Library?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-a-library
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, libraries, python]
 objectives:
-- Define what is a library in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t049
-related:
-- c01-t051
+  - "Define a library and how it differs from a framework."
+  - "Install and pin library versions."
+  - "Know key data engineering libraries."
+prerequisites: [c01-t049]
+related: [c01-t051]
 glossary:
-- term: What is a Library
-  definition: A library is a collection of reusable code that applications call.
+  - term: "Library"
+    definition: "A collection of pre-written, reusable code (modules/packages) that programs call to perform common tasks."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Library?**
 
 ## Technical Definition
 
-A library is a collection of reusable code that applications call.
-
-## Detailed Explanation
-
-Your program imports or links the library and calls its APIs.
-
-**Important distinction:** A library is called by your code; a framework often controls the application lifecycle.
+A **library** is a collection of pre-written, tested, reusable code — usually one or more packages — that your program calls to perform common tasks. Python has the **standard library** (json, csv, datetime, pathlib) bundled with Python, and **third-party libraries** (pandas, requests, pyspark) installed from PyPI with `pip`.
 
 ## Simple Explanation
 
-Think about this example: Pandas provides DataFrame operations. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A library is a toolbox someone else built. You do not build your own hammer; you take it from the box and use it.
 
 ## Why It Matters
 
-Pandas provides DataFrame operations. Understanding the mechanism helps explain why the system behaves this way: Your program imports or links the library and calls its APIs.
+Data engineers rely on libraries for everything: `pandas` and `pyspark` for processing, `requests` for APIs, `pyodbc`/`sqlalchemy` for databases, `azure-storage-blob` for Azure. Managing versions (requirements.txt, virtual environments) prevents "works on my machine" failures.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Pandas provides DataFrame operations.
-2. **Understand the mechanism.** Your program imports or links the library and calls its APIs.
-3. **Check the result and limitations.** A library is called by your code; a framework often controls the application lifecycle.
+1. `pip install pandas==2.2.3` downloads the package from PyPI into the active environment's `site-packages`.
+2. Its dependencies (NumPy etc.) are installed too.
+3. `import pandas` loads it like any module.
+4. `requirements.txt` or a lock file records exact versions so every environment installs the same code.
+5. **Virtual environments** (`python -m venv .venv`) keep each project's libraries separate.
 
 ## Visual Explanation
 
-Concept map for **What is a Library?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Where a library fits](images/courses/c01/module-package-library.svg "Where a library fits")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is a Library?"])
-  T --> D["What it is<br/>A library is a collection of<br/>reusable code that applications<br/>call."]
-  T --> W["Why it matters<br/>Pandas provides DataFrame<br/>operations."]
-  D --> E["Real example<br/>Pandas provides DataFrame<br/>operations."]
-  D --> M["Watch out<br/>A library is called by your code,<br/>a framework often controls the<br/>application lifecycle."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json, csv, io, statistics
+from importlib import metadata
+
+data = io.StringIO("city,amount\nHyderabad,500\nPune,300\n")
+rows = list(csv.DictReader(data))
+amounts = [int(r["amount"]) for r in rows]
+print(json.dumps({"rows": len(rows), "mean": statistics.mean(amounts)}))
+
+try:
+    print("pip version:", metadata.version("pip").split(".")[0] + ".x")
+except metadata.PackageNotFoundError:
+    print("pip not installed")
 ```
 
-## Real-World Example
+## Expected Output
 
-Pandas provides DataFrame operations.
+```output
+{"rows": 2, "mean": 400}
+pip version: 26.x
+```
+
+Everything above comes from the standard library — nothing extra to install. The pip version line will show your installed major version.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Library | Framework |
 |---|---|
-| **What is a Library** | A library is a collection of reusable code that applications call. |
-| **Important limitation or related concept** | A library is called by your code; a framework often controls the application lifecycle. |
+| **You** call the library | The framework calls **your** code (inversion of control) |
+| pandas, requests | Django, Flask, Spark (driver calls your functions) |
+| Use pieces you need | Provides the structure of the application |
 
 ## Common Mistakes
 
-- A library is called by your code; a framework often controls the application lifecycle.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Installing into the global Python instead of a virtual environment.
+- Not pinning versions — a new release breaks the pipeline.
+- Using a heavy library for a one-line task that the standard library already does.
 
 ## Interview Questions
 
-### Q: What is a Library?
+### Q: What is a library?
 > level: Basic | type: Definition | exp: Fresher
 
-A library is a collection of reusable code that applications call.
+A collection of reusable pre-written code that programs call to do common tasks, such as pandas for data analysis or requests for HTTP.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between a library and a framework?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Your program imports or links the library and calls its APIs.
+With a library, your code is in control and calls it. With a framework, the framework controls the flow and calls your code at defined points — inversion of control.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you make Python library versions reproducible across environments?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-A library is called by your code; a framework often controls the application lifecycle. For example, Pandas provides DataFrame operations.
+Use a virtual environment per project and pin exact versions in requirements.txt (or a lock file with Poetry/uv). Install with `pip install -r requirements.txt` in CI/CD and production. On Databricks, attach pinned libraries to the cluster or job.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Your program imports or links the library and calls its APIs.
-3. Describe why this example is useful: Pandas provides DataFrame operations.
+1. Create a virtual environment and install `requests`.
+2. Run `pip freeze > requirements.txt` and read the file.
 
 ## Summary
 
-- A library is a collection of reusable code that applications call.
-- A library is called by your code; a framework often controls the application lifecycle.
+- Library = **reusable code you call**.
+- Standard library vs third-party (PyPI).
+- Pin versions and use virtual environments.

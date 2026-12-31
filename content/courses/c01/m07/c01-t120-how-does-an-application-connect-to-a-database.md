@@ -1,118 +1,129 @@
 ---
 id: c01-t120
-title: How Does an Application Connect to a Database?
-status: review
+title: "How Does an Application Connect to a Database?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- database-foundations
-- how-does-an-application-connect-to-a-database
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [database, connection, application]
 objectives:
-- Define how does an application connect to a database in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t119
-related:
-- c01-t121
+  - "Explain drivers, connection strings and pooling."
+  - "Connect and query safely with parameters."
+  - "Troubleshoot connection failures."
+prerequisites: [c01-t119]
+related: [c01-t121]
 glossary:
-- term: How Does an Application Connect to a Database
-  definition: An application connects to a database using a driver, credentials and a network or local connection.
+  - term: "Connection string"
+    definition: "A text containing the settings an application uses to connect to a database: server, database, authentication and options."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **How Does an Application Connect to a Database?**
 
 ## Technical Definition
 
-An application connects to a database using a driver, credentials and a network or local connection.
-
-## Detailed Explanation
-
-The driver opens a session, authenticates, sends queries and receives results.
-
-**Important distinction:** Never place production database credentials in public browser code.
+An application connects to a database through a **driver** (ODBC, JDBC, ADO.NET, or language libraries like `pyodbc`, `psycopg`) using a **connection string** that specifies **server/host and port, database name, authentication method, encryption and timeouts**. The driver opens a **TCP connection**, negotiates **TLS**, **authenticates**, and then sends queries using the DBMS protocol (TDS for SQL Server). **Connection pools** keep connections open for reuse because creating one is expensive.
 
 ## Simple Explanation
 
-Think about this example: A FastAPI backend connects to PostgreSQL with a connection pool. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+The connection string is the full address and key to the database. The driver is the translator. The pool is a set of already-open phone lines so you do not dial again for every question.
 
 ## Why It Matters
 
-A FastAPI backend connects to PostgreSQL with a connection pool. Understanding the mechanism helps explain why the system behaves this way: The driver opens a session, authenticates, sends queries and receives results.
+Every pipeline and app has connection configuration: ADF linked services, Databricks JDBC, Python scripts. Typical failures — login failed, timeout, firewall, certificate, wrong database — are solved by understanding this flow. Secrets must come from **Key Vault** or managed identity, not code.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A FastAPI backend connects to PostgreSQL with a connection pool.
-2. **Understand the mechanism.** The driver opens a session, authenticates, sends queries and receives results.
-3. **Check the result and limitations.** Never place production database credentials in public browser code.
+1. App reads configuration (from environment/Key Vault).
+2. Driver resolves the host (DNS) and opens TCP (e.g. port 1433).
+3. TLS is negotiated (`Encrypt=yes`), then authentication (SQL login, Entra ID token, managed identity).
+4. Queries are sent with **parameters**; results stream back in batches.
+5. The connection returns to the pool when closed by the app.
 
 ## Visual Explanation
 
-Concept map for **How Does an Application Connect to a Database?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![From application code to database](images/courses/c01/app-db-connection.svg "From application code to database")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Database Foundations"] --> T(["How Does an Application<br/>Connect to a Database?"])
-  T --> D["What it is<br/>An application connects to a<br/>database using a driver,<br/>credentials and a network or local<br/>connection."]
-  T --> W["Why it matters<br/>A FastAPI backend connects to<br/>PostgreSQL with a connection pool."]
-  D --> E["Real example<br/>A FastAPI backend connects to<br/>PostgreSQL with a connection pool."]
-  D --> M["Watch out<br/>Never place production database<br/>credentials in public browser<br/>code."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3, os
+from contextlib import closing
+
+conn_str = ("Driver={ODBC Driver 18 for SQL Server};Server=tcp:ade-sql.database.windows.net,1433;"
+            "Database=sales;Authentication=ActiveDirectoryMsi;Encrypt=yes;Connection Timeout=30")
+settings = dict(p.split("=", 1) for p in conn_str.strip(";").split(";"))
+print("Server:", settings["Server"], "| Auth:", settings["Authentication"], "| Encrypt:", settings["Encrypt"])
+
+db_path = os.environ.get("DB_PATH", "app.db")            # config, not hard-coded secrets
+with closing(sqlite3.connect(db_path)) as conn, conn:
+    conn.execute("CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY, name TEXT)")
+    conn.execute("DELETE FROM customers")
+    conn.executemany("INSERT INTO customers (name) VALUES (?)", [("Asha",), ("Ravi",)])
+    user_input = "Asha' OR '1'='1"
+    rows = conn.execute("SELECT * FROM customers WHERE name = ?", (user_input,)).fetchall()
+    print("Parameterized query, injection attempt returns:", rows)
 ```
 
-## Real-World Example
+## Expected Output
 
-A FastAPI backend connects to PostgreSQL with a connection pool.
+```output
+Server: tcp:ade-sql.database.windows.net,1433 | Auth: ActiveDirectoryMsi | Encrypt: yes
+Parameterized query, injection attempt returns: []
+```
+
+The connection string is parsed (not used — no real server here). With a `?` parameter, the injection text is treated as a plain value, so no rows match.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Error | Likely cause |
 |---|---|
-| **How Does an Application Connect to a Database** | An application connects to a database using a driver, credentials and a network or local connection. |
-| **Important limitation or related concept** | Never place production database credentials in public browser code. |
+| Login failed for user | Wrong credentials / user not created / no DB access |
+| Timeout / cannot reach server | Firewall, NSG, DNS, private endpoint |
+| SSL / certificate error | `Encrypt`/`TrustServerCertificate` settings, CA |
+| Cannot open database | Wrong DB name or no permission |
 
 ## Common Mistakes
 
-- Never place production database credentials in public browser code.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Passwords in connection strings committed to Git.
+- Opening a new connection per row/query without pooling.
+- String-concatenated SQL (injection risk).
+- Not closing connections → pool exhaustion.
 
 ## Interview Questions
 
-### Q: How Does an Application Connect to a Database?
-> level: Basic | type: Definition | exp: Fresher
+### Q: How does an application connect to a database?
+> level: Intermediate | type: Internal working | exp: Fresher
 
-An application connects to a database using a driver, credentials and a network or local connection.
+Through a driver using a connection string: it resolves the server, opens a TCP connection, negotiates TLS, authenticates, then sends parameterized queries and reads results; pooled connections are reused.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is connection pooling and why is it used?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-The driver opens a session, authenticates, sends queries and receives results.
+Keeping a set of open database connections and reusing them for new requests. Creating connections (TCP, TLS, auth) is expensive, so pooling reduces latency and server load.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you secure database credentials in Azure pipelines?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-Never place production database credentials in public browser code. For example, A FastAPI backend connects to PostgreSQL with a connection pool.
+Prefer managed identity/Entra ID authentication; otherwise store secrets in Azure Key Vault and reference them from linked services or secret scopes, rotate them regularly, and grant least-privilege database roles.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The driver opens a session, authenticates, sends queries and receives results.
-3. Describe why this example is useful: A FastAPI backend connects to PostgreSQL with a connection pool.
+1. Write a connection string for PostgreSQL with SSL required.
+2. List the checks for a "login timeout expired" error.
 
 ## Summary
 
-- An application connects to a database using a driver, credentials and a network or local connection.
-- Never place production database credentials in public browser code.
+- Driver + connection string + network + auth + pool.
+- Always use parameters.
+- Secrets via Key Vault/managed identity.

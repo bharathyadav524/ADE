@@ -1,117 +1,124 @@
 ---
 id: c01-t058
-title: What is Character Encoding?
-status: review
+title: "What is Character Encoding?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-character-encoding
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, encoding, text]
 objectives:
-- Define what is character encoding in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t057
-related:
-- c01-t059
+  - "Define character encoding."
+  - "Explain encode/decode and mojibake."
+  - "Read files with the right encoding."
+prerequisites: [c01-t057]
+related: [c01-t059]
 glossary:
-- term: What is Character Encoding
-  definition: Character encoding maps text characters to sequences of bytes.
+  - term: "Character encoding"
+    definition: "A set of rules that maps characters to numbers and those numbers to bytes for storage or transmission."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Character Encoding?**
 
 ## Technical Definition
 
-Character encoding maps text characters to sequences of bytes.
-
-## Detailed Explanation
-
-An encoder maps Unicode characters to bytes and a decoder reverses the mapping.
-
-**Important distinction:** Mismatched encodings can produce corrupted-looking text.
+**Character encoding** is a system that maps **characters to numeric codes** and those codes to **bytes**, so text can be stored and transmitted. **Encoding** converts text → bytes; **decoding** converts bytes → text. Common encodings: ASCII, UTF-8, UTF-16, Windows-1252 (cp1252), ISO-8859-1 (Latin-1).
 
 ## Simple Explanation
 
-Think about this example: Saving a CSV in UTF-8 lets other systems decode its text. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Computers store only numbers. An encoding is the agreed dictionary: "A = 65". If the writer and reader use different dictionaries, the text turns into garbage like `Ã©` — called **mojibake**.
 
 ## Why It Matters
 
-Saving a CSV in UTF-8 lets other systems decode its text. Understanding the mechanism helps explain why the system behaves this way: An encoder maps Unicode characters to bytes and a decoder reverses the mapping.
+Encoding issues are a classic pipeline failure: a CSV exported from Excel in cp1252 read as UTF-8 crashes with `UnicodeDecodeError`, or names with accents/Indian scripts become garbled. Specifying the encoding explicitly in every read and write avoids this.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Saving a CSV in UTF-8 lets other systems decode its text.
-2. **Understand the mechanism.** An encoder maps Unicode characters to bytes and a decoder reverses the mapping.
-3. **Check the result and limitations.** Mismatched encodings can produce corrupted-looking text.
+1. A character set assigns each character a number (Unicode: é = U+00E9).
+2. The encoding turns that number into bytes (UTF-8: C3 A9).
+3. The bytes are written to a file or network.
+4. The reader must decode using the **same** encoding.
+5. Files do not reliably label their own encoding (except a BOM), so the producer and consumer must agree.
 
 ## Visual Explanation
 
-This diagram shows how **What is Character Encoding?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Encoding turns characters into bytes](images/courses/c01/utf8-encoding.svg "Encoding turns characters into bytes")
 
-```mermaid
-flowchart LR
-  CH["Character<br/>'A'  'e'  'అ'"] --> CP["Unicode code point<br/>U+0041  U+00E9  U+0C05"]
-  CP --> ENC["UTF-8 encoder"]
-  ENC --> BY["Bytes<br/>41 | C3 A9 | E0 B0 85<br/>(1 to 4 bytes)"]
-  BY --> FILE[("File / network")]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+text = "café"
+utf8 = text.encode("utf-8")
+cp = text.encode("cp1252")
+print("UTF-8 bytes :", utf8.hex(" "))
+print("cp1252 bytes:", cp.hex(" "))
+
+print("Wrong decode (mojibake):", utf8.decode("cp1252"))
+try:
+    cp.decode("utf-8")
+except UnicodeDecodeError as e:
+    print("Error:", e.reason)
+print("Correct decode:", cp.decode("cp1252"))
 ```
 
-## Real-World Example
+## Expected Output
 
-Saving a CSV in UTF-8 lets other systems decode its text.
+```output
+UTF-8 bytes : 63 61 66 c3 a9
+cp1252 bytes: 63 61 66 e9
+Wrong decode (mojibake): cafÃ©
+Error: unexpected end of data
+Correct decode: café
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Encode | Decode |
 |---|---|
-| **What is Character Encoding** | Character encoding maps text characters to sequences of bytes. |
-| **Important limitation or related concept** | Mismatched encodings can produce corrupted-looking text. |
+| Text → bytes | Bytes → text |
+| `"é".encode("utf-8")` | `b"\xc3\xa9".decode("utf-8")` |
+| When writing/sending | When reading/receiving |
 
 ## Common Mistakes
 
-- Mismatched encodings can produce corrupted-looking text.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Relying on the default encoding — it differs between Windows and Linux.
+- Using `errors="ignore"` and silently losing characters.
+- Double encoding (encoding already-encoded text) creating `Ã©`.
 
 ## Interview Questions
 
-### Q: What is Character Encoding?
+### Q: What is character encoding?
 > level: Basic | type: Definition | exp: Fresher
 
-Character encoding maps text characters to sequences of bytes.
+Rules that map characters to numbers and then to bytes so text can be stored and transmitted; e.g., UTF-8 encodes "A" as one byte 0x41.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is mojibake and why does it happen?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-An encoder maps Unicode characters to bytes and a decoder reverses the mapping.
+Garbled text such as `cafÃ©`. It happens when bytes written in one encoding are decoded with another, e.g., UTF-8 bytes read as cp1252.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you fix a UnicodeDecodeError while reading a CSV?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-Mismatched encodings can produce corrupted-looking text. For example, Saving a CSV in UTF-8 lets other systems decode its text.
+Find the real encoding (ask the producer, check for a BOM, try cp1252/utf-16), then read with it explicitly, e.g., `open(path, encoding="cp1252")` or `pd.read_csv(path, encoding="cp1252")`. Then standardize by writing UTF-8.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: An encoder maps Unicode characters to bytes and a decoder reverses the mapping.
-3. Describe why this example is useful: Saving a CSV in UTF-8 lets other systems decode its text.
+1. Encode "నమస్తే" in UTF-8 and count the bytes.
+2. Write a file in cp1252 and read it with the wrong and right encoding.
 
 ## Summary
 
-- Character encoding maps text characters to sequences of bytes.
-- Mismatched encodings can produce corrupted-looking text.
+- Encoding = **characters ↔ bytes** rules.
+- Writer and reader must use the **same** encoding.
+- Always specify encoding; standardize on UTF-8.

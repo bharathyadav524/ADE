@@ -1,119 +1,129 @@
 ---
 id: c01-t099
-title: What are HTTP Status Codes?
-status: review
+title: "What are HTTP Status Codes?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-are-http-status-codes
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, status-codes]
 objectives:
-- Define what are http status codes in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t098
-related:
-- c01-t100
+  - "Know the status code classes."
+  - "Explain the most common codes."
+  - "Decide retry behaviour from codes."
+prerequisites: [c01-t098]
+related: [c01-t100]
 glossary:
-- term: What are HTTP Status Codes
-  definition: HTTP status codes categorize outcomes of requests.
+  - term: "HTTP status code"
+    definition: "A three-digit number in a response that indicates the result of the request."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What are HTTP Status Codes?**
 
 ## Technical Definition
 
-HTTP status codes categorize outcomes of requests.
-
-## Detailed Explanation
-
-1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
-
-**Important distinction:** 403 means forbidden, which differs from 401 unauthenticated.
+**HTTP status codes** are three-digit numbers in every response that summarize the result. Classes: **1xx** informational, **2xx** success (200 OK, 201 Created, 204 No Content), **3xx** redirection (301, 302, 304 Not Modified), **4xx** client errors (400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Too Many Requests), **5xx** server errors (500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout).
 
 ## Simple Explanation
 
-Think about this example: 404 means a resource was not found and 401 means authentication is required. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Status codes are like traffic signals: 2xx green (done), 3xx go elsewhere, 4xx you did something wrong, 5xx the server has a problem.
 
 ## Why It Matters
 
-404 means a resource was not found and 401 means authentication is required. Understanding the mechanism helps explain why the system behaves this way: 1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
+Pipelines decide what to do from the code: retry 429/5xx with backoff, fail fast on 400/401/403/404 and alert, follow 3xx. Monitoring dashboards group errors by code class.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** 404 means a resource was not found and 401 means authentication is required.
-2. **Understand the mechanism.** 1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
-3. **Check the result and limitations.** 403 means forbidden, which differs from 401 unauthenticated.
+1. The server application or a proxy chooses the code.
+2. Clients read the first digit to know the category.
+3. Libraries may raise exceptions for 4xx/5xx (e.g. `raise_for_status()`).
+4. Some codes come with important headers: 301/302 `Location`, 429/503 `Retry-After`, 401 `WWW-Authenticate`.
 
 ## Visual Explanation
 
-This diagram shows how **What are HTTP Status Codes?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Status code classes](images/courses/c01/http-status-families.svg "Status code classes")
 
-```mermaid
-sequenceDiagram
-  participant C as Client (browser / app)
-  participant S as Web server / API
-  C->>S: GET /api/orders/42 HTTP/1.1<br/>Headers: Host, Authorization
-  S->>S: Route, authenticate, run handler
-  S-->>C: 200 OK + JSON body
-  Note over C,S: HTTPS = same messages encrypted with TLS
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from http import HTTPStatus
+
+RETRY = {429, 500, 502, 503, 504}
+
+def action(code):
+    if 200 <= code < 300: return "success"
+    if 300 <= code < 400: return "follow redirect"
+    if code in RETRY:     return "retry with backoff"
+    if 400 <= code < 500: return "fix request / credentials - do not retry"
+    return "unexpected"
+
+for code in [200, 201, 204, 301, 400, 401, 403, 404, 429, 500, 503]:
+    print(code, HTTPStatus(code).phrase.ljust(22), "->", action(code))
 ```
 
-## Real-World Example
+## Expected Output
 
-404 means a resource was not found and 401 means authentication is required.
+```output
+200 OK                     -> success
+201 Created                -> success
+204 No Content             -> success
+301 Moved Permanently      -> follow redirect
+400 Bad Request            -> fix request / credentials - do not retry
+401 Unauthorized           -> fix request / credentials - do not retry
+403 Forbidden              -> fix request / credentials - do not retry
+404 Not Found              -> fix request / credentials - do not retry
+429 Too Many Requests      -> retry with backoff
+500 Internal Server Error  -> retry with backoff
+503 Service Unavailable    -> retry with backoff
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| 401 Unauthorized | 403 Forbidden |
 |---|---|
-| **What are HTTP Status Codes** | HTTP status codes categorize outcomes of requests. |
-| **Important limitation or related concept** | 403 means forbidden, which differs from 401 unauthenticated. |
+| Not authenticated (missing/invalid/expired token) | Authenticated but not allowed |
+| Fix: get a valid token | Fix: grant permission/role |
 
 ## Common Mistakes
 
-- 403 means forbidden, which differs from 401 unauthenticated.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Retrying 400/404 endlessly.
+- Treating 401 and 403 as the same problem.
+- APIs returning 200 with an error message inside — check the body too when needed.
 
 ## Interview Questions
 
-### Q: What are HTTP Status Codes?
+### Q: What are HTTP status codes?
 > level: Basic | type: Definition | exp: Fresher
 
-HTTP status codes categorize outcomes of requests.
+Three-digit codes in a response that indicate the outcome: 2xx success, 3xx redirection, 4xx client error, 5xx server error.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between 401 and 403?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
+401 means the request lacks valid authentication (no/expired token). 403 means the identity is known but lacks permission for the resource.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Which status codes should an ingestion pipeline retry?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-403 means forbidden, which differs from 401 unauthenticated. For example, 404 means a resource was not found and 401 means authentication is required.
+Transient ones: 429 (respect Retry-After), 500, 502, 503, 504 and network timeouts, using exponential backoff with a retry limit. Do not retry 400, 401, 403, 404 or 409 without changing something.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: 1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error.
-3. Describe why this example is useful: 404 means a resource was not found and 401 means authentication is required.
+1. Look up 418 and 422 and explain when 422 is used.
+2. Write a retry loop that backs off 1, 2, 4 seconds for 503.
 
 ## Summary
 
-- HTTP status codes categorize outcomes of requests.
-- 403 means forbidden, which differs from 401 unauthenticated.
+- **2xx ok, 3xx redirect, 4xx client, 5xx server**.
+- 401 = who are you? 403 = not allowed.
+- Retry 429/5xx, not 4xx.

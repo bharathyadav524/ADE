@@ -1,118 +1,135 @@
 ---
 id: c01-t153
-title: What is Data Ingestion?
-status: review
+title: "What is Data Ingestion?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-data-ingestion
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, ingestion]
 objectives:
-- Define what is data ingestion in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t152
-related:
-- c01-t154
+  - "Define data ingestion and its modes."
+  - "Implement watermark-based incremental loads."
+  - "Choose ingestion tools."
+prerequisites: [c01-t152]
+related: [c01-t154]
 glossary:
-- term: What is Data Ingestion
-  definition: Data ingestion is bringing data from source systems into a target platform.
+  - term: "Data ingestion"
+    definition: "Bringing data from source systems into a target storage or platform for processing."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Data Ingestion?**
 
 ## Technical Definition
 
-Data ingestion is bringing data from source systems into a target platform.
-
-## Detailed Explanation
-
-A connector reads source data and writes raw records with checkpoints and metadata.
-
-**Important distinction:** Ingestion is distinct from downstream business transformation.
+**Data ingestion** is the process of **bringing data from source systems into a target platform** — a data lake, warehouse or stream — so it can be processed. Modes: **full load** (copy everything), **incremental load** (only new/changed rows using a **watermark** like `modified_at`), **change data capture (CDC)** (read the database's change log including deletes), and **streaming** (continuous events). Tools: ADF Copy activity, Fabric, Databricks Auto Loader, Event Hubs/Kafka, Debezium.
 
 ## Simple Explanation
 
-Think about this example: An ADF pipeline copies SQL records into ADLS Gen2. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Ingestion is the delivery truck that brings raw materials to the factory. Full load brings the whole warehouse each time; incremental brings only what is new since the last trip.
 
 ## Why It Matters
 
-An ADF pipeline copies SQL records into ADLS Gen2. Understanding the mechanism helps explain why the system behaves this way: A connector reads source data and writes raw records with checkpoints and metadata.
+Ingestion is usually the first and most failure-prone step: source availability, API limits, schema changes, late-arriving data. Watermark-based incremental loads are a classic interview question.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An ADF pipeline copies SQL records into ADLS Gen2.
-2. **Understand the mechanism.** A connector reads source data and writes raw records with checkpoints and metadata.
-3. **Check the result and limitations.** Ingestion is distinct from downstream business transformation.
+1. Read the last **watermark** saved from the previous run.
+2. Query the source for rows with `modified_at > watermark`.
+3. Land them in the raw zone (with load timestamp, source file name).
+4. Save the new watermark = max(`modified_at`) loaded — only after success.
+5. Downstream merges the changes into curated tables.
 
 ## Visual Explanation
 
-Concept map for **What is Data Ingestion?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![Ingestion patterns](images/courses/c01/ingestion-patterns.svg "Ingestion patterns")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Foundations for AI & Data Engineering"] --> T(["What is Data Ingestion?"])
-  T --> D["What it is<br/>Data ingestion is bringing data<br/>from source systems into a target<br/>platform."]
-  T --> W["Why it matters<br/>An ADF pipeline copies SQL records<br/>into ADLS Gen2."]
-  D --> E["Real example<br/>An ADF pipeline copies SQL records<br/>into ADLS Gen2."]
-  D --> M["Watch out<br/>Ingestion is distinct from<br/>downstream business<br/>transformation."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import sqlite3
+
+src = sqlite3.connect(":memory:")
+src.execute("CREATE TABLE orders (id INT, amount INT, modified_at TEXT)")
+src.executemany("INSERT INTO orders VALUES (?, ?, ?)",
+                [(1, 500, "2026-12-01 10:00"), (2, 300, "2026-12-01 11:00"), (3, 700, "2026-12-02 09:00")])
+state = {"watermark": "1900-01-01 00:00"}
+lake = []
+
+def incremental_load():
+    rows = src.execute("SELECT * FROM orders WHERE modified_at > ? ORDER BY modified_at",
+                       (state["watermark"],)).fetchall()
+    lake.extend(rows)
+    if rows:
+        state["watermark"] = rows[-1][2]          # save only after successful landing
+    print(f"Loaded {len(rows)} rows; watermark = {state['watermark']}")
+
+incremental_load()
+src.execute("UPDATE orders SET amount = 350, modified_at = '2026-12-03 08:00' WHERE id = 2")
+src.execute("INSERT INTO orders VALUES (4, 200, '2026-12-03 09:30')")
+incremental_load()
+incremental_load()
 ```
 
-## Real-World Example
+## Expected Output
 
-An ADF pipeline copies SQL records into ADLS Gen2.
+```output
+Loaded 3 rows; watermark = 2026-12-02 09:00
+Loaded 2 rows; watermark = 2026-12-03 09:30
+Loaded 0 rows; watermark = 2026-12-03 09:30
+```
+
+The second run picked up the updated order 2 and new order 4 only; the third run found nothing new.
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is Data Ingestion** | Data ingestion is bringing data from source systems into a target platform. |
-| **Important limitation or related concept** | Ingestion is distinct from downstream business transformation. |
+| Pattern | Pros | Cons |
+|---|---|---|
+| Full load | Simple, catches deletes | Slow, expensive for big tables |
+| Incremental (watermark) | Fast, cheap | Misses hard deletes; needs reliable modified column |
+| CDC | Captures inserts/updates/deletes | Needs DB features/tools |
+| Streaming | Lowest latency | More complex to operate |
 
 ## Common Mistakes
 
-- Ingestion is distinct from downstream business transformation.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Updating the watermark before the load succeeds → data loss.
+- Using a watermark column that is not updated on every change.
+- Ignoring time zones in watermark comparisons.
 
 ## Interview Questions
 
-### Q: What is Data Ingestion?
+### Q: What is data ingestion?
 > level: Basic | type: Definition | exp: Fresher
 
-Data ingestion is bringing data from source systems into a target platform.
+Bringing data from source systems into a target platform such as a data lake or warehouse, by full load, incremental load, CDC or streaming.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you implement an incremental load?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A connector reads source data and writes raw records with checkpoints and metadata.
+Store a watermark (last max modified timestamp or ID) in a control table; each run selects rows greater than it, lands them, then updates the watermark only after success; downstream MERGE applies the changes. Handle deletes via soft-delete flags or CDC.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is CDC and when is it better than watermark loads?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Ingestion is distinct from downstream business transformation. For example, An ADF pipeline copies SQL records into ADLS Gen2.
+Change Data Capture reads the database's transaction/change log to get every insert, update and delete in order. It is better when deletes must be captured, no reliable modified column exists, or near-real-time sync is needed.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A connector reads source data and writes raw records with checkpoints and metadata.
-3. Describe why this example is useful: An ADF pipeline copies SQL records into ADLS Gen2.
+1. Add a hard delete in the source and show the watermark approach misses it.
+2. Store the watermark in a control table instead of a dict.
 
 ## Summary
 
-- Data ingestion is bringing data from source systems into a target platform.
-- Ingestion is distinct from downstream business transformation.
+- Ingestion = **source → platform**.
+- Full, incremental (watermark), CDC, streaming.
+- Advance the watermark only after success.

@@ -1,118 +1,129 @@
 ---
 id: c01-t101
-title: What is a Request Body?
-status: review
+title: "What is a Request Body?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-a-request-body
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [web, http, body]
 objectives:
-- Define what is a request body in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t100
-related:
-- c01-t102
+  - "Define a request body."
+  - "Know body formats and Content-Type."
+  - "Send and validate JSON bodies."
+prerequisites: [c01-t100]
+related: [c01-t102]
 glossary:
-- term: What is a Request Body
-  definition: A request body carries data submitted with an HTTP request.
+  - term: "Request body"
+    definition: "The data payload sent after the headers in a request, typically for POST, PUT or PATCH."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Request Body?**
 
 ## Technical Definition
 
-A request body carries data submitted with an HTTP request.
-
-## Detailed Explanation
-
-The server parses the declared content type and validates the resulting fields.
-
-**Important distinction:** A body is optional and is distinct from query parameters.
+A **request body** is the **data payload** sent after the headers, mainly with **POST, PUT and PATCH**. Its format is declared by `Content-Type`: `application/json` (most APIs), `application/x-www-form-urlencoded` (HTML forms, OAuth token requests), `multipart/form-data` (file uploads), `text/csv` or binary (`application/octet-stream`). `Content-Length` (or chunked encoding) tells the server how many bytes to read.
 
 ## Simple Explanation
 
-Think about this example: A POST body contains {"title":"Printer issue"}. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Headers are the envelope; the body is the actual letter or parcel inside — the order details, the new customer record, the uploaded file.
 
 ## Why It Matters
 
-A POST body contains {"title":"Printer issue"}. Understanding the mechanism helps explain why the system behaves this way: The server parses the declared content type and validates the resulting fields.
+Writing data to APIs (creating tickets, posting results, uploading files) and requesting OAuth tokens require correctly formatted bodies. Many Azure REST operations (create pipeline run with parameters) take JSON bodies.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A POST body contains {"title":"Printer issue"}.
-2. **Understand the mechanism.** The server parses the declared content type and validates the resulting fields.
-3. **Check the result and limitations.** A body is optional and is distinct from query parameters.
+1. The client serializes data to bytes (JSON, form encoding).
+2. It sets `Content-Type` and `Content-Length`.
+3. The server reads exactly that many bytes and parses based on the type.
+4. The server validates required fields and types, returning 400/422 for invalid bodies.
 
 ## Visual Explanation
 
-Concept map for **What is a Request Body?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![The body follows the headers](images/courses/c01/http-request-response.svg "The body follows the headers")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Web & API Fundamentals"] --> T(["What is a Request Body?"])
-  T --> D["What it is<br/>A request body carries data<br/>submitted with an HTTP request."]
-  T --> W["Why it matters<br/>A POST body contains<br/>'title':'Printer issue'."]
-  D --> E["Real example<br/>A POST body contains<br/>'title':'Printer issue'."]
-  D --> M["Watch out<br/>A body is optional and is distinct<br/>from query parameters."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import json
+from urllib.parse import urlencode
+
+order = {"customer_id": 42, "items": [{"sku": "PEN", "qty": 2}], "amount": 120.5}
+json_body = json.dumps(order).encode("utf-8")
+print("JSON body:", json_body.decode(), "| bytes:", len(json_body))
+
+token_form = urlencode({"grant_type": "client_credentials", "client_id": "app-123",
+                        "scope": "https://graph.microsoft.com/.default"})
+print("Form body:", token_form)
+
+def validate(body):
+    data = json.loads(body)
+    missing = [f for f in ("customer_id", "items") if f not in data]
+    return (422, f"missing {missing}") if missing else (201, "accepted")
+
+print(validate(json_body))
+print(validate(b'{"amount": 10}'))
 ```
 
-## Real-World Example
+## Expected Output
 
-A POST body contains {"title":"Printer issue"}.
+```output
+JSON body: {"customer_id": 42, "items": [{"sku": "PEN", "qty": 2}], "amount": 120.5} | bytes: 73
+Form body: grant_type=client_credentials&client_id=app-123&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default
+(201, 'accepted')
+(422, "missing ['customer_id', 'items']")
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Content-Type | Use |
 |---|---|
-| **What is a Request Body** | A request body carries data submitted with an HTTP request. |
-| **Important limitation or related concept** | A body is optional and is distinct from query parameters. |
+| `application/json` | Most REST APIs |
+| `application/x-www-form-urlencoded` | HTML forms, OAuth token endpoint |
+| `multipart/form-data` | File uploads with fields |
+| `application/octet-stream` | Raw binary |
 
 ## Common Mistakes
 
-- A body is optional and is distinct from query parameters.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Sending a Python dict string (`str(dict)`) instead of JSON (single quotes are invalid JSON).
+- Wrong Content-Type for the token endpoint (needs form encoding).
+- Huge bodies exceeding API limits — use batching or upload URLs.
 
 ## Interview Questions
 
-### Q: What is a Request Body?
+### Q: What is a request body?
 > level: Basic | type: Definition | exp: Fresher
 
-A request body carries data submitted with an HTTP request.
+The data payload after the headers, used mainly with POST, PUT and PATCH, with its format declared by Content-Type.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: Which methods usually have a request body?
+> level: Basic | type: Conceptual | exp: Fresher
 
-The server parses the declared content type and validates the resulting fields.
+POST, PUT and PATCH. GET and DELETE normally do not.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you request an OAuth token from Microsoft Entra ID in a pipeline?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-A body is optional and is distinct from query parameters. For example, A POST body contains {"title":"Printer issue"}.
+POST to the tenant token endpoint with a form-encoded body containing grant_type=client_credentials, client_id, client_secret (from Key Vault) and scope; read access_token from the JSON response. Better: use managed identity where supported.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The server parses the declared content type and validates the resulting fields.
-3. Describe why this example is useful: A POST body contains {"title":"Printer issue"}.
+1. Create a JSON body for a new lesson record.
+2. Build a multipart upload with `requests` (read docs) — describe its parts.
 
 ## Summary
 
-- A request body carries data submitted with an HTTP request.
-- A body is optional and is distinct from query parameters.
+- Body = **payload data**.
+- Content-Type tells the server how to parse it.
+- Validate bodies; send proper JSON.

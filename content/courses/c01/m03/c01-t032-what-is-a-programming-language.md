@@ -1,118 +1,119 @@
 ---
 id: c01-t032
-title: What is a Programming Language?
-status: review
+title: "What is a Programming Language?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-a-programming-language
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, languages, fundamentals]
 objectives:
-- Define what is a programming language in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t031
-related:
-- c01-t033
+  - "Define a programming language and its parts."
+  - "Name common languages used in data engineering."
+  - "Explain syntax vs semantics."
+prerequisites: [c01-t031]
+related: [c01-t033]
 glossary:
-- term: What is a Programming Language
-  definition: A programming language defines syntax and meaning for expressing algorithms and data operations.
+  - term: "Programming language"
+    definition: "A formal language with fixed syntax and meaning used to write instructions a computer can execute."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is a Programming Language?**
 
 ## Technical Definition
 
-A programming language defines syntax and meaning for expressing algorithms and data operations.
-
-## Detailed Explanation
-
-Language implementations parse source and execute or translate its constructs.
-
-**Important distinction:** Different languages make different trade-offs in abstraction and runtime behavior.
+A **programming language** is a formal language with defined **syntax** (rules for how code must be written) and **semantics** (what each valid statement means) used to write instructions that a computer can execute after translation by a compiler or interpreter. Examples: Python, Java, C, JavaScript, SQL, Scala.
 
 ## Simple Explanation
 
-Think about this example: Python expresses a loop with for while SQL expresses a query with SELECT. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Humans speak Telugu or English, which are flexible and sometimes ambiguous. A computer needs a language with strict grammar where each sentence has exactly one meaning. A programming language is that strict middle language between you and the machine.
 
 ## Why It Matters
 
-Python expresses a loop with for while SQL expresses a query with SELECT. Understanding the mechanism helps explain why the system behaves this way: Language implementations parse source and execute or translate its constructs.
+Data engineers use several languages daily: **Python** for scripts and PySpark, **SQL** for querying and transforming tables, **Scala** for some Spark work, **Bash/PowerShell** for automation and **YAML/JSON** for pipeline configuration. Choosing the right one for the task is an interview topic.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** Python expresses a loop with for while SQL expresses a query with SELECT.
-2. **Understand the mechanism.** Language implementations parse source and execute or translate its constructs.
-3. **Check the result and limitations.** Different languages make different trade-offs in abstraction and runtime behavior.
+1. You write text that follows the language's **syntax**.
+2. A **lexer** splits the text into tokens (keywords, names, numbers, symbols).
+3. A **parser** checks the grammar and builds a syntax tree.
+4. The compiler or interpreter applies the **semantics** and produces machine code or bytecode.
+5. The CPU (directly or through a virtual machine) executes the result.
 
 ## Visual Explanation
 
-Concept map for **What is a Programming Language?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![How code is tokenized, parsed and translated](images/courses/c01/language-translation.svg "How code is tokenized, parsed and translated")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is a Programming<br/>Language?"])
-  T --> D["What it is<br/>A programming language defines<br/>syntax and meaning for expressing<br/>algorithms and data operations."]
-  T --> W["Why it matters<br/>Python expresses a loop with for<br/>while SQL expresses a query with<br/>SELECT."]
-  D --> E["Real example<br/>Python expresses a loop with for<br/>while SQL expresses a query with<br/>SELECT."]
-  D --> M["Watch out<br/>Different languages make different<br/>trade-offs in abstraction and<br/>runtime behavior."]
+## Practical Implementation
+
+Python's own tools show how code becomes tokens — the first step every language performs:
+
+```python
+import io, tokenize
+
+source = "total = price * 2"
+for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+    if tok.string.strip():
+        print(tokenize.tok_name[tok.type], repr(tok.string))
 ```
 
-## Real-World Example
+## Expected Output
 
-Python expresses a loop with for while SQL expresses a query with SELECT.
+```output
+NAME 'total'
+OP '='
+NAME 'price'
+OP '*'
+NUMBER '2'
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
-|---|---|
-| **What is a Programming Language** | A programming language defines syntax and meaning for expressing algorithms and data operations. |
-| **Important limitation or related concept** | Different languages make different trade-offs in abstraction and runtime behavior. |
+| Language | Typical use in data work | Type |
+|---|---|---|
+| Python | Scripts, APIs, PySpark, ML | General-purpose, interpreted |
+| SQL | Query and transform tables | Declarative, domain-specific |
+| Scala / Java | Spark internals, JVM services | Compiled to JVM bytecode |
+| Bash / PowerShell | Automation, ops | Scripting |
 
 ## Common Mistakes
 
-- Different languages make different trade-offs in abstraction and runtime behavior.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Thinking SQL is "not a real language" — it is declarative: you say *what* you want, the engine decides *how*.
+- Mixing up syntax errors (grammar) with logic errors (wrong result but valid code).
+- Learning many languages shallowly instead of one deeply first.
 
 ## Interview Questions
 
-### Q: What is a Programming Language?
+### Q: What is a programming language?
 > level: Basic | type: Definition | exp: Fresher
 
-A programming language defines syntax and meaning for expressing algorithms and data operations.
+A formal language with strict syntax and semantics used to write instructions a computer can execute after a compiler or interpreter translates them. Examples: Python, Java, SQL.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between syntax and semantics?
+> level: Basic | type: Comparison | exp: Fresher
 
-Language implementations parse source and execute or translate its constructs.
+Syntax is the grammar — whether code is written correctly (e.g., a missing colon is a syntax error). Semantics is meaning — what valid code actually does. `total = price - qty` has correct syntax but wrong semantics if you needed multiplication.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the difference between imperative and declarative languages?
+> level: Intermediate | type: Comparison | exp: 1–2 years
 
-Different languages make different trade-offs in abstraction and runtime behavior. For example, Python expresses a loop with for while SQL expresses a query with SELECT.
+Imperative languages (Python, Java) describe *how*: step-by-step instructions and loops. Declarative languages (SQL) describe *what* result you want; the engine's optimizer chooses the steps, such as which index or join algorithm to use.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Language implementations parse source and execute or translate its constructs.
-3. Describe why this example is useful: Python expresses a loop with for while SQL expresses a query with SELECT.
+1. Tokenize `if amount > 100: print(amount)` and list the token types.
+2. Name one task where SQL is better than Python and one where Python is better.
 
 ## Summary
 
-- A programming language defines syntax and meaning for expressing algorithms and data operations.
-- Different languages make different trade-offs in abstraction and runtime behavior.
+- A programming language has **syntax** (form) and **semantics** (meaning).
+- Code is tokenized, parsed and translated before it runs.
+- Data engineers mainly use **Python and SQL**.

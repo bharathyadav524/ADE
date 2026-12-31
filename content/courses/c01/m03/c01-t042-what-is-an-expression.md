@@ -1,118 +1,120 @@
 ---
 id: c01-t042
-title: What is an Expression?
-status: review
+title: "What is an Expression?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- programming-fundamentals
-- what-is-an-expression
+version: 2.0.0
+updated: 2026-12-31
+tags: [programming, expressions, python]
 objectives:
-- Define what is an expression in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t041
-related:
-- c01-t043
+  - "Define an expression."
+  - "Distinguish expressions from statements."
+  - "Write readable expressions for data logic."
+prerequisites: [c01-t041]
+related: [c01-t043]
 glossary:
-- term: What is an Expression
-  definition: An expression combines values, variables and operations to produce a value.
+  - term: "Expression"
+    definition: "Any combination of values, variables, operators and function calls that evaluates to a single value."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an Expression?**
 
 ## Technical Definition
 
-An expression combines values, variables and operations to produce a value.
-
-## Detailed Explanation
-
-Subexpressions are evaluated according to precedence and language rules.
-
-**Important distinction:** An expression yields a value; a statement performs a complete action.
+An **expression** is any combination of values, variables, operators and function calls that **evaluates to a single value**. `5`, `price * qty`, `len(name) > 3` and `"A" if ok else "B"` are expressions. Expressions can be used wherever a value is expected.
 
 ## Simple Explanation
 
-Think about this example: quantity * price + tax is an expression. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+An expression is a question that gives an answer. `2 + 3` answers `5`. `city == "Pune"` answers `True` or `False`.
 
 ## Why It Matters
 
-quantity * price + tax is an expression. Understanding the mechanism helps explain why the system behaves this way: Subexpressions are evaluated according to precedence and language rules.
+Data tools are full of expressions: SQL `CASE WHEN`, Spark `F.col("amount") * 1.18`, Azure Data Factory dynamic content like `@concat('sales_', pipeline().parameters.date)`, Excel formulas. Writing correct, readable expressions is daily work.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** quantity * price + tax is an expression.
-2. **Understand the mechanism.** Subexpressions are evaluated according to precedence and language rules.
-3. **Check the result and limitations.** An expression yields a value; a statement performs a complete action.
+1. The parser builds an **expression tree**: operators are nodes, operands are leaves.
+2. Evaluation starts from the leaves (values, variable lookups, function results).
+3. Operators are applied according to precedence until one value remains.
+4. That value is returned to whatever used the expression (an assignment, a condition, an argument).
 
 ## Visual Explanation
 
-Concept map for **What is an Expression?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![An expression evaluated as a tree](images/courses/c01/expression-tree.svg "An expression evaluated as a tree")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Programming Fundamentals"] --> T(["What is an Expression?"])
-  T --> D["What it is<br/>An expression combines values,<br/>variables and operations to<br/>produce a value."]
-  T --> W["Why it matters<br/>quantity * price + tax is an<br/>expression."]
-  D --> E["Real example<br/>quantity * price + tax is an<br/>expression."]
-  D --> M["Watch out<br/>An expression yields a value, a<br/>statement performs a complete<br/>action."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import ast
+
+price, qty, discount = 500, 3, 0.1
+total = price * qty * (1 - discount)
+label = "bulk" if qty >= 3 else "single"
+print("Total:", total, "| Label:", label)
+
+tree = ast.parse("price * qty * (1 - discount)", mode="eval")
+print(ast.dump(tree.body.op), "is the top operator")
+print(eval("price * qty", {"price": 10, "qty": 4}))
 ```
 
-## Real-World Example
+## Expected Output
 
-quantity * price + tax is an expression.
+```output
+Total: 1350.0 | Label: bulk
+Mult() is the top operator
+40
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Expression | Statement |
 |---|---|
-| **What is an Expression** | An expression combines values, variables and operations to produce a value. |
-| **Important limitation or related concept** | An expression yields a value; a statement performs a complete action. |
+| Produces a value | Performs an action |
+| `price * qty` | `total = price * qty` |
+| Can be passed to a function | Cannot be used as a value |
+| `x if c else y` | `if c: ...` |
 
 ## Common Mistakes
 
-- An expression yields a value; a statement performs a complete action.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Over-long one-line expressions — split into named intermediate variables.
+- Relying on precedence you are unsure of; add brackets.
+- Using `eval()` on user input — it executes arbitrary code (security risk).
 
 ## Interview Questions
 
-### Q: What is an Expression?
+### Q: What is an expression?
 > level: Basic | type: Definition | exp: Fresher
 
-An expression combines values, variables and operations to produce a value.
+A combination of values, variables, operators and function calls that evaluates to one value, for example `price * qty` or `age >= 18`.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between an expression and a statement?
+> level: Basic | type: Comparison | exp: Fresher
 
-Subexpressions are evaluated according to precedence and language rules.
+An expression produces a value; a statement performs an action. `price * qty` is an expression; `total = price * qty` is an assignment statement that contains it.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How would you write a conditional expression in Python and in SQL?
+> level: Intermediate | type: Coding | exp: 1–2 years
 
-An expression yields a value; a statement performs a complete action. For example, quantity * price + tax is an expression.
+Python: `label = "high" if amount > 1000 else "low"`. SQL: `CASE WHEN amount > 1000 THEN 'high' ELSE 'low' END AS label`. Both evaluate to one value per row/use.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Subexpressions are evaluated according to precedence and language rules.
-3. Describe why this example is useful: quantity * price + tax is an expression.
+1. Write an expression that is True when amount is between 100 and 500 inclusive.
+2. Rewrite a nested `if` that sets a label as one conditional expression.
 
 ## Summary
 
-- An expression combines values, variables and operations to produce a value.
-- An expression yields a value; a statement performs a complete action.
+- Expression = **evaluates to a value**.
+- Built as a tree and evaluated by precedence.
+- Used everywhere: SQL CASE, Spark columns, ADF dynamic content.

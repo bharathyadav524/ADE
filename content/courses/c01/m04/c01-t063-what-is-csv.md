@@ -1,118 +1,127 @@
 ---
 id: c01-t063
-title: What is CSV?
-status: review
+title: "What is CSV?"
+status: published
 sample: false
 difficulty: Beginner
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- data-representation
-- what-is-csv
+version: 2.0.0
+updated: 2026-12-31
+tags: [data, file-formats, csv]
 objectives:
-- Define what is csv in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t062
-related:
-- c01-t064
+  - "Define CSV and its rules."
+  - "Read and write CSV safely."
+  - "Avoid common CSV pitfalls."
+prerequisites: [c01-t062]
+related: [c01-t064]
 glossary:
-- term: What is CSV
-  definition: CSV is a plain-text tabular format with records separated by lines and fields separated by delimiters.
+  - term: "CSV"
+    definition: "Comma-Separated Values: a plain-text format where each line is a record and fields are separated by a delimiter."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is CSV?**
 
 ## Technical Definition
 
-CSV is a plain-text tabular format with records separated by lines and fields separated by delimiters.
-
-## Detailed Explanation
-
-A parser handles separators, quoting, embedded delimiters and encoding.
-
-**Important distinction:** CSV has no universal built-in data types or nested structures.
+**CSV (Comma-Separated Values)** is a plain-text format where **each line is a record** and **fields are separated by a delimiter**, usually a comma (also `;`, tab or `|`). The first line is often a header. Fields containing the delimiter, quotes or newlines are wrapped in **double quotes**, and quotes inside are doubled (`""`), as described in RFC 4180. CSV has no data types or schema.
 
 ## Simple Explanation
 
-Think about this example: A sales export has rows such as 101,Hyderabad,250. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+CSV is a table written as text: rows on lines, columns separated by commas. Any tool — Excel, Python, SQL loaders — can read it, which is why it is everywhere.
 
 ## Why It Matters
 
-A sales export has rows such as 101,Hyderabad,250. Understanding the mechanism helps explain why the system behaves this way: A parser handles separators, quoting, embedded delimiters and encoding.
+CSV is the most common file exchanged with business teams and legacy systems. It is also the source of many bugs: commas inside addresses, different delimiters, encodings, quotes, headers and all values arriving as text.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A sales export has rows such as 101,Hyderabad,250.
-2. **Understand the mechanism.** A parser handles separators, quoting, embedded delimiters and encoding.
-3. **Check the result and limitations.** CSV has no universal built-in data types or nested structures.
+1. The reader splits the file into lines (respecting quoted newlines).
+2. Each line is split on the delimiter, respecting quoted fields.
+3. Doubled quotes `""` become one `"`.
+4. Values are text; the reader or a schema must convert types.
 
 ## Visual Explanation
 
-Concept map for **What is CSV?**: where it sits in the course, what it is, why it matters, a real example and the most common mistake.
+![CSV represents rows and columns as text](images/courses/c01/csv-json-xml.svg "CSV represents rows and columns as text")
 
-```mermaid
-flowchart TB
-  CTX["Computer Science & Programming<br/>Foundations<br/>module: Data Representation"] --> T(["What is CSV?"])
-  T --> D["What it is<br/>CSV is a plain-text tabular format<br/>with records separated by lines<br/>and fields separated by<br/>delimiters."]
-  T --> W["Why it matters<br/>A sales export has rows such as<br/>101,Hyderabad,250."]
-  D --> E["Real example<br/>A sales export has rows such as<br/>101,Hyderabad,250."]
-  D --> M["Watch out<br/>CSV has no universal built-in data<br/>types or nested structures."]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import csv, io
+
+data = 'id,name,address,amount\n1,Ravi,"Flat 2, Banjara Hills",500\n2,"Asha ""AK"" K",Pune,300\n'
+
+rows = list(csv.DictReader(io.StringIO(data)))
+for r in rows:
+    print(r["name"], "|", r["address"], "|", int(r["amount"]) * 2)
+
+print("Naive split breaks:", data.splitlines()[1].split(","))
+
+out = io.StringIO()
+csv.writer(out).writerow([3, "Kiran", "Road 1, Hyd", 250])
+print("Written:", out.getvalue().strip())
 ```
 
-## Real-World Example
+## Expected Output
 
-A sales export has rows such as 101,Hyderabad,250.
+```output
+Ravi | Flat 2, Banjara Hills | 1000
+Asha "AK" K | Pune | 600
+Naive split breaks: ['1', 'Ravi', '"Flat 2', ' Banjara Hills"', '500']
+Written: 3,Kiran,"Road 1, Hyd",250
+```
+
+The `csv` module handled the comma inside the address and the doubled quotes. A naive `split(",")` produced five pieces instead of four.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| CSV | Parquet |
 |---|---|
-| **What is CSV** | CSV is a plain-text tabular format with records separated by lines and fields separated by delimiters. |
-| **Important limitation or related concept** | CSV has no universal built-in data types or nested structures. |
+| Text, human-readable | Binary |
+| No types or schema | Schema and types stored |
+| Read whole file | Read only needed columns |
+| Larger, slower | Compressed, fast for analytics |
 
 ## Common Mistakes
 
-- CSV has no universal built-in data types or nested structures.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Splitting lines with `split(",")` instead of a CSV parser.
+- Ignoring encoding and BOM issues.
+- Letting Excel convert IDs to numbers or dates (e.g., `00123` → `123`).
+- Header row read as data, or data read as header.
 
 ## Interview Questions
 
-### Q: What is CSV?
+### Q: What is a CSV file?
 > level: Basic | type: Definition | exp: Fresher
 
-CSV is a plain-text tabular format with records separated by lines and fields separated by delimiters.
+A plain-text file where each line is a record and fields are separated by a delimiter, usually a comma, often with a header row.
 
-### Q: How does this concept work internally?
+### Q: How does CSV handle commas inside values?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-A parser handles separators, quoting, embedded delimiters and encoding.
+The field is enclosed in double quotes: `"Flat 2, Banjara Hills"`. A double quote inside a quoted field is written as two double quotes.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What issues do you face loading CSVs in Spark and how do you handle them?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-CSV has no universal built-in data types or nested structures. For example, A sales export has rows such as 101,Hyderabad,250.
+Wrong delimiter, header handling, quotes/escapes, multiline values, encoding, and inferred types. Set options explicitly (`header`, `sep`, `quote`, `escape`, `multiLine`, `encoding`), supply a schema, and capture bad records with `mode` = `PERMISSIVE` and a corrupt-record column.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A parser handles separators, quoting, embedded delimiters and encoding.
-3. Describe why this example is useful: A sales export has rows such as 101,Hyderabad,250.
+1. Write a CSV with a tab delimiter and read it back.
+2. Read a CSV with a multiline address field.
 
 ## Summary
 
-- CSV is a plain-text tabular format with records separated by lines and fields separated by delimiters.
-- CSV has no universal built-in data types or nested structures.
+- CSV = **text rows + delimiter**, no types.
+- Quote fields with commas/newlines; double inner quotes.
+- Always use a real CSV parser and explicit options.

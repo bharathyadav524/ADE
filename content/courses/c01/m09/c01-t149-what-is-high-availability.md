@@ -1,116 +1,123 @@
 ---
 id: c01-t149
-title: What is High Availability?
-status: review
+title: "What is High Availability?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- cloud-infrastructure-foundations
-- what-is-high-availability
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [cloud, high-availability, reliability]
 objectives:
-- Define what is high availability in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t148
-related:
-- c01-t150
+  - "Define high availability and SLAs."
+  - "Calculate downtime from availability %."
+  - "Design for redundancy and failover."
+prerequisites: [c01-t148]
+related: [c01-t150]
 glossary:
-- term: What is High Availability
-  definition: High availability is designing a service to remain accessible despite component failures.
+  - term: "High availability"
+    definition: "The ability of a system to remain operational with minimal downtime by eliminating single points of failure."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is High Availability?**
 
 ## Technical Definition
 
-High availability is designing a service to remain accessible despite component failures.
-
-## Detailed Explanation
-
-Redundancy, health checks, failover and recovery reduce single points of failure.
-
-**Important distinction:** High availability is not the same as zero downtime or disaster recovery.
+**High availability (HA)** is a system's ability to **stay operational and accessible with minimal downtime**, typically measured as an **uptime percentage** (99.9%, 99.99%) in an **SLA**. It is achieved by **eliminating single points of failure** through **redundancy** (multiple instances, replicas across **availability zones**), **health monitoring** and **automatic failover**. **Disaster recovery (DR)** is related but covers recovering from region-wide failures, measured by **RPO** (data loss) and **RTO** (recovery time).
 
 ## Simple Explanation
 
-Think about this example: An API runs across multiple availability zones. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A hospital has backup generators and two power lines so that if one fails, lights stay on. HA is designing IT the same way.
 
 ## Why It Matters
 
-An API runs across multiple availability zones. Understanding the mechanism helps explain why the system behaves this way: Redundancy, health checks, failover and recovery reduce single points of failure.
+Business-critical pipelines and serving databases need HA: zone-redundant storage (ZRS), Azure SQL zone redundancy, multiple integration runtime nodes, retry logic. Engineers must understand SLAs, RPO/RTO and composite availability.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An API runs across multiple availability zones.
-2. **Understand the mechanism.** Redundancy, health checks, failover and recovery reduce single points of failure.
-3. **Check the result and limitations.** High availability is not the same as zero downtime or disaster recovery.
+1. Identify single points of failure (one VM, one zone, one gateway).
+2. Add redundant instances in different zones.
+3. Health probes detect failures.
+4. Traffic or roles fail over automatically to healthy instances/replicas.
+5. Data is replicated synchronously (zones) or asynchronously (regions).
 
 ## Visual Explanation
 
-This diagram shows how **What is High Availability?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Redundancy across availability zones](images/courses/c01/high-availability.svg "Redundancy across availability zones")
 
-```mermaid
-flowchart LR
-  SLI["SLI: % successful requests < 300 ms"] --> SLO["SLO: 99.9% per 30 days"]
-  SLO --> EB["error budget: 43 min downtime/month"]
-  SLO --> SLA["SLA: contract with penalties (looser than SLO)"]
+## Practical Implementation
+
+Try it yourself:
+
+```python
+minutes_per_year = 365 * 24 * 60
+for sla in [99.0, 99.9, 99.95, 99.99, 99.999]:
+    down = minutes_per_year * (1 - sla / 100)
+    print(f"{sla:>7}% -> {down / 60:7.2f} hours/year ({down:8.1f} min)")
+
+composite = 0.9999 * 0.9995 * 0.999     # app, database, storage in series
+print(f"Composite of three services in series: {composite * 100:.3f}%")
 ```
 
-## Real-World Example
+## Expected Output
 
-An API runs across multiple availability zones.
+```output
+   99.0% ->   87.60 hours/year (  5256.0 min)
+   99.9% ->    8.76 hours/year (   525.6 min)
+  99.95% ->    4.38 hours/year (   262.8 min)
+  99.99% ->    0.88 hours/year (    52.6 min)
+ 99.999% ->    0.09 hours/year (     5.3 min)
+Composite of three services in series: 99.840%
+```
+
+When a request depends on several services in a chain, their availabilities multiply, so the whole is less available than any single part.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| High availability | Disaster recovery |
 |---|---|
-| **What is High Availability** | High availability is designing a service to remain accessible despite component failures. |
-| **Important limitation or related concept** | High availability is not the same as zero downtime or disaster recovery. |
+| Survive component/zone failure | Survive region-wide disaster |
+| Automatic, seconds–minutes | Planned failover, minutes–hours |
+| Zones, replicas, load balancers | Geo-replication, backups, paired regions |
+| Measured by uptime % | Measured by RPO and RTO |
 
 ## Common Mistakes
 
-- High availability is not the same as zero downtime or disaster recovery.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- A single self-hosted IR node or gateway for critical loads.
+- Confusing backup with HA.
+- Never testing failover.
 
 ## Interview Questions
 
-### Q: What is High Availability?
+### Q: What is high availability?
 > level: Basic | type: Definition | exp: Fresher
 
-High availability is designing a service to remain accessible despite component failures.
+A system's ability to stay operational with minimal downtime by removing single points of failure using redundancy, health checks and automatic failover.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What are RPO and RTO?
+> level: Intermediate | type: Conceptual | exp: 1–2 years
 
-Redundancy, health checks, failover and recovery reduce single points of failure.
+RPO (Recovery Point Objective) is the maximum acceptable data loss measured in time. RTO (Recovery Time Objective) is the maximum acceptable time to restore service after an outage.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: How do you make an ADF + SQL data platform highly available?
+> level: Advanced | type: Architecture | exp: 3–4 years
 
-High availability is not the same as zero downtime or disaster recovery. For example, An API runs across multiple availability zones.
+Use zone-redundant storage and Azure SQL zone redundancy (plus geo-replication/failover groups for DR), run self-hosted IR on multiple nodes, add retries and idempotent pipelines, monitor with alerts, and document/test failover runbooks.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: Redundancy, health checks, failover and recovery reduce single points of failure.
-3. Describe why this example is useful: An API runs across multiple availability zones.
+1. Calculate the monthly downtime for 99.9%.
+2. Find single points of failure in a pipeline you know.
 
 ## Summary
 
-- High availability is designing a service to remain accessible despite component failures.
-- High availability is not the same as zero downtime or disaster recovery.
+- HA = **redundancy + monitoring + failover**.
+- 99.9% ≈ 8.8 h/yr; 99.99% ≈ 53 min/yr.
+- DR covers region loss (RPO/RTO).

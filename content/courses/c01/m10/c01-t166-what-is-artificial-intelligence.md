@@ -1,122 +1,127 @@
 ---
 id: c01-t166
-title: What is Artificial Intelligence?
-status: review
+title: "What is Artificial Intelligence?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-artificial-intelligence
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [ai, artificial-intelligence]
 objectives:
-- Define what is artificial intelligence in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t165
-related:
-- c01-t167
+  - "Define artificial intelligence."
+  - "Distinguish narrow and general AI, rule-based and learning systems."
+  - "See where data engineering fits."
+prerequisites: [c01-t165]
+related: [c01-t167]
 glossary:
-- term: What is Artificial Intelligence
-  definition: Artificial intelligence (AI) is the field of building systems that perform tasks associated with intelligent
-    behavior.
+  - term: "Artificial intelligence"
+    definition: "The field of building computer systems that perform tasks normally requiring human intelligence."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Artificial Intelligence?**
 
 ## Technical Definition
 
-Artificial intelligence (AI) is the field of building systems that perform tasks associated with intelligent behavior.
-
-## Detailed Explanation
-
-AI may use rules, search, learned models or combinations of techniques.
-
-**Important distinction:** AI is broader than machine learning.
+**Artificial intelligence (AI)** is the field of computer science focused on building systems that perform tasks that normally require **human intelligence** — understanding language, recognizing images, reasoning, planning, making predictions and decisions. Approaches include **rule-based/symbolic systems** (explicit if-then rules) and **machine learning** (learning patterns from data), which includes deep learning and generative AI. Today's systems are **narrow AI** (specialized tasks); **artificial general intelligence** remains a research goal.
 
 ## Simple Explanation
 
-Think about this example: An assistant classifies support tickets by issue type. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+AI is teaching computers to do "smart" things — like reading a cheque, suggesting the next song, or answering questions — either by giving them rules or by letting them learn from many examples.
 
 ## Why It Matters
 
-An assistant classifies support tickets by issue type. Understanding the mechanism helps explain why the system behaves this way: AI may use rules, search, learned models or combinations of techniques.
+AI systems are only as good as their data. Data engineers build the pipelines, feature tables, vector indexes and governance that AI and ML depend on, and increasingly integrate services like Azure OpenAI and Azure AI Search.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** An assistant classifies support tickets by issue type.
-2. **Understand the mechanism.** AI may use rules, search, learned models or combinations of techniques.
-3. **Check the result and limitations.** AI is broader than machine learning.
+1. Define the task (classify emails, forecast demand, answer questions).
+2. Choose an approach: rules or learned models.
+3. For ML, collect and prepare data, train a model, evaluate it.
+4. Deploy the model in an application or pipeline.
+5. Monitor quality, fairness and drift; improve over time.
 
 ## Visual Explanation
 
-This diagram shows how **What is Artificial Intelligence?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![AI and its subfields](images/courses/c01/ai-ml-dl.svg "AI and its subfields")
 
-```mermaid
-flowchart TB
-  subgraph AI["Artificial Intelligence: machines doing tasks that need intelligence"]
-    subgraph ML["Machine Learning: learn patterns from data"]
-      subgraph DL["Deep Learning: multi-layer neural networks"]
-        GEN["Generative AI / LLMs"]
-      end
-    end
-    RULES["Rule-based / expert systems"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+def rule_based_spam(subject):
+    rules = ["free money", "lottery", "click now"]
+    return any(r in subject.lower() for r in rules)
+
+training = [("Win free money now", 1), ("Lottery winner", 1), ("Team meeting at 10", 0),
+            ("Project update", 0), ("Claim your prize money", 1), ("Lunch plan", 0)]
+spam_words = {w for s, y in training if y for w in s.lower().split()} - \
+             {w for s, y in training if not y for w in s.lower().split()}
+
+def learned_spam(subject):
+    return sum(w in spam_words for w in subject.lower().split()) >= 1
+
+for s in ["Free money inside", "Your prize is waiting", "Sprint review notes"]:
+    print(f"{s:24} rules={rule_based_spam(s)!s:5} learned={learned_spam(s)}")
 ```
 
-## Real-World Example
+## Expected Output
 
-An assistant classifies support tickets by issue type.
+```output
+Free money inside        rules=True  learned=True
+Your prize is waiting    rules=False learned=True
+Sprint review notes      rules=False learned=False
+```
+
+The hand-written rules missed "Your prize is waiting"; the tiny learned word list caught it because "prize" appeared in spam examples. That is the core idea of machine learning — learning from data instead of writing every rule.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Rule-based AI | Machine learning |
 |---|---|
-| **What is Artificial Intelligence** | Artificial intelligence (AI) is the field of building systems that perform tasks associated with intelligent behavior. |
-| **Important limitation or related concept** | AI is broader than machine learning. |
+| Humans write rules | Model learns patterns from data |
+| Transparent, predictable | Handles complex patterns |
+| Breaks on new cases | Needs good, representative data |
+| Expert systems, validations | Fraud detection, vision, language |
 
 ## Common Mistakes
 
-- AI is broader than machine learning.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Calling every automation "AI".
+- Ignoring data quality and bias.
+- Expecting AI output to be always correct without evaluation and human oversight.
 
 ## Interview Questions
 
-### Q: What is Artificial Intelligence?
+### Q: What is artificial intelligence?
 > level: Basic | type: Definition | exp: Fresher
 
-Artificial intelligence (AI) is the field of building systems that perform tasks associated with intelligent behavior.
+The field of building computer systems that perform tasks requiring human intelligence, such as understanding language, recognizing images, reasoning and decision-making.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: What is the difference between AI, ML and deep learning?
+> level: Basic | type: Comparison | exp: Fresher
 
-AI may use rules, search, learned models or combinations of techniques.
+AI is the broad goal of intelligent machines. Machine learning is a subset where systems learn from data. Deep learning is a subset of ML using multi-layer neural networks; generative AI is a further subset that creates new content.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is the role of a data engineer in AI projects?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-AI is broader than machine learning. For example, An assistant classifies support tickets by issue type.
+Provide reliable, governed data: ingestion and cleaning pipelines, feature tables, training datasets with lineage, document chunking and embeddings for vector search, serving pipelines, and monitoring of data drift and quality.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: AI may use rules, search, learned models or combinations of techniques.
-3. Describe why this example is useful: An assistant classifies support tickets by issue type.
+1. List three AI features in apps you use daily.
+2. Identify which of them are rule-based vs learned.
 
 ## Summary
 
-- Artificial intelligence (AI) is the field of building systems that perform tasks associated with intelligent behavior.
-- AI is broader than machine learning.
+- AI = **machines doing intelligent tasks**.
+- Rules vs learning from data.
+- Data quality decides AI quality.

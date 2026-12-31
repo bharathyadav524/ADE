@@ -1,121 +1,130 @@
 ---
 id: c01-t104
-title: What is an API Token?
-status: review
+title: "What is an API Token?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- web-api-fundamentals
-- what-is-an-api-token
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [security, api, token]
 objectives:
-- Define what is an api token in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t103
-related:
-- c01-t105
+  - "Define API tokens and their types."
+  - "Read a JWT's claims."
+  - "Handle token expiry and storage safely."
+prerequisites: [c01-t103]
+related: [c01-t105]
 glossary:
-- term: What is an API Token
-  definition: An API token is a credential presented to an API to prove authorization context or identity.
+  - term: "API token"
+    definition: "A string issued to a client that proves its identity or permissions when calling an API."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is an API Token?**
 
 ## Technical Definition
 
-An API token is a credential presented to an API to prove authorization context or identity.
-
-## Detailed Explanation
-
-The server validates signature, issuer, audience, expiry and scopes as appropriate.
-
-**Important distinction:** A token is sensitive and must not be embedded in public frontend code.
+An **API token** is a string presented with API requests — usually in the `Authorization: Bearer <token>` header — that proves the caller's identity and/or permissions without sending a password each time. Types: **API keys** (long-lived static secrets), **access tokens** (short-lived, often **JWTs** from OAuth 2.0 identity providers such as Microsoft Entra ID), and **refresh tokens** (used to get new access tokens). A JWT has three Base64URL parts: **header.payload.signature**.
 
 ## Simple Explanation
 
-Think about this example: A service sends an OAuth access token in an Authorization header. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+A token is like a cinema ticket: it shows you paid (authenticated), which screen and seat you may use (permissions), and it expires after the show.
 
 ## Why It Matters
 
-A service sends an OAuth access token in an Authorization header. Understanding the mechanism helps explain why the system behaves this way: The server validates signature, issuer, audience, expiry and scopes as appropriate.
+Every API pipeline must obtain, cache, refresh and protect tokens. Typical incidents: tokens expiring mid-run (401 after an hour), tokens leaked in logs, and personal access tokens (Databricks PATs, GitHub PATs) left in code.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A service sends an OAuth access token in an Authorization header.
-2. **Understand the mechanism.** The server validates signature, issuer, audience, expiry and scopes as appropriate.
-3. **Check the result and limitations.** A token is sensitive and must not be embedded in public frontend code.
+1. Client authenticates to the identity provider (client credentials / managed identity).
+2. The provider issues a signed access token with claims: issuer, audience, subject, scopes/roles, expiry (`exp`).
+3. Client sends it in the `Authorization` header.
+4. API verifies signature, audience and expiry, then authorizes based on claims.
+5. Before expiry the client gets a new token.
 
 ## Visual Explanation
 
-This diagram shows how **What is an API Token?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Getting and using an access token](images/courses/c01/token-flow.svg "Getting and using an access token")
 
-```mermaid
-sequenceDiagram
-  participant App as Client app
-  participant API as API (contract)
-  participant Svc as Service + database
-  App->>API: POST /orders {item, qty}
-  API->>API: validate + authorize
-  API->>Svc: create order
-  Svc-->>API: order_id = 501
-  API-->>App: 201 Created {order_id: 501}
+## Practical Implementation
+
+Try it yourself:
+
+```python
+import base64, json, time
+
+def b64(obj):
+    return base64.urlsafe_b64encode(json.dumps(obj).encode()).rstrip(b"=").decode()
+
+header = {"alg": "RS256", "typ": "JWT"}
+payload = {"aud": "https://api.shop.example", "sub": "adf-pipeline", "roles": ["Orders.Read"],
+           "exp": int(time.time()) + 3600}
+token = f"{b64(header)}.{b64(payload)}.signature-from-identity-provider"
+
+part = token.split(".")[1]
+claims = json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+print("Parts:", len(token.split(".")))
+print("Subject:", claims["sub"], "| Roles:", claims["roles"])
+print("Expires in about", round((claims["exp"] - time.time()) / 60), "minutes")
+print("Authorization:", "Bearer " + token[:20] + "...")
 ```
 
-## Real-World Example
+## Expected Output
 
-A service sends an OAuth access token in an Authorization header.
+```output
+Parts: 3
+Subject: adf-pipeline | Roles: ['Orders.Read']
+Expires in about 60 minutes
+Authorization: Bearer eyJhbGciOiAiUlMyNTYi...
+```
+
+The payload is only **encoded, not encrypted** — anyone holding the token can read the claims. The signature (from the identity provider) stops tampering.
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| API key | OAuth access token (JWT) |
 |---|---|
-| **What is an API Token** | An API token is a credential presented to an API to prove authorization context or identity. |
-| **Important limitation or related concept** | A token is sensitive and must not be embedded in public frontend code. |
+| Static, long-lived | Short-lived (e.g. ~1 hour) |
+| Identifies an app | Carries identity + scopes/roles |
+| Rotate manually | Refreshed automatically |
+| Simple | More secure, standard |
 
 ## Common Mistakes
 
-- A token is sensitive and must not be embedded in public frontend code.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Logging or committing tokens/PATs.
+- Requesting a new token for every call (slow, may hit limits) — cache until near expiry.
+- Putting secrets inside JWT payloads, thinking they are encrypted.
 
 ## Interview Questions
 
-### Q: What is an API Token?
+### Q: What is an API token?
 > level: Basic | type: Definition | exp: Fresher
 
-An API token is a credential presented to an API to prove authorization context or identity.
+A credential string sent with API calls, usually in the Authorization header, proving the caller's identity or permissions without sending a password.
 
-### Q: How does this concept work internally?
+### Q: What is a JWT and what are its parts?
 > level: Intermediate | type: Internal working | exp: 1–2 years
 
-The server validates signature, issuer, audience, expiry and scopes as appropriate.
+A JSON Web Token: header (algorithm), payload (claims like sub, aud, exp, roles) and signature, each Base64URL-encoded and joined by dots. The signature lets the API verify it was issued by a trusted provider and not changed.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: Your pipeline starts failing with 401 after running for about an hour. Why?
+> level: Intermediate | type: Troubleshooting | exp: 1–2 years
 
-A token is sensitive and must not be embedded in public frontend code. For example, A service sends an OAuth access token in an Authorization header.
+The access token expired (typically ~60–90 minutes). Refresh the token before expiry or request a new one when a 401 occurs, then retry the call once.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: The server validates signature, issuer, audience, expiry and scopes as appropriate.
-3. Describe why this example is useful: A service sends an OAuth access token in an Authorization header.
+1. Decode a JWT at a trusted offline tool and list its claims.
+2. Write a function that caches a token until 5 minutes before `exp`.
 
 ## Summary
 
-- An API token is a credential presented to an API to prove authorization context or identity.
-- A token is sensitive and must not be embedded in public frontend code.
+- Token = **proof sent with each API call**.
+- API keys vs short-lived OAuth JWTs.
+- Cache, refresh, never log tokens.

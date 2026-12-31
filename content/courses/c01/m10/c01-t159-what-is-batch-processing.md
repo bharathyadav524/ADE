@@ -1,119 +1,125 @@
 ---
 id: c01-t159
-title: What is Batch Processing?
-status: review
+title: "What is Batch Processing?"
+status: published
 sample: false
-difficulty: Intermediate
-version: 0.9.1
-updated: '2026-12-09'
-tags:
-- computer-science
-- foundations-for-ai-data-engineering
-- what-is-batch-processing
+difficulty: Beginner
+version: 2.0.0
+updated: 2026-12-31
+tags: [data-engineering, batch-processing]
 objectives:
-- Define what is batch processing in interview-ready language.
-- Explain its internal behavior using a realistic scenario.
-- Identify a limitation or common mistake.
-prerequisites:
-- c01-t158
-related:
-- c01-t160
+  - "Define batch processing."
+  - "Design batch windows and partitions."
+  - "Know batch tools."
+prerequisites: [c01-t158]
+related: [c01-t160]
 glossary:
-- term: What is Batch Processing
-  definition: Batch processing operates on a bounded set of records at scheduled or triggered times.
+  - term: "Batch processing"
+    definition: "Processing a bounded set of accumulated data together as a scheduled job."
 changelog:
-- version: 0.9.1
-  date: '2026-12-09'
-  note: Rewritten using topic-specific definition, mechanism and example; pending independent accuracy and presentation
-    review.
+  - version: 1.0.0
+    date: 2026-12-09
+    note: First version.
+  - version: 2.0.0
+    date: 2026-12-31
+    note: Rewritten as a full textbook lesson with clear explanations, original diagram, tested example with real output and interview answers.
 ---
-
 ## Interview Question
 
 **What is Batch Processing?**
 
 ## Technical Definition
 
-Batch processing operates on a bounded set of records at scheduled or triggered times.
-
-## Detailed Explanation
-
-A scheduler launches a job that reads a defined input snapshot and writes results.
-
-**Important distinction:** Batch does not necessarily mean one run per day.
+**Batch processing** is processing a **bounded, accumulated set of data together** in a single job, usually on a **schedule** (hourly, nightly) or when a file arrives. It optimizes **throughput** over latency. Typical tools: Spark/Databricks jobs, ADF pipelines, SQL stored procedures, Hadoop MapReduce. Batches are often processed by **partition** (e.g. one day) so they can be rerun safely.
 
 ## Simple Explanation
 
-Think about this example: A nightly job calculates daily revenue. The definition tells us what the concept means. The internal behavior above explains what the system actually does, and the distinction shows where beginners commonly get confused.
+Washing clothes once a week in one big load instead of washing each shirt as soon as you take it off.
 
 ## Why It Matters
 
-A nightly job calculates daily revenue. Understanding the mechanism helps explain why the system behaves this way: A scheduler launches a job that reads a defined input snapshot and writes results.
+Most reporting pipelines are batch: daily sales, monthly finance close, nightly warehouse refresh. Designing batches by date partition with idempotent writes makes reruns and backfills easy.
 
 ## How It Works Internally
 
-1. **Identify the system or input.** A nightly job calculates daily revenue.
-2. **Understand the mechanism.** A scheduler launches a job that reads a defined input snapshot and writes results.
-3. **Check the result and limitations.** Batch does not necessarily mean one run per day.
+1. Data accumulates in sources or the lake.
+2. A scheduler triggers the job at a set time or on file arrival.
+3. The job reads the bounded input (e.g. `order_date = 2026-12-30`).
+4. It transforms and writes outputs, overwriting that partition (idempotent).
+5. Success/failure is logged; downstream jobs start after it.
 
 ## Visual Explanation
 
-This diagram shows how **What is Batch Processing?** works, with realistic example values. Follow the arrows and match each box to the explanation above.
+![Batch processes bounded data](images/courses/c01/batch-vs-stream.svg "Batch processes bounded data")
 
-```mermaid
-flowchart LR
-  subgraph B["Batch"]
-    F[("files for the day")] --> J["job at 02:00"] --> R1["report ready next morning"]
-  end
-  subgraph S["Streaming"]
-    E["events continuously"] --> P["stream processor"] --> R2["dashboard updated in seconds"]
-  end
+## Practical Implementation
+
+Try it yourself:
+
+```python
+from collections import defaultdict
+
+events = [("2026-12-29", 100), ("2026-12-30", 250), ("2026-12-30", 150), ("2026-12-31", 400)]
+warehouse = {}
+
+def run_batch(day):
+    total = sum(a for d, a in events if d == day)
+    warehouse[day] = total                    # overwrite partition = safe rerun
+    print(f"Batch {day}: total = {total}")
+
+for day in ["2026-12-30", "2026-12-30", "2026-12-31"]:   # rerun of 30th is harmless
+    run_batch(day)
+print("Warehouse:", warehouse)
 ```
 
-## Real-World Example
+## Expected Output
 
-A nightly job calculates daily revenue.
+```output
+Batch 2026-12-30: total = 400
+Batch 2026-12-30: total = 400
+Batch 2026-12-31: total = 400
+Warehouse: {'2026-12-30': 400, '2026-12-31': 400}
+```
 
 ## Comparisons
 
-| Concept | Technical distinction |
+| Batch | Stream |
 |---|---|
-| **What is Batch Processing** | Batch processing operates on a bounded set of records at scheduled or triggered times. |
-| **Important limitation or related concept** | Batch does not necessarily mean one run per day. |
+| Bounded data | Unbounded events |
+| Scheduled / triggered | Continuous |
+| Minutes–hours latency | Milliseconds–seconds |
+| High throughput, simpler | Lower latency, more complex |
 
 ## Common Mistakes
 
-- Batch does not necessarily mean one run per day.
-- Do not confuse the definition with the implementation; explain the mechanism and a relevant example.
-
-## Troubleshooting
-
-If a system using this concept fails, first reproduce the problem and identify the actual input and output. Check the relevant configuration, permissions, data format or resource behavior described above. Collect error details and verify a single change before assuming the issue is fixed.
+- Appending in batches so reruns create duplicates.
+- Batch windows that overlap or leave gaps.
+- Huge single batches when incremental partitions would be faster.
 
 ## Interview Questions
 
-### Q: What is Batch Processing?
+### Q: What is batch processing?
 > level: Basic | type: Definition | exp: Fresher
 
-Batch processing operates on a bounded set of records at scheduled or triggered times.
+Processing a bounded set of accumulated data together in a scheduled or triggered job, optimizing throughput rather than latency.
 
-### Q: How does this concept work internally?
-> level: Intermediate | type: Internal working | exp: 1–2 years
+### Q: How do you make batch jobs rerunnable?
+> level: Intermediate | type: Production engineering | exp: 1–2 years
 
-A scheduler launches a job that reads a defined input snapshot and writes results.
+Process by partition (e.g., date), overwrite or MERGE that partition rather than append, parameterize the date, and keep jobs deterministic so reruns and backfills produce the same result.
 
-### Q: What important distinction should an engineer remember?
-> level: Advanced | type: Comparison | exp: 3–4 years
+### Q: What is a backfill?
+> level: Intermediate | type: Scenario-based | exp: 1–2 years
 
-Batch does not necessarily mean one run per day. For example, A nightly job calculates daily revenue.
+Re-running a pipeline for past periods — to load history, fix a bug or add a new column — usually by looping over date partitions with the same idempotent job.
 
 ## Practice
 
-1. Explain the definition in two sentences.
-2. Walk through the mechanism: A scheduler launches a job that reads a defined input snapshot and writes results.
-3. Describe why this example is useful: A nightly job calculates daily revenue.
+1. Add a backfill loop for three past days.
+2. Decide a schedule for a report needed at 8 AM.
 
 ## Summary
 
-- Batch processing operates on a bounded set of records at scheduled or triggered times.
-- Batch does not necessarily mean one run per day.
+- Batch = **bounded data, scheduled job**.
+- Partition + overwrite = idempotent.
+- Most reporting is batch.
